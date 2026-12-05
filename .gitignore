@@ -1,0 +1,6 @@
+node_modules/
+episodes/*/build/*
+!episodes/*/build/timeline.json
+*.mp4
+!docs/reference/*.mp4
+frames/

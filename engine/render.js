@@ -1,0 +1,164 @@
+#!/usr/bin/env node
+// Render an episode to MP4, or stills for checking.
+//   node engine/render.js episodes/ep001                 -> build/reel.mp4
+//   node engine/render.js episodes/ep001 --stills 1,6.5   -> build/still_<t>.png
+//   node engine/render.js episodes/ep001 --audio-only     -> rebuild build/mix.wav only
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path');
+const { execFileSync } = require('child_process');
+
+const ROOT = path.resolve(__dirname, '..');
+const ep = path.resolve(process.argv[2]);
+const args = process.argv.slice(3);
+const flag = f => args.includes(f);
+const stillsArg = flag('--stills') ? args[args.indexOf('--stills') + 1] : null;
+const until = flag('--until') ? Number(args[args.indexOf('--until') + 1]) : null;   // render only 0..until s (prototypes)
+const WORKERS = Number(process.env.WORKERS || 3);
+const build = path.join(ep, 'build');
+const EP = JSON.parse(fs.readFileSync(path.join(ep, 'episode.json'), 'utf8'));
+const TL = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json'), 'utf8'));
+const MUSIC = path.join(ROOT, 'assets/music', EP.music || 'bed01.mp3');
+// optional second score for the noir act: the music changes world with the picture, on the cut
+const MUSIC_NOIR = EP.music_noir ? path.join(ROOT, 'assets/music', EP.music_noir) : null;
+
+// Serve the repo over http so CSS masks / images are same-origin.
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+function serve() {
+  return new Promise(res => {
+    const srv = http.createServer((req, rsp) => {
+      const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+      if (!f.startsWith(ROOT) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end(); }
+      rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(rsp);
+    }).listen(0, '127.0.0.1', () => res(srv));
+  });
+}
+
+async function openPage(browser, port) {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(`http://127.0.0.1:${port}/engine/page.html`);
+  await page.addScriptTag({ content: `window.EP=${JSON.stringify(EP)};window.TL=${JSON.stringify(TL)};` });
+  await page.addScriptTag({ path: path.join(ep, 'scenes.js') });
+  await page.evaluate(() => document.fonts.ready);
+  // warm every image so no frame catches one half-loaded
+  await page.evaluate(async T => { for (let t = 0; t < T; t += .5) renderAt(t); await document.fonts.ready;
+    await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, TL.duration);
+  await page.waitForTimeout(300);
+  if (errors.length) throw new Error(errors.join('\n'));
+  return page;
+}
+
+async function shot(page, t, file, type = 'jpeg') {
+  await page.evaluate(t => renderAt(t), t);
+  await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {}))));
+  const el = await page.$('#stage');
+  await el.screenshot({ path: file, type, ...(type === 'jpeg' ? { quality: 94 } : {}) });
+}
+
+// ---------- audio: narration + music bed + Foley ----------
+function mixAudio(cues) {
+  const dur = TL.duration, out = path.join(build, 'mix.wav');
+  const inputs = ['-i', path.join(build, 'vo.wav'), '-stream_loop', '-1', '-i', MUSIC];
+  const sfxNames = [...new Set(cues.map(c => c.sfx))];
+  sfxNames.forEach(n => inputs.push('-i', path.join(ROOT, 'assets/sfx', n + '.wav')));
+  // music: low bed, fades in; dead-silent "vacuum" before the noir twist; bass removed in the coda
+  let vol = `volume=0.17`;
+  const fx = [];
+  TL.lines.forEach((l, i) => {
+    if (l.vacuum_after) {
+      const a = (TL.lines[i + 1] ? TL.lines[i + 1].start : l.next) - l.vacuum_after, b = a + l.vacuum_after;
+      fx.push(`volume=enable='between(t,${(a - .08).toFixed(3)},${b.toFixed(3)})':volume=0`);
+    }
+  });
+  const coda = TL.lines.find(l => l.coda);
+  const codaHp = '';   // (the coda high-pass thinned the piano down to its hiss)
+  const noirL = TL.lines.filter((l, i) => EP.lines[i].noir);
+  const nA0 = noirL.length ? noirL[0].start : 1e9, nB0 = noirL.length ? noirL[noirL.length - 1].next : 1e9;
+  const fl = [];
+  let src = '[1:a]';
+  if (MUSIC_NOIR && noirL.length) {
+    const ni = 2 + sfxNames.length;
+    inputs.push('-stream_loop', '-1', '-i', MUSIC_NOIR);
+    const ms = Math.round(nA0 * 1000);
+    fl.push(`[1:a]atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,volume='1-between(t,${nA0.toFixed(3)},${nB0.toFixed(3)})-between(t,${nB0.toFixed(3)},${(nB0 + .5).toFixed(3)})*(1-(t-${nB0.toFixed(3)})/0.5)':eval=frame[mp]`);
+    fl.push(`[${ni}:a]atrim=0.75:${(nB0 - nA0 + 1.15).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=0.03,afade=t=out:st=${(nB0 - nA0 - .05).toFixed(3)}:d=0.3,adelay=${ms}|${ms},apad=whole_dur=${dur.toFixed(3)}[mn]`);
+    fl.push(`[mp][mn]amix=inputs=2:normalize=0,atrim=0:${dur.toFixed(3)}[mus]`);
+    src = '[mus]';
+  }
+  fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(dur - .35).toFixed(3)}:d=0.35[m]`);
+  // Foley bus: every cue placed in time, then one shared "room" so the recorded sounds sit
+  // in the same space, high-passed so they never fight the score's low end.
+  const fxIn = [];
+  cues.forEach((c, j) => {
+    const idx = 2 + sfxNames.indexOf(c.sfx), ms = Math.max(0, Math.round(c.t * 1000));
+    fl.push(`[${idx}:a]volume=${(c.gain - 14).toFixed(1)}dB,adelay=${ms}|${ms}[s${j}]`);
+    fxIn.push(`[s${j}]`);
+  });
+  // room tone: the third layer (ambience under foley and music). A quiet paper-office air in daylight,
+  // a lower, darker room in noir. The noir room arrives with the loupe (a J-cut into the next world).
+  // Both drop out in each vacuum, so the silences are real.
+  const lp = TL.lines.findIndex((l, i) => (EP.lines[i].seam === 'loupe'));
+  const noirLines = TL.lines.filter((l, i) => EP.lines[i].noir);
+  const nA = noirLines.length ? (lp >= 0 ? TL.lines[lp].next - ((EP.lines[lp].loupe || {}).lead || .6) : noirLines[0].start) : 1e9;
+  const nB = noirLines.length ? noirLines[noirLines.length - 1].next : 1e9;
+  const vac = TL.lines.filter(l => l.vacuum_after).map(l => { const b = l.next; return [b - l.vacuum_after - .08, b]; });
+  const notVac = vac.map(([a, b]) => `*(1-between(t,${a.toFixed(3)},${b.toFixed(3)}))`).join('');
+  // room tone removed: on a phone speaker the noise beds read as static, not air
+  const mixIn = ['[0:a]', '[m]'];
+  if (fxIn.length) {
+    fl.push(`${fxIn.join('')}amix=inputs=${fxIn.length}:normalize=0,highpass=f=150:poles=2,aecho=0.9:0.6:19|37|61:0.22|0.14|0.08[fx]`);
+    mixIn.push('[fx]');
+  }
+  fl.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0,atrim=0:${dur.toFixed(3)},volume=1.3dB,alimiter=limit=0.89[out]`);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fl.join(';'), '-map', '[out]',
+    '-ar', '44100', '-ac', '2', out], { stdio: 'inherit' });
+  return out;
+}
+
+(async () => {
+  const srv = await serve(), port = srv.address().port;
+  const browser = await chromium.launch();
+  try {
+    if (stillsArg) {
+      const page = await openPage(browser, port);
+      for (const t of stillsArg.split(',').map(Number)) {
+        const f = path.join(build, `still_${t.toFixed(2)}.png`);
+        await shot(page, t, f, 'png');
+        console.log(f);
+      }
+      return;
+    }
+    const cuePage = await openPage(browser, port);
+    const cues = await cuePage.evaluate(() => collectCues());
+    fs.writeFileSync(path.join(build, 'cues.json'), JSON.stringify(cues, null, 1));
+    await cuePage.close();
+    const mix = mixAudio(cues);
+    console.log(`audio: ${cues.length} sound cues -> ${mix}`);
+    if (flag('--audio-only')) return;
+
+    const fps = TL.fps, n = Math.ceil(Math.min(TL.duration, until || 1e9) * fps);
+    const dir = path.join(build, 'frames');
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const t0 = Date.now();
+    let done = 0;
+    await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
+      const page = await openPage(browser, port);
+      for (let f = w; f < n; f += WORKERS) {
+        await shot(page, f / fps, path.join(dir, String(f).padStart(5, '0') + '.jpg'));
+        if (++done % 300 === 0) console.log(`${done}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+      }
+    }));
+    const out = path.join(build, 'reel.mp4');
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(fps), '-i', path.join(dir, '%05d.jpg'),
+      '-i', mix, '-vf', 'eq=contrast=1.06:gamma=.97:saturation=.95,noise=c0s=7:c0f=t', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '192k', '-shortest', ...(until ? ['-t', String(until)] : []), '-movflags', '+faststart', out], { stdio: 'inherit' });
+    fs.rmSync(dir, { recursive: true, force: true });
+    console.log(`${out}  (${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+})().catch(e => { console.error(e); process.exit(1); });

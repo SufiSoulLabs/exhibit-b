@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Turn per-line voiceover files into one narration track + a word-level timeline.
+
+Usage: python3 engine/build_timeline.py episodes/ep001
+
+Reads  <ep>/episode.json  and  <ep>/vo/line<N>.mp3
+Writes <ep>/build/vo.wav  and  <ep>/build/timeline.json
+
+Word timing: there is no speech-recognition model in this environment, so each
+line's caption words are spread over that line's *voiced* time (pauses found
+with ffmpeg silencedetect are skipped), weighted by how long each word takes to
+say. Lines are short (3-8 s), so the error stays around 0.1-0.2 s.
+"""
+import json, re, subprocess, sys
+from pathlib import Path
+
+SR = 44100
+LEAD_IN = 0.25      # silence before first line
+GAP = 0.30          # default pause between lines
+TAIL = 1.6          # hold on the end card after the last line
+KEEP_EDGE = 0.05    # silence kept at each trimmed edge
+
+
+
+def run(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, check=True)
+
+
+def duration(path):
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+               "-of", "csv=p=0", str(path)]).stdout
+    return float(out.strip())
+
+
+def silences(path, noise="-38dB", d=0.12):
+    err = run(["ffmpeg", "-i", str(path), "-af", f"silencedetect=noise={noise}:d={d}",
+               "-f", "null", "-"]).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
+    total = duration(path)
+    if len(ends) < len(starts):
+        ends.append(total)
+    return list(zip(starts, ends)), total
+
+
+def voiced_segments(path):
+    sil, total = silences(path)
+    segs, cur = [], 0.0
+    for s, e in sil:
+        if s > cur + 0.03:
+            segs.append([cur, s])
+        cur = max(cur, e)
+    if total > cur + 0.03:
+        segs.append([cur, total])
+    return segs, total
+
+
+def word_weight(tok):
+    core = re.sub(r"[^\w$%.,']", "", tok)
+    digits = sum(c.isdigit() for c in core)
+    letters = sum(c.isalpha() for c in core)
+    # "$70,000" is said "seventy thousand dollars": digits are slow to say.
+    w = letters + digits * 3.2 + (4 if "$" in core else 0) + (5 if "%" in core else 0)
+    return max(w, 2.5)
+
+
+def tokens(caption):
+    out = []
+    for raw in caption.split():
+        hl = raw.startswith("*") and raw.rstrip(".,:;!?").endswith("*")
+        text = raw.replace("*", "")
+        out.append({"text": text, "hl": hl})
+    return out
+
+
+def chunk(words, max_words=3):
+    chunks, cur = [], []
+    for w in words:
+        cur.append(w)
+        end_punct = w["text"][-1] in ".,:;!?"
+        if end_punct or len(cur) >= max_words:
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    # No one-word chunks: fold them into a neighbour (max 4 words on screen).
+    merged = []
+    for c in chunks:
+        if len(c) == 1 and merged and len(merged[-1]) <= max_words:
+            merged[-1] = merged[-1] + c
+        else:
+            merged.append(c)
+    if len(merged) > 1 and len(merged[0]) == 1:
+        merged[1] = merged[0] + merged[1]
+        merged.pop(0)
+    return merged
+
+
+def main(ep):
+    ep = Path(ep)
+    spec = json.loads((ep / "episode.json").read_text())
+    build = ep / "build"
+    build.mkdir(exist_ok=True)
+
+    lead_in, tail = spec.get("lead_in", LEAD_IN), spec.get("tail", TAIL)
+    parts, lines, t = [], [], lead_in
+    filter_in = []
+    for i, line in enumerate(spec["lines"]):
+        path = ep / "vo" / f"line{line['id']}.mp3"
+        segs, total = voiced_segments(path)
+        a = max(segs[0][0] - KEEP_EDGE, 0)
+        b = min(segs[-1][1] + KEEP_EDGE, total)
+        segs = [[max(s - a, 0), e - a] for s, e in segs]
+        length = b - a
+        start = t
+
+        words = tokens(line["caption"])
+        weights = [word_weight(w["text"]) for w in words]
+        total_w = sum(weights)
+        voiced = sum(e - s for s, e in segs)
+
+        def at(frac):  # fraction of voiced time -> seconds into the line
+            target, acc = frac * voiced, 0.0
+            for s, e in segs:
+                if acc + (e - s) >= target - 1e-9:
+                    return s + (target - acc)
+                acc += e - s
+            return segs[-1][1]
+
+        acc = 0.0
+        for w, wt in zip(words, weights):
+            w["start"] = round(start + at(acc / total_w), 3)
+            acc += wt
+            w["end"] = round(start + at(acc / total_w), 3)
+
+        gap = line.get("gap_after", GAP)
+        end = start + length
+        chs = []
+        for c in chunk(words, line.get("chunk", 3)):
+            chs.append({"start": c[0]["start"], "words": c})
+        for j, c in enumerate(chs):
+            c["end"] = chs[j + 1]["start"] if j + 1 < len(chs) else round(end + gap, 3)
+
+        lines.append({"id": line["id"], "start": round(start, 3), "end": round(end, 3),
+                      "next": round(end + gap, 3), "words": words, "chunks": chs,
+                      "noir": bool(line.get("noir")), "coda": bool(line.get("coda")),
+                      "vacuum_after": line.get("vacuum_after", 0)})
+        parts.append((path, a, length))
+        t = end + gap
+
+    dur = lines[-1]["end"] + tail
+    lines[-1]["next"] = round(dur, 3)
+    lines[-1]["chunks"][-1]["end"] = round(min(lines[-1]["end"] + 0.4, dur), 3)
+
+    # Build the narration track: each trimmed line placed at its start time.
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for p, a, length in parts:
+        cmd += ["-ss", f"{a:.3f}", "-t", f"{length:.3f}", "-i", str(p)]
+    fl = []
+    for i, ln in enumerate(lines):
+        ms = int(ln["start"] * 1000)
+        fl.append(f"[{i}:a]aresample={SR},adelay={ms}|{ms}[a{i}]")
+    fl.append("".join(f"[a{i}]" for i in range(len(lines))) +
+              f"amix=inputs={len(lines)}:normalize=0,apad,atrim=0:{dur:.3f}[out]")
+    cmd += ["-filter_complex", ";".join(fl), "-map", "[out]", "-ac", "2",
+            "-ar", str(SR), str(build / "vo.wav")]
+    run(cmd)
+
+    timeline = {"fps": spec.get("fps", 30), "duration": round(dur, 3), "lines": lines}
+    (build / "timeline.json").write_text(json.dumps(timeline, indent=1))
+    print(f"duration {dur:.2f}s, {len(lines)} lines")
+    for ln in lines:
+        print(f"  line{ln['id']}: {ln['start']:6.2f} -> {ln['end']:6.2f}  "
+              + " | ".join(" ".join(w["text"] for w in c["words"]) for c in ln["chunks"]))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

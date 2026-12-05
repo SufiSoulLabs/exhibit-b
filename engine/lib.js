@@ -1,0 +1,379 @@
+// Exhibit B reel engine — "Tactile Swiss-Editorial Motion Essay".
+// A frame is a pure function of time t (seconds): every helper returns the HTML
+// for that instant, so the renderer can draw any frame, in any order.
+
+const W = 1080, H = 1920;
+
+// ---------- colour system (80% sunlit paper / 20% Prussian-slate noir) ----------
+const C = {
+  paper: '#F7F3EA', ledger: '#EFE9DC', ink: '#161F30', label: '#434E63', hair: '#D8D0BF',
+  crimson: '#C62828', brass: '#8C5E08', teal: '#0B7A6E',
+  noir: '#141F33', noir2: '#1E2A42', cream: '#F8F5EE', gold: '#F2C56B', coral: '#FF6B57', tealN: '#38DFC9',
+};
+
+// ---------- time, easing, randomness ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = {
+  out: k => 1 - Math.pow(1 - k, 3),
+  inOut: k => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
+  back: k => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); },
+};
+const P = (t, t0, d = .45, e = ease.out) => e(clamp((t - t0) / d));
+const rand = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const step12 = t => Math.floor(t * 12);          // the 12 fps "hand-drawn" clock
+
+// ---------- motion vocabulary ----------
+// boil: hand-drawn wobble that changes 12x a second
+function boil(t, seed = 1, amp = 1.2) {
+  const s = step12(t) * 7.3 + seed * 13.1;
+  return `translate(${((rand(s) - .5) * 2 * amp).toFixed(2)}px,${((rand(s + 1) - .5) * 2 * amp).toFixed(2)}px) rotate(${((rand(s + 2) - .5) * .5 * amp).toFixed(3)}deg)`;
+}
+const boilFilter = t => `url(#boil${step12(t) % 4})`;   // SVG displacement for ink strokes
+
+// drop_settle: falls from above and settles on a damped spring
+function dropOffset(t, t0, h = 260) {
+  const u = t - t0;
+  if (u < 0) return null;
+  return -h * Math.exp(-7 * u) * Math.cos(11 * u);
+}
+// fade + gentle rise (for type and cards; no bounce)
+function rise(t, t0, { dy = 18, d = .5 } = {}) {
+  const k = P(t, t0, d);
+  if (k <= 0) return 'opacity:0;';
+  return `opacity:${k};transform:translateY(${(1 - k) * dy}px);`;
+}
+// ink_wipe: horizontal reveal, left -> right (or out: right edge sweeps away)
+function wipe(t, t0, d = .45, out = null) {
+  const k = P(t, t0, d, ease.inOut);
+  if (k <= 0) return 'clip-path:inset(0 100% 0 0);';
+  if (out != null && t >= out) { const o = P(t, out, d * .8, ease.inOut); return `clip-path:inset(0 0 0 ${o * 100}%);`; }
+  return `clip-path:inset(-20px ${(1 - k) * 100}% -20px -20px);`;
+}
+// stamp_slam: heavy rubber stamp
+function slam(t, t0, rot = -4) {
+  const k = clamp((t - t0) / .2);
+  if (k <= 0) return 'opacity:0;';
+  const s = k < 1 ? lerp(1.55, .97, ease.out(k)) : 1 - .03 * Math.exp(-14 * (t - t0 - .2));
+  return `opacity:${clamp(k * 4)};transform:rotate(${rot}deg) scale(${s});`;
+}
+
+// ---------- seams + camera (rules from hyperframes' motion-doctrine / cut-the-curve) ----------
+// One current: ordinary scene changes travel LEFT, a reveal travels UP. The outgoing scene
+// accelerates out (power4.in), the cut lands mid-motion, the incoming scene continues the same
+// direction and decelerates (power4.out). Partial travel only (~230 px), never full off-screen.
+const SEAM = { travel: 230, exit: .30, entry: .38 };
+const SEAM_DIR = { left: [-1, 0], up: [0, -1] };
+function seamOffset(t, start, next, seamIn, seamOut) {
+  let dx = 0, dy = 0, op = 1;
+  const o = SEAM_DIR[seamOut];
+  if (o && t > next - SEAM.exit) {                      // exit: accelerate away
+    const k = clamp((t - (next - SEAM.exit)) / SEAM.exit), d = SEAM.travel * Math.pow(k, 4);
+    dx += o[0] * d; dy += o[1] * d; op *= 1 - k;
+  }
+  const n = SEAM_DIR[seamIn];
+  if (n && t < start + SEAM.entry) {                    // entry: arrive mid-flight, same direction
+    const k = clamp((t - start) / SEAM.entry), d = SEAM.travel * Math.pow(1 - k, 4);
+    dx -= n[0] * d; dy -= n[1] * d; op *= .35 + .65 * clamp(k / .4);
+  }
+  return { dx, dy, op };
+}
+// camera with intent: a slow push across each shot (a run of lines joined by 'carry' seams),
+// so no held frame is ever dead. Kept small: the illustration, not the camera, is the show.
+function cameraPush(t, a, b, amount = .035) {
+  return 1 + amount * ease.inOut(clamp((t - a) / (b - a)));
+}
+
+// ---------- cinema: authored camera, parallax depth, rack focus, sunlight ----------
+// camAt: keyframes [t, z, ax, ay, px, py] — zoom z about anchor (ax, ay), plus a pan (px, py).
+// Eased between keys (inOut), held before the first and after the last. Moves are slow and
+// tied to narration beats: the camera never idles, it reframes for a reason.
+function camAt(t, keys) {
+  const K = keys.map(k => ({ t: k[0], z: k[1], ax: k[2], ay: k[3], px: k[4] || 0, py: k[5] || 0 }));
+  if (t <= K[0].t) return K[0];
+  for (let i = 0; i < K.length - 1; i++) if (t < K[i + 1].t) {
+    const a = K[i], b = K[i + 1], k = ease.inOut((t - a.t) / (b.t - a.t));
+    return { z: lerp(a.z, b.z, k), ax: lerp(a.ax, b.ax, k), ay: lerp(a.ay, b.ay, k), px: lerp(a.px, b.px, k), py: lerp(a.py, b.py, k) };
+  }
+  return K[K.length - 1];
+}
+// L: a layer at depth d (1 = the focal plane, <1 farther, >1 nearer) seen through the camera,
+// with optional defocus blur (px) for rack focus.
+function L(cam, d, html, blur = 0) {
+  const z = 1 + (cam.z - 1) * d;
+  return `<div style="position:absolute;inset:0;transform-origin:${cam.ax}px ${cam.ay}px;transform:translate(${(cam.px * d).toFixed(1)}px,${(cam.py * d).toFixed(1)}px) scale(${z.toFixed(4)});">${html}</div>`;
+}
+// sunlight: a soft window beam drifting across the paper, a few dust motes turning in it,
+// and a warm lens falloff at the edges. Noir gets a cool overhead pool instead.
+function sunlight(t, noir) {
+  const sweep = 60 * Math.sin(t * .09);
+  const motes = Array.from({ length: 22 }, (_, i) => {
+    const r1 = rand(i * 3.1), r2 = rand(i * 7.7), r3 = rand(i * 1.9);
+    const x = 300 + r1 * 700 + 40 * Math.sin(t * (.25 + r2 * .3) + i) + sweep, y = ((180 + r2 * 1000) - t * (6 + r3 * 10)) % 1200 + 160;
+    const tw = .35 + .65 * Math.pow(Math.sin(t * (.5 + r3) + i * 2.3) * .5 + .5, 2);
+    return `<div style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${2 + r3 * 4}px;height:${2 + r3 * 4}px;border-radius:50%;background:${noir ? 'rgba(200,220,255,.8)' : 'rgba(170,140,95,.55)'};opacity:${(tw * (noir ? .35 : .55)).toFixed(3)};filter:blur(${(r2 * 1.4).toFixed(2)}px)"></div>`;
+  }).join('');
+  // daylight: late sun through venetian blinds, the slats' shadows falling across the desk, drifting
+  // slowly as the light moves; the far corners sink into a warm dusk.
+  const drift = 26 * Math.sin(t * .07);
+  const beam = noir
+    ? `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 30%, rgba(120,150,210,.16), rgba(120,150,210,0) 70%);mix-blend-mode:screen"></div>`
+    : `<div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(60,50,98,.26), rgba(78,52,80,.22));mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 60% 38% at 58% 40%, transparent 50%, #000 100%)"></div>`;
+  const beamMask = noir ? '' : `-webkit-mask-image:linear-gradient(${(114).toFixed(0)}deg, transparent 32%, #000 45%, #000 55%, transparent 68%);`;
+  return `<div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">${beam}
+      
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 40%, rgba(0,0,0,0) 45%, ${noir ? 'rgba(6,10,20,.35)' : 'rgba(58,44,70,.34)'} 100%);mix-blend-mode:multiply"></div></div>`;
+}
+// a prop's mechanical "kick" when it acts (a key strike, a landing): returns 0..1, decays fast
+const kick = (t, times, decay = 16) => times.reduce((m, ti) => t >= ti ? Math.max(m, Math.exp(-(t - ti) * decay)) : m, 0);
+
+// ---------- dossier devices from the reference reel ----------
+// a figure/source line: crimson mono, centred under the thing it backs
+const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(16, C.crimson, 'font-weight:600;')}">${text}</div>`);
+// a ledger strip: white paper strip, crimson left edge, slightly crooked, slides in from the left
+function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
+  const k = P(t, t0 - .2, .32, ease.out);
+  if (k <= 0) return '';
+  return box(x, y, w, 72, `transform:translateX(${((1 - k) * -140).toFixed(1)}px) rotate(${rot}deg);opacity:${clamp(k * 2)};background:#FBF8F1;border-left:8px solid ${C.crimson};box-shadow:0 6px 14px rgba(22,31,48,.13);display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-sizing:border-box`,
+    `<span style="${mono(21, C.ink, 'font-weight:600;')}">${left}</span><span style="${mono(24, rightColor, 'font-weight:600;')}opacity:${P(t, tr, .15)}">${right}</span>`);
+}
+// the noir thesis card: gold kicker, big serif statement, a crimson rule on the left edge
+const thesisRule = (t, t0, y, h) => box(70, y, 6, h * P(t, t0, .45, ease.out), `background:${C.crimson}`);
+
+// a grease-pencil note scrawled in the margin, written left to right
+function scrawl(x, y, text, t, t0, { size = 72, rot = -5, color = C.crimson, font = 'Hand' } = {}) {
+  const k = P(t, t0, Math.max(.4, text.length * .045), ease.inOut);
+  if (k <= 0) return '';
+  return box(x, y, null, null, `transform:rotate(${rot}deg);transform-origin:0 50%;white-space:nowrap;clip-path:inset(-20px ${((1 - k) * 100).toFixed(1)}% -20px -20px);font-family:'${font}';font-size:${size}px;line-height:1;color:${color};opacity:.9`, text);
+}
+
+// ---------- numbers ----------
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+const count = (t, t0, d, a, b, fmt = money) => fmt(lerp(a, b, P(t, t0, d, ease.out)));
+
+// ---------- layout primitives ----------
+const box = (x, y, w, h, style = '', inner = '') =>
+  `<div style="position:absolute;left:${x}px;top:${y}px;${w != null ? `width:${w}px;` : ''}${h ? `height:${h}px;` : ''}${style}">${inner}</div>`;
+const center = (y, style = '', inner = '') =>
+  `<div style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;${style}">${inner}</div>`;
+
+const mono = (size, color, extra = '') =>
+  `font-family:'Plex Mono';font-weight:500;font-size:${size}px;letter-spacing:.16em;color:${color};text-transform:uppercase;font-variant-numeric:tabular-nums;${extra}`;
+const display = (size, color, extra = '') =>
+  `font-family:'Instrument Serif';font-size:${size}px;line-height:.92;color:${color};letter-spacing:-.005em;font-variant-numeric:tabular-nums;${extra}`;
+
+function stamp(text, color, size = 30) {
+  return `<span style="display:inline-block;border:5px solid ${color};outline:2px solid ${color};outline-offset:4px;${mono(size, color, 'font-weight:600;')}padding:10px 20px;border-radius:4px;opacity:.92;mix-blend-mode:multiply">${text}</span>`;
+}
+function tag(text, bg, fg, size = 22) {
+  return `<span style="display:inline-block;background:${bg};${mono(size, fg, 'font-weight:600;')}padding:9px 16px">${text}</span>`;
+}
+// paper slip / ledger card
+function slip(inner, { w = 640, rule = C.ink, noir = false, pad = 34 } = {}) {
+  return `<div style="width:${w}px;box-sizing:border-box;background:${noir ? C.noir2 : '#FBF8F1'};border-top:5px solid ${rule};padding:${pad}px;box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${inner}</div>`;
+}
+function ledgerRow(label, value, { color = C.ink, valColor = color, size = 27, line = C.hair, extra = '' } = {}) {
+  return `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:2px dotted ${line};${mono(size, color)}${extra}"><span>${label}</span><span style="color:${valColor};position:relative">${value}</span></div>`;
+}
+
+// ---------- archival texture (the reel's barcodes, specimen frames, document heads) ----------
+function barcode(w, h, seed = 1, color = C.ink) {
+  let x = 0, bars = '';
+  for (let i = 0; x < w; i++) { const bw = 1 + Math.floor(rand(seed + i * .7) * 4), gap = 1 + Math.floor(rand(seed + i * 1.3) * 3);
+    if (x + bw > w) break; bars += `<rect x="${x}" y="0" width="${bw}" height="${h}" fill="${color}"/>`; x += bw + gap; }
+  return `<svg width="${w}" height="${h}" style="display:block">${bars}</svg>`;
+}
+// corner brackets around a specimen + a mono label underneath
+function specimen(x, y, w, h, label, t, t0, color = '#8F8A7E') {
+  const k = P(t, t0, .4); if (k <= 0) return '';
+  const L = 26, c = (cx, cy, dx, dy) => `<path d="M${cx + dx * L},${cy} L${cx},${cy} L${cx},${cy + dy * L}" fill="none" stroke="${color}" stroke-width="2"/>`;
+  return box(x, y, w, h + 50, `opacity:${k}`, `<svg width="${w}" height="${h}" style="position:absolute;left:0;top:0;overflow:visible">${c(0, 0, 1, 1)}${c(w, 0, -1, 1)}${c(0, h, 1, -1)}${c(w, h, -1, -1)}</svg>
+    <div style="position:absolute;left:0;right:0;top:${h + 18}px;text-align:center;${mono(15, color, 'font-weight:600;')}">${label}</div>`);
+}
+// document head: bold mono title, small sub-line, crimson rule
+const docHead = (title, sub, rule = C.crimson) => `<div style="${mono(22, C.ink, 'font-weight:600;')}">${title}</div><div style="${mono(13, C.label)}margin-top:6px">${sub}</div><div style="height:3px;background:${rule};margin:14px 0 6px"></div>`;
+// a word's time in another line (for scenes that continue a previous line's state)
+function wordAt(TL, id, q, nth = 0) { const ln = TL.lines.find(l => l.id === id); const w = ln.words.filter(w => w.text.toLowerCase().includes(q.toLowerCase()))[nth]; return w ? w.start : -9; }
+
+// ---------- grease-pencil annotations (ink_annotate / connector_arrow) ----------
+function roughEllipse(cx, cy, rx, ry, seed = 3) {
+  const pts = [];
+  for (let i = 0; i <= 44; i++) {
+    const a = -Math.PI * .62 + (i / 40) * Math.PI * 2.12;      // overshoots: hand-drawn loop
+    const j = 1 + (rand(seed + i * .37) - .5) * .06 + i * .0012;
+    pts.push([cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j]);
+  }
+  return 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L');
+}
+let _mid = 0;
+function pencilPath(t, t0, d, path, { color = C.crimson, width = 7, dur = .45, len = 3000, dash = false } = {}) {
+  const k = P(t, t0, dur, ease.inOut);
+  if (k <= 0) return '';
+  if (dash) {   // the reel's dashed connector: a dashed stroke revealed along its length by a solid mask
+    const id = 'dm' + (++_mid);
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="${path}" fill="none" stroke="#fff" stroke-width="${width + 6}" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}"/></mask>
+      <path d="${path}" mask="url(#${id})" fill="none" stroke="${color}" stroke-width="${width * .6}" stroke-linecap="round" stroke-dasharray="14 11" opacity=".95"/>`;
+  }
+  return `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}" opacity=".92"/>`;
+}
+// absolute-positioned SVG layer for annotations, boiling at 12 fps
+function inkLayer(t, inner) {
+  return `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:${boilFilter(t)}">${inner}</svg>`;
+}
+const circleAt = (t, t0, cx, cy, rx, ry, o = {}) => pencilPath(t, t0, 0, roughEllipse(cx, cy, rx, ry, o.seed || 3), o);
+const strikeAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y + 4}Q${(x1 + x2) / 2},${y - 6} ${x2},${y}`, { dur: .25, ...o });
+const underlineAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y}Q${(x1 + x2) / 2},${y + 10} ${x2},${y - 3}`, { dur: .3, ...o });
+function arrowAt(t, t0, x1, y1, x2, y2, bend = -120, o = {}) {
+  const mx = (x1 + x2) / 2 + bend * .3, my = (y1 + y2) / 2 + bend;
+  const a = Math.atan2(y2 - my, x2 - mx), h = o.dash ? 20 : 26;
+  const head = `M${x2 - h * Math.cos(a - .45)},${y2 - h * Math.sin(a - .45)}L${x2},${y2}L${x2 - h * Math.cos(a + .45)},${y2 - h * Math.sin(a + .45)}`;
+  return pencilPath(t, t0, 0, `M${x1},${y1}Q${mx},${my} ${x2},${y2}`, { dur: .5, ...o }) +
+    (t >= t0 + .45 ? pencilPath(t, t0 + .45, 0, head, { dur: .12, ...o, dash: false, width: o.dash ? 5 : (o.width || 7) }) : '');
+}
+const checkAt = (t, t0, x, y, o = {}) => pencilPath(t, t0, 0, `M${x},${y}L${x + 16},${y + 20}L${x + 50},${y - 26}`, { dur: .25, ...o });
+
+// ---------- hero props (gouache illustrations) ----------
+const PROPS = '../assets/props/';
+// prop with drop_settle, 12 fps boil and a flat tabletop shadow
+function prop(name, t, { x, y, w, t0 = 0, seed = 1, shadow = true, noir = false, out = null, extra = '', foot = .97 }) {
+  const off = dropOffset(t, t0);
+  if (off == null) return '';
+  let op = clamp((t - t0) * 6);
+  if (out != null) op *= 1 - P(t, out, .3);
+  const lift = Math.abs(off);
+  const sh = shadow ? `<div style="position:absolute;left:${w * .12}px;right:${w * .12}px;top:${w * foot - w * .035}px;height:${w * .07}px;border-radius:50%;background:${noir ? 'rgba(0,0,0,.45)' : 'rgba(22,31,48,.16)'};filter:blur(3px);transform:scale(${1 - lift / 900})"></div>` : '';
+  return box(x, y, w, null, `opacity:${op};${extra}`,
+    `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform:translateY(${off}px);filter:saturate(1.38) contrast(1.05)">`);
+}
+
+// x-ray cutaway: a coral laser slices across the prop; behind the cut the prop
+// becomes a Prussian-slate blueprint with gold linework and an inner mechanism.
+// `inner` is SVG drawn in the prop's own 0..1000 coordinate box.
+function xray(name, t, { x, y, w, t0, d = 1.1, seed = 1, inner = '' }) {
+  const k = P(t, t0, d, ease.inOut);
+  if (k <= 0) return '';
+  const slant = 9;                                        // % horizontal lean of the cut
+  const p = lerp(-slant, 100 + slant, k);
+  const clip = `polygon(0 0,${p + slant}% 0,${p - slant}% 100%,0 100%)`;
+  const img = `${PROPS}${name}.png`;
+  const mask = `-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mask-image:url(${img});mask-size:100% 100%;`;
+  const blueprint = `<div style="position:absolute;inset:0;${mask}background:${C.noir2};
+      background-image:linear-gradient(rgba(242,197,107,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(242,197,107,.13) 2px,transparent 2px);background-size:${w / 12}px ${w / 12}px"></div>
+    <img src="${img}" style="position:absolute;inset:0;width:100%;filter:grayscale(1) contrast(1.8) brightness(1.1);mix-blend-mode:screen;opacity:.13;${mask}">
+    <img src="${img}" style="position:absolute;inset:0;width:100%;filter:url(#goldEdge)">
+    <svg viewBox="0 0 1000 1000" style="position:absolute;inset:0;width:100%;height:100%;${mask}">${inner}</svg>`;
+  const sx = w * (p + slant) / 100, ex = w * (p - slant) / 100;
+  const laser = k < 1 ? `<svg width="${w}" height="${w}" style="position:absolute;left:0;top:0;overflow:visible">
+      <line x1="${sx + w * .02}" y1="${-w * .08}" x2="${ex - w * .02}" y2="${w * 1.08}" stroke="${C.coral}" stroke-width="18" opacity=".35" filter="url(#glow)"/>
+      <line x1="${sx + w * .02}" y1="${-w * .08}" x2="${ex - w * .02}" y2="${w * 1.08}" stroke="#FFD9D2" stroke-width="3.5"/></svg>` : '';
+  return box(x, y, w, w, '',
+    `<div style="position:absolute;inset:0;clip-path:${clip}">${blueprint}</div>${laser}`);
+}
+// blueprint mechanism kit for x-ray interiors (0..1000 box)
+function gear(cx, cy, r, teeth, rot, color = C.gold, sw = 5) {
+  let d = '';
+  for (let i = 0; i < teeth * 2; i++) {
+    const a = rot + (i / (teeth * 2)) * Math.PI * 2, rr = i % 2 ? r : r * 1.16;
+    const a2 = rot + ((i + 1) / (teeth * 2)) * Math.PI * 2;
+    d += `${i ? 'L' : 'M'}${cx + Math.cos(a) * rr},${cy + Math.sin(a) * rr}L${cx + Math.cos(a2) * rr},${cy + Math.sin(a2) * rr}`;
+  }
+  return `<path d="${d}Z" fill="none" stroke="${color}" stroke-width="${sw}"/><circle cx="${cx}" cy="${cy}" r="${r * .3}" fill="none" stroke="${color}" stroke-width="${sw}"/><line x1="${cx - r * .3}" y1="${cy}" x2="${cx + r * .3}" y2="${cy}" stroke="${color}" stroke-width="${sw * .6}"/>`;
+}
+
+// ---------- world: backgrounds ----------
+// the paper itself boils, mildly: the grid wobbles and the grain jumps 8x a second, hand-made and alive.
+// The props never boil; only the ground under them breathes.
+function paperWorld(t = 0) {
+  const k = Math.floor(t * 8), gx = Math.round(rand(k * 1.7) * 300), gy = Math.round(rand(k * 3.3) * 300);
+  return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
+    <div style="position:absolute;inset:-20px;filter:url(#boil${k % 4});background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px"></div>
+    <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${gx}px ${gy}px"></div>
+    ${deskDressing()}` + crosses('#CFC6B3');
+}
+// the artist's desk under the evidence: a coffee ring or two, stray ink flecks, and a still life
+// (pen, ink, a dried rose) in the dead space below the captions. Static: it is the desk, not the shot.
+function deskDressing() {
+  const ring = (x, y, r, rot, a) => { const R = r + 14, S = 2 * R;
+    return `<svg style="position:absolute;left:${x - R}px;top:${y - R}px;overflow:visible;transform:rotate(${rot}deg)" width="${S}" height="${S}">
+      <defs><filter id="cof" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter>
+        <radialGradient id="cofw"><stop offset="0" stop-color="rgb(160,110,60)" stop-opacity="${a * .18}"/><stop offset=".86" stop-color="rgb(150,98,50)" stop-opacity="${a * .34}"/><stop offset="1" stop-color="rgb(110,64,26)" stop-opacity="${a * .9}"/></radialGradient></defs>
+      <g filter="url(#cof)">
+        <circle cx="${R}" cy="${R}" r="${r}" fill="url(#cofw)"/>
+        <circle cx="${R}" cy="${R}" r="${r}" fill="none" stroke="rgb(98,56,22)" stroke-opacity="${a * 1.3}" stroke-width="3.2" stroke-dasharray="${r * 5.2} ${r * .25} ${r * .6} ${r * .2}"/>
+        <path d="M${R + r * .55},${R - r * .78} A${r * 1.02},${r * 1.02} 0 0 1 ${R + r * 1.04},${R + r * .35}" transform="translate(${r * .16},${-r * .1})" fill="none" stroke="rgb(98,56,22)" stroke-opacity="${a * .75}" stroke-width="2.4"/>
+        <ellipse cx="${R - r * .62}" cy="${R + r * .86}" rx="7" ry="10" fill="rgb(110,64,26)" fill-opacity="${a * .55}"/></g></svg>`; };
+  const flecks = [[618, 1675, 4], [606, 1692, 2], [630, 1700, 1.5]].map(([x, y, r]) =>
+    `<div style="position:absolute;left:${x}px;top:${y}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:rgba(22,24,34,.55)"></div>`).join('');
+  return `<div style="position:absolute;inset:0;filter:blur(.4px)">${ring(170, 1680, 82, -8, .42)}</div>${flecks}
+    <img src="${PROPS}desk.png" style="position:absolute;left:620px;top:1580px;width:400px;opacity:.85;filter:brightness(.92) saturate(1.2);transform:rotate(-6deg)">`;
+}
+function noirWorld() {
+  return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, ${C.noir2} 0%, ${C.noir} 70%)"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,200,.07) 1px,transparent 1px),linear-gradient(rgba(120,150,200,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(120,150,200,.10) 2px,transparent 2px);background-size:45px 45px,45px 45px,270px 270px,270px 270px;background-position:0 0,0 0,-1px -1px,-1px -1px"></div>
+    <div class="grain" style="opacity:.10;mix-blend-mode:screen"></div>` + crosses('#4D5D80');
+}
+function crosses(color) {
+  const pts = [[72, 236], [1008, 236], [72, 1452], [1008, 1452]];
+  return pts.map(([x, y]) => `<div style="position:absolute;left:${x - 10}px;top:${y - 1}px;width:20px;height:1.5px;background:${color}"></div><div style="position:absolute;left:${x - 1}px;top:${y - 10}px;width:1.5px;height:20px;background:${color}"></div>`).join('');
+}
+
+// ---------- chrome: eyebrow + caption ----------
+// header, exactly as the channel's reel: "EXHIBIT A // CHAPTER" ... "FOLIO 01 / 04" + chapter tabs
+function eyebrow(ep, prog, act, noir, actProg = 0, t = 99) {
+  const ink = noir ? '#D9D4C7' : C.ink, dim = noir ? '#6C7898' : '#A29E95', acc = noir ? C.gold : C.crimson;
+  const acts = ep.acts, ch = acts[act], n = acts.length;
+  const top = `<div style="display:flex;justify-content:space-between;${mono(19, ink, 'font-weight:600;')}"><span><span style="color:${noir ? C.gold : ink}">EXHIBIT ${'ABCD'[act]}</span> // ${ch.name}</span><span style="color:${dim}">FOLIO 0${act + 1} / 0${n}</span></div>`;
+  const tabs = acts.map((e, i) => {
+    const fill = i < act ? 1 : i === act ? actProg : 0;
+    return `<div style="flex:1;margin-right:${i < n - 1 ? 14 : 0}px"><div style="${mono(15, i === act ? acc : i < act ? ink : dim, 'font-weight:600;')}margin-bottom:8px">${e.tab}</div><div style="height:3px;background:${noir ? '#33415F' : '#D5D0C4'}"><div style="height:3px;width:${fill * 100}%;background:${i < act ? ink : acc}"></div></div></div>`;
+  }).join('');
+  return box(63, 282, 954, null, '', top + `<div style="display:flex;margin-top:22px">${tabs}</div>`);
+}
+// a hanging card tag on a string (the reel's "FILE #98" device)
+function hangTag(x, y, len, title, sub, t, t0, { w = 260, bg = C.noir, fg = C.cream, acc = C.gold, swing = 1 } = {}) {
+  const k = P(t, t0, .5, ease.out); if (k <= 0) return '';
+  const u = t - t0, rot = swing * 7 * Math.exp(-2.2 * u) * Math.cos(5.5 * u);          // settles on a damped swing
+  return box(x - w / 2, y, w, null, `transform-origin:50% 0;transform:rotate(${rot.toFixed(2)}deg);opacity:${k}`,
+    `<div style="margin:0 auto;width:3px;height:${len}px;background:#8C6A24"></div>
+     <div style="position:relative;background:${bg};padding:30px 18px 18px;clip-path:polygon(14% 0,86% 0,100% 18%,100% 100%,0 100%,0 18%);text-align:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)">
+       <div style="position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#D9C9A0;box-shadow:inset 0 0 0 3px #8C6A24"></div>
+       <div style="border:2px dashed rgba(242,197,107,.55);padding:12px 6px 10px"><div style="${mono(34, fg, 'font-weight:600;')}">${title}</div><div style="${mono(14, acc, 'font-weight:600;')}margin-top:6px">${sub}</div></div></div>`);
+}
+const CAPTION_Y = 1352;
+const STAGE_SCALE = 1.05, STAGE_ORIGIN = '14%';   // scenes sit larger, filling the frame down to the captions            // ~63% (the reel sits at ~67%; a touch higher clears Instagram's overlay)
+function capWord(w, t, noir, until = 1e9, kinetic = true) {
+  const wipe = w.hl ? P(t, w.start - .06, .16, ease.out) : 0, off = w.hl ? P(t, until - .05, .1) : 0;
+  const pill = w.hl ? `<span style="position:absolute;left:-10px;right:-10px;top:6px;bottom:0;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span>` : '';
+  const lit = wipe > .5 && off < .5;
+  const col = lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
+  // a word arrives as it is spoken: rises 16px out of a slight blur, no overshoot (the card bans bouncy captions)
+  const e = kinetic ? P(t, w.start - .08, .2, ease.out) : 1;
+  return `<span style="position:relative;display:inline-block;margin:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);filter:blur(${((1 - e) * 3).toFixed(2)}px)"><span style="position:relative;z-index:1;color:${col}">${w.text}</span>${pill}</span>`;
+}
+// full: show the whole line at once (the hook on frame 0), highlight still lands on its word
+function caption(tl, t, noir, full = false) {
+  const style = size => `font-family:'Newsreader';font-weight:600;font-size:${size}px;line-height:1.25;text-align:center;max-width:960px;letter-spacing:-.005em`;
+  if (full) {
+    const ln = tl.lines.find(l => t >= (l === tl.lines[0] ? 0 : l.start) && t < l.next) || tl.lines[0];
+    return center(CAPTION_Y, '', `<div style="${style(68)}">${ln.chunks.flatMap(c => c.words).map(w => capWord(w, t, noir, 1e9, false)).join('')}</div>`);
+  }
+  let chunk = null;
+  for (const ln of tl.lines) for (const c of ln.chunks) if (t >= c.start - .03 && t < c.end) chunk = c;
+  if (!chunk) return '';
+  return center(CAPTION_Y, `opacity:${P(t, chunk.start - .03, .12)};`, `<div style="${style(62)}">${chunk.words.map((w, i) => capWord(w, t, noir, (chunk.words.slice(i + 1).find(v => v.hl) || {}).start)).join('')}</div>`);
+}
+
+// shared SVG defs: boil displacement (4 seeds), laser glow, gold edge for x-ray
+const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
+  ${[0, 1, 2, 3].map(i => `<filter id="boil${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${i * 7 + 3}"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>`).join('')}
+  <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.3" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9" result="p"/><feColorMatrix in="p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.1" result="q"/><feComposite in="m" in2="q" operator="arithmetic" k1="1" result="mq"/><feComposite in="SourceGraphic" in2="mq" operator="in"/><feDisplacementMap scale="3"/></filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="goldEdge"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="e"/><feFlood flood-color="${C.gold}"/><feComposite in2="e" operator="in"/></filter>
+</defs></svg>`;
+
+const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .18  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
+(function () {
+  const st = document.createElement('style');
+  st.textContent = `.grain{position:absolute;inset:0;background-image:${GRAIN}}`;
+  document.head.appendChild(st);
+})();

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Instrument Serif';src:url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')}
+@font-face{font-family:'Newsreader';font-weight:600;src:url('../node_modules/@fontsource/newsreader/files/newsreader-latin-600-normal.woff2')}
+@font-face{font-family:'Hand';src:url('../node_modules/@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2')}
+@font-face{font-family:'Hand2';src:url('../node_modules/@fontsource/nanum-pen-script/files/nanum-pen-script-latin-400-normal.woff2')}
+@font-face{font-family:'Plex Mono';font-weight:500;src:url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')}
+@font-face{font-family:'Plex Mono';font-weight:600;src:url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2')}
+html,body{margin:0;padding:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;-webkit-font-smoothing:antialiased}
+</style>
+<script src="lib.js"></script>
+</head><body><div id="defs"></div><div id="stage"></div>
+<script>
+document.getElementById('defs').innerHTML = DEFS;
+// window.EP (episode.json), window.TL (timeline.json) and window.SCENES are
+// injected by render.js before renderAt() is called.
+function sceneAt(t) {
+  const L = TL.lines; let i = 0;
+  while (i < L.length - 1 && t >= L[i + 1].start) i++;
+  return i;
+}
+// ctx.at('word'): time the first caption word containing `q` is spoken
+function anchor(i) {
+  const ln = TL.lines[i];
+  return (q, nth = 0) => {
+    const hits = ln.words.filter(w => w.text.toLowerCase().includes(q.toLowerCase()));
+    const w = hits[nth];
+    if (!w) throw new Error(`line ${ln.id}: no word "${q}"`);
+    return w.start;
+  };
+}
+// seam of line i -> i+1: EP.lines[i].seam = 'left' | 'up' | 'carry' | 'cut' (default 'left')
+const seamOf = i => (i >= 0 && i < TL.lines.length - 1) ? (EP.lines[i].seam || 'left') : 'cut';
+// a shot = consecutive lines joined by 'carry'; the camera push runs across the whole shot
+function shotOf(i) {
+  let a = i, b = i;
+  while (a > 0 && seamOf(a - 1) === 'carry') a--;
+  while (b < TL.lines.length - 1 && seamOf(b) === 'carry') b++;
+  return [a === 0 ? 0 : TL.lines[a].start, TL.lines[b].next];
+}
+// the dry-wit punch: from the word to the end of its line
+const punchOn = (j, t) => (EP.lines[j].punch || []).some(w => t >= anchor(j)(w) - .03);
+// THE COLD OPEN (series signature): just after the hook word, a slash cut to a noir flash-forward of the
+// episode's cost, a low boom, and a slash back. EP.hook = {after_word, dur, kicker, value, sub}.
+function hookWin() {
+  const h = EP.hook; if (!h) return null;
+  const w = TL.lines[0].words.find(x => x.text.toLowerCase().includes(h.after_word.toLowerCase()));
+  const a = w ? (w.end ?? w.start + .4) - .04 : (h.at ?? 1.5);
+  return [a, a + (h.dur ?? .72)];
+}
+function hookHTML(t, a) {
+  const h = EP.hook, k = t - a, land = 1 + .07 * Math.exp(-k * 14);
+  return noirWorld() +
+    thesisRule(t, a - .05, 600, 470) +
+    box(110, 610, 960, null, '', `<div style="${mono(26, C.gold, 'font-weight:600;')}">${h.kicker}</div>
+      <div style="${display(255, C.cream)}margin-top:26px;white-space:nowrap;transform:scale(${land.toFixed(4)});transform-origin:0 60%">${h.value}</div>
+      <div style="${mono(22, '#7F8CA8', 'font-weight:600;')}margin-top:34px">${h.sub || ''}</div>`) + sunlight(t, true);
+}
+// THE EXHIBIT STAMP (series signature): at 0.12 s a crimson rubber stamp slams onto the evidence:
+// "EXHIBIT B", case number, filing date. Heavy thud, a few frames of camera shake, grainy ink. Lifts at the
+// end of line 1. EP.open = {stamp, case, filed}.
+const OPEN_T = .12;
+function openHTML(t) {
+  const o = EP.open; if (!o || t < OPEN_T) return '';
+  const end = TL.lines[0].next - .35, k = P(t, OPEN_T, .11, ease.in), fade = 1 - P(t, end, .3);
+  if (fade <= 0) return '';
+  const sc = 1 + 1.1 * (1 - k), op = (.15 + .85 * k) * fade;
+  return `<div style="position:absolute;left:320px;top:800px;transform:translate(-50%,-50%) rotate(-9deg) scale(${sc.toFixed(3)});opacity:${op.toFixed(3)};mix-blend-mode:multiply">
+    <div style="filter:url(#ink)">
+      <div style="border:9px solid ${C.crimson};outline:3px solid ${C.crimson};outline-offset:8px;border-radius:8px;padding:20px 34px 16px;text-align:center;white-space:nowrap">
+        <div style="${mono(70, C.crimson, 'font-weight:600;letter-spacing:.08em;line-height:1;')}">${o.stamp}</div>
+        <div style="height:4px;background:${C.crimson};margin:12px 0 10px"></div>
+        <div style="${mono(20, C.crimson, 'font-weight:600;letter-spacing:.2em;')}">CASE Nº ${o.case} · FILED ${o.filed}</div></div></div></div>`;
+}
+// the stamp's impact: a few frames of decaying shake
+const openShake = t => { if (!EP.open || t < OPEN_T + .11) return [0, 0]; const d = t - OPEN_T - .11, a = 14 * Math.exp(-d * 22);
+  return [a * Math.sin(d * 95), a * .6 * Math.cos(d * 120)]; };
+// the dry-wit beat: the room's light closes in around the centre, a noir iris, held to the line's end
+function irisHTML(j, t) {
+  const w = (EP.lines[j].punch || []).map(x => anchor(j)(x)).find(a => t >= a - .03);
+  if (w === undefined) return '';
+  const k = P(t, w - .03, .14, ease.out);
+  return `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse ${lerp(95, 62, k).toFixed(1)}% ${lerp(80, 46, k).toFixed(1)}% at 50% 40%, rgba(20,14,26,0) 55%, rgba(20,14,26,${(.62 * k).toFixed(3)}) 100%)"></div>`;
+}
+// one shot's picture: its world, the scene through seam + push, and its light
+function shotHTML(j, t) {
+  const ln = TL.lines[j], spec = EP.lines[j], sc = SCENES[ln.id], noir = !!spec.noir;
+  const start = j === 0 ? 0 : ln.start;
+  const ctx = { t, line: ln, at: anchor(j), start, end: ln.next, noir, TL, EP };
+  const sm = seamOffset(t, start, ln.next, seamOf(j - 1), seamOf(j));
+  const [sa, sb] = shotOf(j);
+  // edge: a hard punch-in (no ease, a cut) on the dry-wit word, held to the line's end
+  const punch = 1;   // the punch no longer scales (nothing may leave the frame): the light closes in instead
+  const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
+  return (noir ? noirWorld() : paperWorld(t)) +
+    `<div style="position:absolute;inset:0;transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
+    `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + irisHTML(j, t);
+}
+// the slash cut (the reference reel's move between daylight and noir): a hard cut, and over the
+// first frames of the new world a crimson band and a thin gold band sweep across on a diagonal.
+function slashTimes() {
+  const out = [];
+  for (let i = 0; i < TL.lines.length - 1; i++) if (seamOf(i) === 'slash') out.push(TL.lines[i].next);
+  const hw = hookWin(); if (hw) out.push(...hw);
+  return out;
+}
+function slashHTML(t) {
+  for (const ns of slashTimes()) {
+    const k = (t - ns) / .3;
+    if (k < 0 || k > 1) continue;
+    const x = lerp(-700, 1500, ease.inOut(k));
+    const band = (dx, w, col) => `<div style="position:absolute;left:${(x + dx).toFixed(1)}px;top:-200px;width:${w}px;height:2400px;background:${col};transform:skewX(-14deg)"></div>`;
+    return `<div style="position:absolute;inset:0;overflow:hidden">${band(0, 230, C.crimson)}${band(-120, 54, C.gold)}</div>`;
+  }
+  return '';
+}
+window.renderAt = function (t) {
+  const hw = hookWin();
+  if (hw && t >= hw[0] && t < hw[1]) {
+    document.getElementById('stage').innerHTML = hookHTML(t, hw[0]) + slashHTML(t) + caption(TL, t, true, EP.lines[0].caption_mode === 'full');
+    return;
+  }
+  const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
+  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) ? '' :
+    eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
+      const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
+      const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
+      return clamp((t - a) / (b - a)); })(), t)) +
+    caption(TL, t, noir, spec.caption_mode === 'full');
+};
+// sound cues: every scene may list [time, sound, gainDb]
+window.collectCues = function () {
+  const out = [];
+  TL.lines.forEach((ln, i) => {
+    const sc = SCENES[ln.id];
+    if (!sc.cues) return;
+    const ctx = { line: ln, at: anchor(i), start: ln.start, end: ln.next };
+    for (const c of sc.cues(ctx)) out.push({ t: c[0], sfx: c[1], gain: c[2] || 0 });
+  });
+  // a soft paper slide on every travelling seam, alternating takes so it never repeats
+  let n = 0;
+  TL.lines.forEach((ln, i) => {
+    if (SEAM_DIR[seamOf(i)]) out.push({ t: ln.next - SEAM.exit * .8, sfx: n++ % 2 ? 'slide2' : 'slide', gain: -4 });
+  });
+  // the slash cut: one quick paper swish on the cut
+  TL.lines.forEach((ln, i) => { if (seamOf(i) === 'slash') out.push({ t: ln.next - .04, sfx: 'slide2', gain: EP.lines[i].noir ? -10 : -3 }); });   // softer on the way back to daylight
+  if (EP.open) out.push({ t: OPEN_T + .1, sfx: 'stamp', gain: 4 }, { t: OPEN_T + .1, sfx: 'boom', gain: 1 });
+  const hw = hookWin();
+  if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
+  return out;
+};
+</script>
+</body></html>

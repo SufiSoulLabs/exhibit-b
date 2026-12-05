@@ -1,0 +1,97 @@
+{
+  "id": "ep001",
+  "case": "001",
+  "topic": "401(K) MATCH",
+  "title": "Your 401(k) match is part of your salary",
+  "fps": 30,
+  "lead_in": 0.15,
+  "tail": 0.5,
+  "voice": {
+    "model": "elevenlabs_v4",
+    "voice_type": "preset",
+    "voice_id": "3c9d6053-6334-592c-8997-4e325286af3f",
+    "name": "Holden",
+    "stability": 0.7
+  },
+  "acts": [
+    {
+      "name": "THE COSTLIEST LINE",
+      "tab": "01 LINE"
+    },
+    {
+      "name": "THE FINE PRINT",
+      "tab": "02 FORMULA"
+    },
+    {
+      "name": "THE X-RAY",
+      "tab": "03 X-RAY"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "act": 0,
+      "spoken": "This is the most expensive line on your paycheck.",
+      "caption": "This is the most *expensive* line on your *paycheck.*",
+      "seam": "carry"
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "Your employer match. Most people treat it like a bonus.",
+      "caption": "Your employer match. Most people treat it like a *bonus.*",
+      "seam": "left"
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "The usual deal: fifty cents for every dollar you save, up to six percent of salary.",
+      "caption": "The usual deal: 50¢ for every dollar you save, up to *6%* of salary.",
+      "seam": "left"
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "On seventy thousand a year, that's twenty-one hundred dollars of pay.",
+      "caption": "On $70,000 a year, that's *$2,100* of pay.",
+      "seam": "carry"
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Save only three percent, and half of it never arrives.",
+      "caption": "Save only 3%, and *half* of it never arrives.",
+      "gap_after": 0.56,
+      "vacuum_after": 0.26,
+      "seam": "cut"
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "Now x-ray the gap. Thirty years at seven percent, and it compounds to about ninety-nine thousand dollars.",
+      "caption": "Now x-ray the gap. 30 years at 7%, and it compounds to about *$99,000.*",
+      "seam": "up"
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "spoken": "So it was never a bonus. It's salary you didn't claim.",
+      "caption": "So it was never a bonus. It's *salary* you didn't claim.",
+      "seam": "left"
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Open your benefits portal, find the match formula, and contribute at least that much. Otherwise...",
+      "caption": "Open your benefits portal, find the *match* formula, and contribute at least that much. Otherwise…",
+      "gap_after": 0.1,
+      "seam": "cut"
+    }
+  ]
+}
