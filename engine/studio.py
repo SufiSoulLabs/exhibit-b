@@ -18,7 +18,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-API = os.environ.get("EXHIBIT_API", "").rstrip("/")
+API = os.environ.get("EXHIBIT_API", "https://joestilllives--exhibit-b-api.us-east.modal.run").rstrip("/")
 KEY = os.environ.get("EXHIBIT_KEY", "proxy-injected")
 
 # Gideon's register, kept as the series voice: Qwen3-TTS speaker Ryan, steered by instruction
