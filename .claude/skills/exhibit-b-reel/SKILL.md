@@ -96,10 +96,15 @@ Hard rules, check every one on stills:
 - Props perform (a crank turns, coins drop, tape prints, paper lands); the camera moves only when the story moves.
 - Cues: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s; pencil −9 dB or quieter.
 
+Craft rules from the repo review (`docs/research/repo-review-2026-12.md`): carry each beat out of the last,
+punch-in/hard cuts on key words (aim for a cut every ~2.5–3 s like the reference), titles dead still once landed,
+parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the music before the stamp.
+
 ## 8. QC, then render
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Gate (fix and re-render until all pass): loudness −16 ±1 LUFS and true peak ≤ −1 dBFS
+Gate (fix and re-render until all pass): `python3 engine/energy.py docs/reference/ep002_v5_master.mp4 <reel>`
+(hard cuts and big moves near the reference's rate); loudness −16 ±1 LUFS and true peak ≤ −1 dBFS
 (`ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -`); the stamp lands by 0.25 s; no static (no noise
 bed, no stacked whooshes); captions match the voice; every number on screen is in the fact sheet.
 
