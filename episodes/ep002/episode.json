@@ -5,7 +5,7 @@
   "title": "Your HSA is a retirement account in disguise",
   "fps": 30,
   "lead_in": 0.15,
-  "tail": 0.85,
+  "tail": 2.4,
   "acts": [
     {
       "name": "THE TRIPLE DODGE",
@@ -72,8 +72,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "Now x-ray it, invested. Thirty years at seven percent: about four hundred fifteen thousand dollars.",
-      "caption": "Now *x-ray* it, invested. 30 *years* at 7%: about *$415,000.*",
+      "spoken": "Invest it instead. Thirty years at seven percent: about four hundred fifteen thousand dollars.",
+      "caption": "*Invest* it instead. 30 *years* at 7%: about *$415,000.*",
       "vacuum_after": 0.5,
       "seam": "up"
     },

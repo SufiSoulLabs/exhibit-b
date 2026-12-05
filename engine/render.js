@@ -90,11 +90,11 @@ function mixAudio(cues) {
   fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(dur - .35).toFixed(3)}:d=0.35[m]`);
   // Foley bus: every cue placed in time, then one shared "room" so the recorded sounds sit
   // in the same space, high-passed so they never fight the score's low end.
-  const fxIn = [];
+  const fxIn = [], dryIn = [];   // dry cues (the end stamp's thump, the whisper) skip the bus high-pass and room
   cues.forEach((c, j) => {
     const idx = 2 + sfxNames.indexOf(c.sfx), ms = Math.max(0, Math.round(c.t * 1000));
     fl.push(`[${idx}:a]volume=${(c.gain - 14).toFixed(1)}dB,adelay=${ms}|${ms}[s${j}]`);
-    fxIn.push(`[s${j}]`);
+    (c.dry ? dryIn : fxIn).push(`[s${j}]`);
   });
   // room tone: the third layer (ambience under foley and music). A quiet paper-office air in daylight,
   // a lower, darker room in noir. The noir room arrives with the loupe (a J-cut into the next world).
@@ -111,6 +111,7 @@ function mixAudio(cues) {
     fl.push(`${fxIn.join('')}amix=inputs=${fxIn.length}:normalize=0,highpass=f=150:poles=2,aecho=0.9:0.6:19|37|61:0.22|0.14|0.08[fx]`);
     mixIn.push('[fx]');
   }
+  if (dryIn.length) { fl.push(`${dryIn.join('')}amix=inputs=${dryIn.length}:normalize=0[dry]`); mixIn.push('[dry]'); }
   fl.push(`${mixIn.join('')}amix=inputs=${mixIn.length}:normalize=0,atrim=0:${dur.toFixed(3)},volume=1.3dB,alimiter=limit=0.89[out]`);
   execFileSync('ffmpeg', ['-y', '-v', 'error', ...inputs, '-filter_complex', fl.join(';'), '-map', '[out]',
     '-ar', '44100', '-ac', '2', out], { stdio: 'inherit' });

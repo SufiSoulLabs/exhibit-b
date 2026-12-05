@@ -3,7 +3,7 @@
 // noir x-ray + compounding chart, thesis card, the stub re-filed, loop to frame 0.
 // v2 (2.5D): props cast from the script (no machine: nothing is being added up), hand-held parallax,
 // paper lands in 3D, the limit drops into the box as coins and leaves it for the bottle; the EXHIBIT B
-// mark is stamped by hand at the very end, onto the stub in its frame-0 place, so the loop closes on it.
+// mark is stamped by hand on a blank page after the last line (the engine's brand card, EP.open.at "end").
 // Rule: a number appears on screen only once the narrator has said it.
 const FV = y => 4400 * (Math.pow(1.07, y) - 1) / 0.07;            // $4,400/yr at 7%: FV(30) = 415,627
 const BOX = { x: 330, y: 470, w: 560 };                            // the strongbox, acts II
@@ -21,8 +21,7 @@ const stub = (file, period, hsaVal, balRow = '') => slip(docHead('PAY STUB #022'
   `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, 22)}<span style="${mono(13, C.label)}">FILE ${file}</span></div>`, { w: 560, rule: C.ink, pad: 30 });
 
 const STUB_A = stub('022-A', '11/16 – 11/30', 'PRE-TAX');
-const HOME = { x: 260, y: 650 }, MARK_AT = { x: 280, y: 385 };   // the stub's frame-0 place; the mark on it
-const MARK = inkMark(MARK_AT.x, MARK_AT.y);
+const HOME = { x: 260, y: 650 };   // the stub's frame-0 place
 window.SCENES = {
   // ACT I — the title card over the evidence itself: the pay stub, line 22, already stamped (the loop).
   // Three pencil tallies on "three".
@@ -32,7 +31,7 @@ window.SCENES = {
       const tally = [0, 1, 2].map(i => pencilPath(t, t3 + i * .17, 0, `M${852 + i * 26},896 L${858 + i * 26},956`, { width: 7, dur: .12 })).join('');
       return L(cm, 1, center(380, '', `<div style="${display(170, C.ink)}">LINE 22</div>`) +
           center(548, slam(t, td, -2), tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
-          box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A + MARK) + inkLayer(t, tally)) +
+          box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A) + inkLayer(t, tally)) +
         L(cm, 1.12, scrawl(70, 1050, 'legally.', t, c.at('times') + .1, { font: 'Hand2' }));
     },
     cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'pencil', -12], [c.at('three') + .17, 'pencil', -13], [c.at('three') + .34, 'pencil', -12]] },
@@ -44,7 +43,7 @@ window.SCENES = {
       const g = P(t, c.start, .6, ease.inOut);
       return L(cm, 1, center(380, `opacity:${ko}`, `<div style="${display(170, C.ink)}">LINE 22</div>`) +
           center(548, `opacity:${ko}`, tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
-          box(lerp(HOME.x, 100, g), lerp(HOME.y, 430, g), null, null, `transform:${turn(t, .25)}`, STUB_A + `<div style="opacity:${(1 - P(t, c.start + .3, .5)).toFixed(3)}">${MARK}</div>`) +
+          box(lerp(HOME.x, 100, g), lerp(HOME.y, 430, g), null, null, `transform:${turn(t, .25)}`, STUB_A) +
           inkLayer(t, circleAt(t, th + .05, 568, 706, 92, 30, { seed: 6 }) + arrowAt(t, ts - .1, 660, 790, 760, 880, -50, { dash: true }))) +
         L(cm, 1.12, scrawl(70, 1050, 'legally.', t, -9, { font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
         L(cm, 1.05, prop(BOTTLE, t, { x: 680, y: 830, w: 300, t0: ts, seed: 5, foot: .995 }));
@@ -100,7 +99,7 @@ window.SCENES = {
 
   // ACT III — noir: the box x-rayed; the coins inside compound as the chart draws
   6: { render: (t, c) => {
-      const tx = c.at('x-ray'), ty = c.at('years'), tm = c.at('$415');
+      const tx = c.at('instead'), ty = c.at('years'), tm = c.at('$415');
       const k = P(t, ty - .1, .7, ease.inOut);
       const pg = { x: lerp(270, 60, k), y: lerp(260, 380, k), w: lerp(560, 300, k) };
       const kk = P(t, ty, tm - .45 - ty, ease.inOut);
@@ -131,7 +130,7 @@ window.SCENES = {
         L(cm, 1.08, t >= tm ? box(380, 420, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
           `<div style="${mono(20, C.gold, 'font-weight:600;')}">30 YRS · 7% · INVESTED</div><div style="${display(150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, 415000)}</div>`) : '');
     },
-    cues: c => [[c.start, 'boom', 2], [c.at('x-ray') + .05, 'laser', -12], [c.at('years'), 'paper', -6], [c.at('years') + .8, 'coin', -12], [c.at('$415'), 'stamp', -6]] },
+    cues: c => [[c.start, 'boom', 2], [c.at('instead') + .05, 'laser', -12], [c.at('years'), 'paper', -6], [c.at('years') + .8, 'coin', -12], [c.at('$415'), 'stamp', -6]] },
 
   // the verdict as the noir thesis card
   7: { render: (t, c) => {
@@ -151,22 +150,14 @@ window.SCENES = {
   // ACT IV — the stub re-filed: the balance invested, the small bills paid out of pocket; then the loop
   8: { render: (t, c) => {
       const tb = c.at('balance'), tp = c.at('pocket'), to = c.at('otherwise');
-      const cm = camAt(t, [[c.start, 1.0, 540, 600], [tb + .2, 1.04, 420, 720], [tp, 1.03, 560, 760], [to, 1.0, 540, 640]]);
-      const out = 1 - P(t, to - .05, .3);
+      const cm = camAt(t, [[c.start, 1.0, 540, 600], [tb + .2, 1.04, 420, 720], [tp, 1.03, 560, 760], [to, 1.0, 540, 700]]);
+      const out = 1 - P(t, to - .05, .45);   // "Otherwise…": the desk clears; the blank page and the stamp follow
       const bal = ledgerRow('HSA BALANCE', t >= tb ? `<span style="color:${C.teal}">INVESTED</span>` : '<span style="color:#9A927F">CASH</span>', { size: 22 });
-      const g = P(t, to - .05, .5, ease.inOut), ts = STAMP_T();
-      const card = box(lerp(100, HOME.x, g), lerp(430, HOME.y, g), null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`,
-        `<div style="opacity:${clamp(1 - g * 2.2).toFixed(3)}">${stub('022-B', '12/01 – 12/15', 'PRE-TAX', bal)}</div><div style="position:absolute;left:0;top:0;opacity:${g.toFixed(3)}">${STUB_A}${t >= ts ? MARK : ''}</div>`);
-      const mx = HOME.x + MARK_AT.x, my = HOME.y + MARK_AT.y;
-      const hand = stamper(t, ts, mx, my + 95) + dustBurst(t, ts, mx, my + 30);
-      const body = inkLayer(t, circleAt(t, tb + .05, 552, 768, 100, 30, { seed: 9 })) +
+      const body = box(100, 430, null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`, stub('022-B', '12/01 – 12/15', 'PRE-TAX', bal)) +
+        inkLayer(t, circleAt(t, tb + .05, 552, 768, 100, 30, { seed: 9 })) +
         prop(BOTTLE, t, { x: 700, y: 860, w: 240, t0: c.at('small') - .05, seed: 5, foot: .995 }) +
         scrawl(560, 1140, 'out of pocket.', t, tp - .05, { size: 64, rot: -5, font: 'Hand2' });
-      // the loop: the first frame again (same camera, same objects), so the end runs into the start
-      const c0 = camAt(0, [[0, 1.08, 540, 700]]), back = P(t, to + .12, .35);
-      const cam = { z: lerp(cm.z, c0.z, g), ax: lerp(cm.ax, c0.ax, g), ay: lerp(cm.ay, c0.ay, g), px: 0, py: 0 };
-      return L(cam, 1, card) + `<div style="opacity:${out.toFixed(3)}">${L(cam, 1, body)}</div>` +
-        (t < to ? '' : L(c0, 1, center(380, `opacity:${back}`, `<div style="${display(170, C.ink)}">LINE 22</div>`))) + L(cam, 1.0, hand);
+      return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
     },
     cues: c => [[c.at('balance') + .05, 'pencil', -11], [c.at('small') - .05, 'click', -10], [c.at('pocket') - .05, 'pencil', -12], [c.at('otherwise') + .05, 'paper', -6]] },
 };

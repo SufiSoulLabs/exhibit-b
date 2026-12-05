@@ -66,7 +66,14 @@ const OPEN_T = .12;
 // EP.open.at = "end": the signature moves to the close; the last scene stamps it with the hand stamp
 // (stamper + dustBurst + inkMark) at STAMP_T and frame 0 already carries the impression (the loop).
 const STAMP_END = () => EP.open && EP.open.at === 'end';
-const STAMP_T = () => { if (!STAMP_END()) return OPEN_T + .11; const ln = TL.lines[TL.lines.length - 1]; return ln.words[ln.words.length - 1].start + (EP.open.after ?? .55); };
+// the brand card: a hard cut to a blank page after the last line; the hand stamp lands on it .3 s later
+const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
+const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
+function brandHTML(t) {
+  const ts = STAMP_T(), x = 540, y = 860;
+  return paperWorld(t, false) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+    dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
+}
 function openHTML(t) {
   const o = EP.open; if (!o || STAMP_END() || t < OPEN_T) return '';
   const end = TL.lines[0].next - .35, k = P(t, OPEN_T, .11, ease.in), fade = 1 - P(t, end, .3);
@@ -128,6 +135,11 @@ window.renderAt = function (t) {
     document.getElementById('stage').innerHTML = hookHTML(t, hw[0]) + slashHTML(t) + caption(TL, t, true, EP.lines[0].caption_mode === 'full');
     return;
   }
+  if (STAMP_END() && t >= BRAND_T()) {
+    const [bx, by] = openShake(t);
+    document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)">${brandHTML(t)}</div>`;
+    return;
+  }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
   document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) ? '' :
     eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
@@ -152,7 +164,11 @@ window.collectCues = function () {
   });
   // the slash cut: one quick paper swish on the cut
   TL.lines.forEach((ln, i) => { if (seamOf(i) === 'slash') out.push({ t: ln.next - .04, sfx: 'slide2', gain: EP.lines[i].noir ? -10 : -3 }); });   // softer on the way back to daylight
-  if (EP.open) out.push({ t: STAMP_T() - .01, sfx: 'stamp', gain: 4 }, { t: STAMP_T() - .01, sfx: 'boom', gain: 1 });
+  if (EP.open && !STAMP_END()) out.push({ t: OPEN_T + .1, sfx: 'stamp', gain: 4 }, { t: OPEN_T + .1, sfx: 'boom', gain: 1 });
+  // the end stamp: a heavy thump with its low end kept (dry), then the narrator's whisper as the stamp lifts
+  if (STAMP_END()) { const ts = STAMP_T() - .01;
+    out.push({ t: ts, sfx: 'stamp', gain: 4, dry: true }, { t: ts, sfx: 'boom', gain: 6, dry: true }, { t: ts, sfx: 'synth/stamp', gain: 2, dry: true },
+      { t: ts + .3, sfx: 'whisper_exhibit_b', gain: EP.open.whisper_gain ?? 9, dry: true }); }
   const hw = hookWin();
   if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
   return out;

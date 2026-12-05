@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 45.339,
+ "duration": 45.295,
  "lines": [
   {
    "id": 1,
@@ -898,68 +898,62 @@
   {
    "id": 6,
    "start": 26.779,
-   "end": 34.145,
-   "next": 34.445,
+   "end": 32.552,
+   "next": 32.852,
    "words": [
     {
-     "text": "Now",
-     "hl": false,
-     "start": 26.779,
-     "end": 27.055
-    },
-    {
-     "text": "x-ray",
+     "text": "Invest",
      "hl": true,
-     "start": 27.055,
-     "end": 27.711
+     "start": 26.779,
+     "end": 27.241
     },
     {
-     "text": "it,",
+     "text": "it",
      "hl": false,
-     "start": 27.711,
-     "end": 27.942
+     "start": 27.241,
+     "end": 27.434
     },
     {
-     "text": "invested.",
+     "text": "instead.",
      "hl": false,
-     "start": 27.942,
-     "end": 28.967
+     "start": 27.434,
+     "end": 27.974
     },
     {
      "text": "30",
      "hl": false,
-     "start": 28.967,
-     "end": 29.831
+     "start": 27.974,
+     "end": 28.878
     },
     {
      "text": "years",
      "hl": true,
-     "start": 29.831,
-     "end": 30.292
+     "start": 28.878,
+     "end": 29.264
     },
     {
      "text": "at",
      "hl": false,
-     "start": 30.292,
-     "end": 30.522
+     "start": 29.264,
+     "end": 29.457
     },
     {
      "text": "7%:",
      "hl": false,
-     "start": 30.522,
-     "end": 31.548
+     "start": 29.457,
+     "end": 30.089
     },
     {
      "text": "about",
      "hl": false,
-     "start": 31.548,
-     "end": 32.009
+     "start": 30.089,
+     "end": 30.762
     },
     {
      "text": "$415,000.",
      "hl": true,
-     "start": 32.009,
-     "end": 34.145
+     "start": 30.762,
+     "end": 32.552
     }
    ],
    "chunks": [
@@ -967,79 +961,73 @@
      "start": 26.779,
      "words": [
       {
-       "text": "Now",
-       "hl": false,
-       "start": 26.779,
-       "end": 27.055
-      },
-      {
-       "text": "x-ray",
+       "text": "Invest",
        "hl": true,
-       "start": 27.055,
-       "end": 27.711
+       "start": 26.779,
+       "end": 27.241
       },
       {
-       "text": "it,",
+       "text": "it",
        "hl": false,
-       "start": 27.711,
-       "end": 27.942
+       "start": 27.241,
+       "end": 27.434
       },
       {
-       "text": "invested.",
+       "text": "instead.",
        "hl": false,
-       "start": 27.942,
-       "end": 28.967
+       "start": 27.434,
+       "end": 27.974
       }
      ],
-     "end": 28.967
+     "end": 27.974
     },
     {
-     "start": 28.967,
+     "start": 27.974,
      "words": [
       {
        "text": "30",
        "hl": false,
-       "start": 28.967,
-       "end": 29.831
+       "start": 27.974,
+       "end": 28.878
       },
       {
        "text": "years",
        "hl": true,
-       "start": 29.831,
-       "end": 30.292
+       "start": 28.878,
+       "end": 29.264
       },
       {
        "text": "at",
        "hl": false,
-       "start": 30.292,
-       "end": 30.522
+       "start": 29.264,
+       "end": 29.457
       },
       {
        "text": "7%:",
        "hl": false,
-       "start": 30.522,
-       "end": 31.548
+       "start": 29.457,
+       "end": 30.089
       }
      ],
-     "end": 31.548
+     "end": 30.089
     },
     {
-     "start": 31.548,
+     "start": 30.089,
      "words": [
       {
        "text": "about",
        "hl": false,
-       "start": 31.548,
-       "end": 32.009
+       "start": 30.089,
+       "end": 30.762
       },
       {
        "text": "$415,000.",
        "hl": true,
-       "start": 32.009,
-       "end": 34.145
+       "start": 30.762,
+       "end": 32.552
       }
      ],
-     "end": 34.445
+     "end": 32.852
     }
    ],
    "noir": true,
@@ -1048,191 +1036,191 @@
   },
   {
    "id": 7,
-   "start": 34.445,
-   "end": 39.278,
-   "next": 39.578,
+   "start": 32.852,
+   "end": 37.684,
+   "next": 37.984,
    "words": [
     {
      "text": "So",
      "hl": false,
-     "start": 34.445,
-     "end": 34.622
+     "start": 32.852,
+     "end": 33.028
     },
     {
      "text": "it",
      "hl": false,
-     "start": 34.622,
-     "end": 34.798
+     "start": 33.028,
+     "end": 33.205
     },
     {
      "text": "was",
      "hl": true,
-     "start": 34.798,
-     "end": 35.01
+     "start": 33.205,
+     "end": 33.416
     },
     {
      "text": "never",
      "hl": false,
-     "start": 35.01,
-     "end": 35.363
+     "start": 33.416,
+     "end": 33.769
     },
     {
      "text": "a",
      "hl": false,
-     "start": 35.363,
-     "end": 35.539
+     "start": 33.769,
+     "end": 33.946
     },
     {
      "text": "spending",
      "hl": true,
-     "start": 35.539,
-     "end": 36.104
+     "start": 33.946,
+     "end": 34.511
     },
     {
      "text": "account.",
      "hl": false,
-     "start": 36.104,
-     "end": 36.598
+     "start": 34.511,
+     "end": 35.005
     },
     {
      "text": "It's",
      "hl": false,
-     "start": 36.598,
-     "end": 37.16
+     "start": 35.005,
+     "end": 35.566
     },
     {
      "text": "a",
      "hl": false,
-     "start": 37.16,
-     "end": 37.336
+     "start": 35.566,
+     "end": 35.743
     },
     {
      "text": "retirement",
      "hl": true,
-     "start": 37.336,
-     "end": 38.042
+     "start": 35.743,
+     "end": 36.449
     },
     {
      "text": "account",
      "hl": false,
-     "start": 38.042,
-     "end": 38.537
+     "start": 36.449,
+     "end": 36.943
     },
     {
      "text": "in",
      "hl": false,
-     "start": 38.537,
-     "end": 38.713
+     "start": 36.943,
+     "end": 37.12
     },
     {
      "text": "disguise.",
      "hl": true,
-     "start": 38.713,
-     "end": 39.278
+     "start": 37.12,
+     "end": 37.684
     }
    ],
    "chunks": [
     {
-     "start": 34.445,
+     "start": 32.852,
      "words": [
       {
        "text": "So",
        "hl": false,
-       "start": 34.445,
-       "end": 34.622
+       "start": 32.852,
+       "end": 33.028
       },
       {
        "text": "it",
        "hl": false,
-       "start": 34.622,
-       "end": 34.798
+       "start": 33.028,
+       "end": 33.205
       },
       {
        "text": "was",
        "hl": true,
-       "start": 34.798,
-       "end": 35.01
+       "start": 33.205,
+       "end": 33.416
       }
      ],
-     "end": 35.01
+     "end": 33.416
     },
     {
-     "start": 35.01,
+     "start": 33.416,
      "words": [
       {
        "text": "never",
        "hl": false,
-       "start": 35.01,
-       "end": 35.363
+       "start": 33.416,
+       "end": 33.769
       },
       {
        "text": "a",
        "hl": false,
-       "start": 35.363,
-       "end": 35.539
+       "start": 33.769,
+       "end": 33.946
       },
       {
        "text": "spending",
        "hl": true,
-       "start": 35.539,
-       "end": 36.104
+       "start": 33.946,
+       "end": 34.511
       },
       {
        "text": "account.",
        "hl": false,
-       "start": 36.104,
-       "end": 36.598
+       "start": 34.511,
+       "end": 35.005
       }
      ],
-     "end": 36.598
+     "end": 35.005
     },
     {
-     "start": 36.598,
+     "start": 35.005,
      "words": [
       {
        "text": "It's",
        "hl": false,
-       "start": 36.598,
-       "end": 37.16
+       "start": 35.005,
+       "end": 35.566
       },
       {
        "text": "a",
        "hl": false,
-       "start": 37.16,
-       "end": 37.336
+       "start": 35.566,
+       "end": 35.743
       },
       {
        "text": "retirement",
        "hl": true,
-       "start": 37.336,
-       "end": 38.042
+       "start": 35.743,
+       "end": 36.449
       }
      ],
-     "end": 38.042
+     "end": 36.449
     },
     {
-     "start": 38.042,
+     "start": 36.449,
      "words": [
       {
        "text": "account",
        "hl": false,
-       "start": 38.042,
-       "end": 38.537
+       "start": 36.449,
+       "end": 36.943
       },
       {
        "text": "in",
        "hl": false,
-       "start": 38.537,
-       "end": 38.713
+       "start": 36.943,
+       "end": 37.12
       },
       {
        "text": "disguise.",
        "hl": true,
-       "start": 38.713,
-       "end": 39.278
+       "start": 37.12,
+       "end": 37.684
       }
      ],
-     "end": 39.578
+     "end": 37.984
     }
    ],
    "noir": true,
@@ -1241,167 +1229,167 @@
   },
   {
    "id": 8,
-   "start": 39.578,
-   "end": 44.489,
-   "next": 45.339,
+   "start": 37.984,
+   "end": 42.895,
+   "next": 45.295,
    "words": [
     {
      "text": "Invest",
      "hl": false,
-     "start": 39.578,
-     "end": 40.033
+     "start": 37.984,
+     "end": 38.439
     },
     {
      "text": "the",
      "hl": false,
-     "start": 40.033,
-     "end": 40.26
+     "start": 38.439,
+     "end": 38.667
     },
     {
      "text": "balance.",
      "hl": true,
-     "start": 40.26,
-     "end": 40.791
+     "start": 38.667,
+     "end": 39.197
     },
     {
      "text": "Pay",
      "hl": false,
-     "start": 40.791,
-     "end": 41.308
+     "start": 39.197,
+     "end": 39.715
     },
     {
      "text": "the",
      "hl": false,
-     "start": 41.308,
-     "end": 41.536
+     "start": 39.715,
+     "end": 39.942
     },
     {
      "text": "small",
      "hl": false,
-     "start": 41.536,
-     "end": 41.915
+     "start": 39.942,
+     "end": 40.321
     },
     {
      "text": "bills",
      "hl": true,
-     "start": 41.915,
-     "end": 42.294
+     "start": 40.321,
+     "end": 40.7
     },
     {
      "text": "from",
      "hl": false,
-     "start": 42.294,
-     "end": 42.597
+     "start": 40.7,
+     "end": 41.003
     },
     {
      "text": "your",
      "hl": false,
-     "start": 42.597,
-     "end": 42.9
+     "start": 41.003,
+     "end": 41.307
     },
     {
      "text": "pocket.",
      "hl": false,
-     "start": 42.9,
-     "end": 43.807
+     "start": 41.307,
+     "end": 42.213
     },
     {
      "text": "Otherwise\u2026",
      "hl": true,
-     "start": 43.807,
-     "end": 44.489
+     "start": 42.213,
+     "end": 42.895
     }
    ],
    "chunks": [
     {
-     "start": 39.578,
+     "start": 37.984,
      "words": [
       {
        "text": "Invest",
        "hl": false,
-       "start": 39.578,
-       "end": 40.033
+       "start": 37.984,
+       "end": 38.439
       },
       {
        "text": "the",
        "hl": false,
-       "start": 40.033,
-       "end": 40.26
+       "start": 38.439,
+       "end": 38.667
       },
       {
        "text": "balance.",
        "hl": true,
-       "start": 40.26,
-       "end": 40.791
+       "start": 38.667,
+       "end": 39.197
       }
      ],
-     "end": 40.791
+     "end": 39.197
     },
     {
-     "start": 40.791,
+     "start": 39.197,
      "words": [
       {
        "text": "Pay",
        "hl": false,
-       "start": 40.791,
-       "end": 41.308
+       "start": 39.197,
+       "end": 39.715
       },
       {
        "text": "the",
        "hl": false,
-       "start": 41.308,
-       "end": 41.536
+       "start": 39.715,
+       "end": 39.942
       },
       {
        "text": "small",
        "hl": false,
-       "start": 41.536,
-       "end": 41.915
+       "start": 39.942,
+       "end": 40.321
       }
      ],
-     "end": 41.915
+     "end": 40.321
     },
     {
-     "start": 41.915,
+     "start": 40.321,
      "words": [
       {
        "text": "bills",
        "hl": true,
-       "start": 41.915,
-       "end": 42.294
+       "start": 40.321,
+       "end": 40.7
       },
       {
        "text": "from",
        "hl": false,
-       "start": 42.294,
-       "end": 42.597
+       "start": 40.7,
+       "end": 41.003
       },
       {
        "text": "your",
        "hl": false,
-       "start": 42.597,
-       "end": 42.9
+       "start": 41.003,
+       "end": 41.307
       },
       {
        "text": "pocket.",
        "hl": false,
-       "start": 42.9,
-       "end": 43.807
+       "start": 41.307,
+       "end": 42.213
       }
      ],
-     "end": 43.807
+     "end": 42.213
     },
     {
-     "start": 43.807,
+     "start": 42.213,
      "words": [
       {
        "text": "Otherwise\u2026",
        "hl": true,
-       "start": 43.807,
-       "end": 44.489
+       "start": 42.213,
+       "end": 42.895
       }
      ],
-     "end": 44.889
+     "end": 43.295
     }
    ],
    "noir": false,

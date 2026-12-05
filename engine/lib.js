@@ -355,12 +355,12 @@ function gear(cx, cy, r, teeth, rot, color = C.gold, sw = 5) {
 // ---------- world: backgrounds ----------
 // the paper itself boils, mildly: the grid wobbles and the grain jumps 8x a second, hand-made and alive.
 // The props never boil; only the ground under them breathes.
-function paperWorld(t = 0) {
+function paperWorld(t = 0, dressed = true) {
   const k = Math.floor(t * 8), gx = Math.round(rand(k * 1.7) * 300), gy = Math.round(rand(k * 3.3) * 300);
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
     <div style="position:absolute;inset:-20px;filter:url(#boil${k % 4});background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px"></div>
     <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${gx}px ${gy}px"></div>
-    ${deskDressing()}` + crosses('#CFC6B3');
+    ${dressed ? deskDressing() : ''}` + crosses('#CFC6B3');
 }
 // the artist's desk under the evidence: a coffee ring or two, stray ink flecks, and a still life
 // (pen, ink, a dried rose) in the dead space below the captions. Static: it is the desk, not the shot.
