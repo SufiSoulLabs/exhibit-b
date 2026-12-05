@@ -87,6 +87,11 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
 `prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
 `figLine`, `strip`, `thesisRule`, `display`/`mono`, `circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in
 `inkLayer`, `scrawl` (font 'Hand2'), `xray` (noir payoff), `count`/`money`, `slam`, `rise`, `wipe`.
+- The x-ray is a prop piece, not a word in the script. Its inside stays an empty blueprint: no coins or money drawn
+  in it (the owner: "the point is not the coins"). The number and the growth line carry the payoff; the box stays
+  the hero-size, then recedes behind the number when it lands.
+- Punch-ins: build cameras with `shots()` + `frame()`; `frame()` keeps the framed box between the header and the
+  captions, so frame the whole object (not one row of it), and hide titles that a punch-in would push under the header.
 Time everything to words with `c.at('word')`: nothing appears before it is spoken.
 Hard rules, check every one on stills:
 - Frame 0 is a finished composition: the evidence and the title are already there.

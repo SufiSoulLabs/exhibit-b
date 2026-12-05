@@ -64,6 +64,9 @@ function mixAudio(cues) {
   const sfxNames = [...new Set(cues.map(c => c.sfx))];
   sfxNames.forEach(n => inputs.push('-i', path.join(ROOT, 'assets/sfx', n + '.wav')));
   // music: low bed, fades in; dead-silent "vacuum" before the noir twist; bass removed in the coda
+  // the music clears 0.3 s before the end stamp (a gap is how the ear finds the hit); else it fades at the end
+  const endStamp = cues.find(c => c.dry && c.sfx === 'stamp');
+  const musicEnd = endStamp ? endStamp.t - .3 : dur - .1;
   let vol = `volume=0.17`;
   const fx = [];
   TL.lines.forEach((l, i) => {
@@ -87,7 +90,7 @@ function mixAudio(cues) {
     fl.push(`[mp][mn]amix=inputs=2:normalize=0,atrim=0:${dur.toFixed(3)}[mus]`);
     src = '[mus]';
   }
-  fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(dur - .35).toFixed(3)}:d=0.35[m]`);
+  fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(musicEnd - .25).toFixed(3)}:d=0.25[m]`);
   // Foley bus: every cue placed in time, then one shared "room" so the recorded sounds sit
   // in the same space, high-passed so they never fight the score's low end.
   const fxIn = [], dryIn = [];   // dry cues (the end stamp's thump, the whisper) skip the bus high-pass and room

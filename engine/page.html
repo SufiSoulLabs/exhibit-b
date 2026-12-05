@@ -102,12 +102,15 @@ function shotHTML(j, t) {
   const start = j === 0 ? 0 : ln.start;
   const ctx = { t, line: ln, at: anchor(j), start, end: ln.next, noir, TL, EP };
   const sm = seamOffset(t, start, ln.next, seamOf(j - 1), seamOf(j));
+  // motion blur along the seam's travel (its speed in px per frame)
+  const sm2 = seamOffset(t + 1 / 30, start, ln.next, seamOf(j - 1), seamOf(j));
+  const vx = Math.abs(sm2.dx - sm.dx), vy = Math.abs(sm2.dy - sm.dy), mb = vx >= vy ? mblur(Math.min(vx * .45, 30), 'x') : mblur(Math.min(vy * .45, 30), 'y');
   const [sa, sb] = shotOf(j);
   // edge: a hard punch-in (no ease, a cut) on the dry-wit word, held to the line's end
   const punch = 1;   // the punch no longer scales (nothing may leave the frame): the light closes in instead
   const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
   return (noir ? noirWorld() : paperWorld(t)) +
-    `<div style="position:absolute;inset:0;transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
+    mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
     `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + irisHTML(j, t);
 }
 // the slash cut (the reference reel's move between daylight and noir): a hard cut, and over the

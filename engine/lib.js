@@ -104,12 +104,36 @@ function L(cam, d, html, blur = 0) {
   const z = 1 + (cam.z - 1) * d;
   // 2.5D: the camera drifts as if hand-held around the desk plane (depth .9); layers nearer the lens
   // slide further than the ones behind, so the flat cut-outs separate into depth
-  const [sx, sy] = sway(NOW), q = (d - .9) * MOTION.parallax;
+  const [sx, sy] = sway(NOW), q = (d - 1) * MOTION.parallax;   // the focal plane (d 1: type, documents) holds still
   return `<div style="position:absolute;inset:0;transform-origin:${cam.ax}px ${cam.ay}px;transform:translate(${(cam.px * d + sx * q).toFixed(1)}px,${(cam.py * d + sy * q).toFixed(1)}px) scale(${z.toFixed(4)});${blur ? `filter:blur(${blur.toFixed(2)}px);` : ''}">${html}</div>`;
+}
+// frame: a camera key that fits a box (x0,y0,x1,y1) to `fill` of the frame width (or height), centred at
+// screen (540, cy). The camera magnifies the hero instead of the hero being drawn big. Use as camAt(t, [[t0, ...frame(...)]]).
+function frame(x0, y0, x1, y1, { fill = .8, cy = 720, maxH = .62 } = {}) {
+  const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cyb = (y0 + y1) / 2;
+  // the framed box must sit in the clear band between the header (y 345) and the captions (y 1235)
+  const z = Math.min(fill * W / (w * STAGE_SCALE), maxH * H / (h * STAGE_SCALE), 890 / (h * STAGE_SCALE));
+  const half = h * z * STAGE_SCALE / 2;
+  cy = Math.max(345 + half, Math.min(1235 - half, cy));
+  const yT = 269 + (cy - 269) / STAGE_SCALE;           // undo the stage scale (origin 50% 14%)
+  return [z, cx, cyb, 540 - cx, yT - cyb];
+}
+// a light sweep across a prop, once, at its moment: a soft bright band travels through the object's own silhouette
+function sheen(name, t, t0, { x, y, w, d = .8, path = PROPS } = {}) {
+  const k = (t - t0) / d; if (k <= 0 || k >= 1) return '';
+  const img = `${path}${name}.png`, p = lerp(-40, 140, ease.inOut(k));
+  return box(x, y, w, w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:screen;opacity:${(Math.sin(k * Math.PI) * .55).toFixed(3)};background:linear-gradient(105deg, transparent ${p - 18}%, rgba(255,236,200,.9) ${p}%, transparent ${p + 18}%)`);
+}
+// directional motion blur (an inline SVG filter, horizontal or vertical): code is too sharp on fast moves
+let _mb = 0;
+function mblur(px, axis = 'y') {
+  if (px < .6) return { def: '', css: '' };
+  const id = `mb${_mb++}`, sd = axis === 'x' ? `${px.toFixed(1)} 0` : `0 ${px.toFixed(1)}`;
+  return { def: `<svg width="0" height="0" style="position:absolute"><filter id="${id}" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="${sd}"/></filter></svg>`, css: `filter:url(#${id});` };
 }
 // ---------- 2.5D motion kit ----------
 // MOTION.parallax 0 turns the whole kit off (the flat v1 look). NOW is the frame time, set by renderAt.
-const MOTION = { parallax: 3.2, tilt: 1 };
+const MOTION = { parallax: 7, tilt: 1 };   // props at d .8 / 1.15 drift ~-20 / +15 px: layers read as depth
 let NOW = 0;
 // hand-held drift: slow, deterministic, never jittery (all components under 0.15 Hz)
 const sway = t => [9 * Math.sin(t * .61) + 5 * Math.sin(t * .93 + 1.3), 6 * Math.sin(t * .47 + .7) + 3 * Math.sin(t * .79 + 2.1)];
@@ -154,7 +178,9 @@ function stamper(t, t0, x, y, { w = 780, rot = -9 } = {}) {
   if (t < t0) { const k = ease.in(clamp((t - (t0 - .2)) / .2)); dy = -(1 - k) * 330; sc = 1 + (1 - k) * .45; op = clamp(k * 3); }
   else if (t < t0 + .24) { const u = t - t0; sq = 1 - .1 * Math.exp(-u * 30) * Math.cos(u * 40); }
   else { const k = ease.out(clamp((t - t0 - .24) / .38)); dy = -k * 280; sc = 1 + k * .35; op = 1 - k; }
-  return `<div style="position:absolute;left:${x - w / 2}px;top:${y - w * .97}px;width:${w}px;transform-origin:50% 97%;transform:translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)},${(sc * sq).toFixed(3)});opacity:${op.toFixed(3)};filter:drop-shadow(0 ${(30 - dy / 12).toFixed(0)}px ${(14 - dy / 30).toFixed(0)}px rgba(22,31,48,.35))">
+  const v = Math.abs(t < t0 ? 330 * 3 * Math.pow(clamp((t - (t0 - .2)) / .2), 2) / .2 / 30 : (t > t0 + .24 ? 280 * 3 * Math.pow(1 - clamp((t - t0 - .24) / .38), 2) / .38 / 30 : 0));
+  const mb = mblur(Math.min(v * .5, 26));
+  return mb.def + `<div style="position:absolute;left:${x - w / 2}px;top:${y - w * .97}px;width:${w}px;${mb.css}transform-origin:50% 97%;transform:translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)},${(sc * sq).toFixed(3)});opacity:${op.toFixed(3)};filter:drop-shadow(0 ${(30 - dy / 12).toFixed(0)}px ${(14 - dy / 30).toFixed(0)}px rgba(22,31,48,.35))">
     <img src="${PROPS}stamper.png" style="display:block;width:${w}px;filter:saturate(1.3) contrast(1.05)"></div>`;
 }
 // dust: the blow kicks paper dust and dry ink powder out from under the pad's rim; it wells up and drifts
@@ -201,7 +227,7 @@ const kick = (t, times, decay = 16) => times.reduce((m, ti) => t >= ti ? Math.ma
 
 // ---------- dossier devices from the reference reel ----------
 // a figure/source line: crimson mono, centred under the thing it backs
-const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(16, C.crimson, 'font-weight:600;')}">${text}</div>`);
+const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">${text}</div>`);   // sources in quiet grey: crimson is kept for the loss
 // a ledger strip: white paper strip, crimson left edge, slightly crooked, slides in from the left
 function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
   const k = P(t, t0 - .2, .32, ease.out);
@@ -411,7 +437,7 @@ function hangTag(x, y, len, title, sub, t, t0, { w = 260, bg = C.noir, fg = C.cr
        <div style="position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#D9C9A0;box-shadow:inset 0 0 0 3px #8C6A24"></div>
        <div style="border:2px dashed rgba(242,197,107,.55);padding:12px 6px 10px"><div style="${mono(34, fg, 'font-weight:600;')}">${title}</div><div style="${mono(14, acc, 'font-weight:600;')}margin-top:6px">${sub}</div></div></div>`);
 }
-const CAPTION_Y = 1352;
+const CAPTION_Y = 1262;   // the reference's caption line (~67%), above Instagram's caption/handle overlay
 const STAGE_SCALE = 1.05, STAGE_ORIGIN = '14%';   // scenes sit larger, filling the frame down to the captions            // ~63% (the reel sits at ~67%; a touch higher clears Instagram's overlay)
 function capWord(w, t, noir, until = 1e9, kinetic = true) {
   const wipe = w.hl ? P(t, w.start - .06, .16, ease.out) : 0, off = w.hl ? P(t, until - .05, .1) : 0;
