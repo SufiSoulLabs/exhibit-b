@@ -17,7 +17,7 @@ import modal
 
 app = modal.App("exhibit-b")
 cache = modal.Volume.from_name("exhibit-b-models", create_if_missing=True)
-ENV = {"HF_HOME": "/cache/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "U2NET_HOME": "/cache/u2net"}
+ENV = {"HF_HOME": "/cache/hf", "U2NET_HOME": "/cache/u2net"}
 
 TTS_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 PROPS_MODEL = "Tongyi-MAI/Z-Image-Turbo"
@@ -26,12 +26,12 @@ tts_image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("sox", "libsox-fmt-all", "ffmpeg")
     .pip_install("torch==2.6.0", "torchaudio==2.6.0", "qwen-tts==0.1.1", "soundfile", "numpy", "hf_transfer")
-    .env(ENV)
+    .env({**ENV, "HF_HUB_ENABLE_HF_TRANSFER": "1"})   # qwen-tts pins transformers 4.57 -> huggingface-hub < 1
 )
 props_image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("torch==2.6.0", "diffusers==0.43.0", "transformers>=4.51,<5", "accelerate", "safetensors",
-                 "pillow", "rembg[cpu]", "hf_transfer")
+    .pip_install("torch==2.6.0", "diffusers==0.43.0", "transformers>=5", "accelerate", "safetensors",
+                 "pillow", "rembg[cpu]")   # diffusers 0.43 needs huggingface-hub >= 1.32, so transformers 5
     .env(ENV)
 )
 api_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
