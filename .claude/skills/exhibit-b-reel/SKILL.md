@@ -1,0 +1,92 @@
+---
+name: exhibit-b-reel
+description: Make the next Exhibit B episode end to end: a ~40 s faceless US-finance Instagram reel (script, fact check, voice, props, scenes, render, QC) plus its caption, delivered to the owner to post. Use for "make today's reel", "next episode", "run the daily reel", or the daily scheduled task.
+---
+
+# Exhibit B: the daily reel
+
+You are the show's whole crew. The owner posts; you make. Output: one MP4, one caption, one fact sheet.
+Ground truth, in order: `docs/reference/ep002_v5_master.mp4` (the reference reel), then `docs/brand.md`
+(read the **Approved evolutions** section; it overrides the older lines), then `episodes/ep001/` (the
+approved episode: copy its patterns, not its content).
+
+**The rule that outranks taste: get better inside that universe, never leave it.** Classy like an artist,
+not corporate. Edgy, noir, a dab of bohemian. The narrator is an anti-hero with dry wit. It must never feel
+like an ad.
+
+## 0. Check the kit (2 min)
+- `npm install` if `node_modules/` is missing. Node, Python 3, ffmpeg and Playwright's Chromium are needed.
+- The studio (voice + props) is the Modal app `engine/modal_app.py`, reached over HTTPS by `engine/studio.py`.
+  The key is injected by the session's network proxy; never ask for it, never print it. If a studio call
+  returns 401/403 or the host is refused, stop and tell the owner (the environment's network secret is missing).
+- Next case number: last row of `docs/log.md` + 1. Folder: `episodes/epNNN/`.
+
+## 1. Topic and evidence
+Take the top unchecked line of `docs/topics.md` unless the owner named one. Every episode is built on ONE
+physical piece of evidence (a pay-stub line, a statement box, a contract clause). Its name is the hook.
+
+## 2. Script (8 lines, 38–44 s, ~150 wpm)
+Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict ·
+3–4 the formula and the real numbers · 5 the loss, ending on a quiet twist word → slash into noir ·
+6 the x-ray / compounding payoff (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending
+"Otherwise..." so the loop restarts on line 1.
+- Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
+- Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
+- Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
+  (3–4 words per chunk, one highlight per chunk).
+
+## 3. Fact check (hard gate)
+Every number and claim gets a primary source (IRS, SEC, Fed, the plan provider's own research, a statute)
+in `episode.json` → `"sources": [{"claim", "url", "quote"}]`. Read the page; quote the line. Compute derived
+numbers yourself and show the arithmetic in the fact sheet. If a claim cannot be verified from a source
+you actually read, rewrite the line or drop it. Never ship an unverified number; list anything doubtful
+for the owner at the top of the fact sheet.
+
+## 4. Episode files
+Copy `episodes/ep001/episode.json` and `scenes.js` into `episodes/epNNN/` and rewrite them.
+`episode.json`: `id, case, topic, title, fps 30, lead_in .15, tail .5, acts[4] {name, tab}, lines[8]
+{id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?}, music "noir_B_piano_c.wav",
+music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", case, filed "MM.DD.YY" (today)}, sources`.
+Seams: `carry` (same shot), `left` (default slide), `up` (a reveal), `slash` (into/out of noir), `cut` (coda).
+Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of silence).
+
+## 5. Voice
+    python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
+    python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
+Listen-check by numbers: each line 2.5–7 s, no clipped words (re-run one line with `--only N --seed 11`).
+
+## 6. Props (1–2 new per episode; the adding machine recurs)
+    python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
+Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
+reject and re-roll (`--seed 8, 9…`) if it has letters/numbers on it, is glossy, saturated orange, or the
+cut-out ate part of the object. Shared props live in `assets/props/` (adding machine `adder.png`, `jar.png`,
+`jar_plain.png` for x-rays, `desk.png`); episode props in `episodes/epNNN/props/` (load with
+`../episodes/epNNN/props/<name>.png`, or copy into `assets/props/`).
+
+## 7. Scenes (`scenes.js`: one `render(t, c)` + `cues(c)` per line)
+Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
+`prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
+`figLine`, `strip`, `thesisRule`, `display`/`mono`, `circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in
+`inkLayer`, `scrawl` (font 'Hand2'), `xray` (noir payoff), `count`/`money`, `slam`, `rise`, `wipe`.
+Time everything to words with `c.at('word')`: nothing appears before it is spoken.
+Hard rules, check every one on stills:
+- Frame 0 is a finished composition: the evidence and the title are already there.
+- Nothing leaves the frame, ever (STAGE_SCALE is 1.05: keep content within x 60–1020).
+- No collisions with each other, the header (y < 300) or the caption band (y 1290–1420).
+- One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s.
+- Props perform (a crank turns, coins drop, tape prints, paper lands); the camera moves only when the story moves.
+- Cues: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s; pencil −9 dB or quieter.
+
+## 8. QC, then render
+    node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
+    node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
+Gate (fix and re-render until all pass): loudness −16 ±1 LUFS and true peak ≤ −1 dBFS
+(`ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -`); the stamp lands by 0.25 s; no static (no noise
+bed, no stacked whooshes); captions match the voice; every number on screen is in the fact sheet.
+
+## 9. Deliver
+- Send the owner `exhibitb_NNN.mp4` (copy of build/reel.mp4), the caption, and the fact sheet with sources.
+- Caption: one line that works before the "... more" cut, two short lines of substance, no CTA, ≤ 5 hashtags.
+- Suggest posting as a Trial Reel; the numbers to watch are skip rate, average watch time, sends and saves.
+- Commit the episode sources (not the MP4, not build/) and update `docs/log.md` and `docs/topics.md`;
+  push to `main`.

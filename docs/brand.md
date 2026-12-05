@@ -28,3 +28,23 @@ quiet, sunlit, analog, and authoritative."
    Audio: minimal score, bass dropped in the coda; recorded desktop Foley synced to the frame.
 6. Never: 3D glossy renders, stock B-roll, neon dark-mode boxes, bouncy captions, CTAs,
    crowded dashboards, frame-0 number spoilers.
+
+---
+## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
+These override the lines above where they conflict.
+- **Signature open, the Exhibit Stamp:** at 0.12 s a crimson rubber stamp "EXHIBIT B / CASE Nº NNN · FILED MM.DD.YY" slams onto
+  the evidence: thud + low boom + a few frames of shake, grainy uneven ink, lifts at the end of line 1. Every episode.
+- **The slash cut** (from the reference): hard cut + crimson and gold diagonal bands, daylight ↔ noir. Softer swish going back to daylight.
+- **Noir act ≈ 25–45% of the reel;** a thesis card in noir: gold mono kicker, crimson left rule, big serif line struck through.
+- **Dossier devices:** specimen brackets + "SPECIMEN NN // …", FIG source lines in crimson mono, ledger strips, grease-pencil scrawl
+  (Nanum Pen Script), one evidence stamp at most per episode.
+- **The dry-wit beat:** on one or two deadpan words the light closes in like an iris and the header drops. Nothing ever crops.
+- **Light:** no window slats. Soft dusk vignette: violet-grey shade at the edges, clean centre. The paper ground boils mildly (8 fps); props never boil.
+- **Props:** bespoke gouache with a bohemian hand (worn paint, folk florals, red twine, blank kraft tags, wax seals, keys), saturate +38%.
+  The adding machine recurs as the series instrument; every episode adds 1–2 new evidence props of its own.
+  Desk dressing: small coffee-mug ring bottom-left, ink-pot/pen/dried-rose still life small in the bottom-right corner.
+- **Nothing leaves the frame:** props, cards and stamps stay fully inside 1080×1920 on every frame.
+- **Captions:** Newsreader 600 at y≈1352; words rise into place as spoken (16 px, slight blur, no overshoot); the highlight box wipes across its word.
+- **Voice:** Qwen3-TTS speaker **Ryan**, steered dry and deadpan (see engine/studio.py VOICE_INSTRUCT), local DSP chain. Two dry-wit lines per episode, no CTA.
+- **Score:** piano in daylight, jazz in noir, switching on the cuts; no room-tone noise beds (they read as static on phones); no stacked whooshes.
+- **Cut for good:** slogan stamps, chips, teal "success" bars, ticks, progress bar, CTA line, laser x-ray sound, the loupe, slats, punch-in crops.
