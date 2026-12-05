@@ -34,3 +34,32 @@ corner crosses, serif + mono labels on cream) ARE the reference's look; we keep 
    one diagram that grows one part per beat. Matches the props-cast-from-script rule.
 8. **End card**: the mark lands once, with weight, built not still; hold short (≤1.4–2 s).
 9. **QC by numbers**: measure cuts/energy against the reference each episode (`engine/energy.py`), not just stills.
+
+## Round 2: what reads as premium (read: motionmaxxing world/judgment/type, motion-video-kit quality-bar/motion-grammar/audio,
+## hyperframes look, yanliudesign/mono-color-skill (MIT, editorial print), searches for film-look and motion-blur repos)
+
+Audit of ep002 v3 against them, then the rule.
+1. **Hero scale.** Our props are spot art: bottle ≈28% of frame width, strongbox ≈52%, on a big empty page ("a small card
+   on a void" is the top slop pattern). Premium: one hero object at 45–80% of the frame (60–85% in feature beats),
+   cropped decisively by the frame on purpose. A deliberate crop is framing; an accidental edge is a bug.
+2. **One gesture family.** v3 stacks specimen brackets + figure line + scrawl + stamp + circle + tallies + coins in one
+   reel, several per scene: scrapbook. Premium print: one manual gesture family (our grease pencil) and one printed
+   mark (the stamp, now only at the end). Keep the source line, small. Drop brackets as a default.
+3. **Emphasis is spent.** Importance budget per line: 1 connective, 2 supporting, 3 the point (≤25% of beats are 3).
+   Two type sizes doing the work. Accent keeps one meaning: crimson = the loss/verdict, gold = the invested money.
+   v3 uses crimson for tags, scrawls, circles, stamps, figure lines and tabs, so it means nothing.
+4. **Light with a source.** Key + rim + falloff + contact shadow, one light logic; a light sweep across the hero once,
+   at its moment (the strongbox on "$4,400"). Our light is a static vignette and iris. Blur, grain, light belong to
+   the camera: apply them consistently and with motion.
+5. **Shutter blur.** Code is perfectly sharp between frames and reads as "computer". Integrate 8 sub-frames (180°
+   shutter) on fast moves: the stamp, coins, seams, slams. Our renderer can do it only where needed.
+6. **Act out the meaning on the word**, once per reel (e.g. "dodges": the line sidesteps three times; "wallet": the
+   strongbox folds shut into a wallet). The strongest moment in the studied films.
+7. **Video facts.** An element at 5–8% opacity vanishes in H.264 (our 6% ghost strongbox); use 15–25% or cut it.
+   Full-frame linear gradients band; radial + grain is right.
+8. **Pastiche warning.** Near-black + gold spark + serif + tracked small caps is the "premium pastiche" default. It is
+   also our noir act (the reference's look), so it must be earned: real material (paper, ink, metal), one lit thing,
+   no glow.
+9. **Sound.** Clear the music 0.2–0.5 s before the stamp; level effects in their own band (~+3–4 dB over the music);
+   layered real recordings beat synthesised thocks; music down 6–10 dB while a number is read.
+10. **Measure.** Lead-subject share, accent count, motion energy and cuts per reel, against the reference.
