@@ -14,7 +14,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -23,8 +22,8 @@ KEY = os.environ.get("EXHIBIT_KEY", "proxy-injected")
 
 # Gideon's register, kept as the series voice: Qwen3-TTS speaker Ryan, steered by instruction
 VOICE_INSTRUCT = ("A dry, deadpan male narrator with quiet menace and wit, like a noir detective reading evidence "
-                  "aloud. Low, unhurried, slightly amused, never excited, never salesy. Clean consonants, small "
-                  "pauses before the punchline.")
+                  "aloud. Brisk and clipped, about 160 words per minute, slightly amused, never excited, never "
+                  "salesy. Clean consonants. No dramatic pauses; keep the lines moving.")
 
 # the house prop style: one object, hand-painted gouache, muted palette, isolated on a flat ground (cut out after)
 PROP_STYLE = ("Hand-painted artist's illustration of a single object, three-quarter view, centred with generous "
@@ -39,6 +38,7 @@ PROP_STYLE = ("Hand-painted artist's illustration of a single object, three-quar
 # compress for a close-mic read, then level each line to the same loudness
 DSP = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,"
        "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.12,areverse,"
+       "silenceremove=stop_periods=-1:stop_duration=0.28:stop_silence=0.28:stop_threshold=-42dB,"   # cap every pause
        "highpass=f=75,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3400:t=q:w=1.4:g=1.5,"
        "equalizer=f=7200:t=q:w=2:g=-2,deesser=i=0.35,"
        "acompressor=threshold=-21dB:ratio=3:attack=6:release=90:makeup=2,"
@@ -61,12 +61,21 @@ def voice(ep: Path, only=None, seed=7):
                         "instruct": spec.get("tts_instruct", VOICE_INSTRUCT), "seed": seed})
     (ep / "vo").mkdir(exist_ok=True)
     for l, b64 in zip(lines, out["wavs"]):
-        with tempfile.NamedTemporaryFile(suffix=".wav") as raw:
-            raw.write(base64.b64decode(b64)); raw.flush()
-            dst = ep / "vo" / f"line{l['id']}.mp3"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw.name, "-af", DSP, "-ar", "44100",
-                            "-c:a", "libmp3lame", "-q:a", "2", str(dst)], check=True)
-            print(dst)
+        (ep / "vo" / "raw").mkdir(exist_ok=True)
+        rawp = ep / "vo" / "raw" / f"line{l['id']}.wav"        # kept, so the DSP can be re-run with no GPU call
+        rawp.write_bytes(base64.b64decode(b64))
+        process(ep, spec, l["id"])
+
+
+def process(ep: Path, spec: dict, lid: int):
+    """raw TTS wav -> vo/line<N>.mp3 through the local DSP chain (and the episode's optional tempo)"""
+    raw = ep / "vo" / "raw" / f"line{lid}.wav"
+    dst = ep / "vo" / f"line{lid}.mp3"
+    tempo = float(spec.get("tts_tempo", 1.0))
+    af = DSP + (f",atempo={tempo:.3f}" if abs(tempo - 1) > .005 else "")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", af, "-ar", "44100",
+                    "-c:a", "libmp3lame", "-q:a", "2", str(dst)], check=True)
+    print(dst)
 
 
 def prop(ep: Path, name: str, desc: str, seed=7):
@@ -87,7 +96,7 @@ def prop(ep: Path, name: str, desc: str, seed=7):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["voice", "prop"])
+    ap.add_argument("cmd", choices=["voice", "dsp", "prop"])
     ap.add_argument("ep", type=Path)
     ap.add_argument("name", nargs="?")
     ap.add_argument("desc", nargs="?")
@@ -96,6 +105,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.cmd == "voice":
         voice(a.ep, a.only, a.seed)
+    elif a.cmd == "dsp":
+        spec = json.loads((a.ep / "episode.json").read_text())
+        for l in spec["lines"]:
+            if not a.only or l["id"] in a.only:
+                process(a.ep, spec, l["id"])
     else:
         if not (a.name and a.desc):
             sys.exit("prop needs NAME and DESCRIPTION")

@@ -1,0 +1,139 @@
+{
+  "id": "ep002",
+  "case": "002",
+  "topic": "HSA",
+  "title": "Your HSA is a retirement account in disguise",
+  "fps": 30,
+  "lead_in": 0.15,
+  "tail": 0.5,
+  "acts": [
+    {
+      "name": "THE TRIPLE DODGE",
+      "tab": "01 LINE"
+    },
+    {
+      "name": "THE FINE PRINT",
+      "tab": "02 FORMULA"
+    },
+    {
+      "name": "THE X-RAY",
+      "tab": "03 X-RAY"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "act": 0,
+      "spoken": "This line on your pay stub dodges the I.R.S. three times.",
+      "caption": "*This* line on your pay *stub* dodges the *IRS* three *times.*",
+      "seam": "carry"
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "Your H.S.A. You spend it on cough syrup every year. Charming.",
+      "caption": "Your *HSA.* You spend it on cough *syrup* every *year.* Charming.",
+      "seam": "left",
+      "punch": [
+        "charming"
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Money goes in before tax, grows without tax, and comes out tax-free for medical bills.",
+      "caption": "Money goes *in* before tax, *grows* without tax, and comes *out* tax-free for medical *bills.*",
+      "seam": "left"
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "The twenty twenty-six limit is forty-four hundred dollars. And it never expires.",
+      "caption": "The *2026* limit is *$4,400.* And it never *expires.*",
+      "seam": "carry"
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Spend it every year, and you've turned a tax shelter into a wallet.",
+      "caption": "Spend it every *year,* and you've turned a *tax* shelter into a wallet.",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "wallet"
+      ]
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "Now x-ray it, invested. Thirty years at seven percent: about four hundred fifteen thousand dollars.",
+      "caption": "Now *x-ray* it, invested. 30 *years* at 7%: about *$415,000.*",
+      "vacuum_after": 0.5,
+      "seam": "up"
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never a spending account. It's a retirement account in disguise.",
+      "caption": "So it *was* never a *spending* account. It's a *retirement* account in *disguise.*",
+      "seam": "slash"
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Invest the balance. Pay the small bills from your pocket. Otherwise...",
+      "caption": "Invest the *balance.* Pay the small *bills* from your pocket. *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "open": {
+    "stamp": "EXHIBIT B",
+    "case": "002",
+    "filed": "12.05.26"
+  },
+  "tts_speaker": "Ryan",
+  "sources": [
+    {
+      "claim": "2026 HSA contribution limit $4,400 (self-only HDHP)",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "quote": "For calendar year 2026, the annual limitation on deductions under § 223(b)(2)(A) for an individual with self-only coverage under a high deductible health plan is $4,400."
+    },
+    {
+      "claim": "Goes in before tax (employer/cafeteria-plan contributions excluded from income)",
+      "url": "https://www.irs.gov/publications/p969",
+      "quote": "Contributions to your HSA made by your employer (including contributions made through a cafeteria plan) may be excluded from your gross income."
+    },
+    {
+      "claim": "Grows without tax",
+      "url": "https://www.irs.gov/publications/p969",
+      "quote": "The interest or other earnings on the assets in the account are tax free."
+    },
+    {
+      "claim": "Comes out tax-free for medical bills",
+      "url": "https://www.irs.gov/publications/p969",
+      "quote": "Distributions may be tax free if you pay qualified medical expenses."
+    },
+    {
+      "claim": "Never expires (rolls over)",
+      "url": "https://www.irs.gov/publications/p969",
+      "quote": "Amounts that remain at the end of the year are generally carried over to the next year."
+    },
+    {
+      "claim": "~$415,000 after 30 years",
+      "url": "(arithmetic)",
+      "quote": "4,400 x ((1.07^30 - 1) / 0.07) = 415,627. Assumes $4,400 every year (the 2026 limit held flat) and 7%/yr returns, contributions at year end. Illustration, not a promise."
+    }
+  ],
+  "tts_tempo": 1.06
+}

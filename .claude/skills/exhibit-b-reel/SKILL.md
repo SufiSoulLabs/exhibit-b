@@ -41,6 +41,12 @@ in `episode.json` → `"sources": [{"claim", "url", "quote"}]`. Read the page; q
 numbers yourself and show the arithmetic in the fact sheet. If a claim cannot be verified from a source
 you actually read, rewrite the line or drop it. Never ship an unverified number; list anything doubtful
 for the owner at the top of the fact sheet.
+- The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov),
+  ask once to add that exact host; never cite from memory instead.
+- Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
+  self-only limit, state tax exceptions; growth figures: rate, years, before inflation). Put the growth
+  assumption on screen as a small mono line under the chart.
+- Fictional exhibit labels ("LINE 22", "PAY STUB #022") are fine; say so in the fact sheet.
 
 ## 4. Episode files
 Copy `episodes/ep001/episode.json` and `scenes.js` into `episodes/epNNN/` and rewrite them.
@@ -53,9 +59,18 @@ Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of si
 ## 5. Voice
     python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
-Listen-check by numbers: each line 2.5–7 s, no clipped words (re-run one line with `--only N --seed 11`).
+Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), whole reel 38–45 s, no clipped words.
+- Qwen3-TTS sometimes loops or drags: any line over 7 s or over ~2.6 words/s too slow is re-rolled
+  (`--only N --seed 11`, then 12…). If the whole read is slow, set `"tts_tempo": 1.06` in episode.json and
+  run `python3 engine/studio.py dsp episodes/epNNN` (re-processes `vo/raw/`, no GPU call).
+- The studio's first call of the day is a cold start (~80 s voice, up to 8 min props if the model cache is cold).
 
-## 6. Props (1–2 new per episode; the adding machine recurs)
+## 6. Props (every prop is cast from the script)
+**A prop appears only if the script names it or the line's action needs it.** Before generating, write a
+cast list: line → the word that summons the prop → what the prop does on that word (e.g. line 2 "cough
+syrup" → the bottle drops in on "syrup"; line 4 "never expires" → the padlock snaps on "never"). No prop
+without a summoning word. The adding machine is not a default: use it only when the line is arithmetic
+being done (a total being added up, a tape printing numbers). The desk still-life is set dressing, not a prop.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
 Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
 reject and re-roll (`--seed 8, 9…`) if it has letters/numbers on it, is glossy, saturated orange, or the

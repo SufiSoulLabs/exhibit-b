@@ -4,3 +4,6 @@ episodes/*/build/*
 *.mp4
 !docs/reference/*.mp4
 frames/
+episodes/*/vo/raw/
+__pycache__/
+episodes/*/props/raw/

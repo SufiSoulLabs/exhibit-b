@@ -1,7 +1,7 @@
 # Topic backlog (US personal finance). One physical piece of evidence per episode: the "line item".
 Pick the top unchecked one unless the owner names another. Strike it when published (see docs/log.md).
 
-- [ ] HSA: the triple tax break hiding on the pay stub (evidence: the HSA deduction line)
+- [x] HSA: the triple tax break hiding on the pay stub (evidence: the HSA deduction line)
 - [ ] Credit card minimum payment (evidence: the statement's "Minimum Payment Warning" box)
 - [ ] 401(k) fund fees (evidence: the expense ratio on the fund fact sheet)
 - [ ] The 84-month car loan (evidence: the term line on the loan contract)
