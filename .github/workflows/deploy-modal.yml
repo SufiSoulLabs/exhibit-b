@@ -1,0 +1,26 @@
+name: deploy-modal
+# Claude's cloud sessions cannot speak Modal's gRPC, so GitHub deploys the studio and the agent calls it over HTTPS.
+# Needs three repository secrets: MODAL_TOKEN_ID, MODAL_TOKEN_SECRET, EXHIBIT_KEY.
+on:
+  push:
+    branches: [main]
+    paths: ["engine/modal_app.py", ".github/workflows/deploy-modal.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      EXHIBIT_KEY: ${{ secrets.EXHIBIT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install modal
+      - name: Store the API key as a Modal secret
+        run: modal secret create exhibit-b-api EXHIBIT_KEY="$EXHIBIT_KEY" --force
+      - name: Deploy
+        run: modal deploy engine/modal_app.py

@@ -1,0 +1,135 @@
+"""Exhibit B studio on Modal: the voice (Qwen3-TTS, speaker Ryan) and the props (Z-Image-Turbo).
+
+Deployed by .github/workflows/deploy-modal.yml (Claude's cloud sessions cannot speak Modal's gRPC).
+The agent reaches it over plain HTTPS:
+
+    POST https://<workspace>--exhibit-b-api.modal.run/tts    {"lines": [...], "instruct": "...", "speaker": "Ryan"}
+    POST https://<workspace>--exhibit-b-api.modal.run/props  {"prompt": "...", "seed": 7}
+
+Both need "Authorization: Bearer <EXHIBIT_KEY>" (Modal secret "exhibit-b-api").
+GPU: T4 for the voice (fp16; the T4 has no bf16 and no FlashAttention 2), L4 for the props
+(6B transformer + Qwen3-4B text encoder do not fit a 16 GB T4).
+"""
+import io
+import os
+
+import modal
+
+app = modal.App("exhibit-b")
+cache = modal.Volume.from_name("exhibit-b-models", create_if_missing=True)
+ENV = {"HF_HOME": "/cache/hf", "HF_HUB_ENABLE_HF_TRANSFER": "1", "U2NET_HOME": "/cache/u2net"}
+
+TTS_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+PROPS_MODEL = "Tongyi-MAI/Z-Image-Turbo"
+
+tts_image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .apt_install("sox", "libsox-fmt-all", "ffmpeg")
+    .pip_install("torch==2.6.0", "torchaudio==2.6.0", "qwen-tts==0.1.1", "soundfile", "numpy", "hf_transfer")
+    .env(ENV)
+)
+props_image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .pip_install("torch==2.6.0", "diffusers==0.43.0", "transformers>=4.51,<5", "accelerate", "safetensors",
+                 "pillow", "rembg[cpu]", "hf_transfer")
+    .env(ENV)
+)
+api_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
+
+
+@app.cls(gpu="T4", image=tts_image, volumes={"/cache": cache}, timeout=900, scaledown_window=60)
+class Voice:
+    @modal.enter()
+    def load(self):
+        import numpy as np
+        import torch
+        from qwen_tts import Qwen3TTSModel
+
+        def make(dtype):
+            return Qwen3TTSModel.from_pretrained(TTS_MODEL, device_map="cuda:0", dtype=dtype, attn_implementation="sdpa")
+
+        self.model = make(torch.float16)
+        # fp16 can overflow on some models; if a test line comes back non-finite, fall back to fp32 (fits in 16 GB)
+        wavs, _ = self.model.generate_custom_voice(text="Test.", speaker="Ryan", language="English")
+        if not np.isfinite(np.asarray(wavs[0])).all():
+            self.model = make(torch.float32)
+        cache.commit()
+
+    @modal.method()
+    def speak(self, lines: list[str], speaker: str = "Ryan", instruct: str = "", language: str = "English",
+              seed: int = 7) -> list[bytes]:
+        import numpy as np
+        import soundfile as sf
+        import torch
+
+        torch.manual_seed(seed)
+        n = len(lines)
+        wavs, sr = self.model.generate_custom_voice(text=lines, speaker=[speaker] * n, language=[language] * n,
+                                                    instruct=[instruct] * n)
+        out = []
+        for w in wavs:
+            b = io.BytesIO()
+            sf.write(b, np.asarray(w, dtype="float32"), sr, format="WAV")
+            out.append(b.getvalue())
+        return out
+
+
+@app.cls(gpu="L4", image=props_image, volumes={"/cache": cache}, timeout=1500, memory=32768, scaledown_window=60)
+class Props:
+    @modal.enter()
+    def load(self):
+        import torch
+        from diffusers import ZImagePipeline
+        from rembg import new_session
+
+        self.pipe = ZImagePipeline.from_pretrained(PROPS_MODEL, torch_dtype=torch.bfloat16)
+        self.pipe.enable_model_cpu_offload()
+        self.cutter = new_session("birefnet-general")
+        cache.commit()
+
+    @modal.method()
+    def paint(self, prompt: str, seed: int = 0, size: int = 1024, cutout: bool = True) -> dict:
+        import torch
+        from rembg import remove
+
+        img = self.pipe(prompt, height=size, width=size, num_inference_steps=8, guidance_scale=0.0,
+                        generator=torch.Generator("cuda").manual_seed(seed)).images[0]
+        raw = io.BytesIO()
+        img.save(raw, "PNG")
+        cut = None
+        if cutout:
+            b = io.BytesIO()
+            remove(img, session=self.cutter).save(b, "PNG")
+            cut = b.getvalue()
+        return {"raw": raw.getvalue(), "cutout": cut}
+
+
+@app.function(image=api_image, secrets=[modal.Secret.from_name("exhibit-b-api")], timeout=1800)
+@modal.asgi_app()
+def api():
+    import base64
+    import hmac
+
+    from fastapi import FastAPI, Header, HTTPException
+
+    web = FastAPI()
+
+    def check(auth):
+        want = f"Bearer {os.environ['EXHIBIT_KEY']}"
+        if not auth or not hmac.compare_digest(auth, want):
+            raise HTTPException(status_code=401)
+
+    @web.post("/tts")
+    def tts(body: dict, authorization: str = Header(None)):
+        check(authorization)
+        wavs = Voice().speak.remote(body["lines"], body.get("speaker", "Ryan"), body.get("instruct", ""),
+                                    body.get("language", "English"), body.get("seed", 7))
+        return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
+
+    @web.post("/props")
+    def props(body: dict, authorization: str = Header(None)):
+        check(authorization)
+        out = Props().paint.remote(body["prompt"], body.get("seed", 0), body.get("size", 1024), body.get("cutout", True))
+        return {k: (base64.b64encode(v).decode() if v else None) for k, v in out.items()}
+
+    return web
