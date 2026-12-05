@@ -5,7 +5,7 @@
   "title": "Your HSA is a retirement account in disguise",
   "fps": 30,
   "lead_in": 0.15,
-  "tail": 0.5,
+  "tail": 0.85,
   "acts": [
     {
       "name": "THE TRIPLE DODGE",
@@ -99,8 +99,7 @@
   "music_noir": "noir_A_jazz_c.wav",
   "open": {
     "stamp": "EXHIBIT B",
-    "case": "002",
-    "filed": "12.05.26"
+    "at": "end"
   },
   "tts_speaker": "Ryan",
   "sources": [

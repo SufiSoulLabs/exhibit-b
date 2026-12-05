@@ -52,7 +52,11 @@ for the owner at the top of the fact sheet.
 Copy `episodes/ep001/episode.json` and `scenes.js` into `episodes/epNNN/` and rewrite them.
 `episode.json`: `id, case, topic, title, fps 30, lead_in .15, tail .5, acts[4] {name, tab}, lines[8]
 {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?}, music "noir_B_piano_c.wav",
-music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", case, filed "MM.DD.YY" (today)}, sources`.
+music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85, sources`.
+The signature (trial, ep002 v2): no case number or date. The last scene stamps EXHIBIT B by hand
+(`stamper` + `dustBurst` + `inkMark`, at `STAMP_T()`) onto the evidence in its frame-0 place, and frame 0
+already carries the mark, so the loop closes on it. Motion kit: `turn`, `land`, `coinArc`/`coinTimes`; `L` adds
+hand-held parallax (`MOTION.parallax 0` turns it off).
 Seams: `carry` (same shot), `left` (default slide), `up` (a reveal), `slash` (into/out of noir), `cut` (coda).
 Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of silence).
 

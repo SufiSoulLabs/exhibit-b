@@ -63,8 +63,12 @@ function hookHTML(t, a) {
 // "EXHIBIT B", case number, filing date. Heavy thud, a few frames of camera shake, grainy ink. Lifts at the
 // end of line 1. EP.open = {stamp, case, filed}.
 const OPEN_T = .12;
+// EP.open.at = "end": the signature moves to the close; the last scene stamps it with the hand stamp
+// (stamper + dustBurst + inkMark) at STAMP_T and frame 0 already carries the impression (the loop).
+const STAMP_END = () => EP.open && EP.open.at === 'end';
+const STAMP_T = () => { if (!STAMP_END()) return OPEN_T + .11; const ln = TL.lines[TL.lines.length - 1]; return ln.words[ln.words.length - 1].start + (EP.open.after ?? .55); };
 function openHTML(t) {
-  const o = EP.open; if (!o || t < OPEN_T) return '';
+  const o = EP.open; if (!o || STAMP_END() || t < OPEN_T) return '';
   const end = TL.lines[0].next - .35, k = P(t, OPEN_T, .11, ease.in), fade = 1 - P(t, end, .3);
   if (fade <= 0) return '';
   const sc = 1 + 1.1 * (1 - k), op = (.15 + .85 * k) * fade;
@@ -76,7 +80,7 @@ function openHTML(t) {
         <div style="${mono(20, C.crimson, 'font-weight:600;letter-spacing:.2em;')}">CASE Nº ${o.case} · FILED ${o.filed}</div></div></div></div>`;
 }
 // the stamp's impact: a few frames of decaying shake
-const openShake = t => { if (!EP.open || t < OPEN_T + .11) return [0, 0]; const d = t - OPEN_T - .11, a = 14 * Math.exp(-d * 22);
+const openShake = t => { if (!EP.open || t < STAMP_T()) return [0, 0]; const d = t - STAMP_T(), a = (STAMP_END() ? 18 : 14) * Math.exp(-d * 22);
   return [a * Math.sin(d * 95), a * .6 * Math.cos(d * 120)]; };
 // the dry-wit beat: the room's light closes in around the centre, a noir iris, held to the line's end
 function irisHTML(j, t) {
@@ -118,6 +122,7 @@ function slashHTML(t) {
   return '';
 }
 window.renderAt = function (t) {
+  NOW = t;
   const hw = hookWin();
   if (hw && t >= hw[0] && t < hw[1]) {
     document.getElementById('stage').innerHTML = hookHTML(t, hw[0]) + slashHTML(t) + caption(TL, t, true, EP.lines[0].caption_mode === 'full');
@@ -147,7 +152,7 @@ window.collectCues = function () {
   });
   // the slash cut: one quick paper swish on the cut
   TL.lines.forEach((ln, i) => { if (seamOf(i) === 'slash') out.push({ t: ln.next - .04, sfx: 'slide2', gain: EP.lines[i].noir ? -10 : -3 }); });   // softer on the way back to daylight
-  if (EP.open) out.push({ t: OPEN_T + .1, sfx: 'stamp', gain: 4 }, { t: OPEN_T + .1, sfx: 'boom', gain: 1 });
+  if (EP.open) out.push({ t: STAMP_T() - .01, sfx: 'stamp', gain: 4 }, { t: STAMP_T() - .01, sfx: 'boom', gain: 1 });
   const hw = hookWin();
   if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
   return out;

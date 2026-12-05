@@ -15,6 +15,7 @@ const C = {
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = {
+  in: k => k * k * k,
   out: k => 1 - Math.pow(1 - k, 3),
   inOut: k => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
   back: k => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(k - 1, 3) + c1 * Math.pow(k - 1, 2); },
@@ -101,8 +102,79 @@ function camAt(t, keys) {
 // with optional defocus blur (px) for rack focus.
 function L(cam, d, html, blur = 0) {
   const z = 1 + (cam.z - 1) * d;
-  return `<div style="position:absolute;inset:0;transform-origin:${cam.ax}px ${cam.ay}px;transform:translate(${(cam.px * d).toFixed(1)}px,${(cam.py * d).toFixed(1)}px) scale(${z.toFixed(4)});">${html}</div>`;
+  // 2.5D: the camera drifts as if hand-held around the desk plane (depth .9); layers nearer the lens
+  // slide further than the ones behind, so the flat cut-outs separate into depth
+  const [sx, sy] = sway(NOW), q = (d - .9) * MOTION.parallax;
+  return `<div style="position:absolute;inset:0;transform-origin:${cam.ax}px ${cam.ay}px;transform:translate(${(cam.px * d + sx * q).toFixed(1)}px,${(cam.py * d + sy * q).toFixed(1)}px) scale(${z.toFixed(4)});${blur ? `filter:blur(${blur.toFixed(2)}px);` : ''}">${html}</div>`;
 }
+// ---------- 2.5D motion kit ----------
+// MOTION.parallax 0 turns the whole kit off (the flat v1 look). NOW is the frame time, set by renderAt.
+const MOTION = { parallax: 3.2, tilt: 1 };
+let NOW = 0;
+// hand-held drift: slow, deterministic, never jittery (all components under 0.15 Hz)
+const sway = t => [9 * Math.sin(t * .61) + 5 * Math.sin(t * .93 + 1.3), 6 * Math.sin(t * .47 + .7) + 3 * Math.sin(t * .79 + 2.1)];
+// a flat object turned slightly toward the drifting camera, so it reads as a thing with a front and sides
+const turn = (t, k = 1) => { const [sx, sy] = sway(t); return `perspective(1100px) rotateY(${(-sx * .32 * k * MOTION.tilt).toFixed(2)}deg) rotateX(${(sy * .28 * k * MOTION.tilt).toFixed(2)}deg)`; };
+// paper landing on the desk: falls in tilted back, flattens as it lands (no bounce)
+function land(t, t0, { d = .42, tilt = 34, dy = -60 } = {}) {
+  const k = P(t, t0, d, ease.out);
+  if (k <= 0) return 'opacity:0;';
+  return `opacity:${clamp(k * 2.5).toFixed(3)};transform-origin:50% 100%;transform:perspective(1400px) translateY(${((1 - k) * dy).toFixed(1)}px) rotateX(${((1 - k) * tilt).toFixed(2)}deg) ${turn(t, .5)};`;
+}
+// a coin: a brass disc that spins about its vertical axis (its width is the cosine of the spin)
+function coinSVG(x, y, r, spin, noir = false) {
+  const w = Math.max(.08, Math.abs(Math.cos(spin))), face = noir ? 'rgba(242,197,107,.25)' : '#C9A24A', edge = noir ? C.gold : '#7A5A1E';
+  return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * w).toFixed(1)}" ry="${r}" fill="${face}" stroke="${edge}" stroke-width="3"/>` +
+    (w > .4 ? `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r * w * .62).toFixed(1)}" ry="${(r * .62).toFixed(1)}" fill="none" stroke="${edge}" stroke-width="1.5" opacity=".6"/>` : '');
+}
+// coins thrown along an arc from (x1,y1) to (x2,y2), one every `gap` s, each spinning in flight.
+// They vanish where they land (into a slot, a box, a pocket). Returns the SVG; landings via coinTimes.
+function coinArc(t, t0, n, x1, y1, x2, y2, { arc = 220, d = .55, gap = .14, r = 26, noir = false } = {}) {
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const u = (t - t0 - i * gap) / d;
+    if (u < 0 || u >= 1) continue;
+    const e = ease.inOut(u), x = lerp(x1, x2, e), y = lerp(y1, y2, u) - arc * 4 * u * (1 - u);
+    out += coinSVG(x, y, r, (t - t0) * 14 + i, noir);
+  }
+  return out ? `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible">${out}</svg>` : '';
+}
+// ---------- the series signature: EXHIBIT B, inked by a hand stamp ----------
+// the impression (no case number, no date: the mark is the show, not the episode). (x, y) is its centre.
+function inkMark(x, y, { rot = -9, op = 1, text = 'EXHIBIT B', size = 58 } = {}) {
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg);opacity:${op.toFixed(3)};mix-blend-mode:multiply;pointer-events:none">
+    <div style="filter:url(#ink)"><div style="border:9px solid ${C.crimson};outline:3px solid ${C.crimson};outline-offset:8px;border-radius:8px;padding:18px 34px 16px;white-space:nowrap">
+      <div style="${mono(size, C.crimson, 'font-weight:600;letter-spacing:.08em;line-height:1;')}">${text}</div></div></div></div>`;
+}
+// the hand stamp: drops out of the lens (accelerating, so it hits hard), squashes on contact at t0,
+// holds a beat, then lifts away. Its pad's centre lands on (x, y).
+function stamper(t, t0, x, y, { w = 780, rot = -9 } = {}) {
+  if (t < t0 - .2 || t > t0 + .62) return '';
+  let dy = 0, sc = 1, sq = 1, op = 1;
+  if (t < t0) { const k = ease.in(clamp((t - (t0 - .2)) / .2)); dy = -(1 - k) * 330; sc = 1 + (1 - k) * .45; op = clamp(k * 3); }
+  else if (t < t0 + .24) { const u = t - t0; sq = 1 - .1 * Math.exp(-u * 30) * Math.cos(u * 40); }
+  else { const k = ease.out(clamp((t - t0 - .24) / .38)); dy = -k * 280; sc = 1 + k * .35; op = 1 - k; }
+  return `<div style="position:absolute;left:${x - w / 2}px;top:${y - w * .97}px;width:${w}px;transform-origin:50% 97%;transform:translateY(${dy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)},${(sc * sq).toFixed(3)});opacity:${op.toFixed(3)};filter:drop-shadow(0 ${(30 - dy / 12).toFixed(0)}px ${(14 - dy / 30).toFixed(0)}px rgba(22,31,48,.35))">
+    <img src="${PROPS}stamper.png" style="display:block;width:${w}px;filter:saturate(1.3) contrast(1.05)"></div>`;
+}
+// dust: the blow kicks paper dust and dry ink powder out from under the pad's rim; it wells up and drifts
+function dustBurst(t, t0, x, y, { n = 130, rx = 240, ry = 66, life = 1.0 } = {}) {
+  const u = t - t0; if (u < 0 || u > life + .2) return '';
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const a = rand(i * 3.7 + 1) * Math.PI * 2, sp = .5 + rand(i * 5.3) * .9, lf = life * (.55 + rand(i * 2.1) * .45);
+    if (u > lf) continue;
+    const ex = 1 - Math.exp(-u * 5), k = u / lf, r0 = .75 + rand(i * 6.7) * .45, up = 60 + rand(i * 8.3) * 260;
+    const px = x + Math.cos(a) * rx * r0 + Math.cos(a) * sp * 150 * ex + 30 * Math.sin(u * 3 + i) * ex,
+      py = y + Math.sin(a) * ry * r0 + Math.sin(a) * sp * 40 * ex - up * ex;
+    const r = 2.5 + rand(i * 9.1) * 6, ink = rand(i * 4.4) < .18;
+    out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${ink ? C.crimson : '#A8916E'}" opacity="${((1 - k) * (ink ? .6 : .85)).toFixed(3)}"/>`;
+  }
+  const puff = [-1, 1].map(s => { const k = clamp(u / life);
+    return `<ellipse cx="${(x + s * (rx * (.9 + k * .9))).toFixed(1)}" cy="${(y - 40 * k - 10).toFixed(1)}" rx="${(90 + 160 * k).toFixed(1)}" ry="${(40 + 70 * k).toFixed(1)}" fill="#B9A27E" opacity="${(.55 * (1 - k)).toFixed(3)}" filter="url(#dustBlur)"/>`; }).join('');
+  return `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none"><defs><filter id="dustBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter></defs>${puff}${out}</svg>`;
+}
+const coinTimes = (t0, n, { d = .55, gap = .14 } = {}) => Array.from({ length: n }, (_, i) => t0 + i * gap + d);
 // sunlight: a soft window beam drifting across the paper, a few dust motes turning in it,
 // and a warm lens falloff at the edges. Noir gets a cool overhead pool instead.
 function sunlight(t, noir) {
@@ -243,7 +315,7 @@ function prop(name, t, { x, y, w, t0 = 0, seed = 1, shadow = true, noir = false,
   const lift = Math.abs(off);
   const sh = shadow ? `<div style="position:absolute;left:${w * .12}px;right:${w * .12}px;top:${w * foot - w * .035}px;height:${w * .07}px;border-radius:50%;background:${noir ? 'rgba(0,0,0,.45)' : 'rgba(22,31,48,.16)'};filter:blur(3px);transform:scale(${1 - lift / 900})"></div>` : '';
   return box(x, y, w, null, `opacity:${op};${extra}`,
-    `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform:translateY(${off}px);filter:saturate(1.38) contrast(1.05)">`);
+    `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform-origin:50% 90%;transform:translateY(${off}px) ${turn(t, 1)} rotateX(${(-off / 260 * 16 * MOTION.tilt).toFixed(2)}deg);filter:saturate(1.38) contrast(1.05)">`);
 }
 
 // x-ray cutaway: a coral laser slices across the prop; behind the cut the prop

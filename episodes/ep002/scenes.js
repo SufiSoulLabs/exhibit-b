@@ -1,15 +1,13 @@
 // EXHIBIT B // CASE 002 — "Your HSA is a retirement account in disguise"
 // Built in ep001's mould: title card + machine, pay stub, ledger strips, specimen, rubber stamp,
 // noir x-ray + compounding chart, thesis card, the stub re-filed, loop to frame 0.
+// v2 (2.5D): props cast from the script (no machine: nothing is being added up), hand-held parallax,
+// paper lands in 3D, the limit drops into the box as coins and leaves it for the bottle; the EXHIBIT B
+// mark is stamped by hand at the very end, onto the stub in its frame-0 place, so the loop closes on it.
 // Rule: a number appears on screen only once the narrator has said it.
 const FV = y => 4400 * (Math.pow(1.07, y) - 1) / 0.07;            // $4,400/yr at 7%: FV(30) = 415,627
-const M1 = { x: 565, y: 720, w: 380 };                             // adding machine (the recurring prop)
 const BOX = { x: 330, y: 470, w: 560 };                            // the strongbox, acts II
 const BOTTLE = 'ep002_bottle', SBOX = 'ep002_strongbox';
-function machine(t, m, o = {}, strikes = []) {
-  const k = kick(t, strikes);
-  return prop('adder', t, { ...m, seed: 7, foot: .99, extra: `transform-origin:50% 100%;transform:scale(${(1 + k * .01).toFixed(4)},${(1 - k * .022).toFixed(4)})`, ...o });
-}
 // the strongbox takes a hit (a coin lands, the padlock snaps): a squash at its base
 function strongbox(t, o = {}, hits = []) {
   const k = kick(t, hits, 14);
@@ -22,30 +20,36 @@ const stub = (file, period, hsaVal, balRow = '') => slip(docHead('PAY STUB #022'
   ledgerRow('LINE 22 · HSA', hsaVal, { size: 22 }) + balRow +
   `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, 22)}<span style="${mono(13, C.label)}">FILE ${file}</span></div>`, { w: 560, rule: C.ink, pad: 30 });
 
+const STUB_A = stub('022-A', '11/16 – 11/30', 'PRE-TAX');
+const HOME = { x: 260, y: 650 }, MARK_AT = { x: 280, y: 385 };   // the stub's frame-0 place; the mark on it
+const MARK = inkMark(MARK_AT.x, MARK_AT.y);
 window.SCENES = {
-  // ACT I — the title card; the machine ticks once per dodge
+  // ACT I — the title card over the evidence itself: the pay stub, line 22, already stamped (the loop).
+  // Three pencil tallies on "three".
   1: { render: (t, c) => {
       const td = c.at('dodges'), t3 = c.at('three');
-      const cm = camAt(t, [[0, 1.1, 540, 640], [td + .2, 1.05, 540, 620], [c.end, 1.0, 540, 560]]);
-      return L(cm, .8, machine(t, M1, { t0: -5 }, [t3, t3 + .2, t3 + .4])) +
-        L(cm, 1, center(400, '', `<div style="${display(200, C.ink)}">LINE 22</div>`) +
-          center(592, slam(t, td, -2), tag('THE TRIPLE DODGE', C.crimson, '#fff', 24))) +
-        L(cm, 1, scrawl(90, 1060, 'legally.', t, c.at('times') + .1, { font: 'Hand2' }));
+      const cm = camAt(t, [[0, 1.08, 540, 700], [td + .2, 1.04, 540, 720], [c.end, 1.0, 540, 700]]);
+      const tally = [0, 1, 2].map(i => pencilPath(t, t3 + i * .17, 0, `M${852 + i * 26},896 L${858 + i * 26},956`, { width: 7, dur: .12 })).join('');
+      return L(cm, 1, center(380, '', `<div style="${display(170, C.ink)}">LINE 22</div>`) +
+          center(548, slam(t, td, -2), tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
+          box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A + MARK) + inkLayer(t, tally)) +
+        L(cm, 1.12, scrawl(70, 1050, 'legally.', t, c.at('times') + .1, { font: 'Hand2' }));
     },
-    cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'click', -4], [c.at('three') + .2, 'click', -6], [c.at('three') + .4, 'click', -8]] },
+    cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'pencil', -12], [c.at('three') + .17, 'pencil', -13], [c.at('three') + .34, 'pencil', -12]] },
 
   // the pay stub; line 22 circled; the cough syrup arrives on a dashed arrow
   2: { render: (t, c) => {
       const th = c.at('HSA'), ts = c.at('syrup'), ko = 1 - P(t, c.start, .3);
       const cm = camAt(t, [[c.start, 1.0, 540, 560], [th + .3, 1.02, 500, 640], [ts, 1.04, 560, 700], [c.end, 1.05, 580, 740]]);
-      return L(cm, .8, `<div style="opacity:${ko.toFixed(3)}">${machine(t, M1, { t0: -5 })}</div>`, focus(t, c.start, .5, 0, 3)) +
-        L(cm, 1, center(400, `opacity:${ko}`, `<div style="${display(200, C.ink)}">LINE 22</div>`) +
-          scrawl(90, 1060, 'legally.', t, -9, { font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`) +
-          box(100, 430, null, null, wipe(t, c.start + .05), stub('022-A', '11/16 – 11/30', 'PRE-TAX')) +
+      const g = P(t, c.start, .6, ease.inOut);
+      return L(cm, 1, center(380, `opacity:${ko}`, `<div style="${display(170, C.ink)}">LINE 22</div>`) +
+          center(548, `opacity:${ko}`, tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
+          box(lerp(HOME.x, 100, g), lerp(HOME.y, 430, g), null, null, `transform:${turn(t, .25)}`, STUB_A + `<div style="opacity:${(1 - P(t, c.start + .3, .5)).toFixed(3)}">${MARK}</div>`) +
           inkLayer(t, circleAt(t, th + .05, 568, 706, 92, 30, { seed: 6 }) + arrowAt(t, ts - .1, 660, 790, 760, 880, -50, { dash: true }))) +
+        L(cm, 1.12, scrawl(70, 1050, 'legally.', t, -9, { font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
         L(cm, 1.05, prop(BOTTLE, t, { x: 680, y: 830, w: 300, t0: ts, seed: 5, foot: .995 }));
     },
-    cues: c => [[c.start + .05, 'paper', -6], [c.at('HSA') + .05, 'pencil', -10], [c.at('syrup') - .1, 'pencil', -11], [c.at('syrup') + .25, 'click', -8]] },
+    cues: c => [[c.start + .05, 'paper', -9], [c.at('HSA') + .05, 'pencil', -10], [c.at('syrup') - .1, 'pencil', -11], [c.at('syrup') + .25, 'click', -8]] },
 
   // ACT II — the triple dodge as three ledger strips, one per tax
   3: { render: (t, c) => {
@@ -66,14 +70,16 @@ window.SCENES = {
   4: { render: (t, c) => {
       const t26 = c.at('2026'), tl = c.at('$4,400'), tn = c.at('never');
       const cm = camAt(t, [[c.start, 1.0, 540, 700], [tl, 1.03, 560, 700], [tn, 1.05, 580, 760], [c.end, 1.06, 580, 760]]);
-      return L(cm, .95, strongbox(t, { t0: c.start + .05 }, [tl + .15, tn + .1]) +
+      const drops = coinTimes(tl + .25, 5, { d: .5, gap: .13 });
+      return L(cm, .95, strongbox(t, { t0: c.start + .05 }, [...drops, tn + .1]) +
           specimen(300, 660, 600, 410, 'SPECIMEN 01 // THE SHELTER', t, c.start + .35)) +
         L(cm, 1, (t >= t26 ? center(410, rise(t, t26, { d: .3 }), `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) : '') +
           (t >= tl ? center(450, slam(t, tl, 0), `<div style="${display(150, C.ink)}">$4,400</div>`) : '') +
-          figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4)) +
+          figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4) +
+          coinArc(t, tl + .25, 5, 520, 600, 600, 735, { arc: 90, d: .5, gap: .13, r: 24 })) +
         L(cm, 1.1, scrawl(56, 600, 'no expiry.', t, c.at('expires') + .05, { size: 66, rot: -8, font: 'Hand2' }));
     },
-    cues: c => [[c.start + .1, 'paper', -7], [c.at('$4,400') + .15, 'coin', -6], [c.at('never') + .1, 'click', -4], [c.at('expires') + .05, 'pencil', -11]] },
+    cues: c => [[c.start + .1, 'paper', -7], [c.at('$4,400') + .75, 'coin', -7], [c.at('$4,400') + 1.01, 'coin', -10], [c.at('$4,400') + 1.27, 'coin', -9], [c.at('never') + .1, 'click', -4], [c.at('expires') + .05, 'pencil', -11]] },
 
   // the loss: the limit is spent every year; the shelter re-filed as a wallet
   5: { render: (t, c) => {
@@ -85,11 +91,12 @@ window.SCENES = {
         L(cm, 1, center(410, `opacity:${fade}`, `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) +
           center(450, `opacity:${fade}`, `<div style="${display(150, C.ink)}">$4,400</div>`) +
           (t >= tsh ? center(470, slam(t, tsh, -5), stamp('SPENT · −$4,400 / YR', C.crimson, 32)) : '') +
-          inkLayer(t, arrowAt(t, tsp + .25, 380, 800, 250, 860, -70, { dash: true }) + strikeAt(t, tw - .05, 450, 1088, 750, { width: 6 }))) +
+          coinArc(t, tsp + .35, 5, 520, 720, 170, 900, { arc: 200, d: .6, gap: .16, r: 22 }) +
+          inkLayer(t, strikeAt(t, tw - .05, 450, 1088, 750, { width: 6 }))) +
         L(cm, 1.05, prop(BOTTLE, t, { x: 40, y: 820, w: 260, t0: tsp + .1, seed: 5, foot: .995 })) +
         L(cm, 1.1, scrawl(560, 1130, 'a wallet.', t, tw - .05, { size: 70, rot: -6, font: 'Hand2' }));
     },
-    cues: c => [[c.at('spend') + .1, 'pencil', -11], [c.at('spend') + .3, 'click', -10], [c.at('shelter'), 'stamp', 0], [c.at('wallet') - .05, 'pencil', -9]] },
+    cues: c => [[c.at('spend') + .95, 'coin', -9], [c.at('spend') + 1.27, 'coin', -11], [c.at('spend') + 1.59, 'coin', -10], [c.at('shelter'), 'stamp', 0], [c.at('wallet') - .05, 'pencil', -9]] },
 
   // ACT III — noir: the box x-rayed; the coins inside compound as the chart draws
   6: { render: (t, c) => {
@@ -147,15 +154,19 @@ window.SCENES = {
       const cm = camAt(t, [[c.start, 1.0, 540, 600], [tb + .2, 1.04, 420, 720], [tp, 1.03, 560, 760], [to, 1.0, 540, 640]]);
       const out = 1 - P(t, to - .05, .3);
       const bal = ledgerRow('HSA BALANCE', t >= tb ? `<span style="color:${C.teal}">INVESTED</span>` : '<span style="color:#9A927F">CASH</span>', { size: 22 });
-      const body = box(100, 430, null, null, rise(t, c.start - .1), stub('022-B', '12/01 – 12/15', 'PRE-TAX', bal)) +
-        inkLayer(t, circleAt(t, tb + .05, 552, 768, 100, 30, { seed: 9 })) +
+      const g = P(t, to - .05, .5, ease.inOut), ts = STAMP_T();
+      const card = box(lerp(100, HOME.x, g), lerp(430, HOME.y, g), null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`,
+        `<div style="opacity:${clamp(1 - g * 2.2).toFixed(3)}">${stub('022-B', '12/01 – 12/15', 'PRE-TAX', bal)}</div><div style="position:absolute;left:0;top:0;opacity:${g.toFixed(3)}">${STUB_A}${t >= ts ? MARK : ''}</div>`);
+      const mx = HOME.x + MARK_AT.x, my = HOME.y + MARK_AT.y;
+      const hand = stamper(t, ts, mx, my + 95) + dustBurst(t, ts, mx, my + 30);
+      const body = inkLayer(t, circleAt(t, tb + .05, 552, 768, 100, 30, { seed: 9 })) +
         prop(BOTTLE, t, { x: 700, y: 860, w: 240, t0: c.at('small') - .05, seed: 5, foot: .995 }) +
         scrawl(560, 1140, 'out of pocket.', t, tp - .05, { size: 64, rot: -5, font: 'Hand2' });
       // the loop: the first frame again (same camera, same objects), so the end runs into the start
-      const c0 = camAt(0, [[0, 1.1, 540, 640]]), back = P(t, to + .12, .35);
-      return (t < to ? '' : L(c0, .8, `<div style="opacity:${back.toFixed(3)}">${machine(t, M1, { t0: -5 })}</div>`)) +
-        `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>` +
-        (t < to ? '' : L(c0, 1, center(400, `opacity:${back}`, `<div style="${display(200, C.ink)}">LINE 22</div>`)));
+      const c0 = camAt(0, [[0, 1.08, 540, 700]]), back = P(t, to + .12, .35);
+      const cam = { z: lerp(cm.z, c0.z, g), ax: lerp(cm.ax, c0.ax, g), ay: lerp(cm.ay, c0.ay, g), px: 0, py: 0 };
+      return L(cam, 1, card) + `<div style="opacity:${out.toFixed(3)}">${L(cam, 1, body)}</div>` +
+        (t < to ? '' : L(c0, 1, center(380, `opacity:${back}`, `<div style="${display(170, C.ink)}">LINE 22</div>`))) + L(cam, 1.0, hand);
     },
     cues: c => [[c.at('balance') + .05, 'pencil', -11], [c.at('small') - .05, 'click', -10], [c.at('pocket') - .05, 'pencil', -12], [c.at('otherwise') + .05, 'paper', -6]] },
 };
