@@ -10,6 +10,9 @@ Ground truth, in order: `docs/reference/ep002_v5_master.mp4` (the reference reel
 (read the **Approved evolutions** section; it overrides the older lines), then `episodes/ep001/` (the
 approved episode: copy its patterns, not its content).
 
+**Lift means aesthetics:** when choosing what to add, apply only what lifts the reel's aesthetic and brand feel by >10%
+as seen on a phone (see docs/brand.md, "What high ROI means"). Pacing rules are the floor under it.
+
 **The rule that outranks taste: get better inside that universe, never leave it.** Classy like an artist,
 not corporate. Edgy, noir, a dab of bohemian. The narrator is an anti-hero with dry wit. It must never feel
 like an ad.

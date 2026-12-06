@@ -82,3 +82,9 @@ These override the lines above where they conflict.
   last line. plan_check enforces both. **No hands, ever.**
 - **The narrator's shadow (approved, story-gated):** a hat-and-coat silhouette crossing the evidence in noir, only on a thesis
   line where the narrator steps in. Not built until a script needs it.
+- **What "high ROI, >10% lift" means (owner, 12.06.26):** lift is measured in AESTHETICS and brand feel, not in a direct
+  retention metric. "If something is aesthetic, it will cause retention. We cannot engineer retention without aesthetics,
+  without a product that feels like a brand." A change clears the bar if it makes the reel feel >10% more like a premium,
+  coherent brand, AS SEEN ON A PHONE after Instagram compression (detail that compresses away is not lift). Signature
+  rituals (end stamp, stretched-B whisper, bohemian details) count as lift. Pacing rules (finished frame 0, a visible change
+  every 3-5 s, ≤ 44 s) stay as the floor under the aesthetics.
