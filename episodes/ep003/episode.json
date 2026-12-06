@@ -1,0 +1,514 @@
+{
+ "id": "ep003",
+ "case": "003",
+ "topic": "Credit card minimum payment",
+ "title": "The most honest box on your statement",
+ "fps": 30,
+ "lead_in": 0.15,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE HONEST BOX",
+   "tab": "01 BOX"
+  },
+  {
+   "name": "THE FINE PRINT",
+   "tab": "02 FORMULA"
+  },
+  {
+   "name": "THE X-RAY",
+   "tab": "03 X-RAY"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "spoken": "This box on your card statement is the most honest thing your bank will ever say.",
+   "caption": "*This* box on your card *statement* is the most *honest* thing your bank will ever *say.*",
+   "seam": "carry"
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You pay the minimum. On time, every month. Responsible.",
+   "caption": "You pay the *minimum.* On time, every *month.* Responsible.",
+   "seam": "sheet",
+   "punch": [
+    "responsible"
+   ]
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "The minimum is one percent of what you owe, plus this month's interest.",
+   "caption": "The minimum is *1%* of what you *owe,* plus this month's *interest.*",
+   "seam": "left"
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "On five thousand dollars at twenty-two percent, that's a hundred forty-three.",
+   "caption": "On *$5,000* at *22%,* that's *$143.*",
+   "seam": "left"
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Pay only that: fifteen years, and seventy-six hundred dollars in interest. Loyal customer.",
+   "caption": "Pay only *that:* 15 *years,* and $7,600 in *interest.* Loyal *customer.*",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "seam": "slash",
+   "punch": [
+    "customer"
+   ]
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "Pay a hundred ninety-two instead. Three years. You keep about fifty-seven hundred.",
+   "caption": "Pay *$192* instead. *3* years. You keep about *$5,700.*",
+   "vacuum_after": 0.5,
+   "seam": "up"
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So the minimum was never a payment plan. It's a subscription to your own debt.",
+   "caption": "So the minimum was never a *payment* plan. It's a *subscription* to your own *debt.*",
+   "seam": "slash"
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Read the box. Pay the three-year number. Otherwise...",
+   "caption": "Read the *box.* Pay the three-year *number.* *Otherwise…*",
+   "gap_after": 0.1,
+   "seam": "cut"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE BOX",
+    "tag": "MINIMUM PAYMENT WARNING",
+    "tagWord": "honest",
+    "doc": {
+     "title": "STATEMENT #003",
+     "sub": "MINIMUM PAYMENT WARNING // CLOSING 11/28",
+     "rows": [
+      [
+       "NEW BALANCE",
+       "$5,000.00",
+       "dim"
+      ],
+      [
+       "MINIMUM PAYMENT DUE",
+       "$143.17",
+       "dim"
+      ],
+      [
+       "ONLY THE MINIMUM",
+       "15 YEARS"
+      ]
+     ],
+     "file": "003-A",
+     "seed": 31
+    },
+    "row": 2,
+    "punch": "statement",
+    "aside": {
+     "word": "say",
+     "text": "by law."
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "minimum",
+     "row": 1
+    },
+    "prop": {
+     "name": "ep003_calendar",
+     "word": "month",
+     "w": 360
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "ledger_strips",
+   "p": {
+    "eyebrow": "THE MINIMUM // HOW IT'S BUILT",
+    "strips": [
+     {
+      "word": "1%",
+      "label": "01 · 1% OF THE BALANCE",
+      "status": "PRINCIPAL",
+      "statusWord": "owe"
+     },
+     {
+      "word": "plus",
+      "label": "02 · + INTEREST",
+      "status": "THE BANK'S CUT",
+      "statusWord": "interest",
+      "color": "crimson"
+     }
+    ],
+    "footnote": {
+     "word": "interest",
+     "text": "OR $40, WHICHEVER IS MORE"
+    },
+    "fig": {
+     "word": "interest",
+     "text": "FIG 1. CHASE CARDMEMBER AGREEMENT, CFPB DATABASE"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "receipt_tally",
+   "p": {
+    "header": "MINIMUM PAYMENT // MONTH 1",
+    "sub": "ILLUSTRATION",
+    "items": [
+     {
+      "word": "$5,000",
+      "label": "BALANCE",
+      "amount": "$5,000.00"
+     },
+     {
+      "word": "22%",
+      "label": "APR (FED AVG)",
+      "amount": "22.36%"
+     }
+    ],
+    "total": {
+     "word": "$143",
+     "label": "MINIMUM",
+     "text": "$143"
+    }
+   }
+  },
+  {
+   "line": 5,
+   "device": "specimen_number",
+   "p": {
+    "prop": "ep003_card",
+    "label": "SPECIMEN 01 // THE MINIMUM",
+    "kicker": {
+     "word": "that",
+     "text": "MINIMUM ONLY · $5,000 · 22.36%"
+    },
+    "number": {
+     "word": "years",
+     "text": "15 YRS"
+    },
+    "fig": {
+     "text": "$7,600 INTEREST"
+    },
+    "coins": 0,
+    "close": "Loyal",
+    "aside": {
+     "word": "customer",
+     "text": "loyal."
+    }
+   }
+  },
+  {
+   "line": 6,
+   "device": "xray_growth",
+   "p": {
+    "prop": "ep003_card",
+    "xray": "$192",
+    "growth": {
+     "word": "years",
+     "years": 15,
+     "ymax": 5400,
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         5000
+        ],
+        [
+         0.5,
+         4707
+        ],
+        [
+         1.0,
+         4432
+        ],
+        [
+         1.5,
+         4173
+        ],
+        [
+         2.0,
+         3928
+        ],
+        [
+         2.5,
+         3699
+        ],
+        [
+         3.0,
+         3482
+        ],
+        [
+         3.5,
+         3278
+        ],
+        [
+         4.0,
+         3086
+        ],
+        [
+         4.5,
+         2906
+        ],
+        [
+         5.0,
+         2736
+        ],
+        [
+         5.5,
+         2576
+        ],
+        [
+         6.0,
+         2425
+        ],
+        [
+         6.5,
+         2283
+        ],
+        [
+         7.0,
+         2149
+        ],
+        [
+         7.5,
+         2024
+        ],
+        [
+         8.0,
+         1905
+        ],
+        [
+         8.5,
+         1794
+        ],
+        [
+         9.0,
+         1689
+        ],
+        [
+         9.5,
+         1590
+        ],
+        [
+         10.0,
+         1497
+        ],
+        [
+         10.5,
+         1409
+        ],
+        [
+         11.0,
+         1323
+        ],
+        [
+         11.5,
+         1226
+        ],
+        [
+         12.0,
+         1118
+        ],
+        [
+         12.5,
+         998
+        ],
+        [
+         13.0,
+         863
+        ],
+        [
+         13.5,
+         713
+        ],
+        [
+         14.0,
+         545
+        ],
+        [
+         14.5,
+         357
+        ],
+        [
+         15.0,
+         147
+        ],
+        [
+         15.33,
+         0
+        ]
+       ],
+       "color": "dim"
+      },
+      {
+       "pts": [
+        [
+         0,
+         5000
+        ],
+        [
+         0.5,
+         4379
+        ],
+        [
+         1.0,
+         3686
+        ],
+        [
+         1.5,
+         2912
+        ],
+        [
+         2.0,
+         2046
+        ],
+        [
+         2.5,
+         1080
+        ],
+        [
+         3.0,
+         0
+        ]
+       ],
+       "color": "gold"
+      }
+     ],
+     "ticks": [
+      0,
+      3,
+      10,
+      15
+     ]
+    },
+    "number": {
+     "word": "$5,700",
+     "value": 5688,
+     "kicker": "$192/MO · 36 MONTHS · KEPT",
+     "assumes": "VS MINIMUM ONLY · $5,000 · 22.36% APR · NO NEW CHARGES"
+    }
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE BOX",
+    "before": "Payment plan.",
+    "after": "Subscription.",
+    "strikeWord": "plan",
+    "afterWord": "subscription",
+    "ghost": "ep003_card",
+    "aside": {
+     "word": "debt",
+     "text": "to your own debt."
+    }
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "STATEMENT #003",
+     "sub": "MINIMUM PAYMENT WARNING // CLOSING 12/28",
+     "rows": [
+      [
+       "NEW BALANCE",
+       "$5,000.00",
+       "dim"
+      ],
+      [
+       "MINIMUM PAYMENT DUE",
+       "$143.17",
+       "dim"
+      ],
+      [
+       "ONLY THE MINIMUM",
+       "15 YEARS"
+      ]
+     ],
+     "file": "003-B",
+     "seed": 31
+    },
+    "newRow": {
+     "label": "PAY FOR 3 YEARS",
+     "before": "MINIMUM",
+     "value": "$192/MO",
+     "word": "three-year"
+    },
+    "prop": {
+     "name": "ep003_card",
+     "word": "box"
+    },
+    "aside": {
+     "word": "number",
+     "text": "36 months."
+    },
+    "clear": "otherwise"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Average credit card APR, accounts assessed interest: 22.36% (Aug 2026)",
+   "url": "https://www.federalreserve.gov/releases/g19/current/default.htm",
+   "quote": "Credit card plans ... Accounts assessed interest ... 22.36 (Aug 2026; G.19 released November 6, 2026)"
+  },
+  {
+   "claim": "The statement must carry the Minimum Payment Warning box, the minimum-only payoff time and cost, and the 36-month payment",
+   "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.7",
+   "quote": "“Minimum Payment Warning: If you make only the minimum payment each period, you will pay more in interest and it will take you longer to pay off your balance;” ... The estimated monthly payment for repayment in 36 months"
+  },
+  {
+   "claim": "Minimum payment = larger of $40 or 1% of the new balance plus interest",
+   "url": "https://files.consumerfinance.gov/a/assets/credit-card-agreements/pdf/Q22026/JPMORGAN_CHASE_BANK_NATIONAL_ASSOCIATION/COL00040-271320.pdf",
+   "quote": "the larger of: (a) $40 (or total amount you owe if less than $40); or (b) the sum of: (i) 1% of the new balance ... PLUS (ii) any periodic interest charges and late fees we have billed you"
+  },
+  {
+   "claim": "Derived: $5,000 at 22.36% APR, minimum only: first minimum $143.17, 184 months (15.3 yrs), $7,596 interest; 36-month payment $191.88, $1,908 interest; difference $5,688",
+   "url": "episodes/ep003/factsheet.md",
+   "quote": "computed: first minimum 143.17; 184 months; interest 7,596; 36-month payment 191.88; interest 1,908; difference 5,688"
+  }
+ ]
+}

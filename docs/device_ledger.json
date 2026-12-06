@@ -35,6 +35,42 @@
     "prop:ep002_strongbox",
     "stamp:SPENT · −$4,400 / YR"
    ]
+  },
+  {
+   "id": "ep003",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "ledger_strips",
+    "receipt_tally",
+    "specimen_number",
+    "xray_growth",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:hook_document",
+    "device:ledger_strips",
+    "device:receipt_tally",
+    "device:refile_document",
+    "device:specimen_number",
+    "device:summon_prop",
+    "device:verdict_card",
+    "device:xray_growth",
+    "doc:STATEMENT #003",
+    "doc:THE BOX",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:ledger_strips",
+    "line4:receipt_tally",
+    "line5:specimen_number",
+    "line6:xray_growth",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep003_calendar",
+    "prop:ep003_card",
+    "summon_prop:prop.w=360"
+   ]
   }
  ]
 }

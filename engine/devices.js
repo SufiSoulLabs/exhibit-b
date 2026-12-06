@@ -135,15 +135,18 @@ const DEVICES = {
       const pg = { x: lerp(220, 250, k), y: lerp(210, 190, k), w: lerp(640, 580, k) };
       const kk = P(t, ty, tm - .45 - ty, ease.inOut);
       const cw = 820, ch = 190, cx0 = 130, cy0 = 930, Y = g.years, top = g.ymax || FV(Y) * 1.06;
-      const pts = Array.from({ length: 2 * Y + 1 }, (_, i) => [i / 2, FV(i / 2)]);
-      const n = Math.max(2, Math.floor(pts.length * kk));
-      const d = pts.slice(0, n).map((q, i) => `${i ? 'L' : 'M'}${(cx0 + q[0] / Y * cw).toFixed(1)},${(cy0 + ch - q[1] / top * ch).toFixed(1)}`).join('');
-      const last = pts[n - 1], lx = cx0 + last[0] / Y * cw, ly = cy0 + ch - last[1] / top * ch;
-      const ticks = [0, Y / 3, 2 * Y / 3, Y].map(Math.round);
-      const chart = t < ty ? '' : `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;opacity:${(t >= tm - .04 && t < tm + .9 ? 0 : t >= tm ? P(t, tm + .9, .6) : P(t, ty, .4)).toFixed(3)}">
+      // one growth curve (annual/rate) by default; or explicit series [{pts:[[yr,val]], color:'gold'|'dim'}] (e.g. two payoff paths)
+      const SER = g.series || [{ pts: Array.from({ length: 2 * Y + 1 }, (_, i) => [i / 2, FV(i / 2)]), color: 'gold' }];
+      const XY = q => [cx0 + q[0] / Y * cw, cy0 + ch - q[1] / top * ch];
+      const cut = pts => pts.filter(q => q[0] <= Y * kk + 1e-9).concat(kk < 1 ? (() => { const j = pts.findIndex(q => q[0] > Y * kk); if (j < 1) return []; const a = pts[j - 1], b = pts[j], u = (Y * kk - a[0]) / (b[0] - a[0]); return [[Y * kk, lerp(a[1], b[1], u)]]; })() : []);
+      const paths = SER.map(sr => { const q = cut(sr.pts); return { q: q.length > 1 ? q : sr.pts.slice(0, 2), col: sr.color === 'dim' ? '#A7B3CC' : C.gold, w: sr.color === 'dim' ? 4 : 6 }; });
+      const pathD = q => q.map((v, i) => `${i ? 'L' : 'M'}${XY(v).map(z => z.toFixed(1)).join(',')}`).join('');
+      const hot = paths[paths.length - 1], [lx, ly] = XY(hot.q[hot.q.length - 1]);
+      const ticks = (g.ticks || [0, Y / 3, 2 * Y / 3, Y]).map(Math.round);
+      const chart = t < ty ? '' : `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;opacity:${(t >= tm - .04 && (g.series || t < tm + .9) ? 0 : t >= tm ? P(t, tm + .9, .6) : P(t, ty, .4)).toFixed(3)}">
           <line x1="${cx0}" y1="${cy0 + ch}" x2="${cx0 + cw}" y2="${cy0 + ch}" stroke="#4D5D80" stroke-width="2"/>
           ${ticks.map(v => `<text x="${cx0 + v / Y * cw}" y="${cy0 + ch + 40}" fill="#7F8CA8" font-family="Plex Mono" font-size="20" letter-spacing="3" text-anchor="middle">YR ${v}</text>`).join('')}
-          <path d="${d}" fill="none" stroke="${C.gold}" stroke-width="6" stroke-linejoin="round"/>
+          ${paths.map(o => `<path d="${pathD(o.q)}" fill="none" stroke="${o.col}" stroke-width="${o.w}" stroke-linejoin="round"/>`).join('')}
           <circle cx="${lx}" cy="${ly}" r="9" fill="${C.gold}"/><circle cx="${lx}" cy="${ly}" r="22" fill="none" stroke="${C.gold}" stroke-width="3" opacity=".7"/></svg>`;
       const cm = camAt(t, [...shots([[c.start, frame(160, 330, 920, 960, { fill: .9 }), .06], [ty - .05, frame(110, 220, 970, 1180, { fill: .95 }), .03],
         [tm - .04, frame(240, 300, 1000, 720, { fill: .92 }), .04]], tm + .9), [tm + 1.9, ...frame(110, 220, 970, 1180, { fill: .95 })]]);

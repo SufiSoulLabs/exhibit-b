@@ -2,7 +2,7 @@
 Pick the top unchecked one unless the owner names another. Strike it when published (see docs/log.md).
 
 - [x] HSA: the triple tax break hiding on the pay stub (evidence: the HSA deduction line)
-- [ ] Credit card minimum payment (evidence: the statement's "Minimum Payment Warning" box)
+- [x] Credit card minimum payment (evidence: the statement's "Minimum Payment Warning" box)
 - [ ] 401(k) fund fees (evidence: the expense ratio on the fund fact sheet)
 - [ ] The 84-month car loan (evidence: the term line on the loan contract)
 - [ ] Your tax refund is an interest-free loan to the IRS (evidence: the W-4)
