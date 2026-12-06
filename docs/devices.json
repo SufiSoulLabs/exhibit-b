@@ -3,13 +3,67 @@
   "similarity_max": 0.6,
   "window": 10,
   "devices": {
-    "hook_document":   { "family": "hook",     "layer": "rotating", "cooldown": 2, "what": "evidence document + title at frame 0, punch-in on the key row, typeset multiplier, aside" },
-    "summon_prop":     { "family": "summon",   "layer": "rotating", "cooldown": 1, "what": "document slides to a corner, ruled box on its value, the named prop arrives on a dashed connector" },
-    "ledger_strips":   { "family": "formula",  "layer": "rotating", "cooldown": 2, "what": "the mechanism as 2-4 ledger strips with statuses, footnote, FIG source" },
-    "specimen_number": { "family": "specimen", "layer": "rotating", "cooldown": 1, "what": "hero prop + its defining number, coins drop in, one light sweep, whole-object close-up" },
-    "spend_loss":      { "family": "loss",     "layer": "rotating", "cooldown": 2, "what": "the value leaves for the everyday object, verdict stamp, label struck" },
-    "xray_growth":     { "family": "xray",     "layer": "fixed",    "cooldown": 0, "what": "noir: laser cut into an empty blueprint, growth line, the number lands" },
-    "verdict_card":    { "family": "verdict",  "layer": "fixed",    "cooldown": 0, "what": "noir thesis card: wrong name struck, right name under it" },
-    "refile_document": { "family": "fix",      "layer": "rotating", "cooldown": 1, "what": "the document re-filed with the new row boxed, the everyday prop paid apart, desk clears" }
+    "hook_document": {
+      "family": "hook",
+      "layer": "rotating",
+      "cooldown": 2,
+      "what": "evidence document + title at frame 0, punch-in on the key row, typeset multiplier, aside"
+    },
+    "summon_prop": {
+      "family": "summon",
+      "layer": "rotating",
+      "cooldown": 1,
+      "what": "document slides to a corner, ruled box on its value, the named prop arrives on a dashed connector"
+    },
+    "ledger_strips": {
+      "family": "formula",
+      "layer": "rotating",
+      "cooldown": 2,
+      "what": "the mechanism as 2-4 ledger strips with statuses, footnote, FIG source"
+    },
+    "specimen_number": {
+      "family": "specimen",
+      "layer": "rotating",
+      "cooldown": 1,
+      "what": "hero prop + its defining number, coins drop in, one light sweep, whole-object close-up"
+    },
+    "spend_loss": {
+      "family": "loss",
+      "layer": "rotating",
+      "cooldown": 2,
+      "what": "the value leaves for the everyday object, verdict stamp, label struck"
+    },
+    "xray_growth": {
+      "family": "xray",
+      "layer": "fixed",
+      "cooldown": 0,
+      "what": "noir: laser cut into an empty blueprint, growth line, the number lands"
+    },
+    "verdict_card": {
+      "family": "verdict",
+      "layer": "fixed",
+      "cooldown": 0,
+      "what": "noir thesis card: wrong name struck, right name under it"
+    },
+    "refile_document": {
+      "family": "fix",
+      "layer": "rotating",
+      "cooldown": 1,
+      "what": "the document re-filed with the new row boxed, the everyday prop paid apart, desk clears"
+    },
+    "receipt_tally": {
+      "family": "number",
+      "layer": "rotating",
+      "cooldown": 3,
+      "what": "number as an evidence object: a till receipt prints one item per spoken word, its length is the number, the total slams in crimson"
+    }
+  },
+  "seams": {
+    "left": "default slide",
+    "up": "a reveal",
+    "carry": "same shot",
+    "slash": "daylight <-> noir (fixed)",
+    "cut": "coda",
+    "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, ≤2 per episode)"
   }
 }

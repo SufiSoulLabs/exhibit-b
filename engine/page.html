@@ -113,6 +113,16 @@ function shotHTML(j, t) {
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
     `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + irisHTML(j, t);
 }
+// the sheet seam (a material transition, no crossfade): over the last SHEET_D s of the line, the next scene arrives
+// on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
+const SHEET_D = .42;
+function sheetHTML(i, t) {
+  if (seamOf(i) !== 'sheet') return '';
+  const nx = TL.lines[i].next, k = clamp((t - (nx - SHEET_D)) / SHEET_D);
+  if (k <= 0) return '';
+  const y = (1 - ease.out(k)) * H, mb = mblur(Math.min((1 - k) * 18, 24), 'y');
+  return mb.def + `<div style="position:absolute;inset:0;transform:translateY(${y.toFixed(1)}px);box-shadow:0 -14px 30px rgba(72,46,24,${(.28 * (1 - k)).toFixed(3)});${mb.css}">${shotHTML(i + 1, nx)}</div>`;
+}
 // the slash cut (the reference reel's move between daylight and noir): a hard cut, and over the
 // first frames of the new world a crimson band and a thin gold band sweep across on a diagonal.
 function slashTimes() {
@@ -144,7 +154,7 @@ window.renderAt = function (t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) ? '' :
+  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + sheetHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) ? '' :
     eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
       const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
       const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
@@ -164,6 +174,7 @@ window.collectCues = function () {
   let n = 0;
   TL.lines.forEach((ln, i) => {
     if (SEAM_DIR[seamOf(i)]) out.push({ t: ln.next - SEAM.exit * .8, sfx: n++ % 2 ? 'slide2' : 'slide', gain: -4 });
+    if (seamOf(i) === 'sheet') out.push({ t: ln.next - SHEET_D, sfx: 'page', gain: -6 });
   });
   // the slash cut: one quick paper swish on the cut
   TL.lines.forEach((ln, i) => { if (seamOf(i) === 'slash') out.push({ t: ln.next - .04, sfx: 'slide2', gain: EP.lines[i].noir ? -10 : -3 }); });   // softer on the way back to daylight

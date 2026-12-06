@@ -194,6 +194,28 @@ const DEVICES = {
       return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
     },
     cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], [at(c, p.prop.word) - .05, 'click', -10], ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
+
+  // RECEIPT (number as an evidence object, not a chart): a till receipt prints from a slot, one line item per spoken
+  // word; its physical length IS the number; the total lands with a slam and a ruled box. Optional stamp after.
+  receipt_tally: {
+    family: 'number', render: (t, c, p) => {
+      const X = p.x ?? 300, Y = p.y ?? 430, Wd = p.w ?? 480, I = p.items, rowH = 54;
+      const times = I.map(it => at(c, it.word)), tt = at(c, p.total.word);
+      const shown = I.filter((_, i) => T2(t) >= times[i]).length;
+      const feed = (i, t0) => clamp((T2(t) - t0) / .25);     // each line feeds out over .25 s, on twos
+      const lenNow = 150 + I.reduce((a, _, i) => a + rowH * feed(i, times[i]), 0) + (T2(t) >= tt ? 150 * clamp((T2(t) - tt) / .3) : 0);
+      const head = `<div style="text-align:center;${mono(18, C.ink, 'font-weight:600;')}">${p.header}</div><div style="text-align:center;${mono(13, C.label)}margin-top:6px">${p.sub || ''}</div><div style="border-top:2px dashed ${C.hair};margin:16px 0 8px"></div>`;
+      const rows = I.slice(0, shown).map(it => `<div style="display:flex;justify-content:space-between;height:${rowH}px;align-items:center;${mono(20, C.ink)}"><span>${it.label}</span><span>${it.amount}</span></div>`).join('');
+      const total = T2(t) >= tt ? `<div style="border-top:2px solid ${C.ink};margin-top:10px;padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;${slam(t, tt, 0)}"><span style="${mono(20, C.ink, 'font-weight:600;')}">${p.total.label}</span><span style="${display(64, C.crimson)}">${p.total.text}</span></div>` : '';
+      const zig = `<svg width="${Wd}" height="14" style="position:absolute;left:0;bottom:-13px"><path d="M0,0 ${Array.from({ length: Math.ceil(Wd / 16) }, (_, i) => `L${i * 16 + 8},12 L${i * 16 + 16},0`).join(' ')} Z" fill="#FBF8F1"/></svg>`;
+      const paper = `<div style="position:absolute;left:${X}px;top:${Y}px;width:${Wd}px;height:${lenNow.toFixed(1)}px;background:#FBF8F1;box-shadow:0 2px 3px rgba(72,46,24,.18),8px 16px 26px rgba(72,46,24,.16);padding:26px 30px;box-sizing:border-box;overflow:hidden">${head}${rows}${total}</div>`;
+      const slot = `<div style="position:absolute;left:${X - 40}px;top:${Y - 22}px;width:${Wd + 80}px;height:26px;border-radius:6px;background:${C.ink};box-shadow:0 6px 10px rgba(22,31,48,.25)"></div>`;
+      const end = Y + Math.min(1150 - Y, 150 + rowH * I.length + 150);
+      const cm = camAt(t, shots([[c.start, frame(X - 60, Y - 40, X + Wd + 60, end, { fill: .8 }), .05], [tt - .05, frame(X - 30, Y - 40, X + Wd + 30, end + 30, { fill: .95 }), .04]], c.end));
+      return L(cm, 1, `<div style="position:absolute;left:0;top:${Y - 22}px;width:100%;height:${end - Y + 60}px;overflow:hidden;clip-path:inset(22px 0 -40px 0)"><div style="position:absolute;left:0;top:${22 - Y}px;width:100%">${paper}${zig.replace('position:absolute;left:0;bottom:-13px', `position:absolute;left:${X}px;top:${Y + lenNow - 1}px`)}</div></div>` + slot +
+          (p.aside ? scrawl(X + 40, end + 40, p.aside.text, t, at(c, p.aside.word), { size: 56, rot: -4 }) : ''));
+    },
+    cues: (c, p) => [...p.items.map((it, i) => [at(c, it.word), 'click', -16 + (i % 2)]), [at(c, p.total.word), 'stamp', -8]] },
 };
 
 // SCENES from the plan
