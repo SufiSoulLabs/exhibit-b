@@ -93,3 +93,8 @@ These override the lines above where they conflict.
   ONE light event per reel at most (`light_event {line, word, kind}`, e.g. a passing headlight across the thesis),
   placed by the story; paper motion: sheets and strips are dropped onto the desk (start nearer the lens, settle, shadow
   tightens), never enter from off frame, never fade in.
+- **The mascot (owner, 12.06.26):** a bohemian plaster bust (matte plaster, not glossy marble; a hairline crack across the
+  cheek; dried violets behind the ear; gouache like the props): `assets/props/mascot_bust.png`, `EP.mascot`. It is in every
+  scene (lower right, below the captions, clear of the Instagram rail) and on the end card beside the stamp. It never
+  speaks, never moves on its own, has no expressions. It acts through light (the lamp catches its face on each dry-wit
+  word) and carries one trace of the episode (`trace`: a torn slip of the evidence tucked behind its ear). Not a stoic edit.

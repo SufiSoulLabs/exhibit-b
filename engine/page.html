@@ -72,7 +72,7 @@ const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
 const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
 function brandHTML(t) {
   const ts = STAMP_T(), x = 540, y = 860;
-  return paperWorld(t, false) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+  return paperWorld(t, false) + mascotHTML(t, { at: { x: 560, y: 1000, w: 400 } }) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
     dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
 }
 function openHTML(t) {
@@ -114,9 +114,9 @@ function shotHTML(j, t) {
   // edge: a hard punch-in (no ease, a cut) on the dry-wit word, held to the line's end
   const punch = 1;   // the punch no longer scales (nothing may leave the frame): the light closes in instead
   const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
-  return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) +
+  return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) + mascotHTML(t, { noir }) +
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
-    `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + lightEventAt(j, t) + irisHTML(j, t);
+    `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + lightEventAt(j, t) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0]);
 }
 // the sheet seam (a material transition, no crossfade): over the last SHEET_D s of the line, the next scene arrives
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.

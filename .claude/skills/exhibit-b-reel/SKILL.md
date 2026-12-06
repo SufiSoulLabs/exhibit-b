@@ -42,6 +42,9 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 in the middle, put away in the last line). At most one table per act; every other number is said as an object doing
 something (a bill, a calendar, a stack of envelopes). No hands. plan_check fails on either rule.
 
+**The mascot:** every episode sets `"mascot": {"name": "mascot_bust", "trace": "<the evidence's key value>"}`;
+the bust sits on the desk in every scene and on the end card (docs/brand.md).
+
 **Cast while you write (props, `docs/props.md`):** most lines name one concrete, physical object; that noun is the
 prop. Each prop has a job (evidence / metaphor / measure / payoff), performs on its word, and the hero prop returns
 changed by the fix. Use the metaphor dictionary in `docs/props.md`; add new objects to it. Documents ≤ half the scenes.

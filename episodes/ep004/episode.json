@@ -722,5 +722,9 @@
   "line": 7,
   "word": "partner",
   "kind": "headlight"
+ },
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "1.00%"
  }
 }

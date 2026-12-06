@@ -254,6 +254,25 @@ function landing(t, t0, html, { dx = -40, dy = 50, rot = -5, s0 = 1.08, d = .55,
   const settle = Math.sin(k * Math.PI * 2) * air * 1.4, sc = 1 + (s0 - 1) * air;
   return `<div style="position:absolute;inset:0;transform-origin:${ox}px ${oy}px;transform:translate(${(dx * air).toFixed(1)}px,${(dy * air).toFixed(1)}px) rotate(${(rot * air + settle).toFixed(2)}deg) scale(${sc.toFixed(4)});filter:drop-shadow(${(18 * air).toFixed(1)}px ${(28 * air).toFixed(1)}px ${(6 + 24 * air).toFixed(1)}px rgba(72,46,24,${(.16 * air).toFixed(3)}))">${html}</div>`;
 }
+// THE MASCOT (owner, 12.06.26): a bohemian plaster bust (cracked cheek, dried violets) that lives on the desk in every
+// scene, never speaks and never moves on its own. It acts through light (the lamp catches its face on the dry-wit beat),
+// it carries one trace of the episode (a torn slip of the evidence tucked behind its ear), and it is there for the stamp.
+// EP.mascot = { name: 'mascot_bust', trace: '1.00%' }.  Lives below the captions, lower right, clear of the IG rail.
+const MASCOT_BOX = { x: 640, y: 1345, w: 340 };
+function mascotHTML(t, { noir = false, at = MASCOT_BOX } = {}) {
+  const m = EP.mascot; if (!m) return '';
+  const B = at, tr = m.trace ? box(B.x + B.w * .12, B.y + B.w * .17, null, null,
+    `transform:rotate(-24deg);transform-origin:80% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
+    typed(m.trace, 77, { size: 17 })) : '';
+  return prop(m.name || 'mascot_bust', t, { ...B, t0: -9, seed: 9, noir, foot: .985, extra: noir ? 'filter:brightness(.62) saturate(.75)' : '' }) + tr;
+}
+// the lamp catches the bust's face on the dry-wit word (drawn over the iris, so the room darkens and he is lit)
+function mascotKiss(t, a, { at = MASCOT_BOX } = {}) {
+  if (!EP.mascot || a == null) return '';
+  const k = P(t, a - .03, .16, ease.out); if (k <= 0) return '';
+  const B = at, img = `${PROPS}${EP.mascot.name || 'mascot_bust'}.png`;
+  return box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:screen;opacity:${(.85 * k).toFixed(3)};background:radial-gradient(ellipse 34% 30% at 54% 34%, rgba(255,214,150,.55), rgba(255,200,130,.18) 60%, rgba(255,200,130,0) 100%)`);
+}
 // HAZE (research #6): in noir the lamp's shaft hangs in the air: a soft diagonal shaft from up-left, its density
 // drifting slowly, dust catching the light only inside it. Low-frequency light: it survives phone compression.
 function haze(t) {
@@ -487,8 +506,15 @@ const DESK_SETS = [   // [ring x, y, r, rot] + [still life x, y, w, rot, mirror]
   { ring: [905, 1700, 70, 24], life: [40, 1600, 380, 5, -1] },
   { ring: [540, 1745, 64, -30], life: [690, 1640, 330, -14, 1] },
   { ring: [210, 1720, 76, 12], life: [560, 1605, 420, 3, 1] }];
+// with the mascot on the desk (lower right) the still life and the ring keep to the left half
+const DESK_SETS_M = [
+  { ring: [470, 1760, 62, -8], life: [20, 1610, 360, -6, 1] },
+  { ring: [430, 1790, 58, 24], life: [30, 1630, 340, 5, -1] },
+  { ring: [500, 1750, 60, -30], life: [10, 1640, 330, -14, 1] },
+  { ring: [450, 1770, 64, 12], life: [25, 1615, 370, 3, 1] }];
 function deskDressing(act = 0) {
-  const D = DESK_SETS[act % DESK_SETS.length], [lx, ly, lw, lr, lm] = D.life;
+  const SETS = (window.EP && EP.mascot) ? DESK_SETS_M : DESK_SETS;
+  const D = SETS[act % SETS.length], [lx, ly, lw, lr, lm] = D.life;
   const ring = (x, y, r, rot, a) => { const R = r + 14, S = 2 * R;
     return `<svg style="position:absolute;left:${x - R}px;top:${y - R}px;overflow:visible;transform:rotate(${rot}deg)" width="${S}" height="${S}">
       <defs><filter id="cof" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter>
