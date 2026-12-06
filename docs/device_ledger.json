@@ -1,0 +1,40 @@
+{
+ "episodes": [
+  {
+   "id": "ep002",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "ledger_strips",
+    "specimen_number",
+    "spend_loss",
+    "xray_growth",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:hook_document",
+    "device:ledger_strips",
+    "device:refile_document",
+    "device:specimen_number",
+    "device:spend_loss",
+    "device:summon_prop",
+    "device:verdict_card",
+    "device:xray_growth",
+    "doc:LINE 22",
+    "doc:PAY STUB #022",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:ledger_strips",
+    "line4:specimen_number",
+    "line5:spend_loss",
+    "line6:xray_growth",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep002_bottle",
+    "prop:ep002_strongbox",
+    "stamp:SPENT · −$4,400 / YR"
+   ]
+  }
+ ]
+}

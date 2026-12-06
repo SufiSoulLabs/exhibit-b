@@ -40,7 +40,9 @@ async function openPage(browser, port) {
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(`http://127.0.0.1:${port}/engine/page.html`);
   await page.addScriptTag({ content: `window.EP=${JSON.stringify(EP)};window.TL=${JSON.stringify(TL)};` });
-  await page.addScriptTag({ path: path.join(ep, 'scenes.js') });
+  // an episode is a plan of library devices (engine/devices.js); a legacy episode ships its own scenes.js
+  if (EP.plan) await page.addScriptTag({ path: path.join(ROOT, 'engine/devices.js') });
+  else await page.addScriptTag({ path: path.join(ep, 'scenes.js') });
   await page.evaluate(() => document.fonts.ready);
   // warm every image so no frame catches one half-loaded
   await page.evaluate(async T => { for (let t = 0; t < T; t += .5) renderAt(t); await document.fonts.ready;

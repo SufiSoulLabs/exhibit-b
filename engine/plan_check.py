@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Check an episode's plan against the device library before rendering, and record it in the ledger.
+
+    python3 engine/plan_check.py episodes/ep003            # check (exit 1 on a failure)
+    python3 engine/plan_check.py episodes/ep003 --record   # check, then add it to docs/device_ledger.json
+
+Checks: every device exists in engine/devices.js and docs/devices.json; every cue word is spoken in its line
+(needs build/timeline.json); every number shown on screen is in the captions or a source quote; rotating devices
+respect their cooldown; the episode's fingerprint is not too similar to the last episodes (Jaccard over features:
+device per line, props, documents, numbers, stamp text, layout constants that were overridden).
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CAT = json.loads((ROOT / "docs/devices.json").read_text())
+LEDGER = ROOT / "docs/device_ledger.json"
+WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord"}
+
+
+def walk(o, path=""):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from walk(v, f"{path}[{i}]")
+    else:
+        yield path, o
+
+
+def features(ep):
+    f = set()
+    for e in ep["plan"]:
+        f.add(f"line{e['line']}:{e['device']}")
+        f.add(f"device:{e['device']}")
+        for k, v in walk(e["p"]):
+            leaf = k.split(".")[-1].split("[")[0]
+            if leaf in ("name", "prop", "ghost") and isinstance(v, str):
+                f.add(f"prop:{v}")
+            elif leaf == "title" and isinstance(v, str):
+                f.add(f"doc:{v}")
+            elif leaf in ("x", "y", "w") or k.endswith("variant"):
+                f.add(f"{e['device']}:{k}={v}")
+            elif leaf == "text" and "stamp" in k:
+                f.add(f"stamp:{v}")
+    return f
+
+
+def main():
+    epdir = Path(sys.argv[1]).resolve()
+    ep = json.loads((epdir / "episode.json").read_text())
+    if "plan" not in ep:
+        sys.exit(f"{epdir.name}: no plan (legacy scenes.js episode)")
+    fails, warns = [], []
+    js = (ROOT / "engine/devices.js").read_text()
+    lib = set(re.findall(r"^  (\w+): \{\n    family:", js, re.M))
+    for e in ep["plan"]:
+        if e["device"] not in lib or e["device"] not in CAT["devices"]:
+            fails.append(f"line {e['line']}: unknown device {e['device']}")
+    # words are spoken in their line
+    tlp = epdir / "build/timeline.json"
+    if tlp.exists():
+        tl = {l["id"]: [w["text"].lower() for w in l["words"]] for l in json.loads(tlp.read_text())["lines"]}
+        for e in ep["plan"]:
+            for k, v in walk(e["p"]):
+                if k.split(".")[-1].split("[")[0] in WORD_KEYS and isinstance(v, str):
+                    if not any(v.lower() in w for w in tl.get(e["line"], [])):
+                        fails.append(f"line {e['line']}: cue word '{v}' ({k}) is not spoken in the line")
+    else:
+        warns.append("no build/timeline.json yet: cue words not checked")
+    # numbers on screen are said or sourced
+    said = " ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("quote", "") + " " + s.get("claim", "") + " " + s.get("url", "") for s in ep.get("sources", []))
+    said_n = set(re.findall(r"\d[\d,.]*", said.replace(",", "")))
+    for e in ep["plan"]:
+        for k, v in walk(e["p"]):
+            if isinstance(v, str) and k.split(".")[-1] in ("text", "kicker", "assumes", "status"):
+                for n in re.findall(r"\d[\d,.]*", v.replace(",", "")):
+                    n = n.rstrip(".")
+                    if len(n) > 1 and n not in said_n and not re.fullmatch(r"0\d+", n):
+                        warns.append(f"line {e['line']}: on-screen number {n} ({k}) not found in captions or source quotes")
+    # cooldowns and similarity against the ledger
+    led = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"episodes": []}
+    prev = [x for x in led["episodes"] if x["id"] != ep["id"]][-CAT["window"]:]
+    for e in ep["plan"]:
+        d = CAT["devices"].get(e["device"], {})
+        if d.get("layer") == "rotating" and d.get("cooldown"):
+            recent = prev[-d["cooldown"]:]
+            if any(e["device"] in x["devices"] for x in recent):
+                warns.append(f"line {e['line']}: {e['device']} was used in the last {d['cooldown']} episode(s); vary it (variant/params) or swap the device")
+    mine = features(ep)
+    for x in prev:
+        other = set(x["features"])
+        j = len(mine & other) / max(1, len(mine | other))
+        (fails if j > CAT["similarity_max"] else warns if j > CAT["similarity_max"] * .8 else []).append(
+            f"similarity to {x['id']}: {j:.2f} (max {CAT['similarity_max']})")
+    for w in warns:
+        print("WARN ", w)
+    for f in fails:
+        print("FAIL ", f)
+    print(f"{ep['id']}: {len(ep['plan'])} lines, {len(mine)} features, {'FAIL' if fails else 'OK'}")
+    if "--record" in sys.argv and not fails:
+        led["episodes"] = [x for x in led["episodes"] if x["id"] != ep["id"]] + [
+            {"id": ep["id"], "devices": [e["device"] for e in ep["plan"]], "features": sorted(mine)}]
+        LEDGER.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+        print("recorded in", LEDGER.relative_to(ROOT))
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main()

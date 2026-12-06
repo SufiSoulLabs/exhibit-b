@@ -49,7 +49,8 @@ for the owner at the top of the fact sheet.
 - Fictional exhibit labels ("LINE 22", "PAY STUB #022") are fine; say so in the fact sheet.
 
 ## 4. Episode files
-Copy `episodes/ep001/episode.json` and `scenes.js` into `episodes/epNNN/` and rewrite them.
+Copy `episodes/ep002/episode.json` into `episodes/epNNN/` and rewrite it, including its `plan` (step 7). No scenes.js:
+episodes are plans over the device library (ep001 is the one legacy scenes.js episode).
 `episode.json`: `id, case, topic, title, fps 30, lead_in .15, tail .5, acts[4] {name, tab}, lines[8]
 {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?}, music "noir_B_piano_c.wav",
 music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85, sources`.
@@ -82,7 +83,17 @@ cut-out ate part of the object. Shared props live in `assets/props/` (adding mac
 `jar_plain.png` for x-rays, `desk.png`); episode props in `episodes/epNNN/props/` (load with
 `../episodes/epNNN/props/<name>.png`, or copy into `assets/props/`).
 
-## 7. Scenes (`scenes.js`: one `render(t, c)` + `cues(c)` per line)
+## 7. Scenes: a plan over the device library
+`episode.json` → `"plan": [{ "line": N, "device": "<name>", "p": { ... } }]`, one entry per line. Devices live in
+`engine/devices.js` (catalogue, layers and cooldowns in `docs/devices.json`); ep002's plan is the worked example of
+every parameter. Words in `p` are spoken words: everything lands on its word. Then:
+    python3 engine/plan_check.py episodes/epNNN            # devices exist, cue words spoken, numbers sourced,
+                                                            # cooldowns, similarity to the last 10 episodes
+Fix every FAIL. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
+device into `engine/devices.js` + `docs/devices.json`: each episode should add or vary at least one rotating device,
+so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
+`docs/device_ledger.json`). The craft rules below apply to every device.
+### Legacy notes (scene craft)
 Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
 `prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
 `figLine`, `strip`, `thesisRule`, `display`/`mono`, `circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in

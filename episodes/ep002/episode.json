@@ -134,5 +134,218 @@
       "quote": "4,400 x ((1.07^30 - 1) / 0.07) = 415,627. Assumes $4,400 every year (the 2026 limit held flat) and 7%/yr returns, contributions at year end. Illustration, not a promise."
     }
   ],
-  "tts_tempo": 1.06
+  "tts_tempo": 1.06,
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "LINE 22",
+        "tag": "THE TRIPLE DODGE",
+        "tagWord": "dodges",
+        "doc": {
+          "title": "PAY STUB #022",
+          "sub": "EARNINGS STATEMENT // PERIOD 11/16 – 11/30",
+          "rows": [
+            [
+              "GROSS PAY",
+              "ON FILE",
+              "dim"
+            ],
+            [
+              "FEDERAL TAX",
+              "WITHHELD",
+              "dim"
+            ],
+            [
+              "LINE 22 · HSA",
+              "PRE-TAX"
+            ]
+          ],
+          "file": "022-A"
+        },
+        "row": 2,
+        "punch": "three",
+        "mult": {
+          "word": "three",
+          "text": "×3"
+        },
+        "aside": {
+          "word": "times",
+          "text": "legally."
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "HSA"
+        },
+        "prop": {
+          "name": "ep002_bottle",
+          "word": "syrup"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "ledger_strips",
+      "p": {
+        "eyebrow": "THE TRIPLE DODGE // LINE 22",
+        "strips": [
+          {
+            "word": "in",
+            "label": "01 · GOES IN",
+            "status": "BEFORE TAX",
+            "statusWord": "before"
+          },
+          {
+            "word": "grows",
+            "label": "02 · GROWS",
+            "status": "NO TAX",
+            "statusWord": "without"
+          },
+          {
+            "word": "out",
+            "label": "03 · COMES OUT",
+            "status": "TAX-FREE*",
+            "statusWord": "tax-free"
+          }
+        ],
+        "footnote": {
+          "word": "medical",
+          "text": "* FOR QUALIFIED MEDICAL EXPENSES"
+        },
+        "fig": {
+          "word": "bills",
+          "text": "FIG 1. IRS PUBLICATION 969"
+        }
+      }
+    },
+    {
+      "line": 4,
+      "device": "specimen_number",
+      "p": {
+        "prop": "ep002_strongbox",
+        "label": "SPECIMEN 01 // THE SHELTER",
+        "kicker": {
+          "word": "2026",
+          "text": "2026 LIMIT · SELF-ONLY"
+        },
+        "number": {
+          "word": "$4,400",
+          "text": "$4,400"
+        },
+        "fig": {
+          "text": "FIG 2. IRS REV. PROC. 2025-19"
+        },
+        "coins": 5,
+        "close": "never",
+        "aside": {
+          "word": "expires",
+          "text": "no expiry."
+        }
+      }
+    },
+    {
+      "line": 5,
+      "device": "spend_loss",
+      "p": {
+        "spend": "spend",
+        "out": {
+          "name": "ep002_bottle"
+        },
+        "stamp": {
+          "word": "shelter",
+          "text": "SPENT · −$4,400 / YR"
+        },
+        "strike": "wallet",
+        "aside": {
+          "word": "wallet",
+          "text": "a wallet."
+        }
+      }
+    },
+    {
+      "line": 6,
+      "device": "xray_growth",
+      "p": {
+        "prop": "ep002_strongbox",
+        "xray": "instead",
+        "growth": {
+          "word": "years",
+          "annual": 4400,
+          "rate": 0.07,
+          "years": 30,
+          "ymax": 440000
+        },
+        "number": {
+          "word": "$415",
+          "value": 415000,
+          "kicker": "30 YRS · 7% · INVESTED",
+          "assumes": "ASSUMES $4,400/YR · 7%/YR · 30 YRS · BEFORE INFLATION"
+        }
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // LINE 22",
+        "before": "Spending account.",
+        "after": "Retirement account.",
+        "strikeWord": "account",
+        "afterWord": "retirement",
+        "ghost": "ep002_strongbox",
+        "aside": {
+          "word": "disguise",
+          "text": "in disguise."
+        }
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "PAY STUB #022",
+          "sub": "EARNINGS STATEMENT // PERIOD 12/01 – 12/15",
+          "rows": [
+            [
+              "GROSS PAY",
+              "ON FILE",
+              "dim"
+            ],
+            [
+              "FEDERAL TAX",
+              "WITHHELD",
+              "dim"
+            ],
+            [
+              "LINE 22 · HSA",
+              "PRE-TAX"
+            ]
+          ],
+          "file": "022-B"
+        },
+        "newRow": {
+          "label": "HSA BALANCE",
+          "before": "CASH",
+          "value": "INVESTED",
+          "word": "balance"
+        },
+        "prop": {
+          "name": "ep002_bottle",
+          "word": "small"
+        },
+        "aside": {
+          "word": "pocket",
+          "text": "out of pocket."
+        },
+        "clear": "otherwise"
+      }
+    }
+  ]
 }

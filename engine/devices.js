@@ -1,0 +1,209 @@
+// Exhibit B device library: reusable, parameterised scenes. An episode is a PLAN (episode.json "plan"), one entry per
+// voiced line: { "line": N, "device": "<name>", "p": { ...params } }. Words in params are spoken words (c.at(word)),
+// so everything lands on its word. Devices may read the previous lines' params (carry: "each scene grows out of an
+// object already on screen"). Catalogue, caps and cooldowns: docs/devices.json; plan check: engine/plan_check.py.
+// Loaded after lib.js; window.SCENES is built from EP.plan by buildScenes() at the end of this file.
+
+// ---------- shared helpers ----------
+// a camera of hard cuts: each shot [t, frameKey, push] holds until the next one, pushing in slowly
+function shots(list, end) {
+  const keys = [];
+  list.forEach(([t0, f, push = .03], i) => {
+    const t1 = i + 1 < list.length ? list[i + 1][0] - .0005 : end;
+    keys.push([t0, ...f], [t1, f[0] * (1 + push), ...f.slice(1)]);
+  });
+  return keys;
+}
+const WIDE = [1, 540, 700, 0, 0];
+const DIM = '#9A927F';
+// a document (pay stub, statement, form) from data: { title, sub, rows: [[label, value, "dim"?]], file, seed }
+function docHTML(d, extraRows = []) {
+  const row = ([l, v, dim]) => ledgerRow(l, dim ? `<span style="color:${DIM}">${v}</span>` : v, { size: 22 });
+  return slip(docHead(d.title, d.sub) + d.rows.map(row).join('') + extraRows.join('') +
+    `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, d.seed ?? 22)}<span style="${mono(13, C.label)}">FILE ${d.file}</span></div>`,
+    { w: 560, rule: C.ink, pad: 30 });
+}
+// where a row's value sits on a document placed at (x, y): the ruled box goes around it (measured on ep002's stub)
+function docValue(x, y, i, text) {
+  const half = String(text).length * 16.7 / 2;
+  return { cx: x + 530 - half, cy: y + 152 + 62 * i, rx: half + 34, ry: 30 };
+}
+const docRows = d => d.rows.length;
+// a hero prop that takes hits (a coin lands, a padlock snaps): a squash at its base
+function hero(t, name, b, o = {}, hits = []) {
+  const k = kick(t, hits, 14);
+  return prop(name, t, { ...b, seed: 4, foot: .995, extra: `transform-origin:50% 100%;transform:scale(${(1 + k * .012).toFixed(4)},${(1 - k * .026).toFixed(4)})`, ...o });
+}
+const label = (text, extra = '') => `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}${extra}">${text}</div>`;
+const at = (c, w, dflt = 1e9) => (w == null ? dflt : c.at(w));
+// the plan entry of another line (for carry)
+const planOf = id => (EP.plan || []).find(e => e.line === id) || { p: {} };
+
+// ---------- the devices ----------
+const DEVICES = {
+  // HOOK: the evidence on the desk at frame 0 with its title; punch-in on the key row; a typeset multiplier; an aside.
+  hook_document: {
+    family: 'hook', render: (t, c, p) => {
+      const H0 = p.at || { x: 260, y: 650 };
+      const tp = at(c, p.punch), tt = at(c, p.tagWord);
+      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }), .05]], c.end));
+      const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
+      const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
+      const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';
+      return L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">${p.title}</div>`) +
+          center(548, slam(t, tt, -2) + `opacity:${ho};`, tag(p.tag, C.crimson, '#fff', 24)) +
+          box(H0.x, H0.y, null, null, `transform:${turn(t, .25)}`, docHTML(p.doc)) + mult) +
+        (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : '');
+    },
+    cues: (c, p) => [[at(c, p.tagWord), 'paper2', -6], ...(p.mult ? [0, .17, .34].map((d, i) => [at(c, p.mult.word) + d, 'click', -15 - (i % 2)]) : [])] },
+
+  // SUMMON: the document slides to a corner, its key value gets a ruled box, the named prop arrives on a dashed connector.
+  summon_prop: {
+    family: 'summon', render: (t, c, p) => {
+      const prev = planOf(c.id - 1).p, H0 = prev.at || { x: 260, y: 650 }, D = p.docAt || { x: 100, y: 430 };
+      const doc = p.doc || prev.doc, row = p.box.row ?? prev.row ?? 2;
+      const tb = at(c, p.box.word), ts = at(c, p.prop.word), ko = 1 - P(t, c.start, .3);
+      const pr = { x: 630, y: 760, w: 390, ...p.prop };
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }), .04],
+        [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .96 }), .04]], c.end));
+      const g = P(t, c.start, .6, ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
+      return L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
+          inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + 74, pr.x + 100, pr.y + 80, -50, { dash: true }))) +
+        (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
+        L(cm, 1.03, prop(pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 }));
+    },
+    cues: (c, p) => [[c.start + .05, 'paper', -9], [at(c, p.box.word) + .05, 'click', -13], [at(c, p.prop.word) - .1, 'click', -14], [at(c, p.prop.word) + .25, 'click', -8]] },
+
+  // FORMULA: the mechanism as ledger strips, one per step, each with its status; footnote and source line.
+  ledger_strips: {
+    family: 'formula', render: (t, c, p) => {
+      const S = p.strips, X = [140, 160, 130, 150], R = [-1.2, .8, -.6, 1];
+      const last = at(c, S[S.length - 1].word);
+      const cm = camAt(t, shots([[c.start, frame(120, 400, 960, 950, { fill: .93 }), .03], [last - .08, frame(100, 400, 1000, 960, { fill: 1.02 }), .04]], c.end));
+      return L(cm, 1, center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) +
+          S.map((s, i) => strip(t, at(c, s.word), X[i % 4], 520 + 120 * i, 740, R[i % 4], s.label, s.status, s.color === 'crimson' ? C.crimson : C.teal, at(c, s.statusWord, at(c, s.word) + .35))).join('') +
+          (p.footnote && t >= at(c, p.footnote.word) ? center(520 + 120 * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(15, C.label)}">${p.footnote.text}</div>`) : '') +
+          (p.fig ? figLine(520 + 120 * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
+    },
+    cues: (c, p) => p.strips.map((s, i) => [at(c, s.word) - .15, 'paper', -6 - (i % 2)]) },
+
+  // SPECIMEN: the hero object with the number that defines it; coins drop in, one light sweep, a close-up on the
+  // detail word (the whole object, nothing crops), the aside.
+  specimen_number: {
+    family: 'specimen', render: (t, c, p) => {
+      const B = p.box || { x: 330, y: 470, w: 560 };
+      const tk = at(c, p.kicker?.word), tl = at(c, p.number.word), tn = at(c, p.close);
+      const cm = camAt(t, shots([[c.start, frame(150, 390, 950, 1110, { fill: .92 }), .04], [tn - .05, frame(B.x - 10, B.y - 30, B.x + B.w + 10, B.y + B.w + 95, { fill: .9 }), .05]], c.end));
+      const n = p.coins ?? 5, drops = n ? coinTimes(tl + .25, n, { d: .5, gap: .13 }) : [];
+      const pre = t < tn - .05;
+      return L(cm, .95, hero(t, p.prop, B, { t0: c.start + .05 }, [...drops, tn + .1]) +
+          sheen(p.prop, t, tl + 1.0, { ...B, d: .9 }) +
+          center(B.y + 618, `opacity:${pre ? P(t, c.start + .35, .4) : 0}`, label(p.label))) +
+        L(cm, 1, (p.kicker && t >= tk && pre ? center(410, rise(t, tk, { d: .3 }), `<div style="${mono(20, C.label, 'font-weight:600;')}">${p.kicker.text}</div>`) : '') +
+          (t >= tl && pre ? center(450, slam(t, tl, 0), `<div style="${display(150, C.ink)}">${p.number.text}</div>`) : '') +
+          (p.fig && pre ? figLine(612, p.fig.text, t, tl + .4) : '') +
+          (n ? coinArc(t, tl + .25, n, 520, 600, 600, B.y + 265, { arc: 90, d: .5, gap: .13, r: 24 }) : '')) +
+        (p.aside ? L(cm, 1.03, scrawl(B.x + 140, B.y + 560, p.aside.text, t, at(c, p.aside.word) + .05, { size: 52, rot: -6 })) : '');
+    },
+    cues: (c, p) => [[c.start + .1, 'paper', -7], ...((p.coins ?? 5) ? [.75, 1.01, 1.27].map((d, i) => [at(c, p.number.word) + d, 'coin', [-7, -10, -9][i]]) : []),
+      [at(c, p.close) + .1, 'click', -4], ...(p.aside ? [[at(c, p.aside.word) + .05, 'click', -14]] : [])] },
+
+  // LOSS: the specimen's value leaves for the everyday object (coins arc out), the verdict stamp, the label struck.
+  spend_loss: {
+    family: 'loss', render: (t, c, p) => {
+      const prev = planOf(c.id - 1).p, B = prev.box || { x: 330, y: 470, w: 560 };
+      const tsp = at(c, p.spend), tsh = at(c, p.stamp.word), tw = at(c, p.strike);
+      const cm = camAt(t, shots([[c.start, frame(20, 290, 960, 1180, { fill: .96 }), .06]], c.end));
+      const fade = 1 - P(t, tsh - .1, .2), op = { x: 10, y: 760, w: 340, ...p.out };
+      return L(cm, .95, `<div style="opacity:${lerp(1, .55, P(t, tsp, .4)).toFixed(3)}">${hero(t, prev.prop, B, { t0: -5 })}</div>` +
+          center(B.y + 618, '', label(prev.label, `background:linear-gradient(${C.crimson},${C.crimson}) no-repeat 0 55%/${(100 * P(T2(t), tw - .05, .25, ease.inOut)).toFixed(1)}% 3px`))) +
+        L(cm, 1, (prev.kicker ? center(410, `opacity:${fade}`, `<div style="${mono(20, C.label, 'font-weight:600;')}">${prev.kicker.text}</div>`) : '') +
+          center(450, `opacity:${fade}`, `<div style="${display(150, C.ink)}">${prev.number.text}</div>`) +
+          (t >= tsh ? center(470, slam(t, tsh, -5), stamp(p.stamp.text, C.crimson, 32)) : '') +
+          coinArc(t, tsp + .35, 5, 520, 720, op.x + 180, op.y + 120, { arc: 200, d: .6, gap: .16, r: 24 })) +
+        L(cm, 1.03, prop(op.name, t, { ...op, t0: tsp + .1, seed: 5, foot: .995 })) +
+        (p.aside ? L(cm, 1.03, scrawl(B.x + 230, B.y + 640, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -6 })) : '');
+    },
+    cues: (c, p) => [...[.95, 1.27, 1.59].map((d, i) => [at(c, p.spend) + d, 'coin', [-9, -11, -10][i]]), [at(c, p.stamp.word), 'stamp', 0], [at(c, p.strike) - .05, 'click', -12]] },
+
+  // X-RAY (noir): the hero cut open by the laser into an empty blueprint; the growth line draws; the number lands.
+  xray_growth: {
+    family: 'xray', render: (t, c, p) => {
+      const g = p.growth, FV = y => g.annual * (Math.pow(1 + g.rate, y) - 1) / g.rate;
+      const tx = at(c, p.xray), ty = at(c, g.word), tm = at(c, p.number.word);
+      const k = P(t, ty - .1, .7, ease.inOut);
+      const pg = { x: lerp(220, 250, k), y: lerp(210, 190, k), w: lerp(640, 580, k) };
+      const kk = P(t, ty, tm - .45 - ty, ease.inOut);
+      const cw = 820, ch = 190, cx0 = 130, cy0 = 930, Y = g.years, top = g.ymax || FV(Y) * 1.06;
+      const pts = Array.from({ length: 2 * Y + 1 }, (_, i) => [i / 2, FV(i / 2)]);
+      const n = Math.max(2, Math.floor(pts.length * kk));
+      const d = pts.slice(0, n).map((q, i) => `${i ? 'L' : 'M'}${(cx0 + q[0] / Y * cw).toFixed(1)},${(cy0 + ch - q[1] / top * ch).toFixed(1)}`).join('');
+      const last = pts[n - 1], lx = cx0 + last[0] / Y * cw, ly = cy0 + ch - last[1] / top * ch;
+      const ticks = [0, Y / 3, 2 * Y / 3, Y].map(Math.round);
+      const chart = t < ty ? '' : `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;opacity:${(t >= tm - .04 && t < tm + .9 ? 0 : t >= tm ? P(t, tm + .9, .6) : P(t, ty, .4)).toFixed(3)}">
+          <line x1="${cx0}" y1="${cy0 + ch}" x2="${cx0 + cw}" y2="${cy0 + ch}" stroke="#4D5D80" stroke-width="2"/>
+          ${ticks.map(v => `<text x="${cx0 + v / Y * cw}" y="${cy0 + ch + 40}" fill="#7F8CA8" font-family="Plex Mono" font-size="20" letter-spacing="3" text-anchor="middle">YR ${v}</text>`).join('')}
+          <path d="${d}" fill="none" stroke="${C.gold}" stroke-width="6" stroke-linejoin="round"/>
+          <circle cx="${lx}" cy="${ly}" r="9" fill="${C.gold}"/><circle cx="${lx}" cy="${ly}" r="22" fill="none" stroke="${C.gold}" stroke-width="3" opacity=".7"/></svg>`;
+      const cm = camAt(t, [...shots([[c.start, frame(160, 330, 920, 960, { fill: .9 }), .06], [ty - .05, frame(110, 220, 970, 1180, { fill: .95 }), .03],
+        [tm - .04, frame(240, 300, 1000, 720, { fill: .92 }), .04]], tm + .9), [tm + 1.9, ...frame(110, 220, 970, 1180, { fill: .95 })]]);
+      return L(cm, 1,
+        (() => { const kx = P(t, tx, 1.1, ease.inOut), q = lerp(-9, 109, kx);
+          if (kx >= 1) return '';
+          const X = r => (pg.x + pg.w * r / 100).toFixed(1);
+          return `<div style="position:absolute;inset:0;clip-path:polygon(${X(q + 9)}px 0,100% 0,100% 100%,${X(q - 9)}px 100%)">` +
+            prop(p.prop, t, { ...pg, t0: c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
+        `<div style="opacity:${(1 - .72 * P(t, tm - .04, .25)).toFixed(3)}">` + xray(p.prop, t, { ...pg, t0: tx, d: 1.1, seed: 4, inner: '' }) + '</div>' + chart) +
+        L(cm, 1.08, t >= tm ? box(380, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
+          `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, p.number.value)}</div>` +
+          (p.number.assumes && t >= tm + .5 ? `<div style="${mono(15, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
+    },
+    cues: (c, p) => [[c.start, 'boom', 2], [at(c, p.xray) + .05, 'laser', -12], [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
+
+  // VERDICT (noir): the thesis card: gold kicker, crimson rule, the wrong name struck, the right one under it.
+  verdict_card: {
+    family: 'verdict', render: (t, c, p) => {
+      const ta = at(c, p.strikeWord), tr = at(c, p.afterWord), td = at(c, p.aside?.word, c.end - .5);
+      const cm = camAt(t, shots([[c.start, WIDE, .04], [td - .05, frame(140, 580, 960, 1000, { fill: .96 }), .04]], c.end));
+      const ghost = p.ghost ? `<img src="${PROPS}${p.ghost}.png" style="position:absolute;left:520px;top:470px;width:540px;opacity:.16;filter:grayscale(1) brightness(1.6)">` : '';
+      return L(cm, .85, ghost) +
+        L(cm, 1, thesisRule(t, c.start, 500, 520) +
+          center(520, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`) +
+          center(600, rise(t, c.start + .1, { d: .35 }), `<div style="${display(118, C.cream)}">${p.before}</div>`) +
+          center(760, rise(t, tr - .12, { d: .35 }), `<div style="${display(118, C.cream)}">${p.after}</div>`) +
+          inkLayer(t, strikeAt(t, ta + .1, 150, 662, 930, { width: 9 }))) +
+        (p.aside ? L(cm, 1.08, scrawl(520, 900, p.aside.text, t, td, { size: 76, rot: -6, color: C.gold })) : '');
+    },
+    cues: (c, p) => [[at(c, p.strikeWord) + .1, 'click', -12], ...(p.aside ? [[at(c, p.aside.word), 'click', -15]] : [])] },
+
+  // FIX: the document re-filed with the new row; its value boxed; the everyday prop paid separately; the desk clears.
+  refile_document: {
+    family: 'fix', render: (t, c, p) => {
+      const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
+      const tb = at(c, p.newRow.word), tpr = at(c, p.prop.word), tcl = at(c, p.clear);
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }), .04],
+        [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
+      const out = 1 - P(t, tcl - .05, .45);
+      const r = p.newRow, i = d.rows.length;
+      const row = ledgerRow(r.label, t >= tb ? `<span style="color:${C.teal}">${r.value}</span>` : `<span style="color:${DIM}">${r.before}</span>`, { size: 22 });
+      const v = docValue(D.x, D.y, i, r.value), pr = { x: 650, y: 800, w: 330, ...p.prop };
+      const body = box(D.x, D.y, null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`, docHTML(d, [row])) +
+        inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
+        prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) +
+        (p.aside ? scrawl(520, 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
+      return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
+    },
+    cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], [at(c, p.prop.word) - .05, 'click', -10], ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
+};
+
+// SCENES from the plan
+function buildScenes(plan) {
+  const S = {};
+  for (const e of plan) {
+    const dv = DEVICES[e.device];
+    if (!dv) throw new Error(`unknown device "${e.device}" (line ${e.line})`);
+    S[e.line] = { render: (t, c) => dv.render(t, { ...c, id: e.line }, e.p), cues: c => dv.cues({ ...c, id: e.line }, e.p) };
+  }
+  return S;
+}
+if (window.EP && EP.plan) window.SCENES = buildScenes(EP.plan);
