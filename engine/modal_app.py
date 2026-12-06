@@ -123,9 +123,12 @@ class VoiceLab:
         if audio.ndim > 1:
             audio = audio.mean(axis=-1)
         prompt = m.create_voice_clone_prompt(ref_audio=(audio, int(sr)), ref_text=ref_text)   # decoded here, not sniffed
-        n = len(lines)
-        wavs, sr = m.generate_voice_clone(text=lines, language=[language] * n, voice_clone_prompt=prompt)
-        return _wavs(wavs, sr)
+        out = []
+        for i, line in enumerate(lines):    # one line per call: batched clones drift up in pitch (padding), single ones hold the voice
+            torch.manual_seed(seed + i)
+            wavs, sr = m.generate_voice_clone(text=[line], language=[language], voice_clone_prompt=prompt)
+            out += _wavs(wavs, sr)
+        return out
 
 
 @app.cls(gpu="L4", image=props_image, volumes={"/cache": cache}, timeout=1500, memory=32768, scaledown_window=60)
