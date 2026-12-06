@@ -45,7 +45,7 @@ These override the lines above where they conflict.
   Desk dressing: small coffee-mug ring bottom-left, ink-pot/pen/dried-rose still life small in the bottom-right corner.
 - **Nothing leaves the frame:** props, cards and stamps stay fully inside 1080×1920 on every frame.
 - **Captions:** Newsreader 600 at y≈1352; words rise into place as spoken (16 px, slight blur, no overshoot); the highlight box wipes across its word.
-- **Voice:** our own narrator, take B (owner's pick, 2026-12-06): a VoiceDesign baritone, wry showman, frozen as `assets/voice/narrator.wav` + `narrator.json` and cloned per episode (Qwen3-TTS Base, one line per call). Local DSP chain. (Ryan only as a fallback.) Two dry-wit lines per episode, no CTA.
+- **Voice:** Qwen3-TTS speaker **Ryan**, steered dry and deadpan (engine/studio.py VOICE_INSTRUCT), local DSP chain. Owner's call 2026-12-06 after the custom-narrator trials (kept in assets/voice/archive; to revive, copy back as narrator.wav + narrator.json).
 - **Score:** piano in daylight, jazz in noir, switching on the cuts; no room-tone noise beds (they read as static on phones); no stacked whooshes.
 - **Cut for good:** slogan stamps, chips, teal "success" bars, ticks, progress bar, CTA line, laser x-ray sound, the loupe, slats, punch-in crops.
 

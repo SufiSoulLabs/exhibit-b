@@ -62,7 +62,7 @@ Seams: `carry` (same shot), `left` (default slide), `up` (a reveal), `slash` (in
 Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of silence).
 
 ## 5. Voice
-    python3 engine/studio.py voice episodes/epNNN            # the series narrator (cloned from assets/voice/narrator.wav), local DSP -> vo/line<N>.mp3
+    python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
 Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), whole reel 38–45 s, no clipped words.
 - Qwen3-TTS sometimes loops or drags: any line over 7 s or over ~2.6 words/s too slow is re-rolled
