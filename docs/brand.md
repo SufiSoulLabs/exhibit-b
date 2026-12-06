@@ -114,3 +114,7 @@ These override the lines above where they conflict.
   gilt-bevelled oval onto a noir backdrop with the bust inside, "Case Nº NNN" imprint at the foot; the EXHIBIT B stamp
   lands across the card's foot and his ember flares on the whisper.
 - **Documents never overprint themselves:** the issuing bank's name sits on its own line above the title.
+- **The last page is universal (owner, 12.06.26):** nothing episode-specific on the end card (no case number, no
+  trace slip): "we never know when we're gonna post."
+- **The slash hides the page change** between daylight and noir; nothing busy lands right after it (the x-ray came too
+  close and is not needed in every episode). Give the first noir beat ~1 s of calm.

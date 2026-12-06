@@ -18,7 +18,7 @@ recomputed below. The DOL's "A Look at 401(k) Plan Fees" was not used: dol.gov r
 - 0.25% fee: 100,000 × (1 + 0.04 − 0.0025)^20 = 100,000 × 1.0375^20 = **$208,815** (said "two hundred nine thousand")
 - 1.00% fee: 100,000 × (1 + 0.04 − 0.0100)^20 = 100,000 × 1.03^20 = **$180,611** (said "one eighty-one")
 - Difference: 208,815 − 180,611 = **$28,204** (SEC: "nearly $30,000"; said "twenty-eight thousand")
-- "That three-quarter point": 1.00% − 0.25% = 0.75 percentage points.
+- "That three-quarter point": 1.00% − 0.25% = 0.75 percentage points (line 6, no x-ray: the fund sheet re-lit in noir).
 
 ## Caption
 That tiny number on your 401(k) fund sheet has been running since your first paycheck.

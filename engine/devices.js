@@ -41,7 +41,7 @@ function insertFrame(x, y, i, text) {
 // where a row's value sits on a document placed at (x, y): the ruled box goes around it (measured on ep002's stub)
 function docValue(x, y, i, text) {
   const half = String(text).length * 16.7 / 2;
-  return { cx: x + 530 - half, cy: y + 152 + 62 * i, rx: half + 34, ry: 30 };
+  return { cx: x + 530 - half, cy: y + 183 + 62 * i, rx: half + 34, ry: 30 };   // +31: the bank's line above the title
 }
 const docRows = d => d.rows.length;
 // a hero prop that takes hits (a coin lands, a padlock snaps): a squash at its base
@@ -190,7 +190,7 @@ const DEVICES = {
   verdict_card: {
     family: 'verdict', render: (t, c, p) => {
       const ta = at(c, p.strikeWord), tr = at(c, p.afterWord), td = at(c, p.aside?.word, c.end - .5);
-      const cm = camAt(t, shots([[c.start, WIDE, .04], [td - .05, frame(140, 580, 960, 1000, { fill: .96 }), .04]], c.end));
+      const cm = camAt(t, shots([[c.start, WIDE, .04], [td - .05, frame(140, 495, 960, 1000, { fill: .96 }), .04]], c.end));   // the kicker stays in the box (never under the tabs)
       const gb = p.ghostMatch ? XRAY_END.pg : { x: 520, y: 470, w: 540 };
       const gop = p.ghostMatch ? lerp(.34, .16, P(t, c.start + .15, .6, ease.inOut)) : .16;
       const ghost = p.ghost ? `<img src="${PROPS}${p.ghost}.png" style="position:absolute;left:${gb.x}px;top:${gb.y}px;width:${gb.w}px;opacity:${gop.toFixed(3)};filter:grayscale(1) brightness(1.6)">` : '';
@@ -316,7 +316,8 @@ const DEVICES = {
         const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = r.hot ? '#FF8A7A' : C.cream;
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
-        for (let q = 0; q < n; q++) { if (q && (n - q) % 3 === 0 && n > 3) html += cell(',', 0, col); html += cell(o.s[q], o.pos[q] % 10, col); j++; }
+        const lead = q => q < n - 1 && v < Math.pow(10, n - 1 - q) - .5;
+        for (let q = 0; q < n; q++) { if (q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
         return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:space-between;align-items:center;${rise(t, tr, { dy: 8, d: .25 })}">` +
           `<span style="${mono(21, r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
           `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
@@ -324,7 +325,7 @@ const DEVICES = {
       const plate = `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
         `box-shadow:inset 0 0 0 3px ${C.brass},inset 0 0 0 5px rgba(0,0,0,.4),3px 6px 6px rgba(72,46,24,.22),16px 26px 36px rgba(72,46,24,.2)">${R.map(row).join('')}</div>`;
       return L(cm, .95, hero(t, p.prop, B, { t0: p.enter === false ? -9 : c.start + .05 }, times.map(x => x + .05))) +
-        L(cm, 1, (p.enter === false ? plate : landing(t, c.start - .15, plate, { dx: 0, dy: 40, rot: 2, s0: 1.06, ox: 540, oy: PY + PH / 2 })) + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));
+        L(cm, 1, (p.enter === false ? plate : landing(t, c.start + .25, plate, { dx: 0, dy: 40, rot: 2, s0: 1.06, ox: 540, oy: PY + PH / 2 })) + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));
     },
     cues: (c, p) => p.drums.flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
       return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'click', -19 - (k % 3)]).concat([[t0 + d, 'click', -9]]); }) },

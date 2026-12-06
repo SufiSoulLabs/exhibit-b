@@ -240,7 +240,7 @@ function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
   const k = P(T2(t), t0 - .2, .42, ease.out);
   if (k <= 0) return '';
   const air = 1 - k, settle = Math.sin(k * Math.PI * 2) * air * 1.6;
-  return box(x, y, w, 72, `transform:translate(${(air * -100).toFixed(1)}px,${(-20 * Math.sin(k * Math.PI)).toFixed(1)}px) rotate(${(rot - 6 * air + settle).toFixed(2)}deg) scale(${(1 + .05 * air).toFixed(4)});opacity:${clamp(k * 5)};background:#FBF8F1;border-left:8px solid ${C.crimson};box-shadow:${(4 + 18 * air).toFixed(1)}px ${(6 + 26 * air).toFixed(1)}px ${(14 + 22 * air).toFixed(1)}px rgba(22,31,48,${(.13 + .05 * air).toFixed(3)});display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-sizing:border-box`,
+  return box(x, y, w, 72, `transform:translate(${(air * -60).toFixed(1)}px,${(-20 * Math.sin(k * Math.PI)).toFixed(1)}px) rotate(${(rot - 4 * air + settle).toFixed(2)}deg) scale(${(1 + .05 * air).toFixed(4)});opacity:${clamp(k * 5)};background:#FBF8F1;border-left:8px solid ${C.crimson};box-shadow:${(4 + 18 * air).toFixed(1)}px ${(6 + 26 * air).toFixed(1)}px ${(14 + 22 * air).toFixed(1)}px rgba(22,31,48,${(.13 + .05 * air).toFixed(3)});display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-sizing:border-box`,
     `<span style="${mono(21, C.ink, 'font-weight:600;')}">${left}</span><span style="${mono(24, rightColor, 'font-weight:600;')}opacity:${P(t, tr, .15)}">${right}</span>`);
 }
 // PAPER LANDING (research #11): a sheet arrives through the air and lands on the desk: it travels in on twos, the
@@ -289,10 +289,10 @@ function mascotEmber(t, B, { noir = false, flare = null } = {}) {
   }
   return smoke + glow;
 }
-function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null } = {}) {
+function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null, trace = true } = {}) {
   const m = EP.mascot; if (!m) return '';
   const B = at, sc = B.w / 340, [ex, ey] = MPT().ear;
-  const tr = m.trace ? box(B.x + B.w * (ex - .04), B.y + B.w * (ey + .04), null, null,
+  const tr = m.trace && trace ? box(B.x + B.w * (ex - .04), B.y + B.w * (ey + .04), null, null,
     `transform:rotate(14deg) scale(${sc.toFixed(3)});transform-origin:10% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
     typed(m.trace, 77, { size: 17 })) : '';
   // noir chiaroscuro in code (the generator lights every prop flat): the lamp is up-left and he faces it, so the back
@@ -313,7 +313,7 @@ function mascotKiss(t, a, { at = MASCOT_BOX } = {}) {
 const MASCOT_CLOSE = { x: 250, y: 440, w: 600 };
 // THE CABINET CARD (Victorian touch, owner 12.06.26): the end card is a Victorian cabinet-card portrait of the narrator:
 // a cream mount with a double engraved rule and corner rosettes, a gilt-bevelled oval window onto a noir backdrop, the
-// bust inside it, a small imprint at the foot. The EXHIBIT B stamp lands across the card's foot.
+// bust inside it. Universal (owner): nothing on it belongs to one episode. The EXHIBIT B stamp lands across the card's foot.
 function cabinetCard(t, flare) {
   const X = 150, Y = 360, Wd = 780, Hd = 1100, cx = 540, cy = 860, ow = 540, oh = 700;
   const ros = (x, y) => `<g transform="translate(${x},${y})" fill="none" stroke="${C.ink}" stroke-width="1.6" opacity=".75"><circle r="9"/><circle r="3" fill="${C.ink}"/>${[0, 90, 180, 270].map(a => `<path transform="rotate(${a})" d="M12,0 C22,-8 30,-2 26,6 C23,11 17,8 19,3"/>`).join('')}</g>`;
@@ -325,9 +325,9 @@ function cabinetCard(t, flare) {
   const card = `<div style="position:absolute;left:${X}px;top:${Y}px;width:${Wd}px;height:${Hd}px;background:linear-gradient(160deg,#F3ECDC,#E9E0CB);box-shadow:0 2px 3px rgba(72,46,24,.2),14px 24px 40px rgba(72,46,24,.22);border-radius:6px"><div style="position:absolute;inset:0;background:${RELIEF};mix-blend-mode:overlay;opacity:.6;border-radius:6px"></div></div>`;
   const B = { x: cx - 230, y: cy - 250, w: 460 };
   const oval = `<div style="position:absolute;left:${cx - ow / 2}px;top:${cy - oh / 2}px;width:${ow}px;height:${oh}px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 4px ${C.brass},inset 0 0 0 6px rgba(255,236,190,.5),inset 0 0 60px rgba(4,8,18,.85);background:radial-gradient(ellipse 70% 60% at 42% 38%, #2A3A58, ${C.noir} 60%, #0C1424 100%)">
-    <div style="position:absolute;left:${-(cx - ow / 2)}px;top:${-(cy - oh / 2)}px;width:${W}px;height:${H}px">${mascotHTML(t, { noir: true, at: B, flare })}</div></div>`;
+    <div style="position:absolute;left:${-(cx - ow / 2)}px;top:${-(cy - oh / 2)}px;width:${W}px;height:${H}px">${mascotHTML(t, { noir: true, at: B, flare, trace: false })}</div></div>`;
   const imprint = `<div style="position:absolute;left:${X}px;width:${Wd}px;top:${Y + Hd - 92}px;text-align:center;${display(34, C.ink, 'font-style:italic;')}">Case Nº ${EP.case || ''}</div>`;
-  return card + svg + oval + imprint;
+  return card + svg + oval;   // universal: no case number, no episode trace (the same last page for every reel)
 }
 // HAZE (research #6): in noir the lamp's shaft hangs in the air: a soft diagonal shaft from up-left, its density
 // drifting slowly, dust catching the light only inside it. Low-frequency light: it survives phone compression.
