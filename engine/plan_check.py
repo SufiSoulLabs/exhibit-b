@@ -71,9 +71,18 @@ def main():
                         fails.append(f"line {e['line']}: cue word '{v}' ({k}) is not spoken in the line")
     else:
         warns.append("no build/timeline.json yet: cue words not checked")
+    # a prop appears only on a line that names it (owner's ruling, 12.06.26): ep003_card needs "card" in that line
+    spoken = {l["id"]: re.sub(r"[^a-z ]", " ", l["spoken"].lower()) for l in ep["lines"]}
+    for e in ep["plan"]:
+        for k, v in walk(e["p"]):
+            if k.split(".")[-1].split("[")[0] in ("name", "prop", "ghost") and isinstance(v, str):
+                noun = re.sub(r"^ep\d+_", "", v).replace("_", " ").lower()
+                words = spoken.get(e["line"], "").split()
+                if not any(w == noun or w == noun + "s" or w + "s" == noun for w in words):
+                    fails.append(f"line {e['line']}: prop '{v}' is on screen but the line never says '{noun}'")
     # numbers on screen are said or sourced
     said = " ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("quote", "") + " " + s.get("claim", "") + " " + s.get("url", "") for s in ep.get("sources", []))
-    said_n = set(re.findall(r"\d[\d,.]*", said.replace(",", "")))
+    said_n = {n.rstrip(".") for n in re.findall(r"\d[\d,.]*", said.replace(",", ""))}
     for e in ep["plan"]:
         for k, v in walk(e["p"]):
             if isinstance(v, str) and k.split(".")[-1] in ("text", "kicker", "assumes", "status"):

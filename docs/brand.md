@@ -71,3 +71,8 @@ These override the lines above where they conflict.
 - **No hand-drawn pen marks** ("I don't like the hand drawn pen stuff"): annotations are crisp ruled marks in crimson:
   a thin ruled box around the word (was a grease-pencil circle), straight strike and underline rules, a thin dashed connector,
   no ticks, no tallies (a typeset "×3" instead), no boil. Their sound is a soft click, not a pencil.
+- **Props have a purpose (12.06.26):** a prop appears only on a line that names it (plan_check enforces), has one job (evidence / metaphor / measure / payoff), performs on its word, and the hero prop returns changed (set up, pay off). Full doctrine and the series metaphor dictionary: `docs/props.md`.
+- **The x-ray is story-gated (12.06.26):** one stylistic element among many, used only when the story opens something up. Otherwise the noir payoff uses another device (e.g. `box_reveal`: the evidence re-lit in noir, a lamp clicking on over the row nobody reads).
+- **Cinema, not spreadsheets (12.06.26):** most lines name a physical object, so the script casts props; light is a stylistic tool (the lamp, the iris); documents never make up more than half the scenes.
+- **Premium finish (ep003 v2):** match cuts through a held object, paper relief + a lit edge on every prop, no loose label under 19 px, the desk still life rearranges per act.
+

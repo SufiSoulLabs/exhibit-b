@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 48.573,
+ "duration": 50.297,
  "lines": [
   {
    "id": 1,
@@ -240,62 +240,80 @@
   {
    "id": 2,
    "start": 6.928,
-   "end": 11.996,
-   "next": 12.296,
+   "end": 12.048,
+   "next": 12.348,
    "words": [
     {
      "text": "You",
      "hl": false,
      "start": 6.928,
-     "end": 7.337
+     "end": 7.152
     },
     {
      "text": "pay",
      "hl": false,
-     "start": 7.337,
-     "end": 7.611
+     "start": 7.152,
+     "end": 7.376
     },
     {
      "text": "the",
      "hl": false,
-     "start": 7.611,
-     "end": 7.885
+     "start": 7.376,
+     "end": 7.6
     },
     {
-     "text": "minimum.",
+     "text": "minimum",
      "hl": true,
-     "start": 7.885,
-     "end": 8.918
+     "start": 7.6,
+     "end": 8.123
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 8.123,
+     "end": 8.31
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 8.31,
+     "end": 8.608
+    },
+    {
+     "text": "card.",
+     "hl": true,
+     "start": 8.608,
+     "end": 9.315
     },
     {
      "text": "On",
      "hl": false,
-     "start": 8.918,
-     "end": 9.147
+     "start": 9.315,
+     "end": 9.502
     },
     {
      "text": "time,",
      "hl": false,
-     "start": 9.147,
-     "end": 9.513
+     "start": 9.502,
+     "end": 9.8
     },
     {
      "text": "every",
      "hl": false,
-     "start": 9.513,
-     "end": 10.301
+     "start": 9.8,
+     "end": 10.503
     },
     {
      "text": "month.",
      "hl": true,
-     "start": 10.301,
-     "end": 10.758
+     "start": 10.503,
+     "end": 11.227
     },
     {
      "text": "Responsible.",
      "hl": false,
-     "start": 10.758,
-     "end": 11.996
+     "start": 11.227,
+     "end": 12.048
     }
    ],
    "chunks": [
@@ -306,70 +324,94 @@
        "text": "You",
        "hl": false,
        "start": 6.928,
-       "end": 7.337
+       "end": 7.152
       },
       {
        "text": "pay",
        "hl": false,
-       "start": 7.337,
-       "end": 7.611
+       "start": 7.152,
+       "end": 7.376
       },
       {
        "text": "the",
        "hl": false,
-       "start": 7.611,
-       "end": 7.885
-      },
-      {
-       "text": "minimum.",
-       "hl": true,
-       "start": 7.885,
-       "end": 8.918
+       "start": 7.376,
+       "end": 7.6
       }
      ],
-     "end": 8.918
+     "end": 7.6
     },
     {
-     "start": 8.918,
+     "start": 7.6,
+     "words": [
+      {
+       "text": "minimum",
+       "hl": true,
+       "start": 7.6,
+       "end": 8.123
+      },
+      {
+       "text": "on",
+       "hl": false,
+       "start": 8.123,
+       "end": 8.31
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 8.31,
+       "end": 8.608
+      },
+      {
+       "text": "card.",
+       "hl": true,
+       "start": 8.608,
+       "end": 9.315
+      }
+     ],
+     "end": 9.315
+    },
+    {
+     "start": 9.315,
      "words": [
       {
        "text": "On",
        "hl": false,
-       "start": 8.918,
-       "end": 9.147
+       "start": 9.315,
+       "end": 9.502
       },
       {
        "text": "time,",
        "hl": false,
-       "start": 9.147,
-       "end": 9.513
+       "start": 9.502,
+       "end": 9.8
       }
      ],
-     "end": 9.513
+     "end": 9.8
     },
     {
-     "start": 9.513,
+     "start": 9.8,
      "words": [
       {
        "text": "every",
        "hl": false,
-       "start": 9.513,
-       "end": 10.301
+       "start": 9.8,
+       "end": 10.503
       },
       {
        "text": "month.",
        "hl": true,
-       "start": 10.301,
-       "end": 10.758
+       "start": 10.503,
+       "end": 11.227
       },
       {
        "text": "Responsible.",
        "hl": false,
-       "start": 10.758,
-       "end": 11.996
+       "start": 11.227,
+       "end": 12.048
       }
      ],
-     "end": 12.296
+     "end": 12.348
     }
    ],
    "noir": false,
@@ -378,179 +420,179 @@
   },
   {
    "id": 3,
-   "start": 12.296,
-   "end": 16.763,
-   "next": 17.063,
+   "start": 12.348,
+   "end": 16.815,
+   "next": 17.115,
    "words": [
     {
      "text": "The",
      "hl": false,
-     "start": 12.296,
-     "end": 12.506
+     "start": 12.348,
+     "end": 12.559
     },
     {
      "text": "minimum",
      "hl": false,
-     "start": 12.506,
-     "end": 12.997
+     "start": 12.559,
+     "end": 13.049
     },
     {
      "text": "is",
      "hl": false,
-     "start": 12.997,
-     "end": 13.172
+     "start": 13.049,
+     "end": 13.224
     },
     {
      "text": "1%",
      "hl": true,
-     "start": 13.172,
-     "end": 13.747
+     "start": 13.224,
+     "end": 13.799
     },
     {
      "text": "of",
      "hl": false,
-     "start": 13.747,
-     "end": 13.922
+     "start": 13.799,
+     "end": 13.974
     },
     {
      "text": "what",
      "hl": false,
-     "start": 13.922,
-     "end": 14.202
+     "start": 13.974,
+     "end": 14.254
     },
     {
      "text": "you",
      "hl": false,
-     "start": 14.202,
-     "end": 14.412
+     "start": 14.254,
+     "end": 14.465
     },
     {
      "text": "owe,",
      "hl": true,
-     "start": 14.412,
-     "end": 15.087
+     "start": 14.465,
+     "end": 15.14
     },
     {
      "text": "plus",
      "hl": false,
-     "start": 15.087,
-     "end": 15.368
+     "start": 15.14,
+     "end": 15.42
     },
     {
      "text": "this",
      "hl": false,
-     "start": 15.368,
-     "end": 15.782
+     "start": 15.42,
+     "end": 15.834
     },
     {
      "text": "month's",
      "hl": false,
-     "start": 15.782,
-     "end": 16.202
+     "start": 15.834,
+     "end": 16.255
     },
     {
      "text": "interest.",
      "hl": true,
-     "start": 16.202,
-     "end": 16.763
+     "start": 16.255,
+     "end": 16.815
     }
    ],
    "chunks": [
     {
-     "start": 12.296,
+     "start": 12.348,
      "words": [
       {
        "text": "The",
        "hl": false,
-       "start": 12.296,
-       "end": 12.506
+       "start": 12.348,
+       "end": 12.559
       },
       {
        "text": "minimum",
        "hl": false,
-       "start": 12.506,
-       "end": 12.997
+       "start": 12.559,
+       "end": 13.049
       },
       {
        "text": "is",
        "hl": false,
-       "start": 12.997,
-       "end": 13.172
+       "start": 13.049,
+       "end": 13.224
       }
      ],
-     "end": 13.172
+     "end": 13.224
     },
     {
-     "start": 13.172,
+     "start": 13.224,
      "words": [
       {
        "text": "1%",
        "hl": true,
-       "start": 13.172,
-       "end": 13.747
+       "start": 13.224,
+       "end": 13.799
       },
       {
        "text": "of",
        "hl": false,
-       "start": 13.747,
-       "end": 13.922
+       "start": 13.799,
+       "end": 13.974
       },
       {
        "text": "what",
        "hl": false,
-       "start": 13.922,
-       "end": 14.202
+       "start": 13.974,
+       "end": 14.254
       }
      ],
-     "end": 14.202
+     "end": 14.254
     },
     {
-     "start": 14.202,
+     "start": 14.254,
      "words": [
       {
        "text": "you",
        "hl": false,
-       "start": 14.202,
-       "end": 14.412
+       "start": 14.254,
+       "end": 14.465
       },
       {
        "text": "owe,",
        "hl": true,
-       "start": 14.412,
-       "end": 15.087
+       "start": 14.465,
+       "end": 15.14
       }
      ],
-     "end": 15.087
+     "end": 15.14
     },
     {
-     "start": 15.087,
+     "start": 15.14,
      "words": [
       {
        "text": "plus",
        "hl": false,
-       "start": 15.087,
-       "end": 15.368
+       "start": 15.14,
+       "end": 15.42
       },
       {
        "text": "this",
        "hl": false,
-       "start": 15.368,
-       "end": 15.782
+       "start": 15.42,
+       "end": 15.834
       },
       {
        "text": "month's",
        "hl": false,
-       "start": 15.782,
-       "end": 16.202
+       "start": 15.834,
+       "end": 16.255
       },
       {
        "text": "interest.",
        "hl": true,
-       "start": 16.202,
-       "end": 16.763
+       "start": 16.255,
+       "end": 16.815
       }
      ],
-     "end": 17.063
+     "end": 17.115
     }
    ],
    "noir": false,
@@ -559,95 +601,95 @@
   },
   {
    "id": 4,
-   "start": 17.063,
-   "end": 20.981,
-   "next": 21.281,
+   "start": 17.115,
+   "end": 21.034,
+   "next": 21.334,
    "words": [
     {
      "text": "On",
      "hl": false,
-     "start": 17.063,
-     "end": 17.241
+     "start": 17.115,
+     "end": 17.293
     },
     {
      "text": "$5,000",
      "hl": true,
-     "start": 17.241,
-     "end": 18.435
+     "start": 17.293,
+     "end": 18.487
     },
     {
      "text": "at",
      "hl": false,
-     "start": 18.435,
-     "end": 18.613
+     "start": 18.487,
+     "end": 18.665
     },
     {
      "text": "22%,",
      "hl": true,
-     "start": 18.613,
-     "end": 19.659
+     "start": 18.665,
+     "end": 19.712
     },
     {
      "text": "that's",
      "hl": false,
-     "start": 19.659,
-     "end": 20.015
+     "start": 19.712,
+     "end": 20.067
     },
     {
      "text": "$143.",
      "hl": true,
-     "start": 20.015,
-     "end": 20.981
+     "start": 20.067,
+     "end": 21.034
     }
    ],
    "chunks": [
     {
-     "start": 17.063,
+     "start": 17.115,
      "words": [
       {
        "text": "On",
        "hl": false,
-       "start": 17.063,
-       "end": 17.241
+       "start": 17.115,
+       "end": 17.293
       },
       {
        "text": "$5,000",
        "hl": true,
-       "start": 17.241,
-       "end": 18.435
+       "start": 17.293,
+       "end": 18.487
       },
       {
        "text": "at",
        "hl": false,
-       "start": 18.435,
-       "end": 18.613
+       "start": 18.487,
+       "end": 18.665
       },
       {
        "text": "22%,",
        "hl": true,
-       "start": 18.613,
-       "end": 19.659
+       "start": 18.665,
+       "end": 19.712
       }
      ],
-     "end": 19.659
+     "end": 19.712
     },
     {
-     "start": 19.659,
+     "start": 19.712,
      "words": [
       {
        "text": "that's",
        "hl": false,
-       "start": 19.659,
-       "end": 20.015
+       "start": 19.712,
+       "end": 20.067
       },
       {
        "text": "$143.",
        "hl": true,
-       "start": 20.015,
-       "end": 20.981
+       "start": 20.067,
+       "end": 21.034
       }
      ],
-     "end": 21.281
+     "end": 21.334
     }
    ],
    "noir": false,
@@ -656,167 +698,239 @@
   },
   {
    "id": 5,
-   "start": 21.281,
-   "end": 28.126,
-   "next": 28.686,
+   "start": 21.334,
+   "end": 28.726,
+   "next": 29.286,
    "words": [
     {
      "text": "Pay",
      "hl": false,
-     "start": 21.281,
-     "end": 21.539
+     "start": 21.334,
+     "end": 21.56
     },
     {
      "text": "only",
      "hl": false,
-     "start": 21.539,
-     "end": 22.024
+     "start": 21.56,
+     "end": 21.861
     },
     {
-     "text": "that:",
+     "text": "that,",
      "hl": true,
-     "start": 22.024,
-     "end": 22.368
-    },
-    {
-     "text": "15",
-     "hl": false,
-     "start": 22.368,
-     "end": 23.433
-    },
-    {
-     "text": "years,",
-     "hl": true,
-     "start": 23.433,
-     "end": 23.863
+     "start": 21.861,
+     "end": 22.162
     },
     {
      "text": "and",
      "hl": false,
-     "start": 23.863,
-     "end": 24.121
+     "start": 22.162,
+     "end": 22.665
+    },
+    {
+     "text": "this",
+     "hl": false,
+     "start": 22.665,
+     "end": 22.967
+    },
+    {
+     "text": "card",
+     "hl": true,
+     "start": 22.967,
+     "end": 23.268
+    },
+    {
+     "text": "owns",
+     "hl": false,
+     "start": 23.268,
+     "end": 23.569
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 23.569,
+     "end": 23.795
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 23.795,
+     "end": 24.021
+    },
+    {
+     "text": "15",
+     "hl": false,
+     "start": 24.021,
+     "end": 24.504
+    },
+    {
+     "text": "years.",
+     "hl": true,
+     "start": 24.504,
+     "end": 25.324
     },
     {
      "text": "$7,600",
      "hl": false,
-     "start": 24.121,
-     "end": 25.86
+     "start": 25.324,
+     "end": 26.59
     },
     {
      "text": "in",
      "hl": false,
-     "start": 25.86,
-     "end": 26.075
+     "start": 26.59,
+     "end": 26.778
     },
     {
      "text": "interest.",
      "hl": true,
-     "start": 26.075,
-     "end": 27.008
+     "start": 26.778,
+     "end": 27.747
     },
     {
      "text": "Loyal",
      "hl": false,
-     "start": 27.008,
-     "end": 27.438
+     "start": 27.747,
+     "end": 28.124
     },
     {
      "text": "customer.",
      "hl": true,
-     "start": 27.438,
-     "end": 28.126
+     "start": 28.124,
+     "end": 28.726
     }
    ],
    "chunks": [
     {
-     "start": 21.281,
+     "start": 21.334,
      "words": [
       {
        "text": "Pay",
        "hl": false,
-       "start": 21.281,
-       "end": 21.539
+       "start": 21.334,
+       "end": 21.56
       },
       {
        "text": "only",
        "hl": false,
-       "start": 21.539,
-       "end": 22.024
+       "start": 21.56,
+       "end": 21.861
       },
       {
-       "text": "that:",
+       "text": "that,",
        "hl": true,
-       "start": 22.024,
-       "end": 22.368
+       "start": 21.861,
+       "end": 22.162
       }
      ],
-     "end": 22.368
+     "end": 22.162
     },
     {
-     "start": 22.368,
-     "words": [
-      {
-       "text": "15",
-       "hl": false,
-       "start": 22.368,
-       "end": 23.433
-      },
-      {
-       "text": "years,",
-       "hl": true,
-       "start": 23.433,
-       "end": 23.863
-      }
-     ],
-     "end": 23.863
-    },
-    {
-     "start": 23.863,
+     "start": 22.162,
      "words": [
       {
        "text": "and",
        "hl": false,
-       "start": 23.863,
-       "end": 24.121
+       "start": 22.162,
+       "end": 22.665
       },
+      {
+       "text": "this",
+       "hl": false,
+       "start": 22.665,
+       "end": 22.967
+      },
+      {
+       "text": "card",
+       "hl": true,
+       "start": 22.967,
+       "end": 23.268
+      }
+     ],
+     "end": 23.268
+    },
+    {
+     "start": 23.268,
+     "words": [
+      {
+       "text": "owns",
+       "hl": false,
+       "start": 23.268,
+       "end": 23.569
+      },
+      {
+       "text": "you",
+       "hl": false,
+       "start": 23.569,
+       "end": 23.795
+      },
+      {
+       "text": "for",
+       "hl": false,
+       "start": 23.795,
+       "end": 24.021
+      }
+     ],
+     "end": 24.021
+    },
+    {
+     "start": 24.021,
+     "words": [
+      {
+       "text": "15",
+       "hl": false,
+       "start": 24.021,
+       "end": 24.504
+      },
+      {
+       "text": "years.",
+       "hl": true,
+       "start": 24.504,
+       "end": 25.324
+      }
+     ],
+     "end": 25.324
+    },
+    {
+     "start": 25.324,
+     "words": [
       {
        "text": "$7,600",
        "hl": false,
-       "start": 24.121,
-       "end": 25.86
+       "start": 25.324,
+       "end": 26.59
       },
       {
        "text": "in",
        "hl": false,
-       "start": 25.86,
-       "end": 26.075
+       "start": 26.59,
+       "end": 26.778
       },
       {
        "text": "interest.",
        "hl": true,
-       "start": 26.075,
-       "end": 27.008
+       "start": 26.778,
+       "end": 27.747
       }
      ],
-     "end": 27.008
+     "end": 27.747
     },
     {
-     "start": 27.008,
+     "start": 27.747,
      "words": [
       {
        "text": "Loyal",
        "hl": false,
-       "start": 27.008,
-       "end": 27.438
+       "start": 27.747,
+       "end": 28.124
       },
       {
        "text": "customer.",
        "hl": true,
-       "start": 27.438,
-       "end": 28.126
+       "start": 28.124,
+       "end": 28.726
       }
      ],
-     "end": 28.686
+     "end": 29.286
     }
    ],
    "noir": false,
@@ -825,137 +939,137 @@
   },
   {
    "id": 6,
-   "start": 28.686,
-   "end": 36.966,
-   "next": 37.266,
+   "start": 29.286,
+   "end": 37.567,
+   "next": 37.867,
    "words": [
     {
      "text": "Pay",
      "hl": false,
-     "start": 28.686,
-     "end": 29.365
+     "start": 29.286,
+     "end": 29.965
     },
     {
      "text": "$192",
      "hl": true,
-     "start": 29.365,
-     "end": 31.133
+     "start": 29.965,
+     "end": 31.733
     },
     {
      "text": "instead.",
      "hl": false,
-     "start": 31.133,
-     "end": 32.336
+     "start": 31.733,
+     "end": 32.937
     },
     {
      "text": "3",
      "hl": true,
-     "start": 32.336,
-     "end": 32.656
+     "start": 32.937,
+     "end": 33.257
     },
     {
      "text": "years.",
      "hl": false,
-     "start": 32.656,
-     "end": 33.601
+     "start": 33.257,
+     "end": 34.201
     },
     {
      "text": "You",
      "hl": false,
-     "start": 33.601,
-     "end": 33.901
+     "start": 34.201,
+     "end": 34.501
     },
     {
      "text": "keep",
      "hl": false,
-     "start": 33.901,
-     "end": 34.786
+     "start": 34.501,
+     "end": 35.387
     },
     {
      "text": "about",
      "hl": false,
-     "start": 34.786,
-     "end": 35.286
+     "start": 35.387,
+     "end": 35.887
     },
     {
      "text": "$5,700.",
      "hl": true,
-     "start": 35.286,
-     "end": 36.966
+     "start": 35.887,
+     "end": 37.567
     }
    ],
    "chunks": [
     {
-     "start": 28.686,
+     "start": 29.286,
      "words": [
       {
        "text": "Pay",
        "hl": false,
-       "start": 28.686,
-       "end": 29.365
+       "start": 29.286,
+       "end": 29.965
       },
       {
        "text": "$192",
        "hl": true,
-       "start": 29.365,
-       "end": 31.133
+       "start": 29.965,
+       "end": 31.733
       },
       {
        "text": "instead.",
        "hl": false,
-       "start": 31.133,
-       "end": 32.336
+       "start": 31.733,
+       "end": 32.937
       }
      ],
-     "end": 32.336
+     "end": 32.937
     },
     {
-     "start": 32.336,
+     "start": 32.937,
      "words": [
       {
        "text": "3",
        "hl": true,
-       "start": 32.336,
-       "end": 32.656
+       "start": 32.937,
+       "end": 33.257
       },
       {
        "text": "years.",
        "hl": false,
-       "start": 32.656,
-       "end": 33.601
+       "start": 33.257,
+       "end": 34.201
       }
      ],
-     "end": 33.601
+     "end": 34.201
     },
     {
-     "start": 33.601,
+     "start": 34.201,
      "words": [
       {
        "text": "You",
        "hl": false,
-       "start": 33.601,
-       "end": 33.901
+       "start": 34.201,
+       "end": 34.501
       },
       {
        "text": "keep",
        "hl": false,
-       "start": 33.901,
-       "end": 34.786
+       "start": 34.501,
+       "end": 35.387
       },
       {
        "text": "about",
        "hl": false,
-       "start": 34.786,
-       "end": 35.286
+       "start": 35.387,
+       "end": 35.887
       },
       {
        "text": "$5,700.",
        "hl": true,
-       "start": 35.286,
-       "end": 36.966
+       "start": 35.887,
+       "end": 37.567
       }
      ],
-     "end": 37.266
+     "end": 37.867
     }
    ],
    "noir": true,
@@ -964,221 +1078,221 @@
   },
   {
    "id": 7,
-   "start": 37.266,
-   "end": 41.864,
-   "next": 42.164,
+   "start": 37.867,
+   "end": 42.465,
+   "next": 42.765,
    "words": [
     {
      "text": "So",
      "hl": false,
-     "start": 37.266,
-     "end": 37.432
+     "start": 37.867,
+     "end": 38.033
     },
     {
      "text": "the",
      "hl": false,
-     "start": 37.432,
-     "end": 37.631
+     "start": 38.033,
+     "end": 38.231
     },
     {
      "text": "minimum",
      "hl": false,
-     "start": 37.631,
-     "end": 38.094
+     "start": 38.231,
+     "end": 38.695
     },
     {
      "text": "was",
      "hl": false,
-     "start": 38.094,
-     "end": 38.293
+     "start": 38.695,
+     "end": 38.894
     },
     {
      "text": "never",
      "hl": false,
-     "start": 38.293,
-     "end": 38.624
+     "start": 38.894,
+     "end": 39.225
     },
     {
      "text": "a",
      "hl": false,
-     "start": 38.624,
-     "end": 38.79
+     "start": 39.225,
+     "end": 39.39
     },
     {
      "text": "payment",
      "hl": true,
-     "start": 38.79,
-     "end": 39.253
+     "start": 39.39,
+     "end": 39.854
     },
     {
      "text": "plan.",
      "hl": false,
-     "start": 39.253,
-     "end": 39.518
+     "start": 39.854,
+     "end": 40.119
     },
     {
      "text": "It's",
      "hl": false,
-     "start": 39.518,
-     "end": 40.009
+     "start": 40.119,
+     "end": 40.61
     },
     {
      "text": "a",
      "hl": false,
-     "start": 40.009,
-     "end": 40.175
+     "start": 40.61,
+     "end": 40.776
     },
     {
      "text": "subscription",
      "hl": true,
-     "start": 40.175,
-     "end": 40.97
+     "start": 40.776,
+     "end": 41.571
     },
     {
      "text": "to",
      "hl": false,
-     "start": 40.97,
-     "end": 41.135
+     "start": 41.571,
+     "end": 41.736
     },
     {
      "text": "your",
      "hl": false,
-     "start": 41.135,
-     "end": 41.4
+     "start": 41.736,
+     "end": 42.001
     },
     {
      "text": "own",
      "hl": false,
-     "start": 41.4,
-     "end": 41.599
+     "start": 42.001,
+     "end": 42.2
     },
     {
      "text": "debt.",
      "hl": true,
-     "start": 41.599,
-     "end": 41.864
+     "start": 42.2,
+     "end": 42.465
     }
    ],
    "chunks": [
     {
-     "start": 37.266,
+     "start": 37.867,
      "words": [
       {
        "text": "So",
        "hl": false,
-       "start": 37.266,
-       "end": 37.432
+       "start": 37.867,
+       "end": 38.033
       },
       {
        "text": "the",
        "hl": false,
-       "start": 37.432,
-       "end": 37.631
+       "start": 38.033,
+       "end": 38.231
       },
       {
        "text": "minimum",
        "hl": false,
-       "start": 37.631,
-       "end": 38.094
+       "start": 38.231,
+       "end": 38.695
       }
      ],
-     "end": 38.094
+     "end": 38.695
     },
     {
-     "start": 38.094,
+     "start": 38.695,
      "words": [
       {
        "text": "was",
        "hl": false,
-       "start": 38.094,
-       "end": 38.293
+       "start": 38.695,
+       "end": 38.894
       },
       {
        "text": "never",
        "hl": false,
-       "start": 38.293,
-       "end": 38.624
+       "start": 38.894,
+       "end": 39.225
       },
       {
        "text": "a",
        "hl": false,
-       "start": 38.624,
-       "end": 38.79
+       "start": 39.225,
+       "end": 39.39
       }
      ],
-     "end": 38.79
+     "end": 39.39
     },
     {
-     "start": 38.79,
+     "start": 39.39,
      "words": [
       {
        "text": "payment",
        "hl": true,
-       "start": 38.79,
-       "end": 39.253
+       "start": 39.39,
+       "end": 39.854
       },
       {
        "text": "plan.",
        "hl": false,
-       "start": 39.253,
-       "end": 39.518
+       "start": 39.854,
+       "end": 40.119
       }
      ],
-     "end": 39.518
+     "end": 40.119
     },
     {
-     "start": 39.518,
+     "start": 40.119,
      "words": [
       {
        "text": "It's",
        "hl": false,
-       "start": 39.518,
-       "end": 40.009
+       "start": 40.119,
+       "end": 40.61
       },
       {
        "text": "a",
        "hl": false,
-       "start": 40.009,
-       "end": 40.175
+       "start": 40.61,
+       "end": 40.776
       },
       {
        "text": "subscription",
        "hl": true,
-       "start": 40.175,
-       "end": 40.97
+       "start": 40.776,
+       "end": 41.571
       }
      ],
-     "end": 40.97
+     "end": 41.571
     },
     {
-     "start": 40.97,
+     "start": 41.571,
      "words": [
       {
        "text": "to",
        "hl": false,
-       "start": 40.97,
-       "end": 41.135
+       "start": 41.571,
+       "end": 41.736
       },
       {
        "text": "your",
        "hl": false,
-       "start": 41.135,
-       "end": 41.4
+       "start": 41.736,
+       "end": 42.001
       },
       {
        "text": "own",
        "hl": false,
-       "start": 41.4,
-       "end": 41.599
+       "start": 42.001,
+       "end": 42.2
       },
       {
        "text": "debt.",
        "hl": true,
-       "start": 41.599,
-       "end": 41.864
+       "start": 42.2,
+       "end": 42.465
       }
      ],
-     "end": 42.164
+     "end": 42.765
     }
    ],
    "noir": true,
@@ -1187,125 +1301,191 @@
   },
   {
    "id": 8,
-   "start": 42.164,
-   "end": 45.873,
-   "next": 48.573,
+   "start": 42.765,
+   "end": 47.597,
+   "next": 50.297,
    "words": [
     {
      "text": "Read",
      "hl": false,
-     "start": 42.164,
-     "end": 42.432
+     "start": 42.765,
+     "end": 43.01
     },
     {
      "text": "the",
      "hl": false,
-     "start": 42.432,
-     "end": 42.633
+     "start": 43.01,
+     "end": 43.194
     },
     {
      "text": "box.",
      "hl": true,
-     "start": 42.633,
-     "end": 42.834
+     "start": 43.194,
+     "end": 43.378
     },
     {
      "text": "Pay",
      "hl": false,
-     "start": 42.834,
-     "end": 43.582
+     "start": 43.378,
+     "end": 43.562
     },
     {
      "text": "the",
      "hl": false,
-     "start": 43.582,
-     "end": 43.783
+     "start": 43.562,
+     "end": 44.074
     },
     {
      "text": "three-year",
      "hl": false,
-     "start": 43.783,
-     "end": 44.386
+     "start": 44.074,
+     "end": 44.626
     },
     {
      "text": "number.",
      "hl": true,
-     "start": 44.386,
-     "end": 45.271
+     "start": 44.626,
+     "end": 45.373
+    },
+    {
+     "text": "Card",
+     "hl": false,
+     "start": 45.373,
+     "end": 45.619
+    },
+    {
+     "text": "back",
+     "hl": false,
+     "start": 45.619,
+     "end": 45.864
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 45.864,
+     "end": 46.017
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 46.017,
+     "end": 46.202
+    },
+    {
+     "text": "wallet.",
+     "hl": true,
+     "start": 46.202,
+     "end": 47.045
     },
     {
      "text": "Otherwise\u2026",
      "hl": true,
-     "start": 45.271,
-     "end": 45.873
+     "start": 47.045,
+     "end": 47.597
     }
    ],
    "chunks": [
     {
-     "start": 42.164,
+     "start": 42.765,
      "words": [
       {
        "text": "Read",
        "hl": false,
-       "start": 42.164,
-       "end": 42.432
+       "start": 42.765,
+       "end": 43.01
       },
       {
        "text": "the",
        "hl": false,
-       "start": 42.432,
-       "end": 42.633
+       "start": 43.01,
+       "end": 43.194
       },
       {
        "text": "box.",
        "hl": true,
-       "start": 42.633,
-       "end": 42.834
+       "start": 43.194,
+       "end": 43.378
       }
      ],
-     "end": 42.834
+     "end": 43.378
     },
     {
-     "start": 42.834,
+     "start": 43.378,
      "words": [
       {
        "text": "Pay",
        "hl": false,
-       "start": 42.834,
-       "end": 43.582
+       "start": 43.378,
+       "end": 43.562
       },
       {
        "text": "the",
        "hl": false,
-       "start": 43.582,
-       "end": 43.783
+       "start": 43.562,
+       "end": 44.074
       },
       {
        "text": "three-year",
        "hl": false,
-       "start": 43.783,
-       "end": 44.386
+       "start": 44.074,
+       "end": 44.626
       },
       {
        "text": "number.",
        "hl": true,
-       "start": 44.386,
-       "end": 45.271
+       "start": 44.626,
+       "end": 45.373
       }
      ],
-     "end": 45.271
+     "end": 45.373
     },
     {
-     "start": 45.271,
+     "start": 45.373,
      "words": [
+      {
+       "text": "Card",
+       "hl": false,
+       "start": 45.373,
+       "end": 45.619
+      },
+      {
+       "text": "back",
+       "hl": false,
+       "start": 45.619,
+       "end": 45.864
+      },
+      {
+       "text": "in",
+       "hl": false,
+       "start": 45.864,
+       "end": 46.017
+      }
+     ],
+     "end": 46.017
+    },
+    {
+     "start": 46.017,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 46.017,
+       "end": 46.202
+      },
+      {
+       "text": "wallet.",
+       "hl": true,
+       "start": 46.202,
+       "end": 47.045
+      },
       {
        "text": "Otherwise\u2026",
        "hl": true,
-       "start": 45.271,
-       "end": 45.873
+       "start": 47.045,
+       "end": 47.597
       }
      ],
-     "end": 46.273
+     "end": 47.997
     }
    ],
    "noir": false,

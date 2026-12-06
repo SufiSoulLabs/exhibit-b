@@ -35,6 +35,11 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
   (3–4 words per chunk, one highlight per chunk).
 
+**Cast while you write (props, `docs/props.md`):** most lines name one concrete, physical object; that noun is the
+prop. Each prop has a job (evidence / metaphor / measure / payoff), performs on its word, and the hero prop returns
+changed by the fix. Use the metaphor dictionary in `docs/props.md`; add new objects to it. Documents ≤ half the scenes.
+The x-ray only when the story opens something up.
+
 ## 3. Fact check (hard gate)
 Every number and claim gets a primary source (IRS, SEC, Fed, the plan provider's own research, a statute)
 in `episode.json` → `"sources": [{"claim", "url", "quote"}]`. Read the page; quote the line. Compute derived

@@ -1,0 +1,28 @@
+# Prop doctrine (owner's rulings 12.06.26 + film/explainer practice)
+
+Research basis (secondary: search summaries; the pages themselves were blocked by the session's network):
+StudioBinder on props as symbols, NEA interview with property master Ellen Freund, Final Draft on setups and
+payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor, Saul Bass's one-symbol titles.
+
+1. **Named.** A prop appears only on a line that says its name (plan_check fails otherwise). The script casts the props:
+   when writing, give most lines one concrete, physical noun.
+2. **A job.** Every prop does one of four jobs, written in the plan as `"job"`:
+   - `evidence`: the thing itself (the statement, the stub, the card).
+   - `metaphor`: stands for one abstract idea, and always the same idea (see the dictionary below).
+   - `measure`: shows a quantity physically (a receipt's length, a jar's fill).
+   - `payoff`: the changed state that resolves the story (the card back in the wallet).
+   A prop someone could admire without knowing what it stands for is decoration: cut it.
+3. **It performs.** A prop does something on its word (arrives, prints, fills, is cut, is put away). Static = decoration.
+4. **Set up, pay off.** The hero prop appears early and returns changed. A prop seen once and never again needs the
+   `payoff` job, or it goes (an "unfired gun").
+5. **One symbol.** Each episode has ONE hero prop that sums it up (Bass). Two or three props per episode, not more.
+6. **One world.** Every prop sits in the same light, on the same desk, in the same gouache style.
+
+## Metaphor dictionary (what an object means, series-wide; never reuse an object for a different idea)
+| Object | Means |
+|---|---|
+| strongbox | a tax shelter (ep002) |
+| bottle | everyday spending that drains a shelter (ep002) |
+| card | revolving debt (ep003) |
+| wallet | money back under your control (ep003) |
+| adding machine | the formula, the bank's arithmetic (shared) |

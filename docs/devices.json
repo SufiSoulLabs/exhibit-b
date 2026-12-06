@@ -35,9 +35,10 @@
     },
     "xray_growth": {
       "family": "xray",
-      "layer": "fixed",
+      "layer": "story",
       "cooldown": 0,
-      "what": "noir: laser cut into an empty blueprint, growth line, the number lands"
+      "what": "noir: laser cut into an empty blueprint, growth line, the number lands",
+      "when": "only when the story opens something up (what's inside, what it becomes); never by default (owner, 12.06.26)"
     },
     "verdict_card": {
       "family": "verdict",
@@ -56,6 +57,12 @@
       "layer": "rotating",
       "cooldown": 3,
       "what": "number as an evidence object: a till receipt prints one item per spoken word, its length is the number, the total slams in crimson"
+    },
+    "box_reveal": {
+      "family": "payoff",
+      "layer": "rotating",
+      "cooldown": 2,
+      "what": "noir payoff without an x-ray: the evidence document re-lit in noir, the row nobody reads rings gold, the payoff counts up beneath"
     }
   },
   "seams": {
@@ -65,5 +72,9 @@
     "slash": "daylight <-> noir (fixed)",
     "cut": "coda",
     "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, ≤2 per episode)"
-  }
+  },
+  "_rules": [
+    "A prop appears only on a line that names it (plan_check fails otherwise).",
+    "The x-ray is one stylistic element among many: use it only when it matches the story."
+  ]
 }

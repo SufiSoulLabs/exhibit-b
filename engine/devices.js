@@ -67,7 +67,7 @@ const DEVICES = {
       const tb = at(c, p.box.word), ts = at(c, p.prop.word), ko = 1 - P(t, c.start, .3);
       const pr = { x: 630, y: 760, w: 390, ...p.prop };
       const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }), .04],
-        [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .96 }), .04]], c.end));
+        [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .88 }), .04]], c.end));
       const g = P(t, c.start, .6, ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
       return L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
           inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + 74, pr.x + 100, pr.y + 80, -50, { dash: true }))) +
@@ -193,20 +193,59 @@ const DEVICES = {
   refile_document: {
     family: 'fix', render: (t, c, p) => {
       const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
-      const tb = at(c, p.newRow.word), tpr = at(c, p.prop.word), tcl = at(c, p.clear);
+      const tb = at(c, p.newRow.word), tpr = p.prop ? at(c, p.prop.word) : p.tuck ? at(c, p.tuck.word) : tb + .6, tcl = at(c, p.clear);
       const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }), .04],
         [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, tcl - .05, .45);
       const r = p.newRow, i = d.rows.length;
+      let tuck = '';
+      if (p.tuck) {
+        const U = p.tuck, Wl = U.wallet, tc = at(c, U.word), tw = at(c, Wl.word);
+        const k = P(T2(t), tw + .08, .45, ease.inOut);                 // slides in, on twos
+        // the card is drawn UNDER the wallet and slides down behind its front: the leather hides it (a tuck, not a fade)
+        const cw = Wl.w * .66, cx = Wl.x + Wl.w * .16, cy0 = Wl.y - cw * .42, cy1 = Wl.y + Wl.w * .1;   // ends with its top edge peeking from the slot
+        const cyy = lerp(cy0, cy1, k), bottom = Wl.y + Wl.w * .9;
+        tuck = (t >= tc ? `<div style="position:absolute;left:0;top:0;width:100%;height:${bottom.toFixed(1)}px;overflow:hidden">${prop(U.card, t, { x: cx, y: cyy, w: cw, t0: tc - .05, seed: 6, foot: .995, shadow: k < .5, extra: `transform:rotate(${lerp(-10, -2, k).toFixed(2)}deg)` })}</div>` : '') +
+          hero(t, Wl.name, Wl, { t0: tw - .05 }, [tw + .5]);
+      }
       const row = ledgerRow(r.label, t >= tb ? `<span style="color:${C.teal}">${r.value}</span>` : `<span style="color:${DIM}">${r.before}</span>`, { size: 22 });
-      const v = docValue(D.x, D.y, i, r.value), pr = { x: 650, y: 800, w: 330, ...p.prop };
+      const v = docValue(D.x, D.y, i, r.value), pr = p.prop ? { x: 650, y: 800, w: 330, ...p.prop } : null;
       const body = box(D.x, D.y, null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`, docHTML(d, [row])) +
         inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
-        prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) +
-        (p.aside ? scrawl(520, 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
+        (pr ? prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +
+        (p.aside ? scrawl(p.aside.x ?? 520, p.aside.y ?? 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
       return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
     },
-    cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], [at(c, p.prop.word) - .05, 'click', -10], ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
+    cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
+      ...(p.tuck ? [[at(c, p.tuck.word) - .05, 'click', -12], [at(c, p.tuck.wallet.word) + .45, 'paper', -8]] : []), ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
+
+  // BOX REVEAL (noir payoff without an x-ray): the evidence itself, re-lit in noir, shows the row nobody reads.
+  // rows: [{label, value, word?, hot?}] (a row with a word appears on it; the hot row gets a gold rule around it);
+  // number {word, value, kicker}: the payoff counts up under the document.
+  box_reveal: {
+    family: 'payoff', render: (t, c, p) => {
+      const D = p.at || { x: 150, y: 420 }, Wd = 780, R = p.rows, tn = at(c, p.number.word);
+      const hot = R.findIndex(r => r.hot), th = hot >= 0 ? at(c, R[hot].word, c.start + .5) : 1e9;
+      const yB = D.y + 150 + 86 * R.length;                    // the document's foot
+      const cm = camAt(t, shots([[c.start, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03],
+        [th - .05, frame(D.x - 10, D.y - 10, D.x + Wd + 10, yB + 10, { fill: .97 }), .04],
+        [tn - .05, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03]], c.end));
+      const row = (r, i) => {
+        const tr = at(c, r.word, -9), on = T2(t) >= tr, lit = r.hot && t >= th;
+        const ring = lit ? `box-shadow:0 0 0 ${(3 * P(t, th + .05, .12)).toFixed(2)}px ${C.gold};` : '';
+        // the lamp (light, not a prop): it clicks on over the hot row, a two-frame stutter, then holds
+        let glow = '';
+        if (r.hot && p.lamp) { const d = t - (at(c, p.lamp.word) - .05), on2 = d < 0 ? 0 : d < .07 ? 1 : d < .13 ? .25 : 1;
+          if (on2) glow = `<div style="position:absolute;left:-320px;right:-320px;top:-330px;bottom:-330px;pointer-events:none;mix-blend-mode:screen;opacity:${(on2 * .95).toFixed(2)};background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,214,140,.42), rgba(255,190,110,.14) 40%, rgba(0,0,0,0) 70%)"></div>`; }
+        return `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px 14px;margin:0 -14px;border-bottom:2px dotted #3A4868;opacity:${on ? 1 : 0};${ring}${mono(25, r.hot ? C.cream : '#8C97B0', 'font-weight:600;')}">${glow}<span>${r.label}</span><span style="color:${lit ? C.gold : 'inherit'}">${r.value}</span></div>`;
+      };
+      const head = `<div style="${mono(22, C.gold, 'font-weight:600;')}">${p.title}</div><div style="${mono(15, '#7F8CA8')}margin-top:8px">${p.sub || ''}</div><div style="height:3px;background:${C.gold};margin:16px 0 4px"></div>`;
+      const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: true, rule: C.gold, pad: 36 }));
+      const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
+        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
+      return L(cm, 1, doc) + L(cm, 1.06, num);
+    },
+    cues: (c, p) => [[c.start, 'boom', 2], ...(p.lamp ? [[at(c, p.lamp.word) - .06, 'click', -6]] : []), ...p.rows.filter(r => r.word).map(r => [at(c, r.word), 'click', r.hot ? -10 : -14]), [at(c, p.number.word), 'stamp', -6]] },
 
   // RECEIPT (number as an evidence object, not a chart): a till receipt prints from a slot, one line item per spoken
   // word; its physical length IS the number; the total lands with a slam and a ruled box. Optional stamp after.
