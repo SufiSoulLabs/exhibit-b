@@ -109,7 +109,7 @@ function shotHTML(j, t) {
   // edge: a hard punch-in (no ease, a cut) on the dry-wit word, held to the line's end
   const punch = 1;   // the punch no longer scales (nothing may leave the frame): the light closes in instead
   const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
-  return (noir ? noirWorld() : paperWorld(t)) +
+  return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) +
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
     `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + irisHTML(j, t);
 }

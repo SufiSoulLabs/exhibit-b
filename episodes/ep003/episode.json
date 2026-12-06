@@ -75,7 +75,7 @@
    "spoken": "Pay a hundred ninety-two instead. Three years. You keep about fifty-seven hundred.",
    "caption": "Pay *$192* instead. *3* years. You keep about *$5,700.*",
    "vacuum_after": 0.5,
-   "seam": "up"
+   "seam": "carry"
   },
   {
    "id": 7,
@@ -426,7 +426,8 @@
      "value": 5688,
      "kicker": "$192/MO · 36 MONTHS · KEPT",
      "assumes": "VS MINIMUM ONLY · $5,000 · 22.36% APR · NO NEW CHARGES"
-    }
+    },
+    "match": true
    }
   },
   {
@@ -438,11 +439,12 @@
     "after": "Subscription.",
     "strikeWord": "plan",
     "afterWord": "subscription",
-    "ghost": "ep003_card",
     "aside": {
      "word": "debt",
      "text": "to your own debt."
-    }
+    },
+    "ghostMatch": true,
+    "ghost": "ep003_card"
    }
   },
   {

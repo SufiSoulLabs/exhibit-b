@@ -233,7 +233,7 @@ const kick = (t, times, decay = 16) => times.reduce((m, ti) => t >= ti ? Math.ma
 
 // ---------- dossier devices from the reference reel ----------
 // a figure/source line: crimson mono, centred under the thing it backs
-const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">${text}</div>`);   // sources in quiet grey: crimson is kept for the loss
+const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(19, '#8F8A7E', 'font-weight:600;')}">${text}</div>`);   // sources in quiet grey: crimson is kept for the loss
 // a ledger strip: white paper strip, crimson left edge, slightly crooked, slides in from the left
 function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
   const k = P(t, t0 - .2, .32, ease.out);
@@ -279,7 +279,7 @@ function tag(text, bg, fg, size = 22) {
 }
 // paper slip / ledger card
 function slip(inner, { w = 640, rule = C.ink, noir = false, pad = 34 } = {}) {
-  return `<div style="width:${w}px;box-sizing:border-box;background:${noir ? C.noir2 : '#FBF8F1'};border-top:5px solid ${rule};padding:${pad}px;box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${inner}</div>`;
+  return `<div style="width:${w}px;box-sizing:border-box;background:${noir ? C.noir2 : `${RELIEF} 0 0/1080px 1920px,#FBF8F1`};background-blend-mode:${noir ? 'normal' : 'overlay'};border-top:5px solid ${rule};padding:${pad}px;box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${inner}</div>`;
 }
 function ledgerRow(label, value, { color = C.ink, valColor = color, size = 27, line = C.hair, extra = '' } = {}) {
   return `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:2px dotted ${line};${mono(size, color)}${extra}"><span>${label}</span><span style="color:${valColor};position:relative">${value}</span></div>`;
@@ -348,6 +348,7 @@ const checkAt = (t, t0, x, y, o = {}) => pencilPath(t, t0, 0, `M${x},${y}L${x + 
 
 // ---------- hero props (gouache illustrations) ----------
 const PROPS = '../assets/props/';
+const RELIEF = 'url(../assets/tex/paper_relief.png)';   // paper tooth, pre-rendered once (render cost ~0)
 // prop with drop_settle, 12 fps boil and a flat tabletop shadow
 function prop(name, t, { x, y, w, t0 = 0, seed = 1, shadow = true, noir = false, out = null, extra = '', foot = .97 }) {
   const t2 = T2(t);
@@ -362,7 +363,8 @@ function prop(name, t, { x, y, w, t0 = 0, seed = 1, shadow = true, noir = false,
   // warm umber on cream, navy in noir, never black
   const tint = noir ? '10,18,32' : '72,46,24';
   const cast = (11 + 22 * h) * sc, blur = (9 + 28 * h) * sc, a = .36 - .18 * h;
-  const shf = shadow ? `drop-shadow(${(LIGHT.x * 2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px rgba(${tint},${(.28 * (1 - h)).toFixed(3)})) drop-shadow(${(LIGHT.x * cast).toFixed(1)}px ${(LIGHT.y * cast).toFixed(1)}px ${blur.toFixed(1)}px rgba(${tint},${a.toFixed(3)}))` : '';
+  const rim = `drop-shadow(${(-1.1 * Math.max(sc, .8)).toFixed(2)}px ${(-1.1 * Math.max(sc, .8)).toFixed(2)}px .4px ${noir ? 'rgba(242,197,107,.35)' : 'rgba(255,250,238,.85)'}) `;
+  const shf = rim + (shadow ? `drop-shadow(${(LIGHT.x * 2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px rgba(${tint},${(.28 * (1 - h)).toFixed(3)})) drop-shadow(${(LIGHT.x * cast).toFixed(1)}px ${(LIGHT.y * cast).toFixed(1)}px ${blur.toFixed(1)}px rgba(${tint},${a.toFixed(3)}))` : '');
   return box(x, y, w, null, `opacity:${op};${extra}`,
     `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform-origin:50% 90%;transform:translateY(${off}px) ${turn(t2, 1)} rotateX(${(-off / 260 * 16 * MOTION.tilt).toFixed(2)}deg);filter:saturate(1.38) contrast(1.05) ${shf}">`);
 }
@@ -404,16 +406,23 @@ function gear(cx, cy, r, teeth, rot, color = C.gold, sw = 5) {
 // ---------- world: backgrounds ----------
 // the paper itself boils, mildly: the grid wobbles and the grain jumps 8x a second, hand-made and alive.
 // The props never boil; only the ground under them breathes.
-function paperWorld(t = 0, dressed = true) {
+function paperWorld(t = 0, dressed = true, act = 0) {
   const k = Math.floor(t * 8), gx = Math.round(rand(k * 1.7) * 300), gy = Math.round(rand(k * 3.3) * 300);
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
     <div style="position:absolute;inset:-20px;filter:url(#boil${k % 4});background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px"></div>
     <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${gx}px ${gy}px"></div>
-    ${dressed ? deskDressing() : ''}` + crosses('#CFC6B3');
+    <div style="position:absolute;inset:0;background:${RELIEF};mix-blend-mode:overlay;opacity:.55"></div>
+    ${dressed ? deskDressing(act) : ''}` + crosses('#CFC6B3');
 }
 // the artist's desk under the evidence: a coffee ring or two, stray ink flecks, and a still life
 // (pen, ink, a dried rose) in the dead space below the captions. Static: it is the desk, not the shot.
-function deskDressing() {
+const DESK_SETS = [   // [ring x, y, r, rot] + [still life x, y, w, rot, mirror]
+  { ring: [170, 1680, 82, -8], life: [620, 1580, 400, -6, 1] },
+  { ring: [905, 1700, 70, 24], life: [40, 1600, 380, 5, -1] },
+  { ring: [540, 1745, 64, -30], life: [690, 1640, 330, -14, 1] },
+  { ring: [210, 1720, 76, 12], life: [560, 1605, 420, 3, 1] }];
+function deskDressing(act = 0) {
+  const D = DESK_SETS[act % DESK_SETS.length], [lx, ly, lw, lr, lm] = D.life;
   const ring = (x, y, r, rot, a) => { const R = r + 14, S = 2 * R;
     return `<svg style="position:absolute;left:${x - R}px;top:${y - R}px;overflow:visible;transform:rotate(${rot}deg)" width="${S}" height="${S}">
       <defs><filter id="cof" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/><feGaussianBlur stdDeviation=".7"/></filter>
@@ -425,8 +434,8 @@ function deskDressing() {
         <ellipse cx="${R - r * .62}" cy="${R + r * .86}" rx="7" ry="10" fill="rgb(110,64,26)" fill-opacity="${a * .55}"/></g></svg>`; };
   const flecks = [[618, 1675, 4], [606, 1692, 2], [630, 1700, 1.5]].map(([x, y, r]) =>
     `<div style="position:absolute;left:${x}px;top:${y}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:rgba(22,24,34,.55)"></div>`).join('');
-  return `<div style="position:absolute;inset:0;filter:blur(.4px)">${ring(170, 1680, 82, -8, .42)}</div>${flecks}
-    <img src="${PROPS}desk.png" style="position:absolute;left:620px;top:1580px;width:400px;opacity:.85;filter:brightness(.92) saturate(1.2);transform:rotate(-6deg)">`;
+  return `<div style="position:absolute;inset:0;filter:blur(.8px)">${ring(D.ring[0], D.ring[1], D.ring[2], D.ring[3], .42)}</div>${act % 4 === 0 ? flecks : ''}
+    <img src="${PROPS}desk.png" style="position:absolute;left:${lx}px;top:${ly}px;width:${lw}px;opacity:.85;filter:brightness(.92) saturate(1.2) blur(1px);transform:rotate(${lr}deg) scaleX(${lm})">`;
 }
 function noirWorld() {
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, ${C.noir2} 0%, ${C.noir} 70%)"></div>

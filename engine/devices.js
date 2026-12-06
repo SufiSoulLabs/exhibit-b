@@ -34,9 +34,11 @@ function hero(t, name, b, o = {}, hits = []) {
   const k = kick(t, hits, 14);
   return prop(name, t, { ...b, seed: 4, foot: .995, extra: `transform-origin:50% 100%;transform:scale(${(1 + k * .012).toFixed(4)},${(1 - k * .026).toFixed(4)})`, ...o });
 }
-const label = (text, extra = '') => `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}${extra}">${text}</div>`;
+const label = (text, extra = '') => `<div style="${mono(19, '#8F8A7E', 'font-weight:600;')}${extra}">${text}</div>`;
 const at = (c, w, dflt = 1e9) => (w == null ? dflt : c.at(w));
 // the plan entry of another line (for carry)
+// the x-ray's resting layout (its object box and camera), shared so the next scene can match-cut from it
+const XRAY_END = { pg: { x: 250, y: 190, w: 580 }, cam: () => frame(110, 220, 970, 1180, { fill: .95 }) };
 const planOf = id => (EP.plan || []).find(e => e.line === id) || { p: {} };
 
 // ---------- the devices ----------
@@ -82,7 +84,7 @@ const DEVICES = {
       const cm = camAt(t, shots([[c.start, frame(120, 400, 960, 950, { fill: .93 }), .03], [last - .08, frame(100, 400, 1000, 960, { fill: 1.02 }), .04]], c.end));
       return L(cm, 1, center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) +
           S.map((s, i) => strip(t, at(c, s.word), X[i % 4], 520 + 120 * i, 740, R[i % 4], s.label, s.status, s.color === 'crimson' ? C.crimson : C.teal, at(c, s.statusWord, at(c, s.word) + .35))).join('') +
-          (p.footnote && t >= at(c, p.footnote.word) ? center(520 + 120 * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(15, C.label)}">${p.footnote.text}</div>`) : '') +
+          (p.footnote && t >= at(c, p.footnote.word) ? center(520 + 120 * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(19, C.label)}">${p.footnote.text}</div>`) : '') +
           (p.fig ? figLine(520 + 120 * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
     },
     cues: (c, p) => p.strips.map((s, i) => [at(c, s.word) - .15, 'paper', -6 - (i % 2)]) },
@@ -132,7 +134,11 @@ const DEVICES = {
       const g = p.growth, FV = y => g.annual * (Math.pow(1 + g.rate, y) - 1) / g.rate;
       const tx = at(c, p.xray), ty = at(c, g.word), tm = at(c, p.number.word);
       const k = P(t, ty - .1, .7, ease.inOut);
-      const pg = { x: lerp(220, 250, k), y: lerp(210, 190, k), w: lerp(640, 580, k) };
+      // match cut (p.match): the specimen's object holds its exact place across the slash, and the laser cuts THAT
+      const prv = planOf(c.id - 1), mB = p.match && prv.device === 'specimen_number' ? (prv.p.box || { x: 330, y: 470, w: 560 }) : null;
+      const g0 = mB || { x: 220, y: 210, w: 640 }, gE = XRAY_END.pg;
+      const pg = { x: lerp(g0.x, gE.x, k), y: lerp(g0.y, gE.y, k), w: lerp(g0.w, gE.w, k) };
+      const open = mB ? frame(mB.x - 10, mB.y - 30, mB.x + mB.w + 10, mB.y + mB.w + 95, { fill: .9 }) : frame(160, 330, 920, 960, { fill: .9 });
       const kk = P(t, ty, tm - .45 - ty, ease.inOut);
       const cw = 820, ch = 190, cx0 = 130, cy0 = 930, Y = g.years, top = g.ymax || FV(Y) * 1.06;
       // one growth curve (annual/rate) by default; or explicit series [{pts:[[yr,val]], color:'gold'|'dim'}] (e.g. two payoff paths)
@@ -148,18 +154,18 @@ const DEVICES = {
           ${ticks.map(v => `<text x="${cx0 + v / Y * cw}" y="${cy0 + ch + 40}" fill="#7F8CA8" font-family="Plex Mono" font-size="20" letter-spacing="3" text-anchor="middle">YR ${v}</text>`).join('')}
           ${paths.map(o => `<path d="${pathD(o.q)}" fill="none" stroke="${o.col}" stroke-width="${o.w}" stroke-linejoin="round"/>`).join('')}
           <circle cx="${lx}" cy="${ly}" r="9" fill="${C.gold}"/><circle cx="${lx}" cy="${ly}" r="22" fill="none" stroke="${C.gold}" stroke-width="3" opacity=".7"/></svg>`;
-      const cm = camAt(t, [...shots([[c.start, frame(160, 330, 920, 960, { fill: .9 }), .06], [ty - .05, frame(110, 220, 970, 1180, { fill: .95 }), .03],
-        [tm - .04, frame(240, 300, 1000, 720, { fill: .92 }), .04]], tm + .9), [tm + 1.9, ...frame(110, 220, 970, 1180, { fill: .95 })]]);
-      return L(cm, 1,
+      const cm = camAt(t, [...shots([[c.start, open, mB ? .02 : .06], [ty - .05, XRAY_END.cam(), .03],
+        [tm - .04, frame(240, 300, 1000, 720, { fill: .92 }), .04]], Math.min(tm + .9, c.end - .75)), [Math.min(tm + 1.9, c.end - .12), ...XRAY_END.cam()]]);   // back at rest before the line ends (the next scene may match-cut)
+      return L(cm, mB && t < ty ? .95 : 1,
         (() => { const kx = P(t, tx, 1.1, ease.inOut), q = lerp(-9, 109, kx);
           if (kx >= 1) return '';
           const X = r => (pg.x + pg.w * r / 100).toFixed(1);
           return `<div style="position:absolute;inset:0;clip-path:polygon(${X(q + 9)}px 0,100% 0,100% 100%,${X(q - 9)}px 100%)">` +
-            prop(p.prop, t, { ...pg, t0: c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
+            prop(p.prop, t, { ...pg, t0: mB ? -9 : c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
         `<div style="opacity:${(1 - .72 * P(t, tm - .04, .25)).toFixed(3)}">` + xray(p.prop, t, { ...pg, t0: tx, d: 1.1, seed: 4, inner: '' }) + '</div>' + chart) +
         L(cm, 1.08, t >= tm ? box(380, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
           `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, p.number.value)}</div>` +
-          (p.number.assumes && t >= tm + .5 ? `<div style="${mono(15, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
+          (p.number.assumes && t >= tm + .5 ? `<div style="${mono(18, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
     },
     cues: (c, p) => [[c.start, 'boom', 2], [at(c, p.xray) + .05, 'laser', -12], [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
 
@@ -168,8 +174,12 @@ const DEVICES = {
     family: 'verdict', render: (t, c, p) => {
       const ta = at(c, p.strikeWord), tr = at(c, p.afterWord), td = at(c, p.aside?.word, c.end - .5);
       const cm = camAt(t, shots([[c.start, WIDE, .04], [td - .05, frame(140, 580, 960, 1000, { fill: .96 }), .04]], c.end));
-      const ghost = p.ghost ? `<img src="${PROPS}${p.ghost}.png" style="position:absolute;left:520px;top:470px;width:540px;opacity:.16;filter:grayscale(1) brightness(1.6)">` : '';
-      return L(cm, .85, ghost) +
+      const gb = p.ghostMatch ? XRAY_END.pg : { x: 520, y: 470, w: 540 };
+      const gop = p.ghostMatch ? lerp(.34, .16, P(t, c.start + .15, .6, ease.inOut)) : .16;
+      const ghost = p.ghost ? `<img src="${PROPS}${p.ghost}.png" style="position:absolute;left:${gb.x}px;top:${gb.y}px;width:${gb.w}px;opacity:${gop.toFixed(3)};filter:grayscale(1) brightness(1.6)">` : '';
+      // match cut from the x-ray: the ghost is seen through the x-ray's resting camera, so it holds the card's exact place
+      const gcam = p.ghostMatch ? (([z, ax, ay, px, py]) => ({ z, ax, ay, px, py }))(XRAY_END.cam()) : cm;
+      return L(gcam, p.ghostMatch ? 1 : .85, ghost) +
         L(cm, 1, thesisRule(t, c.start, 500, 520) +
           center(520, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`) +
           center(600, rise(t, c.start + .1, { d: .35 }), `<div style="${display(118, C.cream)}">${p.before}</div>`) +
