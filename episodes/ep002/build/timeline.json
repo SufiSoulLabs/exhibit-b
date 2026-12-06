@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "duration": 45.295,
+ "duration": 45.595,
  "lines": [
   {
    "id": 1,
@@ -1231,7 +1231,7 @@
    "id": 8,
    "start": 37.984,
    "end": 42.895,
-   "next": 45.295,
+   "next": 45.595,
    "words": [
     {
      "text": "Invest",

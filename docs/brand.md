@@ -65,3 +65,6 @@ These override the lines above where they conflict.
 - **Finish:** one lamp up-left casting warm two-layer shadows (never black), the drawn world on twos, type lands with a
   clearing blur, the series grade (assets/lut day/noir), a sunlit centre with a little noir dusk at the edges
   (between the reference and ep001: edge ≈190/255, corner ≈150). Post with Instagram's "Upload at highest quality" on.
+- **Header without the folio:** "EXHIBIT A // CHAPTER" + the 4 chapter tabs only. Content never touches the tabs (y ≥ 378).
+- **The whisper stretches the B:** "Exhibit Beee…", the last vowel held ~0.8 s and fading (assets/sfx/whisper_exhibit_b.wav,
+  built from whisper_src_ryan_stretched.wav with engine/whisper.py). The end card holds long enough for it (tail 2.7).

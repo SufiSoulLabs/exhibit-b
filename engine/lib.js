@@ -117,10 +117,10 @@ function L(cam, d, html, blur = 0) {
 // screen (540, cy). The camera magnifies the hero instead of the hero being drawn big. Use as camAt(t, [[t0, ...frame(...)]]).
 function frame(x0, y0, x1, y1, { fill = .8, cy = 720, maxH = .62 } = {}) {
   const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cyb = (y0 + y1) / 2;
-  // the framed box must sit in the clear band between the header (y 345) and the captions (y 1235)
-  const z = Math.min(fill * W / (w * STAGE_SCALE), maxH * H / (h * STAGE_SCALE), 890 / (h * STAGE_SCALE));
+  // the framed box must sit in the clear band between the header's tabs (y 378) and the captions (y 1235)
+  const z = Math.min(fill * W / (w * STAGE_SCALE), maxH * H / (h * STAGE_SCALE), 857 / (h * STAGE_SCALE));
   const half = h * z * STAGE_SCALE / 2;
-  cy = Math.max(345 + half, Math.min(1235 - half, cy));
+  cy = Math.max(378 + half, Math.min(1235 - half, cy));
   const yT = 269 + (cy - 269) / STAGE_SCALE;           // undo the stage scale (origin 50% 14%)
   return [z, cx, cyb, 540 - cx, yT - cyb];
 }
@@ -434,11 +434,11 @@ function crosses(color) {
 }
 
 // ---------- chrome: eyebrow + caption ----------
-// header, exactly as the channel's reel: "EXHIBIT A // CHAPTER" ... "FOLIO 01 / 04" + chapter tabs
+// header: "EXHIBIT A // CHAPTER" + chapter tabs (the folio was dropped by the owner, Dec 2026)
 function eyebrow(ep, prog, act, noir, actProg = 0, t = 99) {
   const ink = noir ? '#D9D4C7' : C.ink, dim = noir ? '#6C7898' : '#A29E95', acc = noir ? C.gold : C.crimson;
   const acts = ep.acts, ch = acts[act], n = acts.length;
-  const top = `<div style="display:flex;justify-content:space-between;${mono(19, ink, 'font-weight:600;')}"><span><span style="color:${noir ? C.gold : ink}">EXHIBIT ${'ABCD'[act]}</span> // ${ch.name}</span><span style="color:${dim}">FOLIO 0${act + 1} / 0${n}</span></div>`;
+  const top = `<div style="display:flex;justify-content:space-between;${mono(19, ink, 'font-weight:600;')}"><span><span style="color:${noir ? C.gold : ink}">EXHIBIT ${'ABCD'[act]}</span> // ${ch.name}</span></div>`;
   const tabs = acts.map((e, i) => {
     const fill = i < act ? 1 : i === act ? actProg : 0;
     return `<div style="flex:1;margin-right:${i < n - 1 ? 14 : 0}px"><div style="${mono(15, i === act ? acc : i < act ? ink : dim, 'font-weight:600;')}margin-bottom:8px">${e.tab}</div><div style="height:3px;background:${noir ? '#33415F' : '#D5D0C4'}"><div style="height:3px;width:${fill * 100}%;background:${i < act ? ink : acc}"></div></div></div>`;
