@@ -68,3 +68,6 @@ These override the lines above where they conflict.
 - **Header without the folio:** "EXHIBIT A // CHAPTER" + the 4 chapter tabs only. Content never touches the tabs (y ≥ 378).
 - **The whisper stretches the B:** "Exhibit Beee…", the last vowel held ~0.8 s and fading (assets/sfx/whisper_exhibit_b.wav,
   built from whisper_src_ryan_stretched.wav with engine/whisper.py). The end card holds long enough for it (tail 2.7).
+- **No hand-drawn pen marks** ("I don't like the hand drawn pen stuff"): annotations are crisp ruled marks in crimson:
+  a thin ruled box around the word (was a grease-pencil circle), straight strike and underline rules, a thin dashed connector,
+  no ticks, no tallies (a typeset "×3" instead), no boil. Their sound is a soft click, not a pencil.

@@ -88,7 +88,7 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
 `figLine`, `strip`, `thesisRule`, `display`/`mono`, `circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in
 `inkLayer`, `scrawl` (font 'Hand2'), `xray` (noir payoff), `count`/`money`, `slam`, `rise`, `wipe`.
 - No handwritten text (the owner: "unprofessional"). `scrawl()` now sets the narrator's aside as a typeset margin
-  note (serif italic in ink after a short crimson rule, typed on). Pencil MARKS (circles, strikes, ticks, arrows) stay.
+  note (serif italic in ink after a short crimson rule, typed on). No hand-drawn marks either: `circleAt` draws a ruled box, strikes/underlines are straight rules, no ticks or tallies.
 - Finish (engine, every episode): props and ink on twos (`T2`), one light (`LIGHT`) casting warm two-layer
   shadows, type lands with offset + clearing blur, the series grade from `assets/lut/{day,noir}.cube`
   (`engine/make_luts.py`). Post with Instagram's "Upload at highest quality" switched on.

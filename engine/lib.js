@@ -304,7 +304,9 @@ const docHead = (title, sub, rule = C.crimson) => `<div style="${mono(22, C.ink,
 // a word's time in another line (for scenes that continue a previous line's state)
 function wordAt(TL, id, q, nth = 0) { const ln = TL.lines.find(l => l.id === id); const w = ln.words.filter(w => w.text.toLowerCase().includes(q.toLowerCase()))[nth]; return w ? w.start : -9; }
 
-// ---------- grease-pencil annotations (ink_annotate / connector_arrow) ----------
+// ---------- annotations: crisp ruled marks, not hand-drawn (owner, Dec 2026: "I don't like the hand drawn pen stuff") ----------
+// The old names stay (circleAt, strikeAt, arrowAt ...) so episodes keep working; the strokes are now clean vector rules:
+// thin, straight or geometric, no wobble, no boil. circleAt draws a ruled box around the word.
 function roughEllipse(cx, cy, rx, ry, seed = 3) {
   const pts = [];
   for (let i = 0; i <= 44; i++) {
@@ -320,18 +322,21 @@ function pencilPath(t, t0, d, path, { color = C.crimson, width = 7, dur = .45, l
   if (k <= 0) return '';
   if (dash) {   // the reel's dashed connector: a dashed stroke revealed along its length by a solid mask
     const id = 'dm' + (++_mid);
-    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="${path}" fill="none" stroke="#fff" stroke-width="${width + 6}" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}"/></mask>
-      <path d="${path}" mask="url(#${id})" fill="none" stroke="${color}" stroke-width="${width * .6}" stroke-linecap="round" stroke-dasharray="14 11" opacity=".95"/>`;
+    return `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="${path}" fill="none" stroke="#fff" stroke-width="${width + 6}" stroke-linecap="butt" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}"/></mask>
+      <path d="${path}" mask="url(#${id})" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="butt" stroke-dasharray="10 8"/>`;
   }
-  return `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}" opacity=".92"/>`;
+  const sw = Math.min(4, Math.max(2.5, width * .45));
+  return `<path d="${path}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="butt" stroke-linejoin="miter" stroke-dasharray="${len}" stroke-dashoffset="${len * (1 - k)}"/>`;
 }
 // absolute-positioned SVG layer for annotations, boiling at 12 fps
 function inkLayer(t, inner) {
-  return `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none;filter:${boilFilter(t)}">${inner}</svg>`;
+  return `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none">${inner}</svg>`;
 }
-const circleAt = (t, t0, cx, cy, rx, ry, o = {}) => pencilPath(t, t0, 0, roughEllipse(cx, cy, rx, ry, o.seed || 3), o);
-const strikeAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y + 4}Q${(x1 + x2) / 2},${y - 6} ${x2},${y}`, { dur: .25, ...o });
-const underlineAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y}Q${(x1 + x2) / 2},${y + 10} ${x2},${y - 3}`, { dur: .3, ...o });
+// a ruled box around the word, drawn on clockwise from the top-left corner
+const circleAt = (t, t0, cx, cy, rx, ry, o = {}) => { const x0 = cx - rx * .98, x1 = cx + rx * .98, y0 = cy - ry * .78, y1 = cy + ry * .78;
+  return pencilPath(t, t0, 0, `M${x0},${y0}H${x1}V${y1}H${x0}Z`, { dur: .35, ...o, len: 2 * (x1 - x0) + 2 * (y1 - y0) + 2 }); };
+const strikeAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y}H${x2}`, { dur: .25, ...o });
+const underlineAt = (t, t0, x1, y, x2, o = {}) => pencilPath(t, t0, 0, `M${x1},${y}H${x2}`, { dur: .3, ...o });
 function arrowAt(t, t0, x1, y1, x2, y2, bend = -120, o = {}) {
   const mx = (x1 + x2) / 2 + bend * .3, my = (y1 + y2) / 2 + bend;
   const a = Math.atan2(y2 - my, x2 - mx), h = o.dash ? 20 : 26;

@@ -42,14 +42,14 @@ window.SCENES = {
   1: { render: (t, c) => {
       const td = c.at('dodges'), t3 = c.at('three');
       const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [t3 - .06, frame(250, 640, 970, 1000, { fill: .97 }), .05]], c.end));
-      const tally = [0, 1, 2].map(i => pencilPath(t, t3 + i * .17, 0, `M${852 + i * 26},896 L${858 + i * 26},956`, { width: 7, dur: .12 })).join('');
+      const times3 = t >= t3 ? box(838, 902, null, null, slam(t, t3, 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">×3</div>`) : '';   // typeset, not tallies
       const ho = t < t3 - .06 ? 1 : 0;                 // the title leaves on the punch-in cut (it would sit under the header)
       return L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">LINE 22</div>`) +
           center(548, slam(t, td, -2) + `opacity:${ho};`, tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
-          box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A) + inkLayer(t, tally)) +
-        L(cm, 1.04, scrawl(600, 1048, 'legally.', t, c.at('times') + .1, { size: 60, font: 'Hand2' }));
+          box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A) + times3) +
+        L(cm, 1.04, scrawl(600, 1080, 'legally.', t, c.at('times') + .1, { size: 60, font: 'Hand2' }));
     },
-    cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'pencil', -12], [c.at('three') + .17, 'pencil', -13], [c.at('three') + .34, 'pencil', -12]] },
+    cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'click', -15], [c.at('three') + .17, 'click', -16], [c.at('three') + .34, 'click', -15]] },
 
   // the pay stub; line 22 circled; the cough syrup arrives on a dashed arrow
   2: { render: (t, c) => {
@@ -59,10 +59,10 @@ window.SCENES = {
       const g = P(t, c.start, .6, ease.inOut);
       return L(cm, 1,           box(lerp(HOME.x, 100, g), lerp(HOME.y, 430, g), null, null, `transform:${turn(t, .25)}`, STUB_A) +
           inkLayer(t, circleAt(t, th + .05, 568, 706, 92, 30, { seed: 6 }) + arrowAt(t, ts - .1, 660, 780, 730, 840, -50, { dash: true }))) +
-        L(cm, 1.04, scrawl(600, 1048, 'legally.', t, -9, { size: 60, font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
+        L(cm, 1.04, scrawl(600, 1080, 'legally.', t, -9, { size: 60, font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
         L(cm, 1.03, prop(BOTTLE, t, { x: 630, y: 760, w: 390, t0: ts, seed: 5, foot: .995 }));
     },
-    cues: c => [[c.start + .05, 'paper', -9], [c.at('HSA') + .05, 'pencil', -10], [c.at('syrup') - .1, 'pencil', -11], [c.at('syrup') + .25, 'click', -8]] },
+    cues: c => [[c.start + .05, 'paper', -9], [c.at('HSA') + .05, 'click', -13], [c.at('syrup') - .1, 'click', -14], [c.at('syrup') + .25, 'click', -8]] },
 
   // ACT II — the triple dodge as three ledger strips, one per tax
   3: { render: (t, c) => {
@@ -73,11 +73,9 @@ window.SCENES = {
           strip(t, tg, 160, 640, 740, .8, '02 · GROWS', 'NO TAX', C.teal, c.at('without')) +
           strip(t, to, 130, 760, 740, -.6, '03 · COMES OUT', 'TAX-FREE*', C.teal, c.at('tax-free')) +
           (t >= c.at('medical') ? center(870, `opacity:${P(t, c.at('medical'), .3)}`, `<div style="${mono(15, C.label)}">* FOR QUALIFIED MEDICAL EXPENSES</div>`) : '') +
-          figLine(920, 'FIG 1. IRS PUBLICATION 969', t, c.at('bills') + .1) +
-          inkLayer(t, checkAt(t, c.at('before') + .2, 900, 556, { width: 6 }) + checkAt(t, c.at('without') + .2, 920, 676, { width: 6 }) + checkAt(t, c.at('tax-free') + .25, 890, 796, { width: 6 })));
+          figLine(920, 'FIG 1. IRS PUBLICATION 969', t, c.at('bills') + .1));
     },
-    cues: c => [[c.at('in') - .15, 'paper', -6], [c.at('grows') - .15, 'paper', -7], [c.at('out') - .15, 'paper', -6],
-      [c.at('before') + .2, 'pencil', -12], [c.at('without') + .2, 'pencil', -12], [c.at('tax-free') + .25, 'pencil', -12]] },
+    cues: c => [[c.at('in') - .15, 'paper', -6], [c.at('grows') - .15, 'paper', -7], [c.at('out') - .15, 'paper', -6]] },
 
   // the shelter as a specimen: the limit lands as a coin into the box; the padlock snaps
   4: { render: (t, c) => {
@@ -93,7 +91,7 @@ window.SCENES = {
           coinArc(t, tl + .25, 5, 520, 600, 600, 735, { arc: 90, d: .5, gap: .13, r: 24 })) +
         L(cm, 1.03, scrawl(470, 1030, 'no expiry.', t, c.at('expires') + .05, { size: 52, rot: -6, font: 'Hand2' }));
     },
-    cues: c => [[c.start + .1, 'paper', -7], [c.at('$4,400') + .75, 'coin', -7], [c.at('$4,400') + 1.01, 'coin', -10], [c.at('$4,400') + 1.27, 'coin', -9], [c.at('never') + .1, 'click', -4], [c.at('expires') + .05, 'pencil', -11]] },
+    cues: c => [[c.start + .1, 'paper', -7], [c.at('$4,400') + .75, 'coin', -7], [c.at('$4,400') + 1.01, 'coin', -10], [c.at('$4,400') + 1.27, 'coin', -9], [c.at('never') + .1, 'click', -4], [c.at('expires') + .05, 'click', -14]] },
 
   // the loss: the limit is spent every year; the shelter re-filed as a wallet
   5: { render: (t, c) => {
@@ -109,7 +107,7 @@ window.SCENES = {
         L(cm, 1.03, prop(BOTTLE, t, { x: 10, y: 760, w: 340, t0: tsp + .1, seed: 5, foot: .995 })) +
         L(cm, 1.03, scrawl(560, 1110, 'a wallet.', t, tw - .05, { size: 62, rot: -6, font: 'Hand2' }));
     },
-    cues: c => [[c.at('spend') + .95, 'coin', -9], [c.at('spend') + 1.27, 'coin', -11], [c.at('spend') + 1.59, 'coin', -10], [c.at('shelter'), 'stamp', 0], [c.at('wallet') - .05, 'pencil', -9]] },
+    cues: c => [[c.at('spend') + .95, 'coin', -9], [c.at('spend') + 1.27, 'coin', -11], [c.at('spend') + 1.59, 'coin', -10], [c.at('shelter'), 'stamp', 0], [c.at('wallet') - .05, 'click', -12]] },
 
   // ACT III — noir: the box x-rayed (an empty blueprint); the growth line draws and the number lands
   6: { render: (t, c) => {
@@ -157,7 +155,7 @@ window.SCENES = {
           inkLayer(t, strikeAt(t, ta + .1, 150, 662, 930, { width: 9 }))) +
         L(cm, 1.08, scrawl(520, 900, 'in disguise.', t, td, { size: 76, rot: -6, color: C.gold, font: 'Hand2' }));
     },
-    cues: c => [[c.at('account') + .1, 'pencil', -9], [c.at('disguise'), 'pencil', -12]] },
+    cues: c => [[c.at('account') + .1, 'click', -12], [c.at('disguise'), 'click', -15]] },
 
   // ACT IV — the stub re-filed: the balance invested, the small bills paid out of pocket; then the loop
   8: { render: (t, c) => {
@@ -172,5 +170,5 @@ window.SCENES = {
         scrawl(520, 1135, 'out of pocket.', t, tp - .05, { size: 62, rot: -5, font: 'Hand2' });
       return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
     },
-    cues: c => [[c.at('balance') + .05, 'pencil', -11], [c.at('small') - .05, 'click', -10], [c.at('pocket') - .05, 'pencil', -12], [c.at('otherwise') + .05, 'paper', -6]] },
+    cues: c => [[c.at('balance') + .05, 'click', -14], [c.at('small') - .05, 'click', -10], [c.at('pocket') - .05, 'click', -15], [c.at('otherwise') + .05, 'paper', -6]] },
 };
