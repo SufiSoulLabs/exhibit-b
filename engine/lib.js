@@ -30,6 +30,11 @@ function boil(t, seed = 1, amp = 1.2) {
   const s = step12(t) * 7.3 + seed * 13.1;
   return `translate(${((rand(s) - .5) * 2 * amp).toFixed(2)}px,${((rand(s + 1) - .5) * 2 * amp).toFixed(2)}px) rotate(${((rand(s + 2) - .5) * .5 * amp).toFixed(3)}deg)`;
 }
+// on twos: the drawn world (props, ink, scrawls) steps 15x a second while the camera and type run on every frame.
+// Code is perfectly smooth; hand-made animation is not (motionmaxxing motion.md §7, measured on 53 films).
+const T2 = t => Math.floor(t * 15 + 1e-6) / 15;
+// one light on one desk: a lamp up and to the left; every shadow falls along this vector
+const LIGHT = { x: .55, y: 1 };
 const boilFilter = t => `url(#boil${step12(t) % 4})`;   // SVG displacement for ink strokes
 
 // drop_settle: falls from above and settles on a damped spring
@@ -40,9 +45,10 @@ function dropOffset(t, t0, h = 260) {
 }
 // fade + gentle rise (for type and cards; no bounce)
 function rise(t, t0, { dy = 18, d = .5 } = {}) {
-  const k = P(t, t0, d);
+  const k = P(t, t0, d, ease.out);
   if (k <= 0) return 'opacity:0;';
-  return `opacity:${k};transform:translateY(${(1 - k) * dy}px);`;
+  if (k >= 1) return '';
+  return `opacity:${clamp(k * 2.2).toFixed(3)};transform:translateY(${((1 - k) * dy * 1.4).toFixed(1)}px);filter:blur(${((1 - k) * 5).toFixed(2)}px);`;
 }
 // ink_wipe: horizontal reveal, left -> right (or out: right edge sweeps away)
 function wipe(t, t0, d = .45, out = null) {
@@ -238,11 +244,16 @@ function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
 // the noir thesis card: gold kicker, big serif statement, a crimson rule on the left edge
 const thesisRule = (t, t0, y, h) => box(70, y, 6, h * P(t, t0, .45, ease.out), `background:${C.crimson}`);
 
-// a grease-pencil note scrawled in the margin, written left to right
-function scrawl(x, y, text, t, t0, { size = 72, rot = -5, color = C.crimson, font = 'Hand' } = {}) {
-  const k = P(t, t0, Math.max(.4, text.length * .045), ease.inOut);
+// a margin note: the narrator's dry aside, typeset (the owner rejected handwriting as unprofessional).
+// Serif italic in ink after a short crimson rule, typed on one letter per step on twos. Signature kept from the old
+// grease-pencil scrawl; font is ignored, size is the old hand size (set ~.62 of it), rot is kept small.
+function scrawl(x, y, text, t, t0, { size = 72, rot = -5, color = C.ink } = {}) {
+  const k = P(T2(t), t0, Math.max(.3, text.length * .035));
   if (k <= 0) return '';
-  return box(x, y, null, null, `transform:rotate(${rot}deg);transform-origin:0 50%;white-space:nowrap;clip-path:inset(-20px ${((1 - k) * 100).toFixed(1)}% -20px -20px);font-family:'${font}';font-size:${size}px;line-height:1;color:${color};opacity:.9`, text);
+  const n = Math.ceil(text.length * k), fs = Math.round(size * .62);
+  const rule = `<span style="display:inline-block;width:${Math.round(fs * .9)}px;height:2px;background:${C.crimson};vertical-align:middle;margin-right:${Math.round(fs * .35)}px;transform:scaleX(${clamp(k * 3).toFixed(3)});transform-origin:0 50%"></span>`;
+  return box(x, y, null, null, `transform:rotate(${(rot * .25).toFixed(2)}deg);transform-origin:0 50%;white-space:nowrap;opacity:.94`,
+    `${rule}<span style="${display(fs, color === C.crimson ? C.ink : color, 'font-style:italic;')}">${text.slice(0, n)}</span>`);
 }
 
 // ---------- numbers ----------
@@ -305,7 +316,7 @@ function roughEllipse(cx, cy, rx, ry, seed = 3) {
 }
 let _mid = 0;
 function pencilPath(t, t0, d, path, { color = C.crimson, width = 7, dur = .45, len = 3000, dash = false } = {}) {
-  const k = P(t, t0, dur, ease.inOut);
+  const k = P(T2(t), t0, dur, ease.inOut);
   if (k <= 0) return '';
   if (dash) {   // the reel's dashed connector: a dashed stroke revealed along its length by a solid mask
     const id = 'dm' + (++_mid);
@@ -334,14 +345,21 @@ const checkAt = (t, t0, x, y, o = {}) => pencilPath(t, t0, 0, `M${x},${y}L${x + 
 const PROPS = '../assets/props/';
 // prop with drop_settle, 12 fps boil and a flat tabletop shadow
 function prop(name, t, { x, y, w, t0 = 0, seed = 1, shadow = true, noir = false, out = null, extra = '', foot = .97 }) {
-  const off = dropOffset(t, t0);
+  const t2 = T2(t);
+  const off = dropOffset(t2, t0);
   if (off == null) return '';
-  let op = clamp((t - t0) * 6);
+  let op = clamp((t2 - t0) * 6);
   if (out != null) op *= 1 - P(t, out, .3);
-  const lift = Math.abs(off);
-  const sh = shadow ? `<div style="position:absolute;left:${w * .12}px;right:${w * .12}px;top:${w * foot - w * .035}px;height:${w * .07}px;border-radius:50%;background:${noir ? 'rgba(0,0,0,.45)' : 'rgba(22,31,48,.16)'};filter:blur(3px);transform:scale(${1 - lift / 900})"></div>` : '';
+  const h = clamp(Math.abs(off) / 260), sc = w / 400;            // lift 0..1; shadow sizes scale with the prop
+  // AO pool: a faint multiply ellipse where the object meets the desk (shrinks and fades as it lifts)
+  const sh = shadow ? `<div style="position:absolute;left:${w * .14}px;right:${w * .14}px;top:${w * foot - w * .03}px;height:${w * .06}px;border-radius:50%;background:${noir ? 'rgba(4,10,22,.55)' : 'rgba(70,44,22,.22)'};mix-blend-mode:multiply;filter:blur(${(4 + 10 * h) * sc}px);opacity:${(1 - .7 * h).toFixed(3)};transform:scale(${(1 - .25 * h).toFixed(3)})"></div>` : '';
+  // two drop-shadows that follow the cut-out's own alpha: a tight contact one and a soft cast one along the light;
+  // warm umber on cream, navy in noir, never black
+  const tint = noir ? '10,18,32' : '72,46,24';
+  const cast = (11 + 22 * h) * sc, blur = (9 + 28 * h) * sc, a = .36 - .18 * h;
+  const shf = shadow ? `drop-shadow(${(LIGHT.x * 2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px ${(2 * sc).toFixed(1)}px rgba(${tint},${(.28 * (1 - h)).toFixed(3)})) drop-shadow(${(LIGHT.x * cast).toFixed(1)}px ${(LIGHT.y * cast).toFixed(1)}px ${blur.toFixed(1)}px rgba(${tint},${a.toFixed(3)}))` : '';
   return box(x, y, w, null, `opacity:${op};${extra}`,
-    `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform-origin:50% 90%;transform:translateY(${off}px) ${turn(t, 1)} rotateX(${(-off / 260 * 16 * MOTION.tilt).toFixed(2)}deg);filter:saturate(1.38) contrast(1.05)">`);
+    `${sh}<img src="${PROPS}${name}.png" style="display:block;width:${w}px;transform-origin:50% 90%;transform:translateY(${off}px) ${turn(t2, 1)} rotateX(${(-off / 260 * 16 * MOTION.tilt).toFixed(2)}deg);filter:saturate(1.38) contrast(1.05) ${shf}">`);
 }
 
 // x-ray cutaway: a coral laser slices across the prop; behind the cut the prop

@@ -87,6 +87,11 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
 `prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
 `figLine`, `strip`, `thesisRule`, `display`/`mono`, `circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in
 `inkLayer`, `scrawl` (font 'Hand2'), `xray` (noir payoff), `count`/`money`, `slam`, `rise`, `wipe`.
+- No handwritten text (the owner: "unprofessional"). `scrawl()` now sets the narrator's aside as a typeset margin
+  note (serif italic in ink after a short crimson rule, typed on). Pencil MARKS (circles, strikes, ticks, arrows) stay.
+- Finish (engine, every episode): props and ink on twos (`T2`), one light (`LIGHT`) casting warm two-layer
+  shadows, type lands with offset + clearing blur, the series grade from `assets/lut/{day,noir}.cube`
+  (`engine/make_luts.py`). Post with Instagram's "Upload at highest quality" switched on.
 - The x-ray is a prop piece, not a word in the script. Its inside stays an empty blueprint: no coins or money drawn
   in it (the owner: "the point is not the coins"). The number and the growth line carry the payoff; the box stays
   the hero-size, then recedes behind the number when it lands.

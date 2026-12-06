@@ -47,7 +47,7 @@ window.SCENES = {
       return L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">LINE 22</div>`) +
           center(548, slam(t, td, -2) + `opacity:${ho};`, tag('THE TRIPLE DODGE', C.crimson, '#fff', 24)) +
           box(HOME.x, HOME.y, null, null, `transform:${turn(t, .25)}`, STUB_A) + inkLayer(t, tally)) +
-        L(cm, 1.04, scrawl(560, 975, 'legally.', t, c.at('times') + .1, { size: 60, font: 'Hand2' }));
+        L(cm, 1.04, scrawl(600, 1048, 'legally.', t, c.at('times') + .1, { size: 60, font: 'Hand2' }));
     },
     cues: c => [[c.at('dodges'), 'paper2', -6], [c.at('three'), 'pencil', -12], [c.at('three') + .17, 'pencil', -13], [c.at('three') + .34, 'pencil', -12]] },
 
@@ -59,7 +59,7 @@ window.SCENES = {
       const g = P(t, c.start, .6, ease.inOut);
       return L(cm, 1,           box(lerp(HOME.x, 100, g), lerp(HOME.y, 430, g), null, null, `transform:${turn(t, .25)}`, STUB_A) +
           inkLayer(t, circleAt(t, th + .05, 568, 706, 92, 30, { seed: 6 }) + arrowAt(t, ts - .1, 660, 780, 730, 840, -50, { dash: true }))) +
-        L(cm, 1.04, scrawl(560, 975, 'legally.', t, -9, { size: 60, font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
+        L(cm, 1.04, scrawl(600, 1048, 'legally.', t, -9, { size: 60, font: 'Hand2' }).replace('opacity:.9', `opacity:${(.9 * ko).toFixed(3)}`)) +
         L(cm, 1.03, prop(BOTTLE, t, { x: 630, y: 760, w: 390, t0: ts, seed: 5, foot: .995 }));
     },
     cues: c => [[c.start + .05, 'paper', -9], [c.at('HSA') + .05, 'pencil', -10], [c.at('syrup') - .1, 'pencil', -11], [c.at('syrup') + .25, 'click', -8]] },
@@ -86,10 +86,10 @@ window.SCENES = {
       const drops = coinTimes(tl + .25, 5, { d: .5, gap: .13 });
       return L(cm, .95, strongbox(t, { t0: c.start + .05 }, [...drops, tn + .1]) +
           sheen(SBOX, t, tl + 1.0, { ...BOX, d: .9 }) +
-          center(1088, `opacity:${P(t, c.start + .35, .4)}`, `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">SPECIMEN 01 // THE SHELTER</div>`)) +
+          center(1088, `opacity:${t < tn - .05 ? P(t, c.start + .35, .4) : 0}`, `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">SPECIMEN 01 // THE SHELTER</div>`)) +
         L(cm, 1, (t >= t26 ? center(410, rise(t, t26, { d: .3 }), `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) : '') +
           (t >= tl ? center(450, slam(t, tl, 0), `<div style="${display(150, C.ink)}">$4,400</div>`) : '') +
-          figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4) +
+          (t < tn - .05 ? figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4) : '') +   // off in the padlock close-up
           coinArc(t, tl + .25, 5, 520, 600, 600, 735, { arc: 90, d: .5, gap: .13, r: 24 })) +
         L(cm, 1.03, scrawl(470, 1030, 'no expiry.', t, c.at('expires') + .05, { size: 52, rot: -6, font: 'Hand2' }));
     },
@@ -98,15 +98,14 @@ window.SCENES = {
   // the loss: the limit is spent every year; the shelter re-filed as a wallet
   5: { render: (t, c) => {
       const tsp = c.at('spend'), tsh = c.at('shelter'), tw = c.at('wallet');
-      const cm = camAt(t, shots([[c.start, frame(20, 400, 960, 1180, { fill: .96 }), .04], [tw - .06, frame(400, 1040, 920, 1220, { fill: .8 }), .05]], c.end));
+      const cm = camAt(t, shots([[c.start, frame(20, 290, 960, 1180, { fill: .96 }), .04], [tw - .06, frame(400, 1040, 920, 1220, { fill: .8 }), .05]], c.end));
       const fade = 1 - P(t, tsh - .1, .2);
       return L(cm, .95, `<div style="opacity:${lerp(1, .55, P(t, tsp, .4)).toFixed(3)}">${strongbox(t, { t0: -5 })}</div>` +
-          center(1088, '', `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">SPECIMEN 01 // THE SHELTER</div>`)) +
+          center(1088, '', `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}background:linear-gradient(${C.crimson},${C.crimson}) no-repeat 0 55%/${(100 * P(T2(t), tw - .05, .25, ease.inOut)).toFixed(1)}% 3px">SPECIMEN 01 // THE SHELTER</div>`)) +   // struck through, exactly on the text
         L(cm, 1, center(410, `opacity:${fade}`, `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) +
           center(450, `opacity:${fade}`, `<div style="${display(150, C.ink)}">$4,400</div>`) +
           (t >= tsh ? center(470, slam(t, tsh, -5), stamp('SPENT · −$4,400 / YR', C.crimson, 32)) : '') +
-          coinArc(t, tsp + .35, 5, 520, 720, 190, 880, { arc: 200, d: .6, gap: .16, r: 24 }) +
-          inkLayer(t, strikeAt(t, tw - .05, 450, 1088, 750, { width: 6 }))) +
+          coinArc(t, tsp + .35, 5, 520, 720, 190, 880, { arc: 200, d: .6, gap: .16, r: 24 })) +
         L(cm, 1.03, prop(BOTTLE, t, { x: 10, y: 760, w: 340, t0: tsp + .1, seed: 5, foot: .995 })) +
         L(cm, 1.03, scrawl(600, 1150, 'a wallet.', t, tw - .05, { size: 62, rot: -6, font: 'Hand2' }));
     },
@@ -163,7 +162,7 @@ window.SCENES = {
   // ACT IV — the stub re-filed: the balance invested, the small bills paid out of pocket; then the loop
   8: { render: (t, c) => {
       const tb = c.at('balance'), tp = c.at('pocket'), to = c.at('otherwise');
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, frame(100, 430, 660, 900, { fill: .84 }), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, frame(90, 395, 670, 930, { fill: .84 }), .04],
         [c.at('small') - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, to - .05, .45);   // "Otherwise…": the desk clears; the blank page and the stamp follow
       const bal = ledgerRow('HSA BALANCE', t >= tb ? `<span style="color:${C.teal}">INVESTED</span>` : '<span style="color:#9A927F">CASH</span>', { size: 22 });

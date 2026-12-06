@@ -54,7 +54,7 @@ async function shot(page, t, file, type = 'jpeg') {
   await page.evaluate(t => renderAt(t), t);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {}))));
   const el = await page.$('#stage');
-  await el.screenshot({ path: file, type, ...(type === 'jpeg' ? { quality: 94 } : {}) });
+  await el.screenshot({ path: file, type, ...(type === 'jpeg' ? { quality: 98 } : {}) });
 }
 
 // ---------- audio: narration + music bed + Foley ----------
@@ -156,8 +156,18 @@ function mixAudio(cues) {
       }
     }));
     const out = path.join(build, 'reel.mp4');
+    // the series grade (engine/make_luts.py): day LUT everywhere, the noir LUT over the noir act, then grain last
+    const lut = n => path.join(ROOT, 'assets/lut', n + '.cube').replace(/\\/g, '/');
+    const nl = TL.lines.filter((l, i) => EP.lines[i].noir);
+    const grade = nl.length
+      ? `[0:v]split[a][b];[a]lut3d=file=${lut('day')}:interp=tetrahedral[d];[b]lut3d=file=${lut('noir')}:interp=tetrahedral[n];` +
+        `[d][n]overlay=enable='between(t,${nl[0].start.toFixed(3)},${nl[nl.length - 1].next.toFixed(3)})',noise=c0s=7:c0f=t[v]`
+      : `[0:v]lut3d=file=${lut('day')}:interp=tetrahedral,noise=c0s=7:c0f=t[v]`;
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(fps), '-i', path.join(dir, '%05d.jpg'),
-      '-i', mix, '-vf', 'eq=contrast=1.06:gamma=.97:saturation=.95,noise=c0s=7:c0f=t', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
+      '-i', mix, '-filter_complex', grade, '-map', '[v]', '-map', '1:a',
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-tune', 'film', '-x264-params', 'aq-mode=3',
+      '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p',
+      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-c:a', 'aac', '-b:a', '192k', '-shortest', ...(until ? ['-t', String(until)] : []), '-movflags', '+faststart', out], { stdio: 'inherit' });
     fs.rmSync(dir, { recursive: true, force: true });
     console.log(`${out}  (${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
