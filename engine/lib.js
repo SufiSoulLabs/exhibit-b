@@ -266,6 +266,35 @@ const box = (x, y, w, h, style = '', inner = '') =>
 const center = (y, style = '', inner = '') =>
   `<div style="position:absolute;left:0;right:0;top:${y}px;display:flex;justify-content:center;${style}">${inner}</div>`;
 
+// ---------- forged paperwork (research: 'Cinematic document aesthetics' #3-4) ----------
+// one invented institution, three print processes on one sheet: a crisp printed form (spot-colour labels, hairlines),
+// typed fill-ins (Courier Prime, seeded per-glyph wobble, ribbon ink), and stamp ink that was already on the paper.
+const BANK = { name: 'VANE & HALLOWAY TRUST CO.', form: 'FORM VH-1026' };
+const INK = '#1d1a17', FORM_INK = '#3E4C61';
+// typed: advance matches the form's mono grid (24px * (.6 + .095em) = 16.7px/char), so ruled boxes still land
+function typed(text, seed = 1, { size = 24, color = INK } = {}) {
+  return [...String(text)].map((ch, i) => {
+    const r1 = rand(seed * 7.1 + i * 1.37), r2 = rand(seed * 3.3 + i * 2.11);
+    return ch === ' ' ? ' ' : `<span style="display:inline-block;transform:translateY(${((r1 - .5) * 1.6).toFixed(2)}px);opacity:${(.8 + .2 * r2).toFixed(2)}">${ch}</span>`;
+  }).join('').replace(/^/, `<span style="display:inline-block;line-height:1;font-family:'Typed';font-size:${size}px;letter-spacing:.095em;color:${color};text-transform:uppercase;white-space:pre">`) + '</span>';
+}
+// guilloché: a few hypotrochoids (a point on a circle rolling inside a circle), printed in a pale tint
+function guilloche(size, seed = 1, color = 'rgba(62,76,97,.16)', n = 5) {
+  let paths = '';
+  for (let k = 0; k < n; k++) {
+    const R = 50, r = 50 * (.3 + .07 * k + .02 * (seed % 3)), d = r * (1.1 + .08 * k);
+    let dpath = '';
+    for (let i = 0; i <= 720; i++) { const t = i / 720 * Math.PI * 2 * 7;
+      const x = (R - r) * Math.cos(t) + d * Math.cos((R - r) / r * t), y = (R - r) * Math.sin(t) - d * Math.sin((R - r) / r * t);
+      dpath += `${i ? 'L' : 'M'}${(50 + x * .48).toFixed(2)},${(50 + y * .48).toFixed(2)}`; }
+    paths += `<path d="${dpath}" fill="none" stroke="${color}" stroke-width=".35"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block">${paths}</svg>`;
+}
+// a rubber stamp already on the sheet (office blue-black ink, patchy, rotated): not an event, a fact of the paper
+const paperStamp = (text, { right = 196, bottom = 14, rot = -6, color = '#161F30' } = {}) =>
+  `<div style="position:absolute;right:${right}px;bottom:${bottom}px;transform:rotate(${rot}deg);mix-blend-mode:multiply;opacity:.6;filter:url(#ink)"><div style="border:3px solid ${color};padding:6px 12px 5px;font-family:'Plex Mono';font-weight:600;font-size:15px;letter-spacing:.2em;color:${color}">${text}</div></div>`;
+
 const mono = (size, color, extra = '') =>
   `font-family:'Plex Mono';font-weight:500;font-size:${size}px;letter-spacing:.16em;color:${color};text-transform:uppercase;font-variant-numeric:tabular-nums;${extra}`;
 const display = (size, color, extra = '') =>

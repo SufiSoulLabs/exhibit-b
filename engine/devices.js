@@ -18,10 +18,23 @@ const WIDE = [1, 540, 700, 0, 0];
 const DIM = '#9A927F';
 // a document (pay stub, statement, form) from data: { title, sub, rows: [[label, value, "dim"?]], file, seed }
 function docHTML(d, extraRows = []) {
-  const row = ([l, v, dim]) => ledgerRow(l, dim ? `<span style="color:${DIM}">${v}</span>` : v, { size: 22 });
-  return slip(docHead(d.title, d.sub) + d.rows.map(row).join('') + extraRows.join('') +
-    `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, d.seed ?? 22)}<span style="${mono(13, C.label)}">FILE ${d.file}</span></div>`,
+  const sd = d.seed ?? 22, B = { ...BANK, ...(EP.bank || {}), ...(d.bank || {}) };
+  // printed form: labels and rules in the form's spot colour; the values are typed into it
+  const row = ([l, v, dim], i) => ledgerRow(l, typed(v, sd + i, { color: dim ? '#8A8273' : INK }), { size: 22, color: FORM_INK, line: 'rgba(62,76,97,.28)' });
+  const head = `<div style="position:absolute;right:30px;top:9px;${mono(11, FORM_INK, 'font-weight:600;letter-spacing:.22em;')}">${B.name}</div>` +
+    `<div style="position:absolute;right:-30px;top:-34px;opacity:.55">${guilloche(170, sd)}</div>` + docHead(d.title, d.sub);
+  return slip(`<div style="position:relative">${head}${d.rows.map(row).join('')}${extraRows.join('')}` +
+    `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, sd, FORM_INK)}<span style="${mono(13, FORM_INK)}">${B.form} · ${d.file}</span></div>` +
+    (d.stamp ? paperStamp(d.stamp, { rot: -4 - (sd % 4) }) : '') + '</div>',
     { w: 560, rule: C.ink, pad: 30 });
+}
+// INSERT (research #1): the camera reads the sheet like evidence: a hard cut to a 3-6x crop of ONE line (its value and
+// the end of its label), the sheet running off frame on both sides; the shot's push supplies the slow 1.00 -> 1.04
+// an insert plays in a window between the header and the captions (the sheet runs off it; nothing touches the tabs)
+const insertWin = (html, on) => on ? `<div style="position:absolute;inset:0;clip-path:inset(392px 0 690px 0)">${html}</div>` : html;
+function insertFrame(x, y, i, text) {
+  const v = docValue(x, y, i, text);
+  return frame(v.cx - v.rx - 150, v.cy - 40, x + 590, v.cy + 40, { fill: 1.0, cy: 720 });
 }
 // where a row's value sits on a document placed at (x, y): the ruled box goes around it (measured on ep002's stub)
 function docValue(x, y, i, text) {
@@ -48,14 +61,14 @@ const DEVICES = {
     family: 'hook', render: (t, c, p) => {
       const H0 = p.at || { x: 260, y: 650 };
       const tp = at(c, p.punch), tt = at(c, p.tagWord);
-      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }), .05]], c.end));
+      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert === false ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
       const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
       const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
       const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';
-      return L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">${p.title}</div>`) +
+      return insertWin(L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">${p.title}</div>`) +
           center(548, slam(t, tt, -2) + `opacity:${ho};`, tag(p.tag, C.crimson, '#fff', 24)) +
           box(H0.x, H0.y, null, null, `transform:${turn(t, .25)}`, docHTML(p.doc)) + mult) +
-        (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : '');
+        (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : ''), p.insert !== false && !ho);
     },
     cues: (c, p) => [[at(c, p.tagWord), 'paper2', -6], ...(p.mult ? [0, .17, .34].map((d, i) => [at(c, p.mult.word) + d, 'click', -15 - (i % 2)]) : [])] },
 
@@ -66,13 +79,14 @@ const DEVICES = {
       const doc = p.doc || prev.doc, row = p.box.row ?? prev.row ?? 2;
       const tb = at(c, p.box.word), ts = at(c, p.prop.word), ko = 1 - P(t, c.start, .3);
       const pr = { x: 630, y: 760, w: 390, ...p.prop };
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, p.insert === false ? frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }) : insertFrame(D.x, D.y, row, doc.rows[row][1]), .04],
         [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .88 }), .04]], c.end));
       const g = P(t, c.start, .6, ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
-      return L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
+      const ins = p.insert !== false && t >= tb - .04 && t < ts - .12;
+      return insertWin(L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
           inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + 74, pr.x + 100, pr.y + 80, -50, { dash: true }))) +
         (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
-        L(cm, 1.03, prop(pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 }));
+        L(cm, 1.03, prop(pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 })), ins);
     },
     cues: (c, p) => [[c.start + .05, 'paper', -9], [at(c, p.box.word) + .05, 'click', -13], [at(c, p.prop.word) - .1, 'click', -14], [at(c, p.prop.word) + .25, 'click', -8]] },
 
@@ -194,7 +208,7 @@ const DEVICES = {
     family: 'fix', render: (t, c, p) => {
       const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
       const tb = at(c, p.newRow.word), tpr = p.prop ? at(c, p.prop.word) : p.tuck ? at(c, p.tuck.word) : tb + .6, tcl = at(c, p.clear);
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert === false ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }) : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
         [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, tcl - .05, .45);
       const r = p.newRow, i = d.rows.length;
@@ -208,13 +222,14 @@ const DEVICES = {
         tuck = (t >= tc ? `<div style="position:absolute;left:0;top:0;width:100%;height:${bottom.toFixed(1)}px;overflow:hidden">${prop(U.card, t, { x: cx, y: cyy, w: cw, t0: tc - .05, seed: 6, foot: .995, shadow: k < .5, extra: `transform:rotate(${lerp(-10, -2, k).toFixed(2)}deg)` })}</div>` : '') +
           hero(t, Wl.name, Wl, { t0: tw - .05 }, [tw + .5]);
       }
-      const row = ledgerRow(r.label, t >= tb ? `<span style="color:${C.teal}">${r.value}</span>` : `<span style="color:${DIM}">${r.before}</span>`, { size: 22 });
+      const row = ledgerRow(r.label, t >= tb ? typed(r.value, 91, { color: C.teal }) : typed(r.before, 92, { color: '#8A8273' }), { size: 22, color: FORM_INK, line: 'rgba(62,76,97,.28)' });
       const v = docValue(D.x, D.y, i, r.value), pr = p.prop ? { x: 650, y: 800, w: 330, ...p.prop } : null;
       const body = box(D.x, D.y, null, null, `transform:${turn(t, .25)};${rise(t, c.start - .1)}`, docHTML(d, [row])) +
         inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
         (pr ? prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +
         (p.aside ? scrawl(p.aside.x ?? 520, p.aside.y ?? 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
-      return `<div style="opacity:${out.toFixed(3)}">${L(cm, 1, body)}</div>`;
+      const ins = p.insert !== false && t >= tb - .05 && t < tpr - .1;
+      return `<div style="opacity:${out.toFixed(3)}">${insertWin(L(cm, 1, body), ins)}</div>`;
     },
     cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
       ...(p.tuck ? [[at(c, p.tuck.word) - .05, 'click', -12], [at(c, p.tuck.wallet.word) + .45, 'paper', -8]] : []), ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
@@ -228,7 +243,7 @@ const DEVICES = {
       const hot = R.findIndex(r => r.hot), th = hot >= 0 ? at(c, R[hot].word, c.start + .5) : 1e9;
       const yB = D.y + 150 + 86 * R.length;                    // the document's foot
       const cm = camAt(t, shots([[c.start, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03],
-        [th - .05, frame(D.x - 10, D.y - 10, D.x + Wd + 10, yB + 10, { fill: .97 }), .04],
+        [th - .05, p.insert === false ? frame(D.x - 10, D.y - 10, D.x + Wd + 10, yB + 10, { fill: .97 }) : (() => { const cy = D.y + 36 + 96 + 86 * hot + 43; return frame(D.x + Wd - 470, cy - 46, D.x + Wd + 30, cy + 46, { fill: 1.0 }); })(), .04],
         [tn - .05, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03]], c.end));
       const row = (r, i) => {
         const tr = at(c, r.word, -9), on = T2(t) >= tr, lit = r.hot && t >= th;
@@ -243,7 +258,8 @@ const DEVICES = {
       const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: true, rule: C.gold, pad: 36 }));
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
         `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
-      return L(cm, 1, doc) + L(cm, 1.06, num);
+      const ins = p.insert !== false && hot >= 0 && t >= th - .05 && t < tn - .05;
+      return insertWin(L(cm, 1, doc) + L(cm, 1.06, num), ins);
     },
     cues: (c, p) => [[c.start, 'boom', 2], ...(p.lamp ? [[at(c, p.lamp.word) - .06, 'click', -6]] : []), ...p.rows.filter(r => r.word).map(r => [at(c, r.word), 'click', r.hot ? -10 : -14]), [at(c, p.number.word), 'stamp', -6]] },
 
