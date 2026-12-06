@@ -376,11 +376,6 @@
    "quote": "computed: 208815 at 0.25%; 180611 at 1.00%; difference 28204; 0.25% 1.00% 3.75% 3%"
   }
  ],
- "light_event": {
-  "line": 7,
-  "word": "partner",
-  "kind": "headlight"
- },
  "mascot": {
   "name": "mascot_bust",
   "trace": "1.00%"

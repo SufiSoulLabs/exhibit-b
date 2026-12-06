@@ -90,8 +90,10 @@ These override the lines above where they conflict.
   every 3-5 s, ≤ 44 s) stay as the floor under the aesthetics.
 - **Cinema layer (ep004 v2, 12.06.26):** haze in every noir scene (a soft shaft from the lamp up-left, dust only inside
   it); depth of field (the desk still life sits nearer the lens, out of focus) and a rack focus on every insert cut;
-  ONE light event per reel at most (`light_event {line, word, kind}`, e.g. a passing headlight across the thesis),
-  placed by the story; paper motion: sheets and strips are dropped onto the desk (start nearer the lens, settle, shadow
+  ONE light event per reel at most (`light_event {line, word, kind}`), and only when the situation motivates it
+  (owner, 12.06.26: "pretty but it should have the right situation"): the script names or implies a light source
+  (a car outside, a street at night, a match, a lamp, being watched, being followed, a getaway). No motivation, no light event;
+  never as decoration on a thesis line; paper motion: sheets and strips are dropped onto the desk (start nearer the lens, settle, shadow
   tightens), never enter from off frame, never fade in.
 - **The mascot (owner, 12.06.26):** a bohemian plaster bust (matte plaster, not glossy marble; a hairline crack across the
   cheek; dried violets behind the ear; gouache like the props): `assets/props/mascot_bust.png`, `EP.mascot`. It is in every
@@ -118,3 +120,7 @@ These override the lines above where they conflict.
   trace slip): "we never know when we're gonna post."
 - **The slash hides the page change** between daylight and noir; nothing busy lands right after it (the x-ray came too
   close and is not needed in every episode). Give the first noir beat ~1 s of calm.
+
+- **Noir music entry (owner, 12.06.26):** no static when the noir music starts after the slash. `noir_A_jazz_c.wav` opens
+  with ~6.5 s of hiss wash; the mix enters at its first clean downbeat (`music_noir_in`, default 20.03 s). Any new
+  track: check its head with a spectrogram and set the entry on a clean attack.

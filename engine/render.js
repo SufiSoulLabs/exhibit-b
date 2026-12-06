@@ -88,7 +88,9 @@ function mixAudio(cues) {
     inputs.push('-stream_loop', '-1', '-i', MUSIC_NOIR);
     const ms = Math.round(nA0 * 1000);
     fl.push(`[1:a]atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,volume='1-between(t,${nA0.toFixed(3)},${nB0.toFixed(3)})-between(t,${nB0.toFixed(3)},${(nB0 + .5).toFixed(3)})*(1-(t-${nB0.toFixed(3)})/0.5)':eval=frame[mp]`);
-    fl.push(`[${ni}:a]atrim=0.75:${(nB0 - nA0 + 1.15).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=0.03,afade=t=out:st=${(nB0 - nA0 - .05).toFixed(3)}:d=0.3,adelay=${ms}|${ms},apad=whole_dur=${dur.toFixed(3)}[mn]`);
+    // the noir track opens with ~6.5 s of hiss wash; enter on its first clean downbeat (reads as static otherwise)
+    const nIn = EP.music_noir_in ?? 20.03;
+    fl.push(`[${ni}:a]atrim=${nIn.toFixed(3)}:${(nIn + nB0 - nA0 + .4).toFixed(3)},asetpts=N/SR/TB,afade=t=in:d=0.03,afade=t=out:st=${(nB0 - nA0 - .05).toFixed(3)}:d=0.3,adelay=${ms}|${ms},apad=whole_dur=${dur.toFixed(3)}[mn]`);
     fl.push(`[mp][mn]amix=inputs=2:normalize=0,atrim=0:${dur.toFixed(3)}[mus]`);
     src = '[mus]';
   }
