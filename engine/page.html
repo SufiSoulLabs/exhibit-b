@@ -100,6 +100,8 @@ function irisHTML(j, t) {
 // one shot's picture: its world, the scene through seam + push, and its light
 // the noir floor (research: 'Cinematic document aesthetics' #2): outside one lit pool the room falls ~2 stops to near-black
 const NOIR_FLOOR = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 50% 41%, rgba(2,5,12,0) 0%, rgba(2,5,12,0) 38%, rgba(2,5,12,.3) 74%, rgba(2,5,12,.5) 100%)"></div>`;
+// the reel's one light event (EP.light_event {line, word, kind}), placed where the story turns
+const lightEventAt = (j, t) => { const e = EP.light_event; return e && e.line === TL.lines[j].id ? lightEvent(t, anchor(j)(e.word) - .1, e.kind) : ''; };
 function shotHTML(j, t) {
   const ln = TL.lines[j], spec = EP.lines[j], sc = SCENES[ln.id], noir = !!spec.noir;
   const start = j === 0 ? 0 : ln.start;
@@ -114,7 +116,7 @@ function shotHTML(j, t) {
   const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
   return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) +
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
-    `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? NOIR_FLOOR : '') + irisHTML(j, t);
+    `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + lightEventAt(j, t) + irisHTML(j, t);
 }
 // the sheet seam (a material transition, no crossfade): over the last SHEET_D s of the line, the next scene arrives
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.

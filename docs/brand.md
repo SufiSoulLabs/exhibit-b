@@ -88,3 +88,8 @@ These override the lines above where they conflict.
   coherent brand, AS SEEN ON A PHONE after Instagram compression (detail that compresses away is not lift). Signature
   rituals (end stamp, stretched-B whisper, bohemian details) count as lift. Pacing rules (finished frame 0, a visible change
   every 3-5 s, ≤ 44 s) stay as the floor under the aesthetics.
+- **Cinema layer (ep004 v2, 12.06.26):** haze in every noir scene (a soft shaft from the lamp up-left, dust only inside
+  it); depth of field (the desk still life sits nearer the lens, out of focus) and a rack focus on every insert cut;
+  ONE light event per reel at most (`light_event {line, word, kind}`, e.g. a passing headlight across the thesis),
+  placed by the story; paper motion: sheets and strips are dropped onto the desk (start nearer the lens, settle, shadow
+  tightens), never enter from off frame, never fade in.

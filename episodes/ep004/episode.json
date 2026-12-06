@@ -624,6 +624,11 @@
      "kicker": "THE METER'S CUT // 20 YRS",
      "assumes": "$100,000 · 4% · 0.25% VS 1.00%",
      "size": 120
+    },
+    "at": {
+     "x": 330,
+     "y": 420,
+     "w": 420
     }
    }
   },
@@ -712,5 +717,10 @@
    "url": "episodes/ep004/factsheet.md",
    "quote": "computed: 208815 at 0.25%; 180611 at 1.00%; difference 28204; 0.25% 1.00% 3.75% 3%"
   }
- ]
+ ],
+ "light_event": {
+  "line": 7,
+  "word": "partner",
+  "kind": "headlight"
+ }
 }

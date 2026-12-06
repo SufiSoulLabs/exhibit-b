@@ -88,6 +88,7 @@
   "The x-ray is one stylistic element among many: use it only when it matches the story.",
   "Story, not spreadsheet: at most ONE table device (table: true) per act; every other number lives on an object that performs it (a bill clipped to the card, a calendar losing pages, a stack of sealed envelopes). plan_check fails on two tables in one act.",
   "Each episode has a villain object (episode.json \"villain\"): set up in act 1, performs in the middle, put away in the last line. plan_check checks the arc.",
-  "No hands, ever (owner, 12.06.26)."
+  "No hands, ever (owner, 12.06.26).",
+  "At most one light event per reel (episode.json light_event {line, word, kind: 'headlight'}), on the line where the story turns; usually the noir thesis."
  ]
 }

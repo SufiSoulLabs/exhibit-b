@@ -236,10 +236,47 @@ const kick = (t, times, decay = 16) => times.reduce((m, ti) => t >= ti ? Math.ma
 const figLine = (y, text, t, t0) => center(y, `opacity:${P(t, t0, .3)}`, `<div style="${mono(19, '#8F8A7E', 'font-weight:600;')}">${text}</div>`);   // sources in quiet grey: crimson is kept for the loss
 // a ledger strip: white paper strip, crimson left edge, slightly crooked, slides in from the left
 function strip(t, t0, x, y, w, rot, left, right, rightColor, tr = t0 + .35) {
-  const k = P(t, t0 - .2, .32, ease.out);
+  // paper motion (research 'Cinematic document aesthetics' #11): thrown onto the desk, lands, settles; no fade
+  const k = P(T2(t), t0 - .2, .42, ease.out);
   if (k <= 0) return '';
-  return box(x, y, w, 72, `transform:translateX(${((1 - k) * -140).toFixed(1)}px) rotate(${rot}deg);opacity:${clamp(k * 2)};background:#FBF8F1;border-left:8px solid ${C.crimson};box-shadow:0 6px 14px rgba(22,31,48,.13);display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-sizing:border-box`,
+  const air = 1 - k, settle = Math.sin(k * Math.PI * 2) * air * 1.6;
+  return box(x, y, w, 72, `transform:translate(${(air * -100).toFixed(1)}px,${(-20 * Math.sin(k * Math.PI)).toFixed(1)}px) rotate(${(rot - 6 * air + settle).toFixed(2)}deg) scale(${(1 + .05 * air).toFixed(4)});opacity:${clamp(k * 5)};background:#FBF8F1;border-left:8px solid ${C.crimson};box-shadow:${(4 + 18 * air).toFixed(1)}px ${(6 + 26 * air).toFixed(1)}px ${(14 + 22 * air).toFixed(1)}px rgba(22,31,48,${(.13 + .05 * air).toFixed(3)});display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-sizing:border-box`,
     `<span style="${mono(21, C.ink, 'font-weight:600;')}">${left}</span><span style="${mono(24, rightColor, 'font-weight:600;')}opacity:${P(t, tr, .15)}">${right}</span>`);
+}
+// PAPER LANDING (research #11): a sheet arrives through the air and lands on the desk: it travels in on twos, the
+// shadow is long and soft while it is lifted and tightens as it lands, a small settle wobble, no fade.
+// (ox, oy): the sheet's centre on the stage (the turn's origin).
+function landing(t, t0, html, { dx = -40, dy = 50, rot = -5, s0 = 1.08, d = .55, ox = 540, oy = 700 } = {}) {
+  // top-down desk: a dropped sheet starts nearer the lens (larger), falls a short way and settles; it never
+  // enters from off frame (brand: nothing leaves the frame)
+  const k = P(T2(t), t0, d, ease.out), air = 1 - k;
+  if (k <= 0) return '';
+  const settle = Math.sin(k * Math.PI * 2) * air * 1.4, sc = 1 + (s0 - 1) * air;
+  return `<div style="position:absolute;inset:0;transform-origin:${ox}px ${oy}px;transform:translate(${(dx * air).toFixed(1)}px,${(dy * air).toFixed(1)}px) rotate(${(rot * air + settle).toFixed(2)}deg) scale(${sc.toFixed(4)});filter:drop-shadow(${(18 * air).toFixed(1)}px ${(28 * air).toFixed(1)}px ${(6 + 24 * air).toFixed(1)}px rgba(72,46,24,${(.16 * air).toFixed(3)}))">${html}</div>`;
+}
+// HAZE (research #6): in noir the lamp's shaft hangs in the air: a soft diagonal shaft from up-left, its density
+// drifting slowly, dust catching the light only inside it. Low-frequency light: it survives phone compression.
+function haze(t) {
+  const sw = 2.5 * Math.sin(t * .13), ang = 62 + sw;   // the band runs from the lamp (up-left) down to the right
+  const blobs = Array.from({ length: 6 }, (_, i) => { const r1 = rand(i * 5.3), r2 = rand(i * 2.9);
+    const x = 100 + r1 * 900 + 120 * Math.sin(t * (.05 + r2 * .06) + i), y = 200 + r2 * 1300 + 80 * Math.cos(t * (.04 + r1 * .05) + i * 1.7);
+    return `<div style="position:absolute;left:${(x - 330).toFixed(0)}px;top:${(y - 260).toFixed(0)}px;width:660px;height:520px;border-radius:50%;background:radial-gradient(closest-side, rgba(246,232,204,.22), rgba(246,232,204,0))"></div>`; }).join('');
+  const motes = Array.from({ length: 34 }, (_, i) => { const r1 = rand(i * 3.7), r2 = rand(i * 9.1), r3 = rand(i * 1.3);
+    const x = r1 * 1080 + 30 * Math.sin(t * (.2 + r2 * .3) + i), y = ((r2 * 1900) - t * (5 + r3 * 9) + 1900 * 4) % 1900;
+    const tw = Math.pow(Math.sin(t * (.6 + r3) + i * 2.1) * .5 + .5, 2);
+    return `<div style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${(2 + r3 * 3.5).toFixed(1)}px;height:${(2 + r3 * 3.5).toFixed(1)}px;border-radius:50%;background:rgba(255,240,210,.95);opacity:${(.25 + .6 * tw).toFixed(3)};filter:blur(${(r2 * 1.2).toFixed(2)}px)"></div>`; }).join('');
+  return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(${ang.toFixed(2)}deg, transparent 24%, rgba(0,0,0,.7) 37%, #000 45%, rgba(0,0,0,.7) 54%, transparent 68%)">
+    <div style="position:absolute;inset:0;-webkit-mask-image:radial-gradient(ellipse 120% 90% at 0% 0%, #000 20%, rgba(0,0,0,.35) 70%, transparent 100%)">
+      <div style="position:absolute;inset:0;background:rgba(240,226,196,.17)"></div>${blobs}${motes}</div></div>`;
+}
+// LIGHT EVENT (research #9), one per reel at most, placed by the story (EP.light_event {line, word, kind}):
+// 'headlight': a car passes outside; its light sweeps across the evidence once, left to right, and is gone.
+function lightEvent(t, t0, kind = 'headlight') {
+  const d = 1.5, k = (t - t0) / d;
+  if (k <= 0 || k >= 1) return '';
+  const x = lerp(-60, 160, ease.inOut(k)), a = Math.sin(k * Math.PI);
+  return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:${(a * .9).toFixed(3)};background:linear-gradient(104deg, rgba(255,236,200,0) ${(x - 26).toFixed(1)}%, rgba(255,226,180,.14) ${(x - 12).toFixed(1)}%, rgba(255,238,200,.42) ${x.toFixed(1)}%, rgba(255,226,180,.14) ${(x + 9).toFixed(1)}%, rgba(255,236,200,0) ${(x + 20).toFixed(1)}%)"></div>` +
+    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:${(a * .5).toFixed(3)};background:linear-gradient(104deg, rgba(0,0,0,0) ${(x - 44).toFixed(1)}%, rgba(8,12,24,.35) ${(x - 30).toFixed(1)}%, rgba(0,0,0,0) ${(x - 20).toFixed(1)}%)"></div>`;
 }
 // the noir thesis card: gold kicker, big serif statement, a crimson rule on the left edge
 const thesisRule = (t, t0, y, h) => box(70, y, 6, h * P(t, t0, .45, ease.out), `background:${C.crimson}`);
@@ -463,8 +500,8 @@ function deskDressing(act = 0) {
         <ellipse cx="${R - r * .62}" cy="${R + r * .86}" rx="7" ry="10" fill="rgb(110,64,26)" fill-opacity="${a * .55}"/></g></svg>`; };
   const flecks = [[618, 1675, 4], [606, 1692, 2], [630, 1700, 1.5]].map(([x, y, r]) =>
     `<div style="position:absolute;left:${x}px;top:${y}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:rgba(22,24,34,.55)"></div>`).join('');
-  return `<div style="position:absolute;inset:0;filter:blur(.8px)">${ring(D.ring[0], D.ring[1], D.ring[2], D.ring[3], .42)}</div>${act % 4 === 0 ? flecks : ''}
-    <img src="${PROPS}desk.png" style="position:absolute;left:${lx}px;top:${ly}px;width:${lw}px;opacity:.85;filter:brightness(.92) saturate(1.2) blur(1px);transform:rotate(${lr}deg) scaleX(${lm})">`;
+  return `<div style="position:absolute;inset:0;filter:blur(2.2px)">${ring(D.ring[0], D.ring[1], D.ring[2], D.ring[3], .42)}</div>${act % 4 === 0 ? flecks : ''}
+    <img src="${PROPS}desk.png" style="position:absolute;left:${lx}px;top:${ly}px;width:${lw}px;opacity:.85;filter:brightness(.92) saturate(1.2) blur(3px);transform:rotate(${lr}deg) scaleX(${lm})">`;
 }
 function noirWorld() {
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, ${C.noir2} 0%, ${C.noir} 70%)"></div>
