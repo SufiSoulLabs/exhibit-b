@@ -117,7 +117,12 @@ class VoiceLab:
         import torch
         torch.manual_seed(seed)
         m = self.model(CLONE_MODEL)
-        prompt = m.create_voice_clone_prompt(ref_audio=ref_b64, ref_text=ref_text)
+        import base64
+        import soundfile as sf
+        audio, sr = sf.read(io.BytesIO(base64.b64decode(ref_b64)), dtype="float32", always_2d=False)
+        if audio.ndim > 1:
+            audio = audio.mean(axis=-1)
+        prompt = m.create_voice_clone_prompt(ref_audio=(audio, int(sr)), ref_text=ref_text)   # decoded here, not sniffed
         n = len(lines)
         wavs, sr = m.generate_voice_clone(text=lines, language=[language] * n, voice_clone_prompt=prompt)
         return _wavs(wavs, sr)
