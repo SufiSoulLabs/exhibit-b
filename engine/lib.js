@@ -261,10 +261,15 @@ function landing(t, t0, html, { dx = -40, dy = 50, rot = -5, s0 = 1.08, d = .55,
 const MASCOT_BOX = { x: 640, y: 1345, w: 340 };
 function mascotHTML(t, { noir = false, at = MASCOT_BOX } = {}) {
   const m = EP.mascot; if (!m) return '';
-  const B = at, tr = m.trace ? box(B.x + B.w * .12, B.y + B.w * .17, null, null,
-    `transform:rotate(-24deg);transform-origin:80% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
+  const B = at, tr = m.trace ? box(B.x + B.w * .01, B.y + B.w * .4, null, null,
+    `transform:rotate(-14deg);transform-origin:90% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
     typed(m.trace, 77, { size: 17 })) : '';
-  return prop(m.name || 'mascot_bust', t, { ...B, t0: -9, seed: 9, noir, foot: .985, extra: noir ? 'filter:brightness(.62) saturate(.75)' : '' }) + tr;
+  // noir chiaroscuro in code (the generator lights every prop flat): the lamp is up-left, so the far side of the face
+  // falls into navy shadow; cooler, harder plaster
+  const img = `${PROPS}${m.name || 'mascot_bust'}.png`;
+  const shade = box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(104deg, rgba(20,31,51,0) 34%, rgba(20,31,51,${noir ? .7 : .62}) 62%, rgba(14,20,36,${noir ? .85 : .8}) 100%)`) +
+    box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(20,31,51,0) 55%, rgba(20,31,51,.45) 100%)`);
+  return prop(m.name || 'mascot_bust', t, { ...B, t0: -9, seed: 9, noir, foot: .985, extra: `filter:${noir ? 'brightness(.78) saturate(.5)' : 'brightness(.88) saturate(.62)'} contrast(1.25)` }) + shade + tr;
 }
 // the lamp catches the bust's face on the dry-wit word (drawn over the iris, so the room darkens and he is lit)
 function mascotKiss(t, a, { at = MASCOT_BOX } = {}) {

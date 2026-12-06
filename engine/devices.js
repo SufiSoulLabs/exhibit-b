@@ -28,7 +28,7 @@ function docHTML(d, extraRows = []) {
     (d.stamp ? paperStamp(d.stamp, { rot: -4 - (sd % 4) }) : '') + '</div>',
     { w: 560, rule: C.ink, pad: 30 });
 }
-// INSERT (research #1): the camera reads the sheet like evidence: a hard cut to a 3-6x crop of ONE line (its value and
+// INSERT (research #1; CUT by the owner 12.06.26, off unless a plan sets insert: true): the camera reads the sheet like evidence: a hard cut to a 3-6x crop of ONE line (its value and
 // the end of its label), the sheet running off frame on both sides; the shot's push supplies the slow 1.00 -> 1.04
 // an insert plays in a window between the header and the captions (the sheet runs off it; nothing touches the tabs)
 // rack focus (research #7): the insert opens soft and pulls focus onto the line over a third of a second
@@ -63,14 +63,14 @@ const DEVICES = {
     family: 'hook', render: (t, c, p) => {
       const H0 = p.at || { x: 260, y: 650 };
       const tp = at(c, p.punch), tt = at(c, p.tagWord);
-      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert === false ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
+      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
       const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
       const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
       const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';
       return insertWin(L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">${p.title}</div>`) +
           center(548, slam(t, tt, -2) + `opacity:${ho};`, tag(p.tag, C.crimson, '#fff', 24)) +
           box(H0.x, H0.y, null, null, `transform:${turn(t, .25)}`, docHTML(p.doc)) + mult) +
-        (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : ''), p.insert !== false && !ho, tp - .06);
+        (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : ''), p.insert === true && !ho, tp - .06);
     },
     cues: (c, p) => [[at(c, p.tagWord), 'paper2', -6], ...(p.mult ? [0, .17, .34].map((d, i) => [at(c, p.mult.word) + d, 'click', -15 - (i % 2)]) : [])] },
 
@@ -81,10 +81,10 @@ const DEVICES = {
       const doc = p.doc || prev.doc, row = p.box.row ?? prev.row ?? 2;
       const tb = at(c, p.box.word), ts = at(c, p.prop.word), ko = 1 - P(t, c.start, .3);
       const pr = { x: 630, y: 760, w: 390, ...p.prop };
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, p.insert === false ? frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }) : insertFrame(D.x, D.y, row, doc.rows[row][1]), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 600, 0, 0], .02], [tb - .04, p.insert !== true ? frame(D.x, D.y, D.x + 560, D.y + 410, { fill: .84 }) : insertFrame(D.x, D.y, row, doc.rows[row][1]), .04],
         [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .88 }), .04]], c.end));
       const g = P(t, c.start, Math.min(.6, Math.max(.2, tb - .06 - c.start)), ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
-      const ins = p.insert !== false && t >= tb - .04 && t < ts - .12;
+      const ins = p.insert === true && t >= tb - .04 && t < ts - .12;
       return insertWin(L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
           inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + 74, pr.x + 100, pr.y + 80, -50, { dash: true }))) +
         (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
@@ -210,7 +210,7 @@ const DEVICES = {
     family: 'fix', render: (t, c, p) => {
       const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
       const tb = at(c, p.newRow.word), tpr = p.prop ? at(c, p.prop.word) : p.tuck ? at(c, p.tuck.word) : tb + .6, tcl = at(c, p.clear);
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert === false ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }) : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert !== true ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }) : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
         [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, tcl - .05, .45);
       const r = p.newRow, i = d.rows.length;
@@ -230,7 +230,7 @@ const DEVICES = {
         inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
         (pr ? prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +
         (p.aside ? scrawl(p.aside.x ?? 520, p.aside.y ?? 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
-      const ins = p.insert !== false && t >= tb - .05 && t < tpr - .1;
+      const ins = p.insert === true && t >= tb - .05 && t < tpr - .1;
       return `<div style="opacity:${out.toFixed(3)}">${insertWin(L(cm, 1, body), ins, tb - .05)}</div>`;
     },
     cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
@@ -245,7 +245,7 @@ const DEVICES = {
       const hot = R.findIndex(r => r.hot), th = hot >= 0 ? at(c, R[hot].word, c.start + .5) : 1e9;
       const yB = D.y + 150 + 86 * R.length;                    // the document's foot
       const cm = camAt(t, shots([[c.start, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03],
-        [th - .05, p.insert === false ? frame(D.x - 10, D.y - 10, D.x + Wd + 10, yB + 10, { fill: .97 }) : (() => { const cy = D.y + 36 + 96 + 86 * hot + 43; return frame(D.x + Wd - 470, cy - 46, D.x + Wd + 30, cy + 46, { fill: 1.0 }); })(), .04],
+        [th - .05, p.insert !== true ? frame(D.x - 10, D.y - 10, D.x + Wd + 10, yB + 10, { fill: .97 }) : (() => { const cy = D.y + 36 + 96 + 86 * hot + 43; return frame(D.x + Wd - 470, cy - 46, D.x + Wd + 30, cy + 46, { fill: 1.0 }); })(), .04],
         [tn - .05, frame(D.x - 20, D.y - 20, D.x + Wd + 20, yB + 260, { fill: .92 }), .03]], c.end));
       const row = (r, i) => {
         const tr = at(c, r.word, -9), on = T2(t) >= tr, lit = r.hot && t >= th;
@@ -260,7 +260,7 @@ const DEVICES = {
       const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: true, rule: C.gold, pad: 36 }));
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
         `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
-      const ins = p.insert !== false && hot >= 0 && t >= th - .05 && t < tn - .05;
+      const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;
       return insertWin(L(cm, 1, doc) + L(cm, 1.06, num), ins, th - .05);
     },
     cues: (c, p) => [[c.start, 'boom', 2], ...(p.lamp ? [[at(c, p.lamp.word) - .06, 'click', -6]] : []), ...p.rows.filter(r => r.word).map(r => [at(c, r.word), 'click', r.hot ? -10 : -14]), [at(c, p.number.word), 'stamp', -6]] },

@@ -96,5 +96,10 @@ These override the lines above where they conflict.
 - **The mascot (owner, 12.06.26):** a bohemian plaster bust (matte plaster, not glossy marble; a hairline crack across the
   cheek; dried violets behind the ear; gouache like the props): `assets/props/mascot_bust.png`, `EP.mascot`. It is in every
   scene (lower right, below the captions, clear of the Instagram rail) and on the end card beside the stamp. It never
-  speaks, never moves on its own, has no expressions. It acts through light (the lamp catches its face on each dry-wit
+  speaks, never moves on its own, has no expressions. Noir and edgy (owner, 12.06.26): smoke-stained plaster, a gold
+  kintsugi crack, a burnt-out match between the lips; the engine lights it from the lamp up-left so the far side of the
+  face falls into navy shadow (chiaroscuro in code). It acts through light (the lamp catches its face on each dry-wit
   word) and carries one trace of the episode (`trace`: a torn slip of the evidence tucked behind its ear). Not a stoic edit.
+- **Insert shots are cut (owner, 12.06.26: "I don't like insert shots"):** no hard cuts to a tight crop of one line.
+  The camera frames the whole document; the ruled box, the light and the type carry the emphasis. (Engine: off unless a
+  plan sets `insert: true`; leave it off.)
