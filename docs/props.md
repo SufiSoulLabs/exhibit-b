@@ -26,3 +26,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | card | revolving debt (ep003) |
 | wallet | money back under your control (ep003) |
 | adding machine | the formula, the bank's arithmetic (shared) |
+| meter | a fee that runs whether you ride or not (ep004) |

@@ -31,7 +31,7 @@ function docHTML(d, extraRows = []) {
 // INSERT (research #1): the camera reads the sheet like evidence: a hard cut to a 3-6x crop of ONE line (its value and
 // the end of its label), the sheet running off frame on both sides; the shot's push supplies the slow 1.00 -> 1.04
 // an insert plays in a window between the header and the captions (the sheet runs off it; nothing touches the tabs)
-const insertWin = (html, on) => on ? `<div style="position:absolute;inset:0;clip-path:inset(392px 0 690px 0)">${html}</div>` : html;
+const insertWin = (html, on) => on ? `<div style="position:absolute;inset:0;clip-path:inset(392px 0 720px 0)">${html}</div>` : html;
 function insertFrame(x, y, i, text) {
   const v = docValue(x, y, i, text);
   return frame(v.cx - v.rx - 150, v.cy - 40, x + 590, v.cy + 40, { fill: 1.0, cy: 720 });
@@ -55,6 +55,7 @@ const XRAY_END = { pg: { x: 250, y: 190, w: 580 }, cam: () => frame(110, 220, 97
 const planOf = id => (EP.plan || []).find(e => e.line === id) || { p: {} };
 
 // ---------- the devices ----------
+const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
   // HOOK: the evidence on the desk at frame 0 with its title; punch-in on the key row; a typeset multiplier; an aside.
   hook_document: {
@@ -157,7 +158,7 @@ const DEVICES = {
       const cw = 820, ch = 190, cx0 = 130, cy0 = 930, Y = g.years, top = g.ymax || FV(Y) * 1.06;
       // one growth curve (annual/rate) by default; or explicit series [{pts:[[yr,val]], color:'gold'|'dim'}] (e.g. two payoff paths)
       const SER = g.series || [{ pts: Array.from({ length: 2 * Y + 1 }, (_, i) => [i / 2, FV(i / 2)]), color: 'gold' }];
-      const XY = q => [cx0 + q[0] / Y * cw, cy0 + ch - q[1] / top * ch];
+      const y0 = g.ymin || 0, XY = q => [cx0 + q[0] / Y * cw, cy0 + ch - (q[1] - y0) / (top - y0) * ch];
       const cut = pts => pts.filter(q => q[0] <= Y * kk + 1e-9).concat(kk < 1 ? (() => { const j = pts.findIndex(q => q[0] > Y * kk); if (j < 1) return []; const a = pts[j - 1], b = pts[j], u = (Y * kk - a[0]) / (b[0] - a[0]); return [[Y * kk, lerp(a[1], b[1], u)]]; })() : []);
       const paths = SER.map(sr => { const q = cut(sr.pts); return { q: q.length > 1 ? q : sr.pts.slice(0, 2), col: sr.color === 'dim' ? '#A7B3CC' : C.gold, w: sr.color === 'dim' ? 4 : 6 }; });
       const pathD = q => q.map((v, i) => `${i ? 'L' : 'M'}${XY(v).map(z => z.toFixed(1)).join(',')}`).join('');
@@ -177,8 +178,8 @@ const DEVICES = {
           return `<div style="position:absolute;inset:0;clip-path:polygon(${X(q + 9)}px 0,100% 0,100% 100%,${X(q - 9)}px 100%)">` +
             prop(p.prop, t, { ...pg, t0: mB ? -9 : c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
         `<div style="opacity:${(1 - .72 * P(t, tm - .04, .25)).toFixed(3)}">` + xray(p.prop, t, { ...pg, t0: tx, d: 1.1, seed: 4, inner: '' }) + '</div>' + chart) +
-        L(cm, 1.08, t >= tm ? box(380, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
-          `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, p.number.value)}</div>` +
+        L(cm, 1.08, t >= tm ? box(320, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
+          `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(p.number.size || 150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, p.number.value)}</div>` +
           (p.number.assumes && t >= tm + .5 ? `<div style="${mono(18, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
     },
     cues: (c, p) => [[c.start, 'boom', 2], [at(c, p.xray) + .05, 'laser', -12], [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
@@ -284,6 +285,47 @@ const DEVICES = {
           (p.aside ? scrawl(X + 40, end + 40, p.aside.text, t, at(c, p.aside.word), { size: 56, rot: -4 }) : ''));
     },
     cues: (c, p) => [...p.items.map((it, i) => [at(c, it.word), 'click', -16 + (i % 2)]), [at(c, p.total.word), 'stamp', -8]] },
+
+  // METER (numbers on an object, not a table): the villain object with a brass-rimmed drum counter under it. Each row
+  // appears on its word and its drums roll (odometer carry) from `from` to `value`; the meter takes a small hit as a
+  // row lands; a soft ratchet ticks while the drums turn. Carry-friendly: same layout line to line (seam 'carry').
+  // p: { prop, box {x,y,w}, label, drums: [{word, label, value, from?, prefix?, suffix?, d? | until (word the roll lands on), hot?}], close? }
+  meter_run: {
+    family: 'number', render: (t, c, p) => {
+      const B = p.box || { x: 300, y: 430, w: 480 }, R = p.drums, rowH = 92, PY = B.y + B.w * .98 + 30;
+      const PX = 150, PW = 780, PH = 40 + rowH * R.length;
+      const times = R.map(r => at(c, r.word)), last = Math.max(...times), tc = at(c, p.close);
+      const cm = camAt(t, shots([[c.start, frame(PX - 20, B.y - 20, PX + PW + 20, PY + PH + 20, { fill: .9 }), .03],
+        [tc - .05, frame(PX - 10, PY - 10, PX + PW + 10, PY + PH + 10, { fill: 1.0 }), .04]], c.end));
+      const cell = (ch, pos, col) => {
+        if (!/\d/.test(ch)) return `<span style="display:inline-block;width:22px;text-align:center;${mono(44, col, 'font-weight:600;')}">${ch}</span>`;
+        const strip = Array.from({ length: 11 }, (_, k) => `<div style="height:64px;line-height:64px">${k % 10}</div>`).join('');
+        return `<span style="display:inline-block;position:relative;width:40px;height:64px;margin:0 2px;overflow:hidden;border-radius:3px;background:linear-gradient(#0A101C,#26324A 22%,#2E3B55 50%,#26324A 78%,#0A101C);box-shadow:inset 0 0 0 1px rgba(242,197,107,.25)">` +
+          `<div style="position:absolute;left:0;right:0;top:${(-64 * pos).toFixed(1)}px;text-align:center;${mono(44, col, 'font-weight:600;')}">${strip}</div></span>`;
+      };
+      // odometer: digit i (from the right) turns only while every lower digit is rolling past 9
+      const odo = (v, n) => { const s = String(Math.round(Math.max(0, v))).padStart(n, '0'), out = [];
+        for (let i = 0; i < n; i++) { const p10 = Math.pow(10, i), base = Math.floor(v / p10) % 10, lower = v % p10;
+          out.unshift(base + (i === 0 ? v % 1 : Math.max(0, lower - (p10 - 1)))); }
+        return { s, pos: out }; };
+      const row = (r, i) => {
+        const tr = times[i]; if (T2(t) < tr) return '';
+        const to = r.value, n = String(Math.round(to)).length, k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
+        const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = r.hot ? '#FF8A7A' : C.cream;
+        // thousands separators sit between drums as fixed glyphs
+        let html = '', j = 0;
+        for (let q = 0; q < n; q++) { if (q && (n - q) % 3 === 0 && n > 3) html += cell(',', 0, col); html += cell(o.s[q], o.pos[q] % 10, col); j++; }
+        return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:space-between;align-items:center;${rise(t, tr, { dy: 8, d: .25 })}">` +
+          `<span style="${mono(21, r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
+          `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
+      };
+      const plate = `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
+        `box-shadow:inset 0 0 0 3px ${C.brass},inset 0 0 0 5px rgba(0,0,0,.4),3px 6px 6px rgba(72,46,24,.22),16px 26px 36px rgba(72,46,24,.2);${rise(t, c.start - .2)}">${R.map(row).join('')}</div>`;
+      return L(cm, .95, hero(t, p.prop, B, { t0: p.enter === false ? -9 : c.start + .05 }, times.map(x => x + .05))) +
+        L(cm, 1, plate + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));
+    },
+    cues: (c, p) => p.drums.flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
+      return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'click', -19 - (k % 3)]).concat([[t0 + d, 'click', -9]]); }) },
 };
 
 // SCENES from the plan

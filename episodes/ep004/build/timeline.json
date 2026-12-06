@@ -1,0 +1,1544 @@
+{
+ "fps": 30,
+ "duration": 49.174,
+ "lines": [
+  {
+   "id": 1,
+   "start": 0.15,
+   "end": 7.49,
+   "next": 7.79,
+   "words": [
+    {
+     "text": "This",
+     "hl": false,
+     "start": 0.15,
+     "end": 0.476
+    },
+    {
+     "text": "tiny",
+     "hl": true,
+     "start": 0.476,
+     "end": 0.802
+    },
+    {
+     "text": "number",
+     "hl": false,
+     "start": 0.802,
+     "end": 1.291
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 1.291,
+     "end": 1.494
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 1.494,
+     "end": 1.82
+    },
+    {
+     "text": "401(k)",
+     "hl": false,
+     "start": 1.82,
+     "end": 2.684
+    },
+    {
+     "text": "fund",
+     "hl": false,
+     "start": 2.684,
+     "end": 3.01
+    },
+    {
+     "text": "sheet",
+     "hl": false,
+     "start": 3.01,
+     "end": 3.417
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 3.417,
+     "end": 3.621
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 3.621,
+     "end": 3.825
+    },
+    {
+     "text": "meter.",
+     "hl": true,
+     "start": 3.825,
+     "end": 4.232
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 4.232,
+     "end": 4.477
+    },
+    {
+     "text": "been",
+     "hl": false,
+     "start": 4.477,
+     "end": 5.127
+    },
+    {
+     "text": "running",
+     "hl": true,
+     "start": 5.127,
+     "end": 5.698
+    },
+    {
+     "text": "since",
+     "hl": false,
+     "start": 5.698,
+     "end": 6.105
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 6.105,
+     "end": 6.431
+    },
+    {
+     "text": "first",
+     "hl": false,
+     "start": 6.431,
+     "end": 6.839
+    },
+    {
+     "text": "paycheck.",
+     "hl": true,
+     "start": 6.839,
+     "end": 7.49
+    }
+   ],
+   "chunks": [
+    {
+     "start": 0.15,
+     "words": [
+      {
+       "text": "This",
+       "hl": false,
+       "start": 0.15,
+       "end": 0.476
+      },
+      {
+       "text": "tiny",
+       "hl": true,
+       "start": 0.476,
+       "end": 0.802
+      },
+      {
+       "text": "number",
+       "hl": false,
+       "start": 0.802,
+       "end": 1.291
+      }
+     ],
+     "end": 1.291
+    },
+    {
+     "start": 1.291,
+     "words": [
+      {
+       "text": "on",
+       "hl": false,
+       "start": 1.291,
+       "end": 1.494
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 1.494,
+       "end": 1.82
+      },
+      {
+       "text": "401(k)",
+       "hl": false,
+       "start": 1.82,
+       "end": 2.684
+      }
+     ],
+     "end": 2.684
+    },
+    {
+     "start": 2.684,
+     "words": [
+      {
+       "text": "fund",
+       "hl": false,
+       "start": 2.684,
+       "end": 3.01
+      },
+      {
+       "text": "sheet",
+       "hl": false,
+       "start": 3.01,
+       "end": 3.417
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 3.417,
+       "end": 3.621
+      }
+     ],
+     "end": 3.621
+    },
+    {
+     "start": 3.621,
+     "words": [
+      {
+       "text": "a",
+       "hl": false,
+       "start": 3.621,
+       "end": 3.825
+      },
+      {
+       "text": "meter.",
+       "hl": true,
+       "start": 3.825,
+       "end": 4.232
+      }
+     ],
+     "end": 4.232
+    },
+    {
+     "start": 4.232,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 4.232,
+       "end": 4.477
+      },
+      {
+       "text": "been",
+       "hl": false,
+       "start": 4.477,
+       "end": 5.127
+      },
+      {
+       "text": "running",
+       "hl": true,
+       "start": 5.127,
+       "end": 5.698
+      }
+     ],
+     "end": 5.698
+    },
+    {
+     "start": 5.698,
+     "words": [
+      {
+       "text": "since",
+       "hl": false,
+       "start": 5.698,
+       "end": 6.105
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 6.105,
+       "end": 6.431
+      },
+      {
+       "text": "first",
+       "hl": false,
+       "start": 6.431,
+       "end": 6.839
+      },
+      {
+       "text": "paycheck.",
+       "hl": true,
+       "start": 6.839,
+       "end": 7.49
+      }
+     ],
+     "end": 7.79
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 2,
+   "start": 7.79,
+   "end": 11.944,
+   "next": 12.244,
+   "words": [
+    {
+     "text": "1%",
+     "hl": true,
+     "start": 7.79,
+     "end": 8.474
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 8.474,
+     "end": 8.683
+    },
+    {
+     "text": "year.",
+     "hl": false,
+     "start": 8.683,
+     "end": 9.017
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 9.017,
+     "end": 9.596
+    },
+    {
+     "text": "meter",
+     "hl": true,
+     "start": 9.596,
+     "end": 10.013
+    },
+    {
+     "text": "barely",
+     "hl": false,
+     "start": 10.013,
+     "end": 10.513
+    },
+    {
+     "text": "ticks.",
+     "hl": false,
+     "start": 10.513,
+     "end": 11.276
+    },
+    {
+     "text": "Harmless.",
+     "hl": true,
+     "start": 11.276,
+     "end": 11.944
+    }
+   ],
+   "chunks": [
+    {
+     "start": 7.79,
+     "words": [
+      {
+       "text": "1%",
+       "hl": true,
+       "start": 7.79,
+       "end": 8.474
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 8.474,
+       "end": 8.683
+      },
+      {
+       "text": "year.",
+       "hl": false,
+       "start": 8.683,
+       "end": 9.017
+      }
+     ],
+     "end": 9.017
+    },
+    {
+     "start": 9.017,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 9.017,
+       "end": 9.596
+      },
+      {
+       "text": "meter",
+       "hl": true,
+       "start": 9.596,
+       "end": 10.013
+      },
+      {
+       "text": "barely",
+       "hl": false,
+       "start": 10.013,
+       "end": 10.513
+      },
+      {
+       "text": "ticks.",
+       "hl": false,
+       "start": 10.513,
+       "end": 11.276
+      }
+     ],
+     "end": 11.276
+    },
+    {
+     "start": 11.276,
+     "words": [
+      {
+       "text": "Harmless.",
+       "hl": true,
+       "start": 11.276,
+       "end": 11.944
+      }
+     ],
+     "end": 12.244
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 3,
+   "start": 12.244,
+   "end": 16.92,
+   "next": 17.22,
+   "words": [
+    {
+     "text": "Nobody",
+     "hl": true,
+     "start": 12.244,
+     "end": 12.673
+    },
+    {
+     "text": "bills",
+     "hl": false,
+     "start": 12.673,
+     "end": 13.03
+    },
+    {
+     "text": "you.",
+     "hl": false,
+     "start": 13.03,
+     "end": 13.245
+    },
+    {
+     "text": "It",
+     "hl": false,
+     "start": 13.245,
+     "end": 13.581
+    },
+    {
+     "text": "comes",
+     "hl": false,
+     "start": 13.581,
+     "end": 13.938
+    },
+    {
+     "text": "out",
+     "hl": false,
+     "start": 13.938,
+     "end": 14.153
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 14.153,
+     "end": 14.332
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 14.332,
+     "end": 14.546
+    },
+    {
+     "text": "fund",
+     "hl": true,
+     "start": 14.546,
+     "end": 14.832
+    },
+    {
+     "text": "itself,",
+     "hl": false,
+     "start": 14.832,
+     "end": 15.445
+    },
+    {
+     "text": "every",
+     "hl": false,
+     "start": 15.445,
+     "end": 15.803
+    },
+    {
+     "text": "year,",
+     "hl": true,
+     "start": 15.803,
+     "end": 16.241
+    },
+    {
+     "text": "win",
+     "hl": false,
+     "start": 16.241,
+     "end": 16.455
+    },
+    {
+     "text": "or",
+     "hl": false,
+     "start": 16.455,
+     "end": 16.634
+    },
+    {
+     "text": "lose.",
+     "hl": true,
+     "start": 16.634,
+     "end": 16.92
+    }
+   ],
+   "chunks": [
+    {
+     "start": 12.244,
+     "words": [
+      {
+       "text": "Nobody",
+       "hl": true,
+       "start": 12.244,
+       "end": 12.673
+      },
+      {
+       "text": "bills",
+       "hl": false,
+       "start": 12.673,
+       "end": 13.03
+      },
+      {
+       "text": "you.",
+       "hl": false,
+       "start": 13.03,
+       "end": 13.245
+      }
+     ],
+     "end": 13.245
+    },
+    {
+     "start": 13.245,
+     "words": [
+      {
+       "text": "It",
+       "hl": false,
+       "start": 13.245,
+       "end": 13.581
+      },
+      {
+       "text": "comes",
+       "hl": false,
+       "start": 13.581,
+       "end": 13.938
+      },
+      {
+       "text": "out",
+       "hl": false,
+       "start": 13.938,
+       "end": 14.153
+      }
+     ],
+     "end": 14.153
+    },
+    {
+     "start": 14.153,
+     "words": [
+      {
+       "text": "of",
+       "hl": false,
+       "start": 14.153,
+       "end": 14.332
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 14.332,
+       "end": 14.546
+      },
+      {
+       "text": "fund",
+       "hl": true,
+       "start": 14.546,
+       "end": 14.832
+      },
+      {
+       "text": "itself,",
+       "hl": false,
+       "start": 14.832,
+       "end": 15.445
+      }
+     ],
+     "end": 15.445
+    },
+    {
+     "start": 15.445,
+     "words": [
+      {
+       "text": "every",
+       "hl": false,
+       "start": 15.445,
+       "end": 15.803
+      },
+      {
+       "text": "year,",
+       "hl": true,
+       "start": 15.803,
+       "end": 16.241
+      }
+     ],
+     "end": 16.241
+    },
+    {
+     "start": 16.241,
+     "words": [
+      {
+       "text": "win",
+       "hl": false,
+       "start": 16.241,
+       "end": 16.455
+      },
+      {
+       "text": "or",
+       "hl": false,
+       "start": 16.455,
+       "end": 16.634
+      },
+      {
+       "text": "lose.",
+       "hl": true,
+       "start": 16.634,
+       "end": 16.92
+      }
+     ],
+     "end": 17.22
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 4,
+   "start": 17.22,
+   "end": 22.026,
+   "next": 22.326,
+   "words": [
+    {
+     "text": "Put",
+     "hl": false,
+     "start": 17.22,
+     "end": 17.404
+    },
+    {
+     "text": "$100,000",
+     "hl": true,
+     "start": 17.404,
+     "end": 18.824
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 18.824,
+     "end": 18.977
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 18.977,
+     "end": 19.64
+    },
+    {
+     "text": "meter.",
+     "hl": true,
+     "start": 19.64,
+     "end": 19.946
+    },
+    {
+     "text": "20",
+     "hl": true,
+     "start": 19.946,
+     "end": 20.82
+    },
+    {
+     "text": "years.",
+     "hl": false,
+     "start": 20.82,
+     "end": 21.126
+    },
+    {
+     "text": "4%",
+     "hl": true,
+     "start": 21.126,
+     "end": 21.628
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 21.628,
+     "end": 21.781
+    },
+    {
+     "text": "year.",
+     "hl": false,
+     "start": 21.781,
+     "end": 22.026
+    }
+   ],
+   "chunks": [
+    {
+     "start": 17.22,
+     "words": [
+      {
+       "text": "Put",
+       "hl": false,
+       "start": 17.22,
+       "end": 17.404
+      },
+      {
+       "text": "$100,000",
+       "hl": true,
+       "start": 17.404,
+       "end": 18.824
+      },
+      {
+       "text": "on",
+       "hl": false,
+       "start": 18.824,
+       "end": 18.977
+      }
+     ],
+     "end": 18.977
+    },
+    {
+     "start": 18.977,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 18.977,
+       "end": 19.64
+      },
+      {
+       "text": "meter.",
+       "hl": true,
+       "start": 19.64,
+       "end": 19.946
+      }
+     ],
+     "end": 19.946
+    },
+    {
+     "start": 19.946,
+     "words": [
+      {
+       "text": "20",
+       "hl": true,
+       "start": 19.946,
+       "end": 20.82
+      },
+      {
+       "text": "years.",
+       "hl": false,
+       "start": 20.82,
+       "end": 21.126
+      }
+     ],
+     "end": 21.126
+    },
+    {
+     "start": 21.126,
+     "words": [
+      {
+       "text": "4%",
+       "hl": true,
+       "start": 21.126,
+       "end": 21.628
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 21.628,
+       "end": 21.781
+      },
+      {
+       "text": "year.",
+       "hl": false,
+       "start": 21.781,
+       "end": 22.026
+      }
+     ],
+     "end": 22.326
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 5,
+   "start": 22.326,
+   "end": 29.484,
+   "next": 30.044,
+   "words": [
+    {
+     "text": "Quarter-percent",
+     "hl": true,
+     "start": 22.326,
+     "end": 23.215
+    },
+    {
+     "text": "fees:",
+     "hl": false,
+     "start": 23.215,
+     "end": 23.469
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 23.469,
+     "end": 23.659
+    },
+    {
+     "text": "meter",
+     "hl": true,
+     "start": 23.659,
+     "end": 24.239
+    },
+    {
+     "text": "leaves",
+     "hl": false,
+     "start": 24.239,
+     "end": 24.62
+    },
+    {
+     "text": "$209,000.",
+     "hl": true,
+     "start": 24.62,
+     "end": 26.092
+    },
+    {
+     "text": "1%:",
+     "hl": true,
+     "start": 26.092,
+     "end": 26.942
+    },
+    {
+     "text": "$181,000.",
+     "hl": true,
+     "start": 26.942,
+     "end": 28.976
+    },
+    {
+     "text": "Generous.",
+     "hl": true,
+     "start": 28.976,
+     "end": 29.484
+    }
+   ],
+   "chunks": [
+    {
+     "start": 22.326,
+     "words": [
+      {
+       "text": "Quarter-percent",
+       "hl": true,
+       "start": 22.326,
+       "end": 23.215
+      },
+      {
+       "text": "fees:",
+       "hl": false,
+       "start": 23.215,
+       "end": 23.469
+      }
+     ],
+     "end": 23.469
+    },
+    {
+     "start": 23.469,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 23.469,
+       "end": 23.659
+      },
+      {
+       "text": "meter",
+       "hl": true,
+       "start": 23.659,
+       "end": 24.239
+      },
+      {
+       "text": "leaves",
+       "hl": false,
+       "start": 24.239,
+       "end": 24.62
+      },
+      {
+       "text": "$209,000.",
+       "hl": true,
+       "start": 24.62,
+       "end": 26.092
+      }
+     ],
+     "end": 26.092
+    },
+    {
+     "start": 26.092,
+     "words": [
+      {
+       "text": "1%:",
+       "hl": true,
+       "start": 26.092,
+       "end": 26.942
+      },
+      {
+       "text": "$181,000.",
+       "hl": true,
+       "start": 26.942,
+       "end": 28.976
+      },
+      {
+       "text": "Generous.",
+       "hl": true,
+       "start": 28.976,
+       "end": 29.484
+      }
+     ],
+     "end": 30.044
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0.26
+  },
+  {
+   "id": 6,
+   "start": 30.044,
+   "end": 34.302,
+   "next": 34.602,
+   "words": [
+    {
+     "text": "Open",
+     "hl": true,
+     "start": 30.044,
+     "end": 30.297
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 30.297,
+     "end": 30.487
+    },
+    {
+     "text": "meter.",
+     "hl": false,
+     "start": 30.487,
+     "end": 30.803
+    },
+    {
+     "text": "That",
+     "hl": false,
+     "start": 30.803,
+     "end": 31.518
+    },
+    {
+     "text": "three-quarter",
+     "hl": false,
+     "start": 31.518,
+     "end": 32.277
+    },
+    {
+     "text": "point",
+     "hl": true,
+     "start": 32.277,
+     "end": 32.594
+    },
+    {
+     "text": "cost",
+     "hl": false,
+     "start": 32.594,
+     "end": 32.847
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 32.847,
+     "end": 33.036
+    },
+    {
+     "text": "$28,000.",
+     "hl": true,
+     "start": 33.036,
+     "end": 34.302
+    }
+   ],
+   "chunks": [
+    {
+     "start": 30.044,
+     "words": [
+      {
+       "text": "Open",
+       "hl": true,
+       "start": 30.044,
+       "end": 30.297
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 30.297,
+       "end": 30.487
+      },
+      {
+       "text": "meter.",
+       "hl": false,
+       "start": 30.487,
+       "end": 30.803
+      }
+     ],
+     "end": 30.803
+    },
+    {
+     "start": 30.803,
+     "words": [
+      {
+       "text": "That",
+       "hl": false,
+       "start": 30.803,
+       "end": 31.518
+      },
+      {
+       "text": "three-quarter",
+       "hl": false,
+       "start": 31.518,
+       "end": 32.277
+      },
+      {
+       "text": "point",
+       "hl": true,
+       "start": 32.277,
+       "end": 32.594
+      }
+     ],
+     "end": 32.594
+    },
+    {
+     "start": 32.594,
+     "words": [
+      {
+       "text": "cost",
+       "hl": false,
+       "start": 32.594,
+       "end": 32.847
+      },
+      {
+       "text": "you",
+       "hl": false,
+       "start": 32.847,
+       "end": 33.036
+      },
+      {
+       "text": "$28,000.",
+       "hl": true,
+       "start": 33.036,
+       "end": 34.302
+      }
+     ],
+     "end": 34.602
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0.5
+  },
+  {
+   "id": 7,
+   "start": 34.602,
+   "end": 39.539,
+   "next": 39.839,
+   "words": [
+    {
+     "text": "So",
+     "hl": false,
+     "start": 34.602,
+     "end": 34.779
+    },
+    {
+     "text": "it",
+     "hl": false,
+     "start": 34.779,
+     "end": 34.957
+    },
+    {
+     "text": "was",
+     "hl": false,
+     "start": 34.957,
+     "end": 35.17
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 35.17,
+     "end": 35.526
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 35.526,
+     "end": 35.703
+    },
+    {
+     "text": "1%",
+     "hl": false,
+     "start": 35.703,
+     "end": 36.286
+    },
+    {
+     "text": "fee.",
+     "hl": false,
+     "start": 36.286,
+     "end": 36.499
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 36.499,
+     "end": 36.712
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 36.712,
+     "end": 36.89
+    },
+    {
+     "text": "partner",
+     "hl": true,
+     "start": 36.89,
+     "end": 37.82
+    },
+    {
+     "text": "who",
+     "hl": false,
+     "start": 37.82,
+     "end": 38.033
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 38.033,
+     "end": 38.544
+    },
+    {
+     "text": "put",
+     "hl": false,
+     "start": 38.544,
+     "end": 38.757
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 38.757,
+     "end": 38.935
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 38.935,
+     "end": 39.113
+    },
+    {
+     "text": "dollar.",
+     "hl": true,
+     "start": 39.113,
+     "end": 39.539
+    }
+   ],
+   "chunks": [
+    {
+     "start": 34.602,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 34.602,
+       "end": 34.779
+      },
+      {
+       "text": "it",
+       "hl": false,
+       "start": 34.779,
+       "end": 34.957
+      },
+      {
+       "text": "was",
+       "hl": false,
+       "start": 34.957,
+       "end": 35.17
+      }
+     ],
+     "end": 35.17
+    },
+    {
+     "start": 35.17,
+     "words": [
+      {
+       "text": "never",
+       "hl": false,
+       "start": 35.17,
+       "end": 35.526
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 35.526,
+       "end": 35.703
+      },
+      {
+       "text": "1%",
+       "hl": false,
+       "start": 35.703,
+       "end": 36.286
+      },
+      {
+       "text": "fee.",
+       "hl": false,
+       "start": 36.286,
+       "end": 36.499
+      }
+     ],
+     "end": 36.499
+    },
+    {
+     "start": 36.499,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 36.499,
+       "end": 36.712
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 36.712,
+       "end": 36.89
+      },
+      {
+       "text": "partner",
+       "hl": true,
+       "start": 36.89,
+       "end": 37.82
+      }
+     ],
+     "end": 37.82
+    },
+    {
+     "start": 37.82,
+     "words": [
+      {
+       "text": "who",
+       "hl": false,
+       "start": 37.82,
+       "end": 38.033
+      },
+      {
+       "text": "never",
+       "hl": false,
+       "start": 38.033,
+       "end": 38.544
+      },
+      {
+       "text": "put",
+       "hl": false,
+       "start": 38.544,
+       "end": 38.757
+      }
+     ],
+     "end": 38.757
+    },
+    {
+     "start": 38.757,
+     "words": [
+      {
+       "text": "in",
+       "hl": false,
+       "start": 38.757,
+       "end": 38.935
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 38.935,
+       "end": 39.113
+      },
+      {
+       "text": "dollar.",
+       "hl": true,
+       "start": 39.113,
+       "end": 39.539
+      }
+     ],
+     "end": 39.839
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 8,
+   "start": 39.839,
+   "end": 46.474,
+   "next": 49.174,
+   "words": [
+    {
+     "text": "Find",
+     "hl": false,
+     "start": 39.839,
+     "end": 40.137
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 40.137,
+     "end": 40.36
+    },
+    {
+     "text": "expense",
+     "hl": false,
+     "start": 40.36,
+     "end": 40.881
+    },
+    {
+     "text": "ratio.",
+     "hl": false,
+     "start": 40.881,
+     "end": 41.254
+    },
+    {
+     "text": "Pick",
+     "hl": false,
+     "start": 41.254,
+     "end": 41.872
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 41.872,
+     "end": 42.095
+    },
+    {
+     "text": "cheapest",
+     "hl": true,
+     "start": 42.095,
+     "end": 42.691
+    },
+    {
+     "text": "index",
+     "hl": false,
+     "start": 42.691,
+     "end": 43.063
+    },
+    {
+     "text": "fund",
+     "hl": false,
+     "start": 43.063,
+     "end": 43.361
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 43.361,
+     "end": 43.547
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 43.547,
+     "end": 43.845
+    },
+    {
+     "text": "menu.",
+     "hl": true,
+     "start": 43.845,
+     "end": 44.316
+    },
+    {
+     "text": "Slow",
+     "hl": false,
+     "start": 44.316,
+     "end": 44.614
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 44.614,
+     "end": 44.837
+    },
+    {
+     "text": "meter",
+     "hl": true,
+     "start": 44.837,
+     "end": 45.209
+    },
+    {
+     "text": "down.",
+     "hl": false,
+     "start": 45.209,
+     "end": 45.804
+    },
+    {
+     "text": "Otherwise\u2026",
+     "hl": true,
+     "start": 45.804,
+     "end": 46.474
+    }
+   ],
+   "chunks": [
+    {
+     "start": 39.839,
+     "words": [
+      {
+       "text": "Find",
+       "hl": false,
+       "start": 39.839,
+       "end": 40.137
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 40.137,
+       "end": 40.36
+      },
+      {
+       "text": "expense",
+       "hl": false,
+       "start": 40.36,
+       "end": 40.881
+      },
+      {
+       "text": "ratio.",
+       "hl": false,
+       "start": 40.881,
+       "end": 41.254
+      }
+     ],
+     "end": 41.254
+    },
+    {
+     "start": 41.254,
+     "words": [
+      {
+       "text": "Pick",
+       "hl": false,
+       "start": 41.254,
+       "end": 41.872
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 41.872,
+       "end": 42.095
+      },
+      {
+       "text": "cheapest",
+       "hl": true,
+       "start": 42.095,
+       "end": 42.691
+      }
+     ],
+     "end": 42.691
+    },
+    {
+     "start": 42.691,
+     "words": [
+      {
+       "text": "index",
+       "hl": false,
+       "start": 42.691,
+       "end": 43.063
+      },
+      {
+       "text": "fund",
+       "hl": false,
+       "start": 43.063,
+       "end": 43.361
+      },
+      {
+       "text": "on",
+       "hl": false,
+       "start": 43.361,
+       "end": 43.547
+      }
+     ],
+     "end": 43.547
+    },
+    {
+     "start": 43.547,
+     "words": [
+      {
+       "text": "your",
+       "hl": false,
+       "start": 43.547,
+       "end": 43.845
+      },
+      {
+       "text": "menu.",
+       "hl": true,
+       "start": 43.845,
+       "end": 44.316
+      }
+     ],
+     "end": 44.316
+    },
+    {
+     "start": 44.316,
+     "words": [
+      {
+       "text": "Slow",
+       "hl": false,
+       "start": 44.316,
+       "end": 44.614
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 44.614,
+       "end": 44.837
+      },
+      {
+       "text": "meter",
+       "hl": true,
+       "start": 44.837,
+       "end": 45.209
+      },
+      {
+       "text": "down.",
+       "hl": false,
+       "start": 45.209,
+       "end": 45.804
+      }
+     ],
+     "end": 45.804
+    },
+    {
+     "start": 45.804,
+     "words": [
+      {
+       "text": "Otherwise\u2026",
+       "hl": true,
+       "start": 45.804,
+       "end": 46.474
+      }
+     ],
+     "end": 46.874
+    }
+   ],
+   "noir": false,
+   "coda": true,
+   "vacuum_after": 0
+  }
+ ]
+}

@@ -67,6 +67,12 @@
    "cooldown": 2,
    "what": "noir payoff without an x-ray: the evidence document re-lit in noir, the row nobody reads rings gold, the payoff counts up beneath",
    "table": true
+  },
+  "meter_run": {
+   "family": "number",
+   "layer": "rotating",
+   "cooldown": 3,
+   "what": "numbers on an object: the villain object over a brass-rimmed drum counter; each row rolls like an odometer on its word, the object takes a hit, a soft ratchet ticks"
   }
  },
  "seams": {
