@@ -82,14 +82,14 @@ window.SCENES = {
   // the shelter as a specimen: the limit lands as a coin into the box; the padlock snaps
   4: { render: (t, c) => {
       const t26 = c.at('2026'), tl = c.at('$4,400'), tn = c.at('never');
-      const cm = camAt(t, shots([[c.start, frame(150, 390, 950, 1110, { fill: .92 }), .04], [tn - .05, frame(450, 760, 830, 1110, { fill: .8 }), .05]], c.end));
+      const cm = camAt(t, shots([[c.start, frame(150, 390, 950, 1110, { fill: .92 }), .04], [tn - .05, frame(320, 440, 900, 1125, { fill: .9 }), .05]], c.end));
       const drops = coinTimes(tl + .25, 5, { d: .5, gap: .13 });
       return L(cm, .95, strongbox(t, { t0: c.start + .05 }, [...drops, tn + .1]) +
           sheen(SBOX, t, tl + 1.0, { ...BOX, d: .9 }) +
           center(1088, `opacity:${t < tn - .05 ? P(t, c.start + .35, .4) : 0}`, `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}">SPECIMEN 01 // THE SHELTER</div>`)) +
-        L(cm, 1, (t >= t26 ? center(410, rise(t, t26, { d: .3 }), `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) : '') +
-          (t >= tl ? center(450, slam(t, tl, 0), `<div style="${display(150, C.ink)}">$4,400</div>`) : '') +
-          (t < tn - .05 ? figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4) : '') +   // off in the padlock close-up
+        L(cm, 1, (t >= t26 && t < tn - .05 ? center(410, rise(t, t26, { d: .3 }), `<div style="${mono(20, C.label, 'font-weight:600;')}">2026 LIMIT · SELF-ONLY</div>`) : '') +
+          (t >= tl && t < tn - .05 ? center(450, slam(t, tl, 0), `<div style="${display(150, C.ink)}">$4,400</div>`) : '') +
+          (t < tn - .05 ? figLine(612, 'FIG 2. IRS REV. PROC. 2025-19', t, tl + .4) : '') +   // read already; off in the close-up
           coinArc(t, tl + .25, 5, 520, 600, 600, 735, { arc: 90, d: .5, gap: .13, r: 24 })) +
         L(cm, 1.03, scrawl(470, 1030, 'no expiry.', t, c.at('expires') + .05, { size: 52, rot: -6, font: 'Hand2' }));
     },
@@ -98,7 +98,7 @@ window.SCENES = {
   // the loss: the limit is spent every year; the shelter re-filed as a wallet
   5: { render: (t, c) => {
       const tsp = c.at('spend'), tsh = c.at('shelter'), tw = c.at('wallet');
-      const cm = camAt(t, shots([[c.start, frame(20, 290, 960, 1180, { fill: .96 }), .04], [tw - .06, frame(400, 1040, 920, 1220, { fill: .8 }), .05]], c.end));
+      const cm = camAt(t, shots([[c.start, frame(20, 290, 960, 1180, { fill: .96 }), .06]], c.end));
       const fade = 1 - P(t, tsh - .1, .2);
       return L(cm, .95, `<div style="opacity:${lerp(1, .55, P(t, tsp, .4)).toFixed(3)}">${strongbox(t, { t0: -5 })}</div>` +
           center(1088, '', `<div style="${mono(15, '#8F8A7E', 'font-weight:600;')}background:linear-gradient(${C.crimson},${C.crimson}) no-repeat 0 55%/${(100 * P(T2(t), tw - .05, .25, ease.inOut)).toFixed(1)}% 3px">SPECIMEN 01 // THE SHELTER</div>`)) +   // struck through, exactly on the text
@@ -107,7 +107,7 @@ window.SCENES = {
           (t >= tsh ? center(470, slam(t, tsh, -5), stamp('SPENT · −$4,400 / YR', C.crimson, 32)) : '') +
           coinArc(t, tsp + .35, 5, 520, 720, 190, 880, { arc: 200, d: .6, gap: .16, r: 24 })) +
         L(cm, 1.03, prop(BOTTLE, t, { x: 10, y: 760, w: 340, t0: tsp + .1, seed: 5, foot: .995 })) +
-        L(cm, 1.03, scrawl(600, 1150, 'a wallet.', t, tw - .05, { size: 62, rot: -6, font: 'Hand2' }));
+        L(cm, 1.03, scrawl(560, 1110, 'a wallet.', t, tw - .05, { size: 62, rot: -6, font: 'Hand2' }));
     },
     cues: c => [[c.at('spend') + .95, 'coin', -9], [c.at('spend') + 1.27, 'coin', -11], [c.at('spend') + 1.59, 'coin', -10], [c.at('shelter'), 'stamp', 0], [c.at('wallet') - .05, 'pencil', -9]] },
 

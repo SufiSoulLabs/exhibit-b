@@ -48,3 +48,20 @@ These override the lines above where they conflict.
 - **Voice:** Qwen3-TTS speaker **Ryan**, steered dry and deadpan (see engine/studio.py VOICE_INSTRUCT), local DSP chain. Two dry-wit lines per episode, no CTA.
 - **Score:** piano in daylight, jazz in noir, switching on the cuts; no room-tone noise beds (they read as static on phones); no stacked whooshes.
 - **Cut for good:** slogan stamps, chips, teal "success" bars, ticks, progress bar, CTA line, laser x-ray sound, the loupe, slats, punch-in crops.
+
+## Approved evolutions (owner-approved, Dec 2026, ep002 v1 → v5). These override everything above where they conflict.
+- **The Exhibit Stamp moves to the END:** after the last line, a blank paper card (1–2 s). A visible stamper drops and stamps
+  "EXHIBIT B" hard (no case number, no date): thump, dust welling up, then a self-ironic whispered "Exhibit B" as it lifts.
+  No stamp at the open. Music clears just before the hit.
+- **Props are cast from the script:** every prop is an object the narration names or implies, summoned on its word.
+  The x-ray is a prop piece: never say "x-ray" in the script, and the x-rayed box stays an empty blueprint (no coins:
+  "the point is not the coins").
+- **No handwritten text** ("unprofessional"): the narrator's asides are typeset margin notes, Instrument Serif italic in ink
+  after a short crimson rule. Grease-pencil MARKS (circles, strikes, ticks, arrows) stay. Specimen brackets are retired; the
+  "SPECIMEN NN // …" label stays, small and grey.
+- **Camera:** hard punch-in cuts on key words (the reference cuts ~every 2.6 s). A punch-in frames the WHOLE object:
+  nothing crops, nothing slides under the header or the captions. Titles and documents hold still; props drift.
+- **Captions at the reference's line** (y ≈ 1262 pre-scale, ~67.5% of height), not 1352.
+- **Finish:** one lamp up-left casting warm two-layer shadows (never black), the drawn world on twos, type lands with a
+  clearing blur, the series grade (assets/lut day/noir), a lighter dusk vignette that keeps the paper sunlit to the edges
+  like the reference. Post with Instagram's "Upload at highest quality" on.

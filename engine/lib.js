@@ -222,11 +222,11 @@ function sunlight(t, noir) {
   const drift = 26 * Math.sin(t * .07);
   const beam = noir
     ? `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 30%, rgba(120,150,210,.16), rgba(120,150,210,0) 70%);mix-blend-mode:screen"></div>`
-    : `<div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(60,50,98,.26), rgba(78,52,80,.22));mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 60% 38% at 58% 40%, transparent 50%, #000 100%)"></div>`;
+    : `<div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(60,50,98,.15), rgba(78,52,80,.13));mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 66% 44% at 55% 42%, transparent 55%, #000 100%)"></div>`;
   const beamMask = noir ? '' : `-webkit-mask-image:linear-gradient(${(114).toFixed(0)}deg, transparent 32%, #000 45%, #000 55%, transparent 68%);`;
   return `<div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">${beam}
       
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 40%, rgba(0,0,0,0) 45%, ${noir ? 'rgba(6,10,20,.35)' : 'rgba(58,44,70,.34)'} 100%);mix-blend-mode:multiply"></div></div>`;
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 80% 62% at 50% 40%, rgba(0,0,0,0) 45%, ${noir ? 'rgba(6,10,20,.35)' : 'rgba(58,44,70,.16)'} 100%);mix-blend-mode:multiply"></div></div>`;
 }
 // a prop's mechanical "kick" when it acts (a key strike, a landing): returns 0..1, decays fast
 const kick = (t, times, decay = 16) => times.reduce((m, ti) => t >= ti ? Math.max(m, Math.exp(-(t - ti) * decay)) : m, 0);
