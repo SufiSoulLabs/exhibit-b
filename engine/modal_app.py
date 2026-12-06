@@ -20,6 +20,8 @@ cache = modal.Volume.from_name("exhibit-b-models", create_if_missing=True)
 ENV = {"HF_HOME": "/cache/hf", "U2NET_HOME": "/cache/u2net"}
 
 TTS_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+DESIGN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"   # a new voice from a written description
+CLONE_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"            # the series voice: cloned from one frozen reference clip
 PROPS_MODEL = "Tongyi-MAI/Z-Image-Turbo"
 
 tts_image = (
@@ -74,6 +76,53 @@ class Voice:
         return out
 
 
+def _wavs(wavs, sr):
+    import numpy as np
+    import soundfile as sf
+    out = []
+    for w in wavs:
+        b = io.BytesIO()
+        sf.write(b, np.asarray(w, dtype="float32"), sr, format="WAV")
+        out.append(b.getvalue())
+    return out
+
+
+# the series' own narrator: design a voice once from a description, freeze a reference clip, clone it every episode
+@app.cls(gpu="T4", image=tts_image, volumes={"/cache": cache}, timeout=900, scaledown_window=60)
+class VoiceLab:
+    @modal.enter()
+    def load(self):
+        import torch
+        from qwen_tts import Qwen3TTSModel
+        self.models = {}
+        self._make = lambda name: Qwen3TTSModel.from_pretrained(name, device_map="cuda:0", dtype=torch.float16,
+                                                                 attn_implementation="sdpa")
+
+    def model(self, name):
+        if name not in self.models:
+            self.models[name] = self._make(name)
+            cache.commit()
+        return self.models[name]
+
+    @modal.method()
+    def design(self, lines: list[str], instruct: str, language: str = "English", seed: int = 7) -> list[bytes]:
+        import torch
+        torch.manual_seed(seed)
+        n = len(lines)
+        wavs, sr = self.model(DESIGN_MODEL).generate_voice_design(text=lines, instruct=[instruct] * n, language=[language] * n)
+        return _wavs(wavs, sr)
+
+    @modal.method()
+    def clone(self, lines: list[str], ref_b64: str, ref_text: str, language: str = "English", seed: int = 7) -> list[bytes]:
+        import torch
+        torch.manual_seed(seed)
+        m = self.model(CLONE_MODEL)
+        prompt = m.create_voice_clone_prompt(ref_audio=ref_b64, ref_text=ref_text)
+        n = len(lines)
+        wavs, sr = m.generate_voice_clone(text=lines, language=[language] * n, voice_clone_prompt=prompt)
+        return _wavs(wavs, sr)
+
+
 @app.cls(gpu="L4", image=props_image, volumes={"/cache": cache}, timeout=1500, memory=32768, scaledown_window=60)
 class Props:
     @modal.enter()
@@ -124,6 +173,19 @@ def api():
         check(authorization)
         wavs = Voice().speak.remote(body["lines"], body.get("speaker", "Ryan"), body.get("instruct", ""),
                                     body.get("language", "English"), body.get("seed", 7))
+        return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
+
+    @web.post("/voice_design")
+    def voice_design(body: dict, authorization: str = Header(None)):
+        check(authorization)
+        wavs = VoiceLab().design.remote(body["lines"], body["instruct"], body.get("language", "English"), body.get("seed", 7))
+        return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
+
+    @web.post("/voice_clone")
+    def voice_clone(body: dict, authorization: str = Header(None)):
+        check(authorization)
+        wavs = VoiceLab().clone.remote(body["lines"], body["ref_b64"], body["ref_text"], body.get("language", "English"),
+                                       body.get("seed", 7))
         return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
 
     @web.post("/props")

@@ -4,6 +4,10 @@
     python3 engine/studio.py voice episodes/ep002            # every line -> vo/line<N>.mp3 (TTS + local DSP)
     python3 engine/studio.py voice episodes/ep002 --only 3,5 # redo some lines
     python3 engine/studio.py prop  episodes/ep002 jar "a glass jar ..." [--seed 7]   # -> <ep>/props/jar.png
+    python3 engine/studio.py design assets/voice --seeds 7,8,9    # candidate narrator voices from NARRATOR_DESIGN
+
+The series narrator: if assets/voice/narrator.json exists ({"ref": "narrator.wav", "text": "<its transcript>"}), every
+episode is voiced by cloning that frozen reference clip (Qwen3-TTS Base); otherwise by speaker Ryan (CustomVoice).
 
 EXHIBIT_API is the deployed base URL (https://<workspace>--exhibit-b-api.modal.run).
 The bearer key is injected by the session's network proxy; the placeholder below is overwritten in transit.
@@ -24,6 +28,16 @@ KEY = os.environ.get("EXHIBIT_KEY", "proxy-injected")
 VOICE_INSTRUCT = ("A dry, deadpan male narrator with quiet menace and wit, like a noir detective reading evidence "
                   "aloud. Brisk and clipped, about 160 words per minute, slightly amused, never excited, never "
                   "salesy. Clean consonants. No dramatic pauses; keep the lines moving.")
+
+# the narrator, designed once (Qwen3-TTS VoiceDesign) and then frozen as a reference clip
+NARRATOR_DESIGN = ("Male, early forties, low warm baritone with a little smoke in it. American, close-miked, intimate. "
+                   "Dry and deadpan, quietly amused, a hint of menace: a noir detective reading the evidence aloud to "
+                   "one person across a desk. Unhurried but brisk, about 150 words per minute, clean consonants, "
+                   "falling endings, never excited, never salesy, no upspeak.")
+NARRATOR_SCRIPT = ("This line on your pay stub dodges the I.R.S. three times. Legally. Money goes in before tax, grows "
+                   "without tax, and comes out tax-free. Spend it every year, and you've turned a shelter into a "
+                   "wallet. Charming. So it was never a spending account. Otherwise...")
+VOICE_DIR = Path(__file__).resolve().parent.parent / "assets/voice"
 
 # the house prop style: one object, hand-painted gouache, muted palette, isolated on a flat ground (cut out after)
 PROP_STYLE = ("Hand-painted artist's illustration of a single object, three-quarter view, centred with generous "
@@ -57,8 +71,14 @@ def post(path, body, timeout=1800):
 def voice(ep: Path, only=None, seed=7):
     spec = json.loads((ep / "episode.json").read_text())
     lines = [l for l in spec["lines"] if not only or l["id"] in only]
-    out = post("/tts", {"lines": [l["spoken"] for l in lines], "speaker": spec.get("tts_speaker", "Ryan"),
-                        "instruct": spec.get("tts_instruct", VOICE_INSTRUCT), "seed": seed})
+    nar = VOICE_DIR / "narrator.json"
+    if nar.exists() and not spec.get("tts_speaker"):          # the series narrator (cloned)
+        n = json.loads(nar.read_text())
+        ref = base64.b64encode((VOICE_DIR / n["ref"]).read_bytes()).decode()
+        out = post("/voice_clone", {"lines": [l["spoken"] for l in lines], "ref_b64": ref, "ref_text": n["text"], "seed": seed})
+    else:
+        out = post("/tts", {"lines": [l["spoken"] for l in lines], "speaker": spec.get("tts_speaker", "Ryan"),
+                            "instruct": spec.get("tts_instruct", VOICE_INSTRUCT), "seed": seed})
     (ep / "vo").mkdir(exist_ok=True)
     for l, b64 in zip(lines, out["wavs"]):
         (ep / "vo" / "raw").mkdir(exist_ok=True)
@@ -76,6 +96,16 @@ def process(ep: Path, spec: dict, lid: int):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", af, "-ar", "44100",
                     "-c:a", "libmp3lame", "-q:a", "2", str(dst)], check=True)
     print(dst)
+
+
+def design(dst: Path, seeds=(7, 8, 9), instruct=NARRATOR_DESIGN):
+    """candidate narrators: one take of NARRATOR_SCRIPT per seed -> dst/design_<seed>.wav (pick one, freeze it)"""
+    dst.mkdir(parents=True, exist_ok=True)
+    for sd in seeds:
+        out = post("/voice_design", {"lines": [NARRATOR_SCRIPT], "instruct": instruct, "seed": sd})
+        p = dst / f"design_{sd}.wav"
+        p.write_bytes(base64.b64decode(out["wavs"][0]))
+        print(p)
 
 
 def prop(ep: Path, name: str, desc: str, seed=7):
@@ -96,13 +126,17 @@ def prop(ep: Path, name: str, desc: str, seed=7):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["voice", "dsp", "prop"])
+    ap.add_argument("cmd", choices=["voice", "dsp", "prop", "design"])
     ap.add_argument("ep", type=Path)
     ap.add_argument("name", nargs="?")
     ap.add_argument("desc", nargs="?")
     ap.add_argument("--only", type=lambda s: [int(x) for x in s.split(",")])
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--seeds", type=lambda s: [int(x) for x in s.split(",")], default=[7, 8, 9])
     a = ap.parse_args()
+    if a.cmd == "design":
+        design(a.ep, a.seeds)
+        sys.exit()
     if a.cmd == "voice":
         voice(a.ep, a.only, a.seed)
     elif a.cmd == "dsp":
