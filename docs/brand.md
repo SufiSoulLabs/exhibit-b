@@ -63,5 +63,5 @@ These override the lines above where they conflict.
   nothing crops, nothing slides under the header or the captions. Titles and documents hold still; props drift.
 - **Captions at the reference's line** (y ≈ 1262 pre-scale, ~67.5% of height), not 1352.
 - **Finish:** one lamp up-left casting warm two-layer shadows (never black), the drawn world on twos, type lands with a
-  clearing blur, the series grade (assets/lut day/noir), a lighter dusk vignette that keeps the paper sunlit to the edges
-  like the reference. Post with Instagram's "Upload at highest quality" on.
+  clearing blur, the series grade (assets/lut day/noir), a sunlit centre with a little noir dusk at the edges
+  (between the reference and ep001: edge ≈190/255, corner ≈150). Post with Instagram's "Upload at highest quality" on.
