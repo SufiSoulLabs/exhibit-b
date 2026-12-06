@@ -103,3 +103,9 @@ These override the lines above where they conflict.
 - **Insert shots are cut (owner, 12.06.26: "I don't like insert shots"):** no hard cuts to a tight crop of one line.
   The camera frames the whole document; the ruled box, the light and the type carry the emphasis. (Engine: off unless a
   plan sets `insert: true`; leave it off.)
+- **He is the narrator (owner, 12.06.26), shown, never animated:** the bust faces the evidence (eyeline); the burnt match
+  between his lips catches as the voice speaks (ember glow + a thread of smoke, driven by the timeline's words); on each
+  dry-wit word the film cuts to him (a reaction shot: the whole bust, centred, lamp on his face; not an insert); on the
+  whispered "Exhibit B" his ember flares once. No mouth movement, no expressions.
+- **Props must be well known (owner, 12.06.26):** a prop is an object anyone recognises at a glance (the brass taxi meter
+  was replaced by a classic American parking meter). Bohemian detail yes, obscure objects no.

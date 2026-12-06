@@ -15,8 +15,9 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 3. **It performs.** A prop does something on its word (arrives, prints, fills, is cut, is put away). Static = decoration.
 4. **Set up, pay off.** The hero prop appears early and returns changed. A prop seen once and never again needs the
    `payoff` job, or it goes (an "unfired gun").
-5. **One symbol.** Each episode has ONE hero prop that sums it up (Bass). Two or three props per episode, not more.
-6. **One world.** Every prop sits in the same light, on the same desk, in the same gouache style.
+5. **Well known.** Anyone must recognise the object at a glance (owner, 12.06.26): a parking meter, not an antique taxi meter.
+6. **One symbol.** Each episode has ONE hero prop that sums it up (Bass). Two or three props per episode, not more.
+7. **One world.** Every prop sits in the same light, on the same desk, in the same gouache style.
 
 ## Metaphor dictionary (what an object means, series-wide; never reuse an object for a different idea)
 | Object | Means |
@@ -26,4 +27,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | card | revolving debt (ep003) |
 | wallet | money back under your control (ep003) |
 | adding machine | the formula, the bank's arithmetic (shared) |
-| meter | a fee that runs whether you ride or not (ep004) |
+| parking meter | a fee that runs whether you use it or not (ep004) |

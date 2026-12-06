@@ -72,7 +72,7 @@ const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
 const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
 function brandHTML(t) {
   const ts = STAMP_T(), x = 540, y = 860;
-  return paperWorld(t, false) + mascotHTML(t, { at: { x: 560, y: 1000, w: 400 } }) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+  return paperWorld(t, false) + mascotHTML(t, { at: { x: 560, y: 1000, w: 400 }, flare: ts + .3 }) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
     dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
 }
 function openHTML(t) {
@@ -102,7 +102,13 @@ function irisHTML(j, t) {
 const NOIR_FLOOR = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 36% at 50% 41%, rgba(2,5,12,0) 0%, rgba(2,5,12,0) 38%, rgba(2,5,12,.3) 74%, rgba(2,5,12,.5) 100%)"></div>`;
 // the reel's one light event (EP.light_event {line, word, kind}), placed where the story turns
 const lightEventAt = (j, t) => { const e = EP.light_event; return e && e.line === TL.lines[j].id ? lightEvent(t, anchor(j)(e.word) - .1, e.kind) : ''; };
+function reactionHTML(j, t, a, noir) {
+  return (noir ? noirWorld() : paperWorld(t, false, EP.lines[j].act ?? 0)) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
+    sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
+}
 function shotHTML(j, t) {
+  { const a = EP.mascot ? (EP.lines[j].punch || []).map(x => anchor(j)(x))[0] : undefined;
+    if (a !== undefined && t >= a - .03) return reactionHTML(j, t, a, !!EP.lines[j].noir); }
   const ln = TL.lines[j], spec = EP.lines[j], sc = SCENES[ln.id], noir = !!spec.noir;
   const start = j === 0 ? 0 : ln.start;
   const ctx = { t, line: ln, at: anchor(j), start, end: ln.next, noir, TL, EP };

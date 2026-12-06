@@ -259,25 +259,58 @@ function landing(t, t0, html, { dx = -40, dy = 50, rot = -5, s0 = 1.08, d = .55,
 // it carries one trace of the episode (a torn slip of the evidence tucked behind its ear), and it is there for the stamp.
 // EP.mascot = { name: 'mascot_bust', trace: '1.00%' }.  Lives below the captions, lower right, clear of the IG rail.
 const MASCOT_BOX = { x: 640, y: 1345, w: 340 };
-function mascotHTML(t, { noir = false, at = MASCOT_BOX } = {}) {
-  const m = EP.mascot; if (!m) return '';
-  const B = at, tr = m.trace ? box(B.x + B.w * .01, B.y + B.w * .4, null, null,
-    `transform:rotate(-14deg);transform-origin:90% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
-    typed(m.trace, 77, { size: 17 })) : '';
-  // noir chiaroscuro in code (the generator lights every prop flat): the lamp is up-left, so the far side of the face
-  // falls into navy shadow; cooler, harder plaster
-  const img = `${PROPS}${m.name || 'mascot_bust'}.png`;
-  const shade = box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(104deg, rgba(20,31,51,0) 34%, rgba(20,31,51,${noir ? .7 : .62}) 62%, rgba(14,20,36,${noir ? .85 : .8}) 100%)`) +
-    box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(20,31,51,0) 55%, rgba(20,31,51,.45) 100%)`);
-  return prop(m.name || 'mascot_bust', t, { ...B, t0: -9, seed: 9, noir, foot: .985, extra: `filter:${noir ? 'brightness(.78) saturate(.5)' : 'brightness(.88) saturate(.62)'} contrast(1.25)` }) + shade + tr;
+// points on the bust image (0..1), mirrored so he faces the evidence (up-left): the match tip, his face, his ear
+const MPT = () => ({ tip: [.281, .565], face: [.45, .38], ear: [.73, .33], ...((EP.mascot || {}).pts || {}) });
+// is the narrator speaking at t? (from the timeline's words: up fast, down slow)
+function speakAt(t) {
+  let v = 0;
+  for (const ln of TL.lines) { if (t < ln.start - .2 || t > ln.end + .3) continue;
+    for (const w of ln.words) { const e = w.end ?? w.start + .3; if (t < w.start - .04 || t > e + .2) continue;
+      v = Math.max(v, Math.min(P(t, w.start - .04, .06), 1 - P(t, e, .2, ease.inOut)) * (.75 + .25 * rand(w.start * 13))); } }
+  return v;
 }
-// the lamp catches the bust's face on the dry-wit word (drawn over the iris, so the room darkens and he is lit)
+// THE TELL: he is the narrator. The burnt match between his lips catches as he talks: the ember glows with each
+// phrase and a thread of smoke leaves the tip. flare = a time when it flares once (the whispered sign-off).
+function mascotEmber(t, B, { noir = false, flare = null } = {}) {
+  const [tx, ty] = MPT().tip, X = B.x + B.w * tx, Y = B.y + B.w * ty, sc = B.w / 340;
+  const fl = flare == null ? 0 : (t < flare ? 0 : Math.exp(-(t - flare) * 1.6) * P(t, flare, .08));
+  const glowNow = (noir ? .22 : .1) + .85 * speakAt(t) + 1.1 * fl;
+  const r = (7 + 9 * glowNow) * sc;
+  const glow = `<div style="position:absolute;left:${(X - r * 3).toFixed(1)}px;top:${(Y - r * 3).toFixed(1)}px;width:${(r * 6).toFixed(1)}px;height:${(r * 6).toFixed(1)}px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:${clamp(glowNow).toFixed(3)};background:radial-gradient(closest-side, rgba(255,170,90,.95), rgba(255,120,50,.35) 35%, rgba(255,110,40,0) 100%)"></div>` +
+    `<div style="position:absolute;left:${(X - 3 * sc).toFixed(1)}px;top:${(Y - 3 * sc).toFixed(1)}px;width:${(6 * sc).toFixed(1)}px;height:${(6 * sc).toFixed(1)}px;border-radius:50%;background:rgba(255,${Math.round(150 + 80 * clamp(glowNow))},120,${clamp(.25 + glowNow).toFixed(3)})"></div>`;
+  // smoke: one puff every .1 s, its density set by how much he was speaking when it left the tip
+  let smoke = '';
+  for (let k = 0; k < 18; k++) {
+    const tb = (Math.floor(t / .1) - k) * .1, age = t - tb;
+    const I = Math.max(speakAt(tb), flare != null && tb >= flare ? Math.exp(-(tb - flare) * 1.2) : 0) + (noir ? .12 : .05);
+    const op = I * (noir ? .34 : .5) * Math.pow(clamp(1 - age / 1.8), 1.5); if (op < .01) continue;
+    const px = X + (Math.sin(tb * 7.1 + age * 2.2) * age * 16 + age * 8) * sc, py = Y - age * 72 * sc, pr = (3 + age * 15) * sc;
+    smoke += `<div style="position:absolute;left:${(px - pr).toFixed(1)}px;top:${(py - pr).toFixed(1)}px;width:${(2 * pr).toFixed(1)}px;height:${(2 * pr).toFixed(1)}px;border-radius:50%;pointer-events:none;${noir ? 'mix-blend-mode:screen;background:rgba(205,212,228,' : 'background:rgba(118,116,124,'}${op.toFixed(3)});filter:blur(${(pr * .55).toFixed(1)}px)"></div>`;
+  }
+  return smoke + glow;
+}
+function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null } = {}) {
+  const m = EP.mascot; if (!m) return '';
+  const B = at, sc = B.w / 340, [ex, ey] = MPT().ear;
+  const tr = m.trace ? box(B.x + B.w * (ex - .04), B.y + B.w * (ey + .04), null, null,
+    `transform:rotate(14deg) scale(${sc.toFixed(3)});transform-origin:10% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
+    typed(m.trace, 77, { size: 17 })) : '';
+  // noir chiaroscuro in code (the generator lights every prop flat): the lamp is up-left and he faces it, so the back
+  // of his head falls into navy shadow; cooler, harder plaster
+  const img = `${PROPS}${m.name || 'mascot_bust'}.png`;
+  const shade = box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(104deg, rgba(20,31,51,0) 40%, rgba(20,31,51,${noir ? .7 : .62}) 66%, rgba(14,20,36,${noir ? .85 : .8}) 100%)`) +
+    box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:multiply;background:linear-gradient(180deg, rgba(20,31,51,0) 55%, rgba(20,31,51,.45) 100%)`);
+  return prop(m.name || 'mascot_bust', t, { ...B, t0: -9, seed: 9, noir, foot: .985, extra: `filter:${noir ? 'brightness(.78) saturate(.5)' : 'brightness(.88) saturate(.62)'} contrast(1.25)` }) + shade + tr + mascotEmber(t, B, { noir, flare });
+}
+// the lamp catches his face on the dry-wit word (drawn over the iris, so the room darkens and he is lit)
 function mascotKiss(t, a, { at = MASCOT_BOX } = {}) {
   if (!EP.mascot || a == null) return '';
   const k = P(t, a - .03, .16, ease.out); if (k <= 0) return '';
-  const B = at, img = `${PROPS}${EP.mascot.name || 'mascot_bust'}.png`;
-  return box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:screen;opacity:${(.85 * k).toFixed(3)};background:radial-gradient(ellipse 34% 30% at 54% 34%, rgba(255,214,150,.55), rgba(255,200,130,.18) 60%, rgba(255,200,130,0) 100%)`);
+  const B = at, img = `${PROPS}${EP.mascot.name || 'mascot_bust'}.png`, [fx, fy] = MPT().face;
+  return box(B.x, B.y, B.w, B.w, `pointer-events:none;-webkit-mask-image:url(${img});-webkit-mask-size:100% 100%;mix-blend-mode:screen;opacity:${(.85 * k).toFixed(3)};background:radial-gradient(ellipse 34% 30% at ${(fx * 100).toFixed(0)}% ${(fy * 100).toFixed(0)}%, rgba(255,214,150,.55), rgba(255,200,130,.18) 60%, rgba(255,200,130,0) 100%)`);
 }
+// the reaction shot: on the dry-wit word the film cuts to him (the whole bust, never a crop), the lamp on his face
+const MASCOT_CLOSE = { x: 250, y: 440, w: 600 };
 // HAZE (research #6): in noir the lamp's shaft hangs in the air: a soft diagonal shaft from up-left, its density
 // drifting slowly, dust catching the light only inside it. Low-frequency light: it survives phone compression.
 function haze(t) {
