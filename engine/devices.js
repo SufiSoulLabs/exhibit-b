@@ -21,7 +21,8 @@ function docHTML(d, extraRows = []) {
   const sd = d.seed ?? 22, B = { ...BANK, ...(EP.bank || {}), ...(d.bank || {}) };
   // printed form: labels and rules in the form's spot colour; the values are typed into it
   const row = ([l, v, dim], i) => ledgerRow(l, typed(v, sd + i, { color: dim ? '#8A8273' : INK }), { size: 22, color: FORM_INK, line: 'rgba(62,76,97,.28)' });
-  const head = `<div style="position:absolute;right:30px;top:9px;${mono(11, FORM_INK, 'font-weight:600;letter-spacing:.22em;')}">${B.name}</div>` +
+  // the issuing bank sits on its own line above the title (it used to share the title's line and collide with long titles)
+  const head = `<div style="${mono(12, FORM_INK, 'font-weight:600;letter-spacing:.22em;')}margin:-6px 0 12px">${B.name}</div>` +
     `<div style="position:absolute;right:-30px;top:-34px;opacity:.55">${guilloche(170, sd)}</div>` + docHead(d.title, d.sub);
   return slip(`<div style="position:relative">${head}${d.rows.map(row).join('')}${extraRows.join('')}` +
     `<div style="margin-top:22px;display:flex;justify-content:space-between;align-items:flex-end">${barcode(300, 46, sd, FORM_INK)}<span style="${mono(13, FORM_INK)}">${B.form} · ${d.file}</span></div>` +

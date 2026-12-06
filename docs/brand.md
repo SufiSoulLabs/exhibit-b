@@ -109,3 +109,8 @@ These override the lines above where they conflict.
   whispered "Exhibit B" his ember flares once. No mouth movement, no expressions.
 - **Props must be well known (owner, 12.06.26):** a prop is an object anyone recognises at a glance (the brass taxi meter
   was replaced by a classic American parking meter). Bohemian detail yes, obscure objects no.
+- **A Victorian touch (owner, 12.06.26):** the bust wears a loosely tied black silk cravat (no pocket watch: "not
+  needed"). The end card is a Victorian cabinet card: cream mount, double engraved rule with corner rosettes, a
+  gilt-bevelled oval onto a noir backdrop with the bust inside, "Case Nº NNN" imprint at the foot; the EXHIBIT B stamp
+  lands across the card's foot and his ember flares on the whisper.
+- **Documents never overprint themselves:** the issuing bank's name sits on its own line above the title.

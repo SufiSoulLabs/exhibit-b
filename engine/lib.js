@@ -260,7 +260,7 @@ function landing(t, t0, html, { dx = -40, dy = 50, rot = -5, s0 = 1.08, d = .55,
 // EP.mascot = { name: 'mascot_bust', trace: '1.00%' }.  Lives below the captions, lower right, clear of the IG rail.
 const MASCOT_BOX = { x: 640, y: 1345, w: 340 };
 // points on the bust image (0..1), mirrored so he faces the evidence (up-left): the match tip, his face, his ear
-const MPT = () => ({ tip: [.281, .565], face: [.45, .38], ear: [.73, .33], ...((EP.mascot || {}).pts || {}) });
+const MPT = () => ({ tip: [.29, .38], face: [.41, .25], ear: [.6, .28], ...((EP.mascot || {}).pts || {}) });
 // is the narrator speaking at t? (from the timeline's words: up fast, down slow)
 function speakAt(t) {
   let v = 0;
@@ -311,6 +311,24 @@ function mascotKiss(t, a, { at = MASCOT_BOX } = {}) {
 }
 // the reaction shot: on the dry-wit word the film cuts to him (the whole bust, never a crop), the lamp on his face
 const MASCOT_CLOSE = { x: 250, y: 440, w: 600 };
+// THE CABINET CARD (Victorian touch, owner 12.06.26): the end card is a Victorian cabinet-card portrait of the narrator:
+// a cream mount with a double engraved rule and corner rosettes, a gilt-bevelled oval window onto a noir backdrop, the
+// bust inside it, a small imprint at the foot. The EXHIBIT B stamp lands across the card's foot.
+function cabinetCard(t, flare) {
+  const X = 150, Y = 360, Wd = 780, Hd = 1100, cx = 540, cy = 860, ow = 540, oh = 700;
+  const ros = (x, y) => `<g transform="translate(${x},${y})" fill="none" stroke="${C.ink}" stroke-width="1.6" opacity=".75"><circle r="9"/><circle r="3" fill="${C.ink}"/>${[0, 90, 180, 270].map(a => `<path transform="rotate(${a})" d="M12,0 C22,-8 30,-2 26,6 C23,11 17,8 19,3"/>`).join('')}</g>`;
+  const svg = `<svg width="${Wd}" height="${Hd}" style="position:absolute;left:${X}px;top:${Y}px;overflow:visible">
+    <rect x="22" y="22" width="${Wd - 44}" height="${Hd - 44}" fill="none" stroke="${C.ink}" stroke-width="2.2" opacity=".8"/>
+    <rect x="32" y="32" width="${Wd - 64}" height="${Hd - 64}" fill="none" stroke="${C.ink}" stroke-width=".9" opacity=".6"/>
+    ${ros(22, 22)}${ros(Wd - 22, 22)}${ros(22, Hd - 22)}${ros(Wd - 22, Hd - 22)}
+    <ellipse cx="${cx - X}" cy="${cy - Y}" rx="${ow / 2 + 16}" ry="${oh / 2 + 16}" fill="none" stroke="${C.ink}" stroke-width="1" opacity=".45"/></svg>`;
+  const card = `<div style="position:absolute;left:${X}px;top:${Y}px;width:${Wd}px;height:${Hd}px;background:linear-gradient(160deg,#F3ECDC,#E9E0CB);box-shadow:0 2px 3px rgba(72,46,24,.2),14px 24px 40px rgba(72,46,24,.22);border-radius:6px"><div style="position:absolute;inset:0;background:${RELIEF};mix-blend-mode:overlay;opacity:.6;border-radius:6px"></div></div>`;
+  const B = { x: cx - 230, y: cy - 250, w: 460 };
+  const oval = `<div style="position:absolute;left:${cx - ow / 2}px;top:${cy - oh / 2}px;width:${ow}px;height:${oh}px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 4px ${C.brass},inset 0 0 0 6px rgba(255,236,190,.5),inset 0 0 60px rgba(4,8,18,.85);background:radial-gradient(ellipse 70% 60% at 42% 38%, #2A3A58, ${C.noir} 60%, #0C1424 100%)">
+    <div style="position:absolute;left:${-(cx - ow / 2)}px;top:${-(cy - oh / 2)}px;width:${W}px;height:${H}px">${mascotHTML(t, { noir: true, at: B, flare })}</div></div>`;
+  const imprint = `<div style="position:absolute;left:${X}px;width:${Wd}px;top:${Y + Hd - 92}px;text-align:center;${display(34, C.ink, 'font-style:italic;')}">Case Nº ${EP.case || ''}</div>`;
+  return card + svg + oval + imprint;
+}
 // HAZE (research #6): in noir the lamp's shaft hangs in the air: a soft diagonal shaft from up-left, its density
 // drifting slowly, dust catching the light only inside it. Low-frequency light: it survives phone compression.
 function haze(t) {

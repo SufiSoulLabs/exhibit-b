@@ -71,8 +71,8 @@ const STAMP_END = () => EP.open && EP.open.at === 'end';
 const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
 const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
 function brandHTML(t) {
-  const ts = STAMP_T(), x = 540, y = 860;
-  return paperWorld(t, false) + mascotHTML(t, { at: { x: 560, y: 1000, w: 400 }, flare: ts + .3 }) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+  const ts = STAMP_T(), x = 540, y = EP.mascot ? 1235 : 860;
+  return paperWorld(t, false) + (EP.mascot ? cabinetCard(t, ts + .3) : '') + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
     dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
 }
 function openHTML(t) {
