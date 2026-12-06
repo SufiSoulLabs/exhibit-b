@@ -80,6 +80,28 @@ def main():
                 words = spoken.get(e["line"], "").split()
                 if not any(w == noun or w == noun + "s" or w + "s" == noun for w in words):
                     fails.append(f"line {e['line']}: prop '{v}' is on screen but the line never says '{noun}'")
+    # story, not spreadsheet (owner, 12.06.26): at most one table device per act
+    act = {l["id"]: l["act"] for l in ep["lines"]}
+    tables = {}
+    for e in ep["plan"]:
+        if CAT["devices"].get(e["device"], {}).get("table"):
+            tables.setdefault(act.get(e["line"]), []).append(e["line"])
+    for a, ls in tables.items():
+        if len(ls) > 1:
+            fails.append(f"act {a}: {len(ls)} table devices (lines {ls}); keep one, put the other numbers on objects")
+    # the villain object's arc: set up in act 0, performs in a middle act, put away in the last line
+    vil = ep.get("villain")
+    if not vil:
+        warns.append("no villain object named (episode.json \"villain\")")
+    else:
+        on = {e["line"] for e in ep["plan"] if any(v == vil for _, v in walk(e["p"]))}
+        last = max(l["id"] for l in ep["lines"])
+        if not any(act.get(n) == 0 for n in on):
+            fails.append(f"villain {vil} is not set up in act 0")
+        if not any(act.get(n) in (1, 2) for n in on):
+            fails.append(f"villain {vil} never performs in the middle acts")
+        if last not in on:
+            fails.append(f"villain {vil} is not put away in the last line")
     # numbers on screen are said or sourced
     said = " ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("quote", "") + " " + s.get("claim", "") + " " + s.get("url", "") for s in ep.get("sources", []))
     said_n = {n.rstrip(".") for n in re.findall(r"\d[\d,.]*", said.replace(",", ""))}

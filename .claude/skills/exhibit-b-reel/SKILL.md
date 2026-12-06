@@ -35,6 +35,10 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
   (3–4 words per chunk, one highlight per chunk).
 
+**Story, not spreadsheet:** pick the villain object first (`"villain"` in episode.json: set up in act 1, performs
+in the middle, put away in the last line). At most one table per act; every other number is said as an object doing
+something (a bill, a calendar, a stack of envelopes). No hands. plan_check fails on either rule.
+
 **Cast while you write (props, `docs/props.md`):** most lines name one concrete, physical object; that noun is the
 prop. Each prop has a job (evidence / metaphor / measure / payoff), performs on its word, and the hero prop returns
 changed by the fix. Use the metaphor dictionary in `docs/props.md`; add new objects to it. Documents ≤ half the scenes.

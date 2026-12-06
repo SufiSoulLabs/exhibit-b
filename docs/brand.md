@@ -76,3 +76,9 @@ These override the lines above where they conflict.
 - **Cinema, not spreadsheets (12.06.26):** most lines name a physical object, so the script casts props; light is a stylistic tool (the lamp, the iris); documents never make up more than half the scenes.
 - **Premium finish (ep003 v2):** match cuts through a held object, paper relief + a lit edge on every prop, no loose label under 19 px, the desk still life rearranges per act.
 
+- **Story, not spreadsheet (12.06.26):** at most one table per act; every other number lives on an object that performs it
+  ($143 a bill clipped to the card, "15 years" a calendar losing pages, the interest a stack of sealed envelopes).
+  Each episode casts a **villain object** (episode.json `villain`): set up in act 1, performs in the middle, put away in the
+  last line. plan_check enforces both. **No hands, ever.**
+- **The narrator's shadow (approved, story-gated):** a hat-and-coat silhouette crossing the evidence in noir, only on a thesis
+  line where the narrator steps in. Not built until a script needs it.

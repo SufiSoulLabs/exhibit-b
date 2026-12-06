@@ -1,80 +1,87 @@
 {
-  "_doc": "Exhibit B device catalogue. layer 'fixed' = series identity (every episode, never capped). layer 'rotating' = cooldown N: not used in any of the previous N episodes. An episode's fingerprint (engine/plan_check.py) must stay under similarity_max against each of the last `window` episodes. Grow the library: every new episode should add or vary at least one rotating device.",
-  "similarity_max": 0.6,
-  "window": 10,
-  "devices": {
-    "hook_document": {
-      "family": "hook",
-      "layer": "rotating",
-      "cooldown": 2,
-      "what": "evidence document + title at frame 0, punch-in on the key row, typeset multiplier, aside"
-    },
-    "summon_prop": {
-      "family": "summon",
-      "layer": "rotating",
-      "cooldown": 1,
-      "what": "document slides to a corner, ruled box on its value, the named prop arrives on a dashed connector"
-    },
-    "ledger_strips": {
-      "family": "formula",
-      "layer": "rotating",
-      "cooldown": 2,
-      "what": "the mechanism as 2-4 ledger strips with statuses, footnote, FIG source"
-    },
-    "specimen_number": {
-      "family": "specimen",
-      "layer": "rotating",
-      "cooldown": 1,
-      "what": "hero prop + its defining number, coins drop in, one light sweep, whole-object close-up"
-    },
-    "spend_loss": {
-      "family": "loss",
-      "layer": "rotating",
-      "cooldown": 2,
-      "what": "the value leaves for the everyday object, verdict stamp, label struck"
-    },
-    "xray_growth": {
-      "family": "xray",
-      "layer": "story",
-      "cooldown": 0,
-      "what": "noir: laser cut into an empty blueprint, growth line, the number lands",
-      "when": "only when the story opens something up (what's inside, what it becomes); never by default (owner, 12.06.26)"
-    },
-    "verdict_card": {
-      "family": "verdict",
-      "layer": "fixed",
-      "cooldown": 0,
-      "what": "noir thesis card: wrong name struck, right name under it"
-    },
-    "refile_document": {
-      "family": "fix",
-      "layer": "rotating",
-      "cooldown": 1,
-      "what": "the document re-filed with the new row boxed, the everyday prop paid apart, desk clears"
-    },
-    "receipt_tally": {
-      "family": "number",
-      "layer": "rotating",
-      "cooldown": 3,
-      "what": "number as an evidence object: a till receipt prints one item per spoken word, its length is the number, the total slams in crimson"
-    },
-    "box_reveal": {
-      "family": "payoff",
-      "layer": "rotating",
-      "cooldown": 2,
-      "what": "noir payoff without an x-ray: the evidence document re-lit in noir, the row nobody reads rings gold, the payoff counts up beneath"
-    }
+ "_doc": "Exhibit B device catalogue. layer 'fixed' = series identity (every episode, never capped). layer 'rotating' = cooldown N: not used in any of the previous N episodes. An episode's fingerprint (engine/plan_check.py) must stay under similarity_max against each of the last `window` episodes. Grow the library: every new episode should add or vary at least one rotating device.",
+ "similarity_max": 0.6,
+ "window": 10,
+ "devices": {
+  "hook_document": {
+   "family": "hook",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "evidence document + title at frame 0, punch-in on the key row, typeset multiplier, aside",
+   "table": true
   },
-  "seams": {
-    "left": "default slide",
-    "up": "a reveal",
-    "carry": "same shot",
-    "slash": "daylight <-> noir (fixed)",
-    "cut": "coda",
-    "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, ≤2 per episode)"
+  "summon_prop": {
+   "family": "summon",
+   "layer": "rotating",
+   "cooldown": 1,
+   "what": "document slides to a corner, ruled box on its value, the named prop arrives on a dashed connector"
   },
-  "_rules": [
-    "A prop appears only on a line that names it (plan_check fails otherwise).",
-    "The x-ray is one stylistic element among many: use it only when it matches the story."
-  ]
+  "ledger_strips": {
+   "family": "formula",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "the mechanism as 2-4 ledger strips with statuses, footnote, FIG source",
+   "table": true
+  },
+  "specimen_number": {
+   "family": "specimen",
+   "layer": "rotating",
+   "cooldown": 1,
+   "what": "hero prop + its defining number, coins drop in, one light sweep, whole-object close-up"
+  },
+  "spend_loss": {
+   "family": "loss",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "the value leaves for the everyday object, verdict stamp, label struck"
+  },
+  "xray_growth": {
+   "family": "xray",
+   "layer": "story",
+   "cooldown": 0,
+   "what": "noir: laser cut into an empty blueprint, growth line, the number lands",
+   "when": "only when the story opens something up (what's inside, what it becomes); never by default (owner, 12.06.26)"
+  },
+  "verdict_card": {
+   "family": "verdict",
+   "layer": "fixed",
+   "cooldown": 0,
+   "what": "noir thesis card: wrong name struck, right name under it"
+  },
+  "refile_document": {
+   "family": "fix",
+   "layer": "rotating",
+   "cooldown": 1,
+   "what": "the document re-filed with the new row boxed, the everyday prop paid apart, desk clears",
+   "table": true
+  },
+  "receipt_tally": {
+   "family": "number",
+   "layer": "rotating",
+   "cooldown": 3,
+   "what": "number as an evidence object: a till receipt prints one item per spoken word, its length is the number, the total slams in crimson"
+  },
+  "box_reveal": {
+   "family": "payoff",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "noir payoff without an x-ray: the evidence document re-lit in noir, the row nobody reads rings gold, the payoff counts up beneath",
+   "table": true
+  }
+ },
+ "seams": {
+  "left": "default slide",
+  "up": "a reveal",
+  "carry": "same shot",
+  "slash": "daylight <-> noir (fixed)",
+  "cut": "coda",
+  "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, ≤2 per episode)"
+ },
+ "_rules": [
+  "A prop appears only on a line that names it (plan_check fails otherwise).",
+  "The x-ray is one stylistic element among many: use it only when it matches the story.",
+  "Story, not spreadsheet: at most ONE table device (table: true) per act; every other number lives on an object that performs it (a bill clipped to the card, a calendar losing pages, a stack of sealed envelopes). plan_check fails on two tables in one act.",
+  "Each episode has a villain object (episode.json \"villain\"): set up in act 1, performs in the middle, put away in the last line. plan_check checks the arc.",
+  "No hands, ever (owner, 12.06.26)."
+ ]
 }
