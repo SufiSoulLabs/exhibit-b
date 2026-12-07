@@ -183,6 +183,7 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   a kraft tag on red twine, typeset (never handwritten), with a dry anti-hero line about the episode's theme and no
   numbers (`oneTake.egg`). It sits clear of everything carried across the move and is readable on a paused frame.
   ep005: "Most people never pause. That's the business model."
-- **No intentional imperfection (owner, 12.07.26):** precision is the look. No handheld camera drift or shake, no
-  deliberate timing jitter, no flicker or stutter added for "realism", no paper wobble. Premium comes from light,
-  depth, type and composition, never from faked flaws.
+- **No mistakes, yes to noir cinematics (owner, 12.07.26):** precision is the look, so nothing that reads as an error:
+  no handheld drift or shake, no timing jitter, no paper wobble, nothing off-register. Gritty noir motifs that bring
+  cinema into the STORY are different and welcome: the lamp that stutters on over the hot row, grain, smoke, ash,
+  a hard light pool. Test: does it read as a choice in the story, or as a slip in the render?
