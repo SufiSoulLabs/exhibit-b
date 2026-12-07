@@ -289,8 +289,10 @@ function mascotEmber(t, B, { noir = false, flare = null } = {}) {
   }
   return smoke + glow;
 }
-function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null, trace = true, blur = 0 } = {}) {
+function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null, trace = true, blur = 0, flip = false } = {}) {
   const m = EP.mascot; if (!m) return '';
+  // flip: mirrored about his own centre, so he can face the evidence from the left side of the frame (trace off: it would read backwards)
+  if (flip) return `<div style="position:absolute;inset:0;transform-origin:${at.x + at.w / 2}px 0;transform:scaleX(-1)">${mascotHTML(t, { noir, at, flare, trace: false, blur })}</div>`;
   if (blur) return `<div style="position:absolute;inset:0;filter:blur(${blur}px)">${mascotHTML(t, { noir, at, flare, trace })}</div>`;
   const B = at, sc = B.w / 340, [ex, ey] = MPT().ear;
   const tr = m.trace && trace ? box(B.x + B.w * (ex - .04), B.y + B.w * (ey + .04), null, null,
@@ -607,7 +609,7 @@ function stillLife(b, noir = false) {
   return `<img src="${PROPS}desk.png" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg) scaleX(${mirror});filter:${noir ? 'brightness(.5) saturate(.55) contrast(1.1)' : 'brightness(.94) saturate(1.1)'}${blur ? ` blur(${blur}px)` : ''} drop-shadow(10px 16px 14px rgba(${noir ? '0,0,0,.5' : '72,46,24,.22'}))">`;
 }
 const LIFE_CLOSE = { x: 20, y: 845, w: 400, rot: -5 };   // beside the bust's base in the reaction close-up
-const LIFE_END = { x: 60, y: 1475, w: 440, rot: -4 };    // under the cabinet card on the last page
+const LIFE_END = { x: 30, y: 1195, w: 300, rot: -4 };    // in front of the cabinet card's foot, inside IG's safe box (bottom 545 px is covered by IG's caption)
 // the noir room without the blueprint grid (the grid read as an interface): warm-black, grain only
 function noirRoom() {
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 38%, #1A1F2B 0%, #0C0F16 55%, #06080C 100%)"></div>

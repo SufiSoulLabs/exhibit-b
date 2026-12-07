@@ -47,12 +47,13 @@
      "r": 70
     },
     "mascot": {
-     "x": 600,
-     "y": 1400,
-     "w": 600,
+     "x": -40,
+     "y": 1035,
+     "w": 350,
      "front": true,
-     "blur": 1.5,
-     "trace": false
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
     }
    }
   },
@@ -72,12 +73,13 @@
      "r": 70
     },
     "mascot": {
-     "x": 600,
-     "y": 1400,
-     "w": 600,
+     "x": -40,
+     "y": 1035,
+     "w": 350,
      "front": true,
-     "blur": 1.5,
-     "trace": false
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
     }
    }
   },

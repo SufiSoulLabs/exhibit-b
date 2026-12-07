@@ -71,8 +71,11 @@ const STAMP_END = () => EP.open && EP.open.at === 'end';
 const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
 const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
 function brandHTML(t) {
-  const ts = STAMP_T(), x = 540, y = EP.mascot ? 1235 : 860;
-  return paperWorld(t, false) + (EP.premium ? stillLife(LIFE_END) : '') + (EP.mascot ? cabinetCard(t, ts + .3) : '') + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+  // premium: the card is set a little smaller (scaled from the top) so the card, the stamp and the still life all sit
+  // inside Instagram's safe box (y 270-1375, x < 888)
+  const ts = STAMP_T(), x = 540, y = EP.mascot ? (EP.premium ? 1160 : 1235) : 860;
+  const card = EP.mascot ? cabinetCard(t, ts + .3) : '';
+  return paperWorld(t, false) + (EP.premium ? `<div style="position:absolute;inset:0;transform-origin:540px 300px;transform:scale(.84)">${card}</div>` + stillLife(LIFE_END) : card) + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
     dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
 }
 function openHTML(t) {
@@ -125,7 +128,7 @@ function shotHTML(j, t) {
   // a premium 'shot' (spec.shot): a clean world (no desk still life, no grid), one key light, the bust placed by the shot
   const sh = spec.shot;
   if (sh) {
-    const mz = sh.mascot === false ? '' : mascotHTML(t, { noir, at: sh.mascot || MASCOT_BOX, blur: (sh.mascot || {}).blur || 0, trace: (sh.mascot || {}).trace ?? true });
+    const mz = sh.mascot === false ? '' : mascotHTML(t, { noir, at: sh.mascot || MASCOT_BOX, blur: (sh.mascot || {}).blur || 0, trace: (sh.mascot || {}).trace ?? true, flip: !!(sh.mascot || {}).flip });
     const front = sh.mascot && sh.mascot.front;
     return (noir ? noirRoom() : paperWorld(t, false, spec.act ?? 0)) + (sh.life ? stillLife(sh.life, noir) : '') + (front ? '' : mz) +
       mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
