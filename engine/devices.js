@@ -56,6 +56,27 @@ const at = (c, w, dflt = 1e9) => (w == null ? dflt : c.at(w));
 const XRAY_END = { pg: { x: 250, y: 190, w: 580 }, cam: () => frame(110, 220, 970, 1180, { fill: .95 }) };
 const planOf = id => (EP.plan || []).find(e => e.line === id) || { p: {} };
 
+// the cross-out on a verdict (owner 12.07.26 asked for alternatives to the red line):
+// ink (red pencil line) | gold (a thin brass rule) | redact (a black censor bar) | void (a VOID rubber stamp)
+// | type (typewriter strikeover) | burn (the match burns the words to ash, left to right)
+function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
+  const k = P(t, t0, kind === 'burn' ? .9 : .28, ease.inOut);
+  if (kind === 'ink') return inkLayer(t, strikeAt(t, t0, x1, y, x2, { width: 9 }));
+  if (k <= 0) return '';
+  const w = x2 - x1;
+  if (kind === 'gold') return box(x1, y - 2, w * k, 3, `background:${C.gold};box-shadow:0 0 6px rgba(242,197,107,.5)`, '');
+  if (kind === 'redact') return box(x1 - 10, y - size * .42, (w + 20) * k, size * .78, `background:#050608;box-shadow:0 0 0 1px rgba(255,255,255,.06);filter:url(#ink)`, '');
+  if (kind === 'void') { const s = 1 + .5 * (1 - P(t, t0, .1, ease.in)), o = P(t, t0, .1);
+    return box(x1 + w / 2 - 170, y - 70, 340, null, `transform:rotate(-8deg) scale(${s.toFixed(3)});opacity:${(o * .92).toFixed(3)};filter:url(#ink)`,
+      `<div style="border:7px solid ${C.crimson};outline:2px solid ${C.crimson};outline-offset:6px;padding:10px 0 6px;text-align:center;${mono(86, C.crimson, 'font-weight:600;letter-spacing:.24em;line-height:1;')}">VOID</div>`); }
+  if (kind === 'type') { const n = Math.round(text.length * 1.15), m = Math.floor(n * P(T2(t), t0, .5));
+    return center(y - size * .5, '', `<div style="font-family:'Typed';font-size:${size * .92}px;line-height:1;color:${C.cream};opacity:.92;letter-spacing:.02em">${'X'.repeat(m)}<span style="opacity:0">${'X'.repeat(n - m)}</span></div>`); }
+  if (kind === 'burn') { const ex = x1 + w * k;
+    const ash = center(ty, `clip-path:inset(0 ${(1080 - ex).toFixed(0)}px 0 0)`, `<div style="${display(size, '#2B2A2A')}">${text}</div>`);
+    const edge = box(ex - 18, ty, 36, size * 1.25, `mix-blend-mode:screen;background:radial-gradient(closest-side, rgba(255,150,60,.95), rgba(255,90,30,.4) 50%, rgba(0,0,0,0))`, '');
+    return ash + (k < 1 ? edge : ''); }
+  return '';
+}
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -202,7 +223,7 @@ const DEVICES = {
           center(520 + dy, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`)) +
           center(600 + dy, rise(t, c.start + .1, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.before}</div>`) +
           center(760 + dy, rise(t, tr - .12, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.after}</div>`) +
-          inkLayer(t, strikeAt(t, ta + .1, p.strikeX?.[0] ?? 150, 662 + dy, p.strikeX?.[1] ?? 930, { width: 9 }))) +
+          strikeStyle(t, ta + .1, p.strike || 'ink', p.strikeX?.[0] ?? 150, 662 + dy, p.strikeX?.[1] ?? 930, p.before, 600 + dy, p.size || 118)) +
         (p.aside ? L(cm, 1.08, scrawl(520, 900, p.aside.text, t, td, { size: 76, rot: -6, color: C.gold })) : '');
     },
     cues: (c, p) => [[at(c, p.strikeWord) + .1, 'click', -12], ...(p.aside ? [[at(c, p.aside.word), 'click', -15]] : [])] },
@@ -302,10 +323,11 @@ const DEVICES = {
       const cm = camAt(t, shots([[c.start, frame(PX - 20, B.y - 20, PX + PW + 20, PY + PH + 20, { fill: .9 }), .03],
         [tc - .05, frame(PX - 10, PY - 10, PX + PW + 10, PY + PH + 10, { fill: 1.0 }), .04]], c.end));
       const cell = (ch, pos, col) => {
-        if (!/\d/.test(ch)) return `<span style="display:inline-block;width:22px;text-align:center;${mono(44, col, 'font-weight:600;')}">${ch}</span>`;
+        if (!/\d/.test(ch)) return `<span style="display:inline-block;width:22px;text-align:center;${mono(44, p.paper && p.wheel === 'black' ? (col === C.cream ? INK : C.crimson) : col, 'font-weight:600;')}">${ch}</span>`;
         const strip = Array.from({ length: 11 }, (_, k) => `<div style="height:64px;line-height:64px">${k % 10}</div>`).join('');
         // p.paper: ivory counter wheels (a real mechanical counter) instead of navy display cells
-        const wheel = p.paper ? 'background:linear-gradient(#8E8572,#E9E2D2 18%,#FBF8F1 50%,#E9E2D2 82%,#8E8572);box-shadow:inset 0 0 0 1px rgba(29,26,23,.35),0 1px 0 rgba(255,255,255,.6)'
+        const wheel = p.paper && p.wheel === 'black' ? 'background:linear-gradient(#000,#23201C 20%,#2E2A25 50%,#23201C 80%,#000);box-shadow:inset 0 0 0 1px rgba(140,94,8,.55),0 1px 0 rgba(255,255,255,.5)'
+          : p.paper ? 'background:linear-gradient(#8E8572,#E9E2D2 18%,#FBF8F1 50%,#E9E2D2 82%,#8E8572);box-shadow:inset 0 0 0 1px rgba(29,26,23,.35),0 1px 0 rgba(255,255,255,.6)'
           : 'background:linear-gradient(#0A101C,#26324A 22%,#2E3B55 50%,#26324A 78%,#0A101C);box-shadow:inset 0 0 0 1px rgba(242,197,107,.25)';
         return `<span style="display:inline-block;position:relative;width:40px;height:64px;margin:0 2px;overflow:hidden;border-radius:3px;${wheel}">` +
           `<div style="position:absolute;left:0;right:0;top:${(-64 * pos).toFixed(1)}px;text-align:center;${mono(44, col, 'font-weight:600;')}">${strip}</div></span>`;
@@ -318,7 +340,7 @@ const DEVICES = {
       const row = (r, i) => {
         const tr = times[i]; if (T2(t) < tr) return '';
         const to = r.value, n = String(Math.round(to)).length, k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
-        const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = p.paper ? (r.hot ? C.crimson : INK) : r.hot ? '#FF8A7A' : C.cream;
+        const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = p.paper ? (p.wheel === 'black' ? (r.hot ? '#FF8A7A' : C.cream) : r.hot ? C.crimson : INK) : r.hot ? '#FF8A7A' : C.cream;
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
         const lead = q => q < n - 1 && v < Math.pow(10, n - 1 - q) - .5;
@@ -327,7 +349,7 @@ const DEVICES = {
           `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
           `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
       };
-      const plate = p.paper ? `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;background:${RELIEF} 0 0/1080px 1920px,#FBF8F1;background-blend-mode:overlay;border-top:5px solid ${C.ink};` +
+      const plate = p.paper ? `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;background:${RELIEF} 0 0/1080px 1920px,${p.card === 'manila' ? '#D9C49A' : '#FBF8F1'};background-blend-mode:overlay;border-top:5px solid ${C.ink};` +
         `box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${R.map(row).join('')}</div>` :
         `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
         `box-shadow:inset 0 0 0 3px ${C.brass},inset 0 0 0 5px rgba(0,0,0,.4),3px 6px 6px rgba(72,46,24,.22),16px 26px 36px rgba(72,46,24,.2)">${R.map(row).join('')}</div>`;
