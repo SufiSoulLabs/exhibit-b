@@ -262,24 +262,23 @@
    "line": 3,
    "device": "ledger_strips",
    "p": {
-    "eyebrow": "THE METER // HOW IT RUNS",
     "strips": [
      {
       "word": "bills",
-      "label": "01 · INVOICE SENT",
+      "label": "INVOICE",
       "status": "NEVER",
       "statusWord": "bills"
      },
      {
       "word": "fund",
-      "label": "02 · TAKEN FROM FUND ASSETS",
+      "label": "TAKEN FROM THE FUND",
       "status": "EVERY YEAR",
       "statusWord": "year",
       "color": "crimson"
      },
      {
       "word": "win",
-      "label": "03 · MARKET UP OR DOWN",
+      "label": "UP OR DOWN",
       "status": "STILL RUNNING",
       "statusWord": "lose",
       "color": "crimson"
@@ -287,8 +286,35 @@
     ],
     "fig": {
      "word": "year",
-     "text": "FIG 1. SEC, INVESTOR.GOV: EXPENSE RATIO"
-    }
+     "text": "FIG 1. SEC, INVESTOR.GOV: EXPENSE RATIO",
+     "y": 150
+    },
+    "meter": {
+     "name": "ep004_meter",
+     "x": 300,
+     "y": 230,
+     "w": 480
+    },
+    "y0": 790,
+    "gap": 118,
+    "scale": 1.4,
+    "cam": [
+     [
+      80,
+      260,
+      1000,
+      1160,
+      0.97
+     ],
+     [
+      70,
+      260,
+      1010,
+      1170,
+      1.0
+     ]
+    ],
+    "w": 560
    }
   },
   {
@@ -412,7 +438,7 @@
   },
   {
    "line": 8,
-   "device": "refile_document",
+   "device": "refile_meter",
    "p": {
     "doc": {
      "title": "FUND FACT SHEET #004",
@@ -425,8 +451,7 @@
       ],
       [
        "EXPENSE RATIO",
-       "1.00%",
-       "dim"
+       "1.00%"
       ],
       [
        "INVOICE SENT",
@@ -437,25 +462,30 @@
      "file": "004-B",
      "seed": 44
     },
+    "findWord": "expense",
+    "row": 1,
     "newRow": {
      "label": "NEW FUND",
      "before": "1.00%",
      "value": "0.25%",
      "word": "cheapest"
     },
-    "prop": {
+    "meter": {
      "name": "ep004_meter",
-     "word": "meter",
-     "x": 640,
-     "y": 820,
-     "w": 320,
-     "job": "payoff"
+     "box": {
+      "x": 330,
+      "y": 400,
+      "w": 420
+     },
+     "word": "Slow",
+     "until": "down.",
+     "label": "EXPENSE RATIO",
+     "from": 100,
+     "value": 25,
+     "dec": 2,
+     "suffix": "%"
     },
-    "clear": "otherwise",
-    "docAt": {
-     "x": 100,
-     "y": 430
-    }
+    "clear": "otherwise"
    }
   }
  ],

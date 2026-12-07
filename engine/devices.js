@@ -119,11 +119,18 @@ const DEVICES = {
     family: 'formula', render: (t, c, p) => {
       const S = p.strips, X = [140, 160, 130, 150], R = [-1.2, .8, -.6, 1];
       const last = at(c, S[S.length - 1].word);
-      const cm = camAt(t, shots([[c.start, frame(120, 400, 960, 950, { fill: .93 }), .03], [last - .08, frame(100, 400, 1000, 960, { fill: 1.02 }), .04]], c.end));
-      return L(cm, 1, center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) +
-          S.map((s, i) => strip(t, at(c, s.word), X[i % 4], 520 + 120 * i, 740, R[i % 4], s.label, s.status, s.color === 'crimson' ? C.crimson : C.teal, at(c, s.statusWord, at(c, s.word) + .35))).join('') +
-          (p.footnote && t >= at(c, p.footnote.word) ? center(520 + 120 * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(19, C.label)}">${p.footnote.text}</div>`) : '') +
-          (p.fig ? figLine(520 + 120 * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
+      // p.meter {name, x, y, w}: the villain object stands over the strips, which land at its foot like tickets;
+      // p.y0 / p.gap / p.scale place and size the strips; p.cam: [[x0, y0, x1, y1, fill], ...] (first, then on the last strip)
+      const y0 = p.y0 ?? 520, gap = p.gap ?? 120, sk = p.scale ?? 1;
+      const cf = p.cam || [[120, 400, 960, 950, .93], [100, 400, 1000, 960, 1.02]];
+      const cm = camAt(t, shots([[c.start, frame(cf[0][0], cf[0][1], cf[0][2], cf[0][3], { fill: cf[0][4] }), .03], [last - .08, frame(cf[1][0], cf[1][1], cf[1][2], cf[1][3], { fill: cf[1][4] }), .04]], c.end));
+      const st = (s, i) => { const h = strip(t, at(c, s.word), p.w ? 540 - p.w / 2 + (X[i % 4] - 145) * .5 : X[i % 4], y0 + gap * i, p.w || 740, R[i % 4], s.label, s.status, s.color === 'crimson' ? C.crimson : C.teal, at(c, s.statusWord, at(c, s.word) + .35));
+        return sk === 1 || !h ? h : `<div style="position:absolute;inset:0;transform-origin:540px ${y0 + gap * i + 36}px;transform:scale(${sk})">${h}</div>`; };
+      return (p.meter ? L(cm, .95, hero(t, p.meter.name, p.meter, { t0: -9 }, S.map(s => at(c, s.word) + .05))) : '') +
+        L(cm, 1, (p.eyebrow ? center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) : '') +
+          S.map(st).join('') +
+          (p.footnote && t >= at(c, p.footnote.word) ? center(y0 + gap * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(19, C.label)}">${p.footnote.text}</div>`) : '') +
+          (p.fig ? figLine(p.fig.y ?? y0 + gap * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
     },
     cues: (c, p) => p.strips.map((s, i) => [at(c, s.word) - .15, 'paper', -6 - (i % 2)]) },
 
@@ -259,6 +266,27 @@ const DEVICES = {
     cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
       ...(p.tuck ? [[at(c, p.tuck.word) - .05, 'click', -12], [at(c, p.tuck.wallet.word) + .45, 'paper', -8]] : []), ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
 
+  // REFILE + METER (the fix in two shots): the fact sheet returns at the hook's place and size, its key row ruled and
+  // the new fund typed in; on p.meter.word a cut to the villain object, whose rate wheels roll down and stop.
+  // p: { doc, at, findWord, row, newRow {label, before, value, word}, meter {name, box, word, until, label, from, value, dec, suffix}, clear }
+  refile_meter: {
+    family: 'fix', render: (t, c, p) => {
+      const H0 = p.at || { x: 260, y: 650 }, d = p.doc, M = p.meter, tm = at(c, M.word), tf = at(c, p.findWord), tb = at(c, p.newRow.word), tcl = at(c, p.clear);
+      const out = 1 - P(t, tcl - .05, .45);
+      if (t >= tm - .06) {
+        const mp = { prop: M.name, box: M.box, enter: false, paper: true, drums: [{ word: M.word, label: M.label, from: M.from, value: M.value, dec: M.dec, suffix: M.suffix, until: M.until }] };
+        return `<div style="opacity:${out.toFixed(3)}">${DEVICES.meter_run.render(t, c, mp)}</div>`;
+      }
+      const r = p.newRow, i = d.rows.length;
+      const row = ledgerRow(r.label, t >= tb ? typed(r.value, 91, { color: C.teal }) : typed(r.before, 92, { color: '#8A8273' }), { size: 22, color: FORM_INK, line: 'rgba(62,76,97,.28)' });
+      const vf = docValue(H0.x, H0.y, p.row ?? 1, d.rows[p.row ?? 1][1]), vn = docValue(H0.x, H0.y, i, r.value);
+      const cm = camAt(t, shots([[c.start, frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 420, { fill: .97 }), .04]], c.end));
+      return L(cm, 1, landing(t, c.start + .05, box(H0.x, H0.y, null, null, `transform:${turn(t, .25)}`, docHTML(d, [row])), { ox: H0.x + 280, oy: H0.y + 220 }) +
+        inkLayer(t, circleAt(t, tf + .05, vf.cx, vf.cy, vf.rx, vf.ry) + circleAt(t, tb + .05, vn.cx, vn.cy, vn.rx, vn.ry)));
+    },
+    cues: (c, p) => [[c.start + .05, 'paper', -8], [at(c, p.findWord) + .05, 'click', -14], [at(c, p.newRow.word) + .05, 'click', -13],
+      ...DEVICES.meter_run.cues(c, { drums: [{ word: p.meter.word, until: p.meter.until }] }), [at(c, p.clear) + .05, 'paper', -6]] },
+
   // BOX REVEAL (noir payoff without an x-ray): the evidence itself, re-lit in noir, shows the row nobody reads.
   // rows: [{label, value, word?, hot?}] (a row with a word appears on it; the hot row gets a gold rule around it);
   // number {word, value, kicker}: the payoff counts up under the document.
@@ -339,12 +367,12 @@ const DEVICES = {
         return { s, pos: out }; };
       const row = (r, i) => {
         const tr = times[i]; if (T2(t) < tr) return '';
-        const to = r.value, n = String(Math.round(to)).length, k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
+        const to = r.value, n = Math.max(String(Math.round(to)).length, String(Math.round(r.from ?? 0)).length, (r.dec || 0) + 1), k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
         const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = p.paper ? (p.wheel === 'black' ? (r.hot ? '#FF8A7A' : C.cream) : r.hot ? C.crimson : INK) : r.hot ? '#FF8A7A' : C.cream;
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
-        const lead = q => q < n - 1 && v < Math.pow(10, n - 1 - q) - .5;
-        for (let q = 0; q < n; q++) { if (q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
+        const lead = q => q < n - 1 && !(r.dec && q >= n - r.dec - 1) && v < Math.pow(10, n - 1 - q) - .5;
+        for (let q = 0; q < n; q++) { if (r.dec && q === n - r.dec) html += cell('.', 0, col); else if (!r.dec && q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
         return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:space-between;align-items:center;${rise(t, tr, { dy: 8, d: .25 })}">` +
           `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
           `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
