@@ -39,6 +39,7 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   (2) the light event now fires in premium (one-take) reels too: ep005 line 6, a headlight sweeps the contract on "car";
   (3) an anamorphic streak rides the light event's hot edge at the evidence's height, soft (blur 5, ≤ .45), never a hard line.
   Rejected by the audit: gobo blinds, inserts, paper wobble, typed jitter, gold-line redraws.
+- **Champion (owner, 12.07.26):** ep005 v13 replaces v8 as the second champion, beside the ep002 v5 reference reel.
 
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.
