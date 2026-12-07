@@ -8,6 +8,11 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
+// the house fonts load from node_modules (not in git): without `npm install` the browser silently falls back to a
+// default serif and the whole reel renders off-brand (ep006 test run, 12.07.26). Refuse to render instead.
+{ const html = fs.readFileSync(path.join(__dirname, 'page.html'), 'utf8');
+  const missing = [...html.matchAll(/url\('\.\.\/(node_modules\/[^']+)'\)/g)].map(m => m[1]).filter(f => !fs.existsSync(path.join(ROOT, f)));
+  if (missing.length) { console.error(`ERROR: ${missing.length} house font file(s) missing (e.g. ${missing[0]}). Run \`npm install\` in the repo root, then render again.`); process.exit(1); } }
 const ep = path.resolve(process.argv[2]);
 const args = process.argv.slice(3);
 const flag = f => args.includes(f);

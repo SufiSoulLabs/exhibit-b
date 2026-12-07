@@ -19,7 +19,9 @@ not corporate. Edgy, noir, a dab of bohemian. The narrator is an anti-hero with 
 like an ad.
 
 ## 0. Check the kit (2 min)
-- `npm install` if `node_modules/` is missing. Node, Python 3, ffmpeg and Playwright's Chromium are needed.
+- `npm install` FIRST in every fresh session (`node_modules/` is not in git). It installs the house fonts; without
+  them the reel renders in a default serif (ep006's test run did). render.js now refuses to run without them.
+  Node, Python 3, ffmpeg and Playwright's Chromium are needed.
 - Outside Claude Code's cloud (Antigravity, Cursor, Codex, a laptop; full list in `docs/portability.md`):
   `pip install -r requirements.txt`; if `node -e "require('playwright')"` fails, `npm i --no-save playwright` then
   `npx playwright install chromium`; set `EXHIBIT_KEY` in the tool's secret store or your shell (never a file, never a
