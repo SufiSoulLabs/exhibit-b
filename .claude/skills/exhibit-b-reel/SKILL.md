@@ -148,7 +148,7 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Floor: ep004 v15 (`episodes/ep004p`, rebuild with `node engine/render.js episodes/ep004p`), the owner's "pretty awesome".
+Floor: the two champions, ep004 v15 (`episodes/ep004p`, rebuild with `node engine/render.js episodes/ep004p`), the owner's "pretty awesome", and ep005 v8 (`episodes/ep005`).
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
 Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (loudness −16 ±1 LUFS,
