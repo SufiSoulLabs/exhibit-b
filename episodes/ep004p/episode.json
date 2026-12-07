@@ -47,8 +47,8 @@
      "r": 70
     },
     "mascot": {
-     "x": 620,
-     "y": 1230,
+     "x": 600,
+     "y": 1400,
      "w": 600,
      "front": true,
      "blur": 5,
@@ -64,21 +64,52 @@
    "seam": "sheet",
    "punch": [
     "harmless"
-   ]
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": 600,
+     "y": 1400,
+     "w": 600,
+     "front": true,
+     "blur": 5,
+     "trace": false
+    }
+   }
   },
   {
    "id": 3,
    "act": 1,
    "spoken": "Nobody bills you. It comes out of the fund itself, every year, win or lose.",
    "caption": "*Nobody* bills you. It comes out of the *fund* itself, every *year,* win or *lose.*",
-   "seam": "left"
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
   },
   {
    "id": 4,
    "act": 1,
    "spoken": "Put a hundred thousand dollars on the meter. Twenty years. Four percent a year.",
    "caption": "Put *$100,000* on the *meter.* *20* years. *4%* a year.",
-   "seam": "carry"
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
   },
   {
    "id": 5,
@@ -90,7 +121,15 @@
    "seam": "slash",
    "punch": [
     "generous"
-   ]
+   ],
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
   },
   {
    "id": 6,
@@ -118,9 +157,9 @@
    "seam": "slash",
    "shot": {
     "key": {
-     "x": 46,
-     "y": 46,
-     "r": 64
+     "x": 48,
+     "y": 36,
+     "r": 80
     },
     "mascot": {
      "x": 255,
@@ -136,7 +175,15 @@
    "spoken": "Find the expense ratio. Pick the cheapest index fund on your menu. Slow the meter down. Otherwise...",
    "caption": "Find the *expense ratio.* Pick the *cheapest* index fund on your *menu.* Slow the *meter* down. *Otherwise…*",
    "gap_after": 0.1,
-   "seam": "cut"
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
   }
  ],
  "plan": [
@@ -327,7 +374,7 @@
     ],
     "number": {
      "word": "$28,000.",
-     "value": 28204,
+     "value": 28000,
      "kicker": "THE METER'S CUT // 20 YRS"
     },
     "lamp": {
