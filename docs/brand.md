@@ -48,6 +48,14 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   The opening lamp is the series ritual, not the episode's one light event (assumed; owner may rule otherwise).
   The match gets its due (owner 12.07.26): the first word waits until the catch has been heard and seen
   (`lead_in` 0.75; the catch burns ~1.3 s under it).
+- **v16: the match and the kinetic open (owner 12.07.26: "the matchstick still doesn't get its due"; "kinetic
+  typography is of use if it begins in the cold open").** The match is a real ignition: at 0.0 s a teardrop flame
+  flares above the tip (a burst bigger than its steady burn), throws warm light on his face and the velvet, flickers,
+  and dies back to the ember just before the first word (`lead_in` 1.0). Line 1 is SET, not captioned (`EP.kinetic`:
+  cards of [text, lead|big|hit, break?], each segment landing on its first spoken word, Bodoni: lead italic, big caps,
+  hit crimson). In the portrait the type sits in the velvet above his head (cream); the room stays dark through the
+  first sentence; with `EP.hook` the lamp and crane happen behind the flash-forward, so the slash back lands on the lit
+  desk, where the second card sets in ink in the lower third (y 1290+). Supersedes the lead_in and timings below.
 - **The portrait (owner 12.07.26: "something bigger, more aesthetic"; "more color in the beginning").** The reel opens
   on HIM, not the evidence: frame 0 is the bust's face at about 3x, on an oxblood velvet backdrop glowing behind his
   head (the brand crimson, deep and low-key), the plaster warm, the match at his lips; the hold creeps in. The match
