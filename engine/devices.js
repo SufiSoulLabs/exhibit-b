@@ -244,7 +244,7 @@ const DEVICES = {
             prop(p.prop, t, { ...pg, t0: mB ? -9 : c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
         `<div style="opacity:${(1 - .72 * P(t, tm - .04, .25)).toFixed(3)}">` + xray(p.prop, t, { ...pg, t0: tx, d: 1.1, seed: 4, inner: '' }) + '</div>' + chart) +
         L(cm, 1.08, t >= tm ? box(320, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
-          `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(p.number.size || 150, C.cream)}margin-top:10px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tm, .7, 0, p.number.value)}</div>` +
+          `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(p.number.size || 150, C.cream)}margin-top:10px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tm, .7, 0, p.number.value)}</div>` +
           (p.number.assumes && t >= tm + .5 ? `<div style="${mono(18, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
     },
     cues: (c, p) => [[c.start, 'boom', 2], [at(c, p.xray) + .05, 'laser', -12], [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
@@ -275,7 +275,7 @@ const DEVICES = {
     family: 'fix', render: (t, c, p) => {
       const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
       const tb = at(c, p.newRow.word), tpr = p.prop ? at(c, p.prop.word) : p.tuck ? at(c, p.tuck.word) : tb + .6, tcl = at(c, p.clear);
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert !== true ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 500, { fill: .84 }) : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
+      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert !== true ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 183 + 62 * (d.rows.length + 1) + 90, { fill: .84 })   /* the sheet's real height (rows + the new row) */ : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
         [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, tcl - .05, .45);
       const r = p.newRow, i = d.rows.length;
@@ -346,7 +346,7 @@ const DEVICES = {
       const hc = p.paper ? FORM_INK : C.gold, head = `<div style="${mono(22, hc, 'font-weight:600;')}">${p.title}</div><div style="${mono(15, p.paper ? '#8A8273' : '#7F8CA8')}margin-top:8px">${p.sub || ''}</div><div style="height:3px;background:${p.paper ? C.ink : C.gold};margin:16px 0 4px"></div>`;
       const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: !p.paper, rule: p.paper ? C.ink : C.gold, pad: 36 }));
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
-        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
+        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
       const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;
       return insertWin(L(cm, 1, doc) + L(cm, 1.06, num), ins, th - .05);
     },
@@ -407,10 +407,11 @@ const DEVICES = {
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
         const lead = q => q < n - 1 && !(r.dec && q >= n - r.dec - 1) && v < Math.pow(10, n - 1 - q) - .5;
-        for (let q = 0; q < n; q++) { if (r.dec && q === n - r.dec) html += cell('.', 0, col); else if (!r.dec && q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
+        let pad = '';   // leading blank drums go before the prefix, so the "$" sits against the first digit
+        for (let q = 0; q < n; q++) { if (r.dec && q === n - r.dec) html += cell('.', 0, col); else if (!r.dec && q && (n - q) % 3 === 0 && n > 3) { if (lead(q)) pad += cell('\u00a0', 0, col); else html += cell(',', 0, col); } if (lead(q)) pad += cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px'); else html += cell(o.s[q], o.pos[q] % 10, col); j++; }
         return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:${r.label ? 'space-between' : 'center'};align-items:center;${rise(t, r.from == null ? tr : -9, { dy: 8, d: .25 })}">` +
           (r.label ? `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` : '') +
-          `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
+          `<span style="display:flex;align-items:center">${pad}${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
       };
       const plate = p.paper ? `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;background:${RELIEF} 0 0/1080px 1920px,${p.card === 'manila' ? '#D9C49A' : '#FBF8F1'};background-blend-mode:overlay;border-top:5px solid ${C.ink};` +
         `box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${R.map(row).join('')}</div>` :

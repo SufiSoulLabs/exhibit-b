@@ -223,10 +223,6 @@
     },
     "row": 2,
     "punch": "odometer",
-    "aside": {
-     "word": "counting",
-     "text": "counting you."
-    },
     "cam0": [
      1.14,
      540,
@@ -365,7 +361,8 @@
     "number": {
      "word": "$14,000.",
      "value": 14112,
-     "kicker": "STILL OWED // MONTH 60"
+     "kicker": "STILL OWED // MONTH 60",
+     "approx": false
     },
     "lamp": {
      "word": "owns"
