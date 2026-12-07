@@ -167,10 +167,14 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
     // the series grade (engine/make_luts.py): day LUT everywhere, the noir LUT over the noir act, then grain last
     const lut = n => path.join(ROOT, 'assets/lut', n + '.cube').replace(/\\/g, '/');
     const nl = TL.lines.filter((l, i) => EP.lines[i].noir);
+    // FILM (owner 12.07.26, "what lacks"): one photographed look over the whole reel. The brightest highlights (paper
+    // under the key, the noir lamp) bloom softly with a warm halation; a gentle filmic curve (no pure black or white).
+    const FILM = `[g0]split[gx][gy];[gy]format=gbrp,curves=all='0/0 0.72/0 1/1',gblur=sigma=26,colorchannelmixer=rr=1:gg=0.78:bb=0.5[gh];` +
+      `[gx]format=gbrp[gr];[gr][gh]blend=all_mode=screen:all_opacity=0.2,curves=master='0/0.015 0.25/0.235 0.75/0.775 1/0.985',noise=c0s=7:c0f=t[v]`;
     const grade = nl.length
       ? `[0:v]split[a][b];[a]lut3d=file=${lut('day')}:interp=tetrahedral[d];[b]lut3d=file=${lut('noir')}:interp=tetrahedral[n];` +
-        `[d][n]overlay=enable='between(t,${nl[0].start.toFixed(3)},${nl[nl.length - 1].next.toFixed(3)})',noise=c0s=7:c0f=t[v]`
-      : `[0:v]lut3d=file=${lut('day')}:interp=tetrahedral,noise=c0s=7:c0f=t[v]`;
+        `[d][n]overlay=enable='between(t,${nl[0].start.toFixed(3)},${nl[nl.length - 1].next.toFixed(3)})'[g0];` + FILM
+      : `[0:v]lut3d=file=${lut('day')}:interp=tetrahedral[g0];` + FILM;
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(fps), '-i', path.join(dir, '%05d.jpg'),
       '-i', mix, '-filter_complex', grade, '-map', '[v]', '-map', '1:a',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-tune', 'film', '-x264-params', 'aq-mode=3',

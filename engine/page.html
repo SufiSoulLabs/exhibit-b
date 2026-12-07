@@ -210,7 +210,10 @@ function oneTakeHTML(j, t) {
     `<div style="position:absolute;left:24px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#EDE6D6;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)"></div>` +
     `<div style="${mono(13, '#5A4128', 'font-weight:600;letter-spacing:.2em;')}margin-bottom:10px">EXHIBIT B // NOTE</div>` +
     E.lines.map(l => `<div style="font-family:'Display';font-style:italic;font-weight:400;font-size:31px;line-height:1.2;white-space:nowrap;color:${INK}">${l}</div>`).join('') + '</div></div>';
-  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}${bust}</div>` + egg + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
+  // DEPTH (owner 12.07.26, "what lacks"): a real lens, sharp where the story is and softer toward the frame's edges,
+  // so the desk reads as photographed, not drawn on a plane. The bust, the egg and carried objects stay sharp.
+  const dof = `<div style="position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(2.4px);-webkit-mask-image:radial-gradient(ellipse 64% 52% at 50% 42%, transparent 62%, #000 100%);mask-image:radial-gradient(ellipse 64% 52% at 50% 42%, transparent 62%, #000 100%)"></div>`;
+  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}</div>` + dof + `<div style="position:absolute;inset:0;${mb.css}">${bust}</div>` + egg + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
 }
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
 const SHEET_D = .42;
@@ -255,6 +258,14 @@ function slashHTML(t) {
   }
   return '';
 }
+// STORY LIGHT (owner 12.07.26): the light moves with the plot. EP.lines[j].light = { word, d }: from that word the
+// daylight cools and closes in over d seconds and holds to the line's end (the loss landing before the slash).
+function storyLight(j, t) {
+  const L0 = EP.lines[j].light; if (!L0 || EP.lines[j].noir) return '';
+  const k = P(t, anchor(j)(L0.word) - .05, L0.d ?? 1.4, ease.inOut); if (k <= 0) return '';
+  return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:rgba(188,204,228,${(.30 * k).toFixed(3)})"></div>` +
+    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 58% 46% at 46% 40%, rgba(255,255,255,0) 38%, rgba(46,54,74,${(.42 * k).toFixed(3)}) 100%)"></div>`;
+}
 function renderBase(t) {
   NOW = t;
   const hw = hookWin();
@@ -268,7 +279,7 @@ function renderBase(t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + '</div>';
+  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + storyLight(j, tt) + '</div>';
   const sw = slashSeamAt(t);
   let worlds;
   if (sw) {

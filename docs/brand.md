@@ -187,3 +187,8 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   no handheld drift or shake, no timing jitter, no paper wobble, nothing off-register. Gritty noir motifs that bring
   cinema into the STORY are different and welcome: the lamp that stutters on over the hot row, grain, smoke, ash,
   a hard light pool. Test: does it read as a choice in the story, or as a slip in the render?
+- **Film, depth and story light (owner, 12.07.26, "what lacks in the aesthetics"):** one photographed look over the
+  whole reel: soft bloom with warm halation on the brightest highlights and a gentle filmic curve at encode (render.js
+  FILM). On the one-take desk a real lens: sharp where the story is, softer toward the frame's edges (the bust stays
+  sharp). The light moves with the plot: on the loss line the daylight cools and closes in from its key word
+  (`lines[].light: {word, d}`); ep005 turns on "Two" (two extra years).

@@ -649,12 +649,18 @@ const CAPTION_Y = 1262;   // the reference's caption line (~67%), above Instagra
 const STAGE_SCALE = 1.05, STAGE_ORIGIN = '14%';   // scenes sit larger, filling the frame down to the captions            // ~63% (the reel sits at ~67%; a touch higher clears Instagram's overlay)
 function capWord(w, t, noir, until = 1e9, kinetic = true) {
   const wipe = w.hl ? P(t, w.start - .06, .16, ease.out) : 0, off = w.hl ? P(t, until - .05, .1) : 0;
-  const pill = w.hl ? `<span style="position:absolute;left:-10px;right:-10px;top:6px;bottom:0;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span>` : '';
+  const ink = (typeof EP !== 'undefined' && EP.caption_style === 'ink');
+  // 'ink' (proposal, owner 12.07.26): no box; the key word turns to Bodoni italic in crimson (gold in noir) and a thin
+  // ink rule draws in under it as it is spoken. 'box' (approved): the crimson box wipes across the word.
+  const pill = !w.hl ? '' : ink
+    ? `<span style="position:absolute;left:2px;right:2px;bottom:4px;height:4px;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"></span>`
+    : `<span style="position:absolute;left:-10px;right:-10px;top:6px;bottom:0;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span>`;
   const lit = wipe > .5 && off < .5;
-  const col = lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
+  const col = ink ? (lit ? (noir ? C.gold : C.crimson) : (noir ? C.cream : C.ink)) : lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
+  const face = ink && w.hl && lit ? "font-family:'Display';font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:0;" : '';
   // a word arrives as it is spoken: rises 16px out of a slight blur, no overshoot (the card bans bouncy captions)
   const e = kinetic ? P(t, w.start - .08, .2, ease.out) : 1;
-  return `<span style="position:relative;display:inline-block;margin:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);filter:blur(${((1 - e) * 3).toFixed(2)}px)"><span style="position:relative;z-index:1;color:${col}">${w.text}</span>${pill}</span>`;
+  return `<span style="position:relative;display:inline-block;margin:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);filter:blur(${((1 - e) * 3).toFixed(2)}px)"><span style="position:relative;z-index:1;color:${col};${face}">${w.text}</span>${pill}</span>`;
 }
 // full: show the whole line at once (the hook on frame 0), highlight still lands on its word
 function caption(tl, t, noir, full = false) {
