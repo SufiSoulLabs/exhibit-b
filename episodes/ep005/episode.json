@@ -26,6 +26,7 @@
   ],
   "music": "noir_B_piano_c.wav",
   "music_noir": "noir_A_jazz_c.wav",
+  "light_event": { "line": 6, "word": "car", "kind": "headlight" },
   "open": {
     "stamp": "EXHIBIT B",
     "at": "end"

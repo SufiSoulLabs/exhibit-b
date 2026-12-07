@@ -34,6 +34,11 @@ quiet, sunlit, analog, and authoritative."
 **Pure aesthetic delight.** Nothing in the niche looks like this, so we do not benchmark against finance reels; we
 benchmark against the best-made things on a phone. Every frame should be worth pausing on. When a choice is between
 "clearer" and "more beautiful" and both are true to the facts, choose beautiful, then make it clear.
+- **Best-practice audit (12.07.26, ep005 v13).** Already built: haze shaft + motes, DOF/rack, film grade + grain,
+  guilloché forms. Added: (1) typed fill-ins sit on register (ink density varies, the baseline never does: no off-register);
+  (2) the light event now fires in premium (one-take) reels too: ep005 line 6, a headlight sweeps the contract on "car";
+  (3) an anamorphic streak rides the light event's hot edge at the evidence's height, soft (blur 5, ≤ .45), never a hard line.
+  Rejected by the audit: gobo blinds, inserts, paper wobble, typed jitter, gold-line redraws.
 
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.

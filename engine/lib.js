@@ -354,7 +354,9 @@ function lightEvent(t, t0, kind = 'headlight') {
   if (k <= 0 || k >= 1) return '';
   const x = lerp(-60, 160, ease.inOut(k)), a = Math.sin(k * Math.PI);
   return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:${(a * .9).toFixed(3)};background:linear-gradient(104deg, rgba(255,236,200,0) ${(x - 26).toFixed(1)}%, rgba(255,226,180,.14) ${(x - 12).toFixed(1)}%, rgba(255,238,200,.42) ${x.toFixed(1)}%, rgba(255,226,180,.14) ${(x + 9).toFixed(1)}%, rgba(255,236,200,0) ${(x + 20).toFixed(1)}%)"></div>` +
-    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:${(a * .5).toFixed(3)};background:linear-gradient(104deg, rgba(0,0,0,0) ${(x - 44).toFixed(1)}%, rgba(8,12,24,.35) ${(x - 30).toFixed(1)}%, rgba(0,0,0,0) ${(x - 20).toFixed(1)}%)"></div>`;
+    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:${(a * .5).toFixed(3)};background:linear-gradient(104deg, rgba(0,0,0,0) ${(x - 44).toFixed(1)}%, rgba(8,12,24,.35) ${(x - 30).toFixed(1)}%, rgba(0,0,0,0) ${(x - 20).toFixed(1)}%)"></div>` +
+    // anamorphic streak (research #15): the lamp's flare stretched flat across the lens, riding the beam's hot edge
+    `<div style="position:absolute;left:${(x * 10.8 - 520).toFixed(1)}px;top:640px;width:1040px;height:14px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:${(a * a * .45).toFixed(3)};filter:blur(5px);background:linear-gradient(90deg, rgba(150,190,255,0), rgba(170,205,255,.55) 38%, rgba(235,244,255,.95) 50%, rgba(170,205,255,.55) 62%, rgba(150,190,255,0))"></div>`;
 }
 // the noir thesis card: gold kicker, big serif statement, a crimson rule on the left edge
 const thesisRule = (t, t0, y, h) => box(70, y, 6, h * P(t, t0, .45, ease.out), `background:${C.crimson}`);
@@ -390,7 +392,8 @@ const INK = '#1d1a17', FORM_INK = '#3E4C61';
 function typed(text, seed = 1, { size = 24, color = INK } = {}) {
   return [...String(text)].map((ch, i) => {
     const r1 = rand(seed * 7.1 + i * 1.37), r2 = rand(seed * 3.3 + i * 2.11);
-    return ch === ' ' ? ' ' : `<span style="display:inline-block;transform:translateY(${((r1 - .5) * 1.6).toFixed(2)}px);opacity:${(.8 + .2 * r2).toFixed(2)}">${ch}</span>`;
+    // on register (owner 12.07.26: no mistakes): only the ribbon's ink density varies, never the baseline
+    return ch === ' ' ? ' ' : `<span style="display:inline-block;opacity:${(.86 + .14 * r2).toFixed(2)}">${ch}</span>`;
   }).join('').replace(/^/, `<span style="display:inline-block;line-height:1;font-family:'Typed';font-size:${size}px;letter-spacing:.095em;color:${color};text-transform:uppercase;white-space:pre">`) + '</span>';
 }
 // guilloché: a few hypotrochoids (a point on a circle rolling inside a circle), printed in a pale tint

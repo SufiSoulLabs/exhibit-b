@@ -133,7 +133,7 @@ function shotHTML(j, t) {
     const front = sh.mascot && sh.mascot.front;
     return (noir ? noirRoom() : paperWorld(t, false, spec.act ?? 0)) + (sh.life ? stillLife(sh.life, noir) : '') + (front ? '' : mz) +
       mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
-      sc.render(t, ctx) + '</div>' + (front ? mz : '') + keyLight(t, noir, sh.key || {}) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0], { at: sh.mascot || MASCOT_BOX });
+      sc.render(t, ctx) + '</div>' + (front ? mz : '') + keyLight(t, noir, sh.key || {}) + lightEventAt(j, t) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0], { at: sh.mascot || MASCOT_BOX });
   }
   return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) + mascotHTML(t, { noir }) +
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
