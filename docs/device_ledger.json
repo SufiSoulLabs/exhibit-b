@@ -71,6 +71,52 @@
     "prop:ep003_card",
     "summon_prop:prop.w=360"
    ]
+  },
+  {
+   "id": "ep005",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "ledger_strips",
+    "meter_run",
+    "meter_run",
+    "box_reveal",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:box_reveal",
+    "device:hook_document",
+    "device:ledger_strips",
+    "device:meter_run",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:AUTO LOAN CONTRACT #005",
+    "doc:THE TERM",
+    "hook_document:at.x=330",
+    "hook_document:at.y=620",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:ledger_strips",
+    "line4:meter_run",
+    "line5:meter_run",
+    "line6:box_reveal",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "meter_run:box.w=420",
+    "meter_run:box.x=330",
+    "meter_run:box.y=400",
+    "prop:ep005_odometer",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=320",
+    "refile_document:prop.x=640",
+    "refile_document:prop.y=820",
+    "summon_prop:prop.w=320",
+    "summon_prop:prop.x=660",
+    "summon_prop:prop.y=880"
+   ]
   }
  ]
 }

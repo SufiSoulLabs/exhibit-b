@@ -4,7 +4,7 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 `exhibit-b-reel` skill (`.claude/skills/exhibit-b-reel/SKILL.md`); it is the runbook.
 
 - Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (Approved evolutions win), then `episodes/ep001/`.
-- The floor: ep004 v9 (commit 3e86c5c) is the owner's 7/10. Never ship below it; aim for 10.
+- The floor: ep004 v15 (`episodes/ep004p`), the owner's "pretty awesome". Never ship below it; aim for 10.
 - Stay inside that universe. Artist-classy, noir, a dab of bohemian, an anti-hero's dry wit. Never an ad.
 - Voice and props come from the Modal studio (`engine/modal_app.py`, deployed by GitHub Actions) via `engine/studio.py`.
   Its key is injected by the cloud environment's network proxy: never ask for it, print it, or commit it.

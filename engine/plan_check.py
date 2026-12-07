@@ -66,7 +66,10 @@ def main():
         tl = {l["id"]: [w["text"].lower() for w in l["words"]] for l in json.loads(tlp.read_text())["lines"]}
         for e in ep["plan"]:
             for k, v in walk(e["p"]):
-                if k.split(".")[-1].split("[")[0] in WORD_KEYS and isinstance(v, str):
+                key = k.split(".")[-1].split("[")[0]
+                if key == "strike" and e["device"] == "verdict_card":
+                    continue   # verdict_card's strike is a style (burn, ink, type), not a word
+                if key in WORD_KEYS and isinstance(v, str):
                     if not any(v.lower() in w for w in tl.get(e["line"], [])):
                         fails.append(f"line {e['line']}: cue word '{v}' ({k}) is not spoken in the line")
     else:

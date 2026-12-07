@@ -137,10 +137,13 @@ punch-in/hard cuts on key words (aim for a cut every ~2.5–3 s like the referen
 parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the music before the stamp.
 
 ## 8. QC, then render
+(Run from `/home/user/exhibit-b`: the Skill tool only finds this runbook from that cwd.) Props: if the generator
+paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Floor: ep004 v9 (commit 3e86c5c, rebuild with `git checkout 3e86c5c -- episodes/ep004 && node engine/render.js episodes/ep004`)
-is the owner's 7/10. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
+Floor: ep004 v15 (`episodes/ep004p`, rebuild with `node engine/render.js episodes/ep004p`), the owner's "pretty awesome".
+Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
+every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
 Gate (fix and re-render until all pass): `python3 engine/energy.py docs/reference/ep002_v5_master.mp4 <reel>`
 (hard cuts and big moves near the reference's rate); loudness −16 ±1 LUFS and true peak ≤ −1 dBFS
 (`ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -`); the stamp lands by 0.25 s; no static (no noise

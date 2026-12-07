@@ -1,0 +1,1400 @@
+{
+ "fps": 30,
+ "duration": 47.999,
+ "lines": [
+  {
+   "id": 1,
+   "start": 0.15,
+   "end": 5.505,
+   "next": 5.805,
+   "words": [
+    {
+     "text": "Your",
+     "hl": false,
+     "start": 0.15,
+     "end": 0.443
+    },
+    {
+     "text": "car",
+     "hl": false,
+     "start": 0.443,
+     "end": 0.663
+    },
+    {
+     "text": "loan's",
+     "hl": false,
+     "start": 0.663,
+     "end": 1.029
+    },
+    {
+     "text": "term",
+     "hl": false,
+     "start": 1.029,
+     "end": 1.322
+    },
+    {
+     "text": "line",
+     "hl": false,
+     "start": 1.322,
+     "end": 1.615
+    },
+    {
+     "text": "says",
+     "hl": false,
+     "start": 1.615,
+     "end": 2.033
+    },
+    {
+     "text": "84",
+     "hl": false,
+     "start": 2.033,
+     "end": 2.502
+    },
+    {
+     "text": "months.",
+     "hl": false,
+     "start": 2.502,
+     "end": 3.094
+    },
+    {
+     "text": "That's",
+     "hl": false,
+     "start": 3.094,
+     "end": 3.46
+    },
+    {
+     "text": "an",
+     "hl": false,
+     "start": 3.46,
+     "end": 3.643
+    },
+    {
+     "text": "odometer,",
+     "hl": true,
+     "start": 3.643,
+     "end": 4.446
+    },
+    {
+     "text": "counting",
+     "hl": true,
+     "start": 4.446,
+     "end": 5.285
+    },
+    {
+     "text": "you.",
+     "hl": false,
+     "start": 5.285,
+     "end": 5.505
+    }
+   ],
+   "chunks": [
+    {
+     "start": 0.15,
+     "words": [
+      {
+       "text": "Your",
+       "hl": false,
+       "start": 0.15,
+       "end": 0.443
+      },
+      {
+       "text": "car",
+       "hl": false,
+       "start": 0.443,
+       "end": 0.663
+      },
+      {
+       "text": "loan's",
+       "hl": false,
+       "start": 0.663,
+       "end": 1.029
+      }
+     ],
+     "end": 1.029
+    },
+    {
+     "start": 1.029,
+     "words": [
+      {
+       "text": "term",
+       "hl": false,
+       "start": 1.029,
+       "end": 1.322
+      },
+      {
+       "text": "line",
+       "hl": false,
+       "start": 1.322,
+       "end": 1.615
+      },
+      {
+       "text": "says",
+       "hl": false,
+       "start": 1.615,
+       "end": 2.033
+      }
+     ],
+     "end": 2.033
+    },
+    {
+     "start": 2.033,
+     "words": [
+      {
+       "text": "84",
+       "hl": false,
+       "start": 2.033,
+       "end": 2.502
+      },
+      {
+       "text": "months.",
+       "hl": false,
+       "start": 2.502,
+       "end": 3.094
+      }
+     ],
+     "end": 3.094
+    },
+    {
+     "start": 3.094,
+     "words": [
+      {
+       "text": "That's",
+       "hl": false,
+       "start": 3.094,
+       "end": 3.46
+      },
+      {
+       "text": "an",
+       "hl": false,
+       "start": 3.46,
+       "end": 3.643
+      },
+      {
+       "text": "odometer,",
+       "hl": true,
+       "start": 3.643,
+       "end": 4.446
+      }
+     ],
+     "end": 4.446
+    },
+    {
+     "start": 4.446,
+     "words": [
+      {
+       "text": "counting",
+       "hl": true,
+       "start": 4.446,
+       "end": 5.285
+      },
+      {
+       "text": "you.",
+       "hl": false,
+       "start": 5.285,
+       "end": 5.505
+      }
+     ],
+     "end": 5.805
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 2,
+   "start": 5.805,
+   "end": 12.519,
+   "next": 12.819,
+   "words": [
+    {
+     "text": "You",
+     "hl": false,
+     "start": 5.805,
+     "end": 6.027
+    },
+    {
+     "text": "only",
+     "hl": false,
+     "start": 6.027,
+     "end": 6.323
+    },
+    {
+     "text": "see",
+     "hl": false,
+     "start": 6.323,
+     "end": 6.545
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 6.545,
+     "end": 6.767
+    },
+    {
+     "text": "payment.",
+     "hl": true,
+     "start": 6.767,
+     "end": 7.286
+    },
+    {
+     "text": "$633",
+     "hl": true,
+     "start": 7.286,
+     "end": 8.76
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 8.76,
+     "end": 8.945
+    },
+    {
+     "text": "month.",
+     "hl": false,
+     "start": 8.945,
+     "end": 9.691
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 9.691,
+     "end": 9.913
+    },
+    {
+     "text": "odometer",
+     "hl": true,
+     "start": 9.913,
+     "end": 10.505
+    },
+    {
+     "text": "barely",
+     "hl": false,
+     "start": 10.505,
+     "end": 10.95
+    },
+    {
+     "text": "moves.",
+     "hl": false,
+     "start": 10.95,
+     "end": 11.32
+    },
+    {
+     "text": "Affordable.",
+     "hl": true,
+     "start": 11.32,
+     "end": 12.519
+    }
+   ],
+   "chunks": [
+    {
+     "start": 5.805,
+     "words": [
+      {
+       "text": "You",
+       "hl": false,
+       "start": 5.805,
+       "end": 6.027
+      },
+      {
+       "text": "only",
+       "hl": false,
+       "start": 6.027,
+       "end": 6.323
+      },
+      {
+       "text": "see",
+       "hl": false,
+       "start": 6.323,
+       "end": 6.545
+      }
+     ],
+     "end": 6.545
+    },
+    {
+     "start": 6.545,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 6.545,
+       "end": 6.767
+      },
+      {
+       "text": "payment.",
+       "hl": true,
+       "start": 6.767,
+       "end": 7.286
+      }
+     ],
+     "end": 7.286
+    },
+    {
+     "start": 7.286,
+     "words": [
+      {
+       "text": "$633",
+       "hl": true,
+       "start": 7.286,
+       "end": 8.76
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 8.76,
+       "end": 8.945
+      },
+      {
+       "text": "month.",
+       "hl": false,
+       "start": 8.945,
+       "end": 9.691
+      }
+     ],
+     "end": 9.691
+    },
+    {
+     "start": 9.691,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 9.691,
+       "end": 9.913
+      },
+      {
+       "text": "odometer",
+       "hl": true,
+       "start": 9.913,
+       "end": 10.505
+      },
+      {
+       "text": "barely",
+       "hl": false,
+       "start": 10.505,
+       "end": 10.95
+      },
+      {
+       "text": "moves.",
+       "hl": false,
+       "start": 10.95,
+       "end": 11.32
+      }
+     ],
+     "end": 11.32
+    },
+    {
+     "start": 11.32,
+     "words": [
+      {
+       "text": "Affordable.",
+       "hl": true,
+       "start": 11.32,
+       "end": 12.519
+      }
+     ],
+     "end": 12.819
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 3,
+   "start": 12.819,
+   "end": 18.801,
+   "next": 19.101,
+   "words": [
+    {
+     "text": "The",
+     "hl": false,
+     "start": 12.819,
+     "end": 13.093
+    },
+    {
+     "text": "Fed's",
+     "hl": true,
+     "start": 13.093,
+     "end": 13.458
+    },
+    {
+     "text": "numbers:",
+     "hl": false,
+     "start": 13.458,
+     "end": 14.61
+    },
+    {
+     "text": "$41,700",
+     "hl": true,
+     "start": 14.61,
+     "end": 16.437
+    },
+    {
+     "text": "financed,",
+     "hl": false,
+     "start": 16.437,
+     "end": 17.367
+    },
+    {
+     "text": "at",
+     "hl": false,
+     "start": 17.367,
+     "end": 17.595
+    },
+    {
+     "text": "about",
+     "hl": false,
+     "start": 17.595,
+     "end": 18.052
+    },
+    {
+     "text": "7%.",
+     "hl": true,
+     "start": 18.052,
+     "end": 18.801
+    }
+   ],
+   "chunks": [
+    {
+     "start": 12.819,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 12.819,
+       "end": 13.093
+      },
+      {
+       "text": "Fed's",
+       "hl": true,
+       "start": 13.093,
+       "end": 13.458
+      },
+      {
+       "text": "numbers:",
+       "hl": false,
+       "start": 13.458,
+       "end": 14.61
+      }
+     ],
+     "end": 14.61
+    },
+    {
+     "start": 14.61,
+     "words": [
+      {
+       "text": "$41,700",
+       "hl": true,
+       "start": 14.61,
+       "end": 16.437
+      },
+      {
+       "text": "financed,",
+       "hl": false,
+       "start": 16.437,
+       "end": 17.367
+      }
+     ],
+     "end": 17.367
+    },
+    {
+     "start": 17.367,
+     "words": [
+      {
+       "text": "at",
+       "hl": false,
+       "start": 17.367,
+       "end": 17.595
+      },
+      {
+       "text": "about",
+       "hl": false,
+       "start": 17.595,
+       "end": 18.052
+      },
+      {
+       "text": "7%.",
+       "hl": true,
+       "start": 18.052,
+       "end": 18.801
+      }
+     ],
+     "end": 19.101
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 4,
+   "start": 19.101,
+   "end": 23.411,
+   "next": 23.711,
+   "words": [
+    {
+     "text": "60",
+     "hl": false,
+     "start": 19.101,
+     "end": 19.585
+    },
+    {
+     "text": "months",
+     "hl": false,
+     "start": 19.585,
+     "end": 20.039
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 20.039,
+     "end": 20.229
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 20.229,
+     "end": 20.456
+    },
+    {
+     "text": "odometer:",
+     "hl": true,
+     "start": 20.456,
+     "end": 21.344
+    },
+    {
+     "text": "$8,000",
+     "hl": true,
+     "start": 21.344,
+     "end": 22.616
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 22.616,
+     "end": 22.805
+    },
+    {
+     "text": "interest.",
+     "hl": true,
+     "start": 22.805,
+     "end": 23.411
+    }
+   ],
+   "chunks": [
+    {
+     "start": 19.101,
+     "words": [
+      {
+       "text": "60",
+       "hl": false,
+       "start": 19.101,
+       "end": 19.585
+      },
+      {
+       "text": "months",
+       "hl": false,
+       "start": 19.585,
+       "end": 20.039
+      },
+      {
+       "text": "on",
+       "hl": false,
+       "start": 20.039,
+       "end": 20.229
+      }
+     ],
+     "end": 20.229
+    },
+    {
+     "start": 20.229,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 20.229,
+       "end": 20.456
+      },
+      {
+       "text": "odometer:",
+       "hl": true,
+       "start": 20.456,
+       "end": 21.344
+      }
+     ],
+     "end": 21.344
+    },
+    {
+     "start": 21.344,
+     "words": [
+      {
+       "text": "$8,000",
+       "hl": true,
+       "start": 21.344,
+       "end": 22.616
+      },
+      {
+       "text": "in",
+       "hl": false,
+       "start": 22.616,
+       "end": 22.805
+      },
+      {
+       "text": "interest.",
+       "hl": true,
+       "start": 22.805,
+       "end": 23.411
+      }
+     ],
+     "end": 23.711
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 5,
+   "start": 23.711,
+   "end": 29.85,
+   "next": 30.41,
+   "words": [
+    {
+     "text": "Roll",
+     "hl": false,
+     "start": 23.711,
+     "end": 23.996
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 23.996,
+     "end": 24.21
+    },
+    {
+     "text": "odometer",
+     "hl": true,
+     "start": 24.21,
+     "end": 24.97
+    },
+    {
+     "text": "to",
+     "hl": false,
+     "start": 24.97,
+     "end": 25.148
+    },
+    {
+     "text": "84:",
+     "hl": true,
+     "start": 25.148,
+     "end": 25.604
+    },
+    {
+     "text": "$11,500.",
+     "hl": true,
+     "start": 25.604,
+     "end": 27.695
+    },
+    {
+     "text": "Two",
+     "hl": false,
+     "start": 27.695,
+     "end": 27.909
+    },
+    {
+     "text": "extra",
+     "hl": true,
+     "start": 27.909,
+     "end": 28.265
+    },
+    {
+     "text": "years.",
+     "hl": false,
+     "start": 28.265,
+     "end": 28.622
+    },
+    {
+     "text": "Thoughtful.",
+     "hl": true,
+     "start": 28.622,
+     "end": 29.85
+    }
+   ],
+   "chunks": [
+    {
+     "start": 23.711,
+     "words": [
+      {
+       "text": "Roll",
+       "hl": false,
+       "start": 23.711,
+       "end": 23.996
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 23.996,
+       "end": 24.21
+      },
+      {
+       "text": "odometer",
+       "hl": true,
+       "start": 24.21,
+       "end": 24.97
+      }
+     ],
+     "end": 24.97
+    },
+    {
+     "start": 24.97,
+     "words": [
+      {
+       "text": "to",
+       "hl": false,
+       "start": 24.97,
+       "end": 25.148
+      },
+      {
+       "text": "84:",
+       "hl": true,
+       "start": 25.148,
+       "end": 25.604
+      },
+      {
+       "text": "$11,500.",
+       "hl": true,
+       "start": 25.604,
+       "end": 27.695
+      }
+     ],
+     "end": 27.695
+    },
+    {
+     "start": 27.695,
+     "words": [
+      {
+       "text": "Two",
+       "hl": false,
+       "start": 27.695,
+       "end": 27.909
+      },
+      {
+       "text": "extra",
+       "hl": true,
+       "start": 27.909,
+       "end": 28.265
+      },
+      {
+       "text": "years.",
+       "hl": false,
+       "start": 28.265,
+       "end": 28.622
+      },
+      {
+       "text": "Thoughtful.",
+       "hl": true,
+       "start": 28.622,
+       "end": 29.85
+      }
+     ],
+     "end": 30.41
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0.26
+  },
+  {
+   "id": 6,
+   "start": 30.41,
+   "end": 35.399,
+   "next": 35.699,
+   "words": [
+    {
+     "text": "Five",
+     "hl": false,
+     "start": 30.41,
+     "end": 30.646
+    },
+    {
+     "text": "years",
+     "hl": true,
+     "start": 30.646,
+     "end": 30.941
+    },
+    {
+     "text": "in,",
+     "hl": false,
+     "start": 30.941,
+     "end": 31.089
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 31.089,
+     "end": 31.266
+    },
+    {
+     "text": "60-month",
+     "hl": true,
+     "start": 31.266,
+     "end": 32.207
+    },
+    {
+     "text": "buyer",
+     "hl": false,
+     "start": 32.207,
+     "end": 32.502
+    },
+    {
+     "text": "owns",
+     "hl": true,
+     "start": 32.502,
+     "end": 32.738
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 32.738,
+     "end": 32.915
+    },
+    {
+     "text": "car.",
+     "hl": false,
+     "start": 32.915,
+     "end": 33.093
+    },
+    {
+     "text": "You",
+     "hl": false,
+     "start": 33.093,
+     "end": 33.745
+    },
+    {
+     "text": "still",
+     "hl": false,
+     "start": 33.745,
+     "end": 34.041
+    },
+    {
+     "text": "owe",
+     "hl": false,
+     "start": 34.041,
+     "end": 34.218
+    },
+    {
+     "text": "$14,000.",
+     "hl": true,
+     "start": 34.218,
+     "end": 35.399
+    }
+   ],
+   "chunks": [
+    {
+     "start": 30.41,
+     "words": [
+      {
+       "text": "Five",
+       "hl": false,
+       "start": 30.41,
+       "end": 30.646
+      },
+      {
+       "text": "years",
+       "hl": true,
+       "start": 30.646,
+       "end": 30.941
+      },
+      {
+       "text": "in,",
+       "hl": false,
+       "start": 30.941,
+       "end": 31.089
+      }
+     ],
+     "end": 31.089
+    },
+    {
+     "start": 31.089,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 31.089,
+       "end": 31.266
+      },
+      {
+       "text": "60-month",
+       "hl": true,
+       "start": 31.266,
+       "end": 32.207
+      },
+      {
+       "text": "buyer",
+       "hl": false,
+       "start": 32.207,
+       "end": 32.502
+      }
+     ],
+     "end": 32.502
+    },
+    {
+     "start": 32.502,
+     "words": [
+      {
+       "text": "owns",
+       "hl": true,
+       "start": 32.502,
+       "end": 32.738
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 32.738,
+       "end": 32.915
+      },
+      {
+       "text": "car.",
+       "hl": false,
+       "start": 32.915,
+       "end": 33.093
+      }
+     ],
+     "end": 33.093
+    },
+    {
+     "start": 33.093,
+     "words": [
+      {
+       "text": "You",
+       "hl": false,
+       "start": 33.093,
+       "end": 33.745
+      },
+      {
+       "text": "still",
+       "hl": false,
+       "start": 33.745,
+       "end": 34.041
+      },
+      {
+       "text": "owe",
+       "hl": false,
+       "start": 34.041,
+       "end": 34.218
+      },
+      {
+       "text": "$14,000.",
+       "hl": true,
+       "start": 34.218,
+       "end": 35.399
+      }
+     ],
+     "end": 35.699
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0.5
+  },
+  {
+   "id": 7,
+   "start": 35.699,
+   "end": 39.252,
+   "next": 39.552,
+   "words": [
+    {
+     "text": "So",
+     "hl": false,
+     "start": 35.699,
+     "end": 35.876
+    },
+    {
+     "text": "it",
+     "hl": false,
+     "start": 35.876,
+     "end": 36.053
+    },
+    {
+     "text": "was",
+     "hl": false,
+     "start": 36.053,
+     "end": 36.47
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 36.47,
+     "end": 36.824
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 36.824,
+     "end": 37.001
+    },
+    {
+     "text": "lower",
+     "hl": false,
+     "start": 37.001,
+     "end": 37.356
+    },
+    {
+     "text": "payment.",
+     "hl": false,
+     "start": 37.356,
+     "end": 37.852
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 37.852,
+     "end": 38.295
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 38.295,
+     "end": 38.472
+    },
+    {
+     "text": "longer",
+     "hl": false,
+     "start": 38.472,
+     "end": 38.897
+    },
+    {
+     "text": "leash.",
+     "hl": false,
+     "start": 38.897,
+     "end": 39.252
+    }
+   ],
+   "chunks": [
+    {
+     "start": 35.699,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 35.699,
+       "end": 35.876
+      },
+      {
+       "text": "it",
+       "hl": false,
+       "start": 35.876,
+       "end": 36.053
+      },
+      {
+       "text": "was",
+       "hl": false,
+       "start": 36.053,
+       "end": 36.47
+      }
+     ],
+     "end": 36.47
+    },
+    {
+     "start": 36.47,
+     "words": [
+      {
+       "text": "never",
+       "hl": false,
+       "start": 36.47,
+       "end": 36.824
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 36.824,
+       "end": 37.001
+      },
+      {
+       "text": "lower",
+       "hl": false,
+       "start": 37.001,
+       "end": 37.356
+      },
+      {
+       "text": "payment.",
+       "hl": false,
+       "start": 37.356,
+       "end": 37.852
+      }
+     ],
+     "end": 37.852
+    },
+    {
+     "start": 37.852,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 37.852,
+       "end": 38.295
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 38.295,
+       "end": 38.472
+      },
+      {
+       "text": "longer",
+       "hl": false,
+       "start": 38.472,
+       "end": 38.897
+      },
+      {
+       "text": "leash.",
+       "hl": false,
+       "start": 38.897,
+       "end": 39.252
+      }
+     ],
+     "end": 39.552
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 8,
+   "start": 39.552,
+   "end": 45.299,
+   "next": 47.999,
+   "words": [
+    {
+     "text": "Read",
+     "hl": false,
+     "start": 39.552,
+     "end": 39.82
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 39.82,
+     "end": 40.021
+    },
+    {
+     "text": "term",
+     "hl": false,
+     "start": 40.021,
+     "end": 40.289
+    },
+    {
+     "text": "line",
+     "hl": false,
+     "start": 40.289,
+     "end": 40.557
+    },
+    {
+     "text": "first.",
+     "hl": false,
+     "start": 40.557,
+     "end": 40.892
+    },
+    {
+     "text": "Take",
+     "hl": false,
+     "start": 40.892,
+     "end": 41.395
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 41.395,
+     "end": 41.596
+    },
+    {
+     "text": "shortest",
+     "hl": true,
+     "start": 41.596,
+     "end": 42.132
+    },
+    {
+     "text": "term",
+     "hl": false,
+     "start": 42.132,
+     "end": 42.4
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 42.4,
+     "end": 42.601
+    },
+    {
+     "text": "can",
+     "hl": false,
+     "start": 42.601,
+     "end": 42.802
+    },
+    {
+     "text": "carry.",
+     "hl": true,
+     "start": 42.802,
+     "end": 43.447
+    },
+    {
+     "text": "Stop",
+     "hl": false,
+     "start": 43.447,
+     "end": 43.715
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 43.715,
+     "end": 43.916
+    },
+    {
+     "text": "odometer.",
+     "hl": true,
+     "start": 43.916,
+     "end": 44.695
+    },
+    {
+     "text": "Otherwise\u2026",
+     "hl": true,
+     "start": 44.695,
+     "end": 45.299
+    }
+   ],
+   "chunks": [
+    {
+     "start": 39.552,
+     "words": [
+      {
+       "text": "Read",
+       "hl": false,
+       "start": 39.552,
+       "end": 39.82
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 39.82,
+       "end": 40.021
+      },
+      {
+       "text": "term",
+       "hl": false,
+       "start": 40.021,
+       "end": 40.289
+      }
+     ],
+     "end": 40.289
+    },
+    {
+     "start": 40.289,
+     "words": [
+      {
+       "text": "line",
+       "hl": false,
+       "start": 40.289,
+       "end": 40.557
+      },
+      {
+       "text": "first.",
+       "hl": false,
+       "start": 40.557,
+       "end": 40.892
+      }
+     ],
+     "end": 40.892
+    },
+    {
+     "start": 40.892,
+     "words": [
+      {
+       "text": "Take",
+       "hl": false,
+       "start": 40.892,
+       "end": 41.395
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 41.395,
+       "end": 41.596
+      },
+      {
+       "text": "shortest",
+       "hl": true,
+       "start": 41.596,
+       "end": 42.132
+      }
+     ],
+     "end": 42.132
+    },
+    {
+     "start": 42.132,
+     "words": [
+      {
+       "text": "term",
+       "hl": false,
+       "start": 42.132,
+       "end": 42.4
+      },
+      {
+       "text": "you",
+       "hl": false,
+       "start": 42.4,
+       "end": 42.601
+      },
+      {
+       "text": "can",
+       "hl": false,
+       "start": 42.601,
+       "end": 42.802
+      },
+      {
+       "text": "carry.",
+       "hl": true,
+       "start": 42.802,
+       "end": 43.447
+      }
+     ],
+     "end": 43.447
+    },
+    {
+     "start": 43.447,
+     "words": [
+      {
+       "text": "Stop",
+       "hl": false,
+       "start": 43.447,
+       "end": 43.715
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 43.715,
+       "end": 43.916
+      },
+      {
+       "text": "odometer.",
+       "hl": true,
+       "start": 43.916,
+       "end": 44.695
+      },
+      {
+       "text": "Otherwise\u2026",
+       "hl": true,
+       "start": 44.695,
+       "end": 45.299
+      }
+     ],
+     "end": 45.699
+    }
+   ],
+   "noir": false,
+   "coda": true,
+   "vacuum_after": 0
+  }
+ ]
+}

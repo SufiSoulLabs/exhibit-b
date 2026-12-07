@@ -1,0 +1,560 @@
+{
+ "id": "ep005",
+ "case": "005",
+ "topic": "The 84-month car loan",
+ "title": "The odometer on your car loan",
+ "fps": 30,
+ "lead_in": 0.15,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE TERM",
+   "tab": "01 TERM"
+  },
+  {
+   "name": "THE MILES",
+   "tab": "02 MILES"
+  },
+  {
+   "name": "THE LEASH",
+   "tab": "03 LEASH"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "villain": "ep005_odometer",
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "spoken": "Your car loan's term line says eighty-four months. That's an odometer, counting you.",
+   "caption": "Your car loan's *term line* says *84 months.* That's an *odometer,* *counting* you.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You only see the payment. Six thirty-three a month. The odometer barely moves. Affordable.",
+   "caption": "You only see the *payment.* *$633* a month. The *odometer* barely moves. *Affordable.*",
+   "seam": "sheet",
+   "punch": [
+    "affordable"
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "The Fed's numbers: forty-one thousand seven hundred financed, at about seven percent.",
+   "caption": "The *Fed's* numbers: *$41,700* financed, at about *7%.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "Sixty months on the odometer: eight thousand dollars in interest.",
+   "caption": "*60 months* on the *odometer:* *$8,000* in *interest.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Roll the odometer to eighty-four: eleven and a half thousand. Two extra years. Thoughtful.",
+   "caption": "Roll the *odometer* to *84:* *$11,500.* Two *extra* years. *Thoughtful.*",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "seam": "slash",
+   "punch": [
+    "thoughtful"
+   ],
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "Five years in, the sixty-month buyer owns the car. You still owe fourteen thousand.",
+   "caption": "Five *years* in, the *60-month* buyer *owns* the car. You still owe *$14,000.*",
+   "vacuum_after": 0.5,
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never a lower payment. It's a longer leash.",
+   "caption": "So it was never a *lower payment.* It's a *longer leash.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    },
+    "life": {
+     "x": 20,
+     "y": 1010,
+     "w": 360,
+     "rot": -5
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Read the term line first. Take the shortest term you can carry. Stop the odometer. Otherwise...",
+   "caption": "Read the *term line* first. Take the *shortest* term you can *carry.* Stop the *odometer.* *Otherwise\u2026*",
+   "gap_after": 0.1,
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE TERM",
+    "tag": "TERM 84 MO",
+    "tagWord": "84",
+    "doc": {
+     "title": "AUTO LOAN CONTRACT #005",
+     "sub": "NEW VEHICLE // SIMPLE INTEREST",
+     "rows": [
+      [
+       "AMOUNT FINANCED",
+       "$41,705.00",
+       "dim"
+      ],
+      [
+       "TERM",
+       "84 MONTHS"
+      ],
+      [
+       "MONTHLY PAYMENT",
+       "$632.91"
+      ]
+     ],
+     "file": "005-A",
+     "seed": 55
+    },
+    "row": 1,
+    "punch": "odometer",
+    "aside": {
+     "word": "counting",
+     "text": "counting you."
+    },
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 330,
+     "y": 620
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "payment.",
+     "row": 2
+    },
+    "prop": {
+     "name": "ep005_odometer",
+     "word": "odometer",
+     "w": 320,
+     "x": 660,
+     "y": 880,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "ledger_strips",
+   "p": {
+    "strips": [
+     {
+      "word": "Fed's",
+      "label": "01 \u00b7 SOURCE",
+      "status": "FED G.19",
+      "statusWord": "numbers:"
+     },
+     {
+      "word": "$41,700",
+      "label": "02 \u00b7 NEW CAR, AMOUNT FINANCED",
+      "status": "$41,705",
+      "statusWord": "$41,700"
+     },
+     {
+      "word": "about",
+      "label": "03 \u00b7 BANK RATE, NEW CAR",
+      "status": "7.17%",
+      "statusWord": "7%.",
+      "color": "crimson"
+     }
+    ],
+    "fig": {
+     "word": "7%.",
+     "text": "FIG 1. FEDERAL RESERVE G.19, TERMS OF CREDIT"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "meter_run",
+   "p": {
+    "prop": "ep005_odometer",
+    "box": {
+     "x": 330,
+     "y": 400,
+     "w": 420
+    },
+    "drums": [
+     {
+      "word": "60",
+      "label": "TERM, MONTHS",
+      "value": 60,
+      "d": 0.6
+     },
+     {
+      "word": "$8,000",
+      "label": "INTEREST",
+      "value": 8044,
+      "prefix": "$",
+      "d": 0.9
+     }
+    ],
+    "job": "metaphor",
+    "paper": true
+   }
+  },
+  {
+   "line": 5,
+   "device": "meter_run",
+   "p": {
+    "prop": "ep005_odometer",
+    "box": {
+     "x": 330,
+     "y": 400,
+     "w": 420
+    },
+    "enter": false,
+    "drums": [
+     {
+      "word": "84:",
+      "label": "TERM, MONTHS",
+      "from": 60,
+      "value": 84,
+      "d": 0.6
+     },
+     {
+      "word": "$11,500.",
+      "label": "INTEREST",
+      "from": 8044,
+      "value": 11460,
+      "prefix": "$",
+      "hot": true,
+      "until": "years."
+     }
+    ],
+    "job": "metaphor",
+    "paper": true
+   }
+  },
+  {
+   "line": 6,
+   "device": "box_reveal",
+   "p": {
+    "title": "AUTO LOAN CONTRACT #005",
+    "sub": "$41,705 \u00b7 7.17% \u00b7 MONTH 60",
+    "rows": [
+     {
+      "label": "60-MONTH BUYER",
+      "value": "$0 OWED",
+      "word": "60-month"
+     },
+     {
+      "label": "84-MONTH BUYER",
+      "value": "$14,112 OWED",
+      "word": "still",
+      "hot": true
+     }
+    ],
+    "number": {
+     "word": "$14,000.",
+     "value": 14112,
+     "kicker": "STILL OWED // MONTH 60"
+    },
+    "lamp": {
+     "word": "owns"
+    },
+    "paper": true
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE TERM",
+    "before": "A lower payment.",
+    "after": "A longer leash.",
+    "strikeWord": "payment.",
+    "afterWord": "leash.",
+    "plain": true,
+    "dy": -265,
+    "size": 112,
+    "strikeX": [
+     290,
+     790
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "AUTO LOAN CONTRACT #005",
+     "sub": "NEW VEHICLE // SIMPLE INTEREST",
+     "rows": [
+      [
+       "AMOUNT FINANCED",
+       "$41,705.00",
+       "dim"
+      ],
+      [
+       "TERM",
+       "84 MONTHS",
+       "dim"
+      ],
+      [
+       "MONTHLY PAYMENT",
+       "$829.16",
+       "dim"
+      ]
+     ],
+     "file": "005-B",
+     "seed": 55
+    },
+    "newRow": {
+     "label": "NEW TERM",
+     "before": "84 MONTHS",
+     "value": "60 MONTHS",
+     "word": "shortest"
+    },
+    "prop": {
+     "name": "ep005_odometer",
+     "word": "odometer.",
+     "x": 640,
+     "y": 820,
+     "w": 320,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    }
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Commercial bank new-car loan rate, 72-month, 2026 Q3: 7.17%",
+   "url": "https://www.federalreserve.gov/releases/g19/current/default.htm",
+   "quote": "Terms of Credit ... Commercial bank interest rates ... New car loans ... 72-month 4.82 5.50 7.89 8.29 7.80 7.80 7.50 7.53 6.97 7.17 (columns 2021, 2022, 2023, 2024, 2025, 2025 Q3, Q4, 2026 Q1, Q2, Q3)"
+  },
+  {
+   "claim": "Finance companies, new car loans, amount financed, 2026 Q2: $41,705",
+   "url": "https://www.federalreserve.gov/releases/g19/current/default.htm",
+   "quote": "Finance companies (new car loans) ... Amount financed (dollars) 35,307 38,900 38,716 39,386 40,582 40,803 41,742 41,727 41,705 n.a. (columns 2021 ... 2026 Q2, Q3)"
+  }
+ ],
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "84 MO"
+ },
+ "premium": true,
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    1700,
+    220
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": 1150,
+    "y": 1120,
+    "w": 360,
+    "rot": -8
+   },
+   {
+    "x": 2850,
+    "y": 1100,
+    "w": 330,
+    "rot": 6,
+    "mirror": -1
+   }
+  ],
+  "fg": [
+   {
+    "x": 1745,
+    "y": 1390,
+    "w": 760,
+    "rot": -6,
+    "d": 1.7,
+    "blur": 7
+   },
+   {
+    "x": 4635,
+    "y": 1390,
+    "w": 720,
+    "rot": 5,
+    "mirror": -1,
+    "d": 1.7,
+    "blur": 7
+   }
+  ],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "odometer,"
+    ],
+    [
+     2,
+     "odometer",
+     null
+    ]
+   ]
+  }
+ }
+}
