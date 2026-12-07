@@ -174,7 +174,7 @@ function oneTakeHTML(j, t) {
   const desk = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px;background-position:${(-cx).toFixed(1)}px ${(-cy).toFixed(1)}px"></div>
     <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${(-cx).toFixed(0)}px ${(-cy).toFixed(0)}px"></div>`;
-  const world = (O.desk || []).map(d => stillLife({ ...d, x: d.x - cx, y: d.y - cy })).join('');
+  const world = (O.desk || []).filter(d => !d.lines || d.lines.includes(TL.lines[j].id)).map(d => stillLife({ ...d, x: d.x - cx, y: d.y - cy })).join('');   // d.lines: only on those lines
   // the evidence left lying on the desk (oneTake.sheets: [{line, x, y, rot, s}]): the camera's later stations keep its
   // edge in frame, so a close scene reads as a corner of the same desk, not a fresh slide. Edges only (calm space).
   const sheets = (O.sheets || []).map(d => { const dp = planOf(d.line || 1).p.doc;

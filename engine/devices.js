@@ -275,7 +275,8 @@ const DEVICES = {
     family: 'fix', render: (t, c, p) => {
       const D = p.docAt || { x: 100, y: 430 }, d = p.doc;
       const tb = at(c, p.newRow.word), tpr = p.prop ? at(c, p.prop.word) : p.tuck ? at(c, p.tuck.word) : tb + .6, tcl = at(c, p.clear);
-      const cm = camAt(t, shots([[c.start, [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert !== true ? frame(D.x - 10, D.y - 35, D.x + 570, D.y + 183 + 62 * (d.rows.length + 1) + 90, { fill: .84 })   /* the sheet's real height (rows + the new row) */ : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
+      const fDoc = frame(D.x - 10, D.y - 35, D.x + 570, D.y + 183 + 62 * (d.rows.length + 1) + 90, { fill: .84 });
+      const cm = camAt(t, shots([[c.start, p.tight ? fDoc : [1.0, 540, 640, 0, 0], .02], [tb - .05, p.insert !== true ? fDoc   /* the sheet's real height (rows + the new row) */ : insertFrame(D.x, D.y, d.rows.length, p.newRow.value), .04],
         [tpr - .1, frame(90, 420, 990, 1220, { fill: .96 }), .03]], c.end));
       const out = 1 - P(t, tcl - .05, .45);
       const r = p.newRow, i = d.rows.length;
@@ -344,11 +345,22 @@ const DEVICES = {
         return `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px 14px;margin:0 -14px;border-bottom:2px dotted #3A4868;opacity:${on ? 1 : 0};${ring}${mono(25, r.hot ? C.cream : '#8C97B0', 'font-weight:600;')}">${glow}<span>${r.label}</span><span style="color:${lit ? C.gold : 'inherit'}">${r.value}</span></div>`;
       };
       const hc = p.paper ? FORM_INK : C.gold, head = `<div style="${mono(22, hc, 'font-weight:600;')}">${p.title}</div><div style="${mono(15, p.paper ? '#8A8273' : '#7F8CA8')}margin-top:8px">${p.sub || ''}</div><div style="height:3px;background:${p.paper ? C.ink : C.gold};margin:16px 0 4px"></div>`;
-      const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: !p.paper, rule: p.paper ? C.ink : C.gold, pad: 36 }));
+      // LAMP POOL (paper in noir, owner 12.07.26 "looks like a slide"): the sheet is lit by one warm lamp from up-left,
+      // falls off to umber at its far corner, sits tilted on the dark desk with a real cast shadow and a warm spill
+      // around it. Never an evenly lit white card on black.
+      const pool = p.paper && c.noir, hS = 150 + 86 * R.length + 40;
+      const fall = pool ? `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 115% 150% at 18% 0%, #FFF6E6 0%, #EEDCC0 38%, #B59878 72%, #6E5A48 100%)"></div><div class="grain" style="position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply"></div>` : '';
+      const doc0 = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join('') + fall, { w: Wd, noir: !p.paper, rule: p.paper ? C.ink : C.gold, pad: 36 }));
+      const doc = !pool ? doc0 :
+        `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 520px at ${D.x + 300}px ${D.y + 140}px, rgba(255,196,130,.16), rgba(255,170,100,.05) 55%, rgba(0,0,0,0) 80%)"></div>` +
+        `<div style="position:absolute;inset:0;transform-origin:${D.x + Wd / 2}px ${D.y + hS / 2}px;transform:rotate(-2.2deg)">` +
+        `<div style="position:absolute;left:${D.x + 22}px;top:${D.y + 30}px;width:${Wd}px;height:${hS - 40}px;background:rgba(0,0,0,.75);filter:blur(16px)"></div>` + doc0 + '</div>';
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
         `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
       const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;
-      return insertWin(L(cm, 1, doc) + L(cm, 1.06, num), ins, th - .05);
+      // a slow push-in across the line (the camera breathes; a slide does not)
+      const push = pool ? `transform-origin:476px ${D.y + 260}px;transform:translateX(-56px) scale(${(.78 + .04 * ease.inOut(clamp((t - c.start) / (c.end - c.start)))).toFixed(4)})` : '';   // centred on IG's safe box (x 64-888)
+      return insertWin(`<div style="position:absolute;inset:0;${push}">` + L(cm, 1, doc) + L(cm, 1.06, num) + '</div>', ins, th - .05);
     },
     cues: (c, p) => [[c.start, 'boom', 2], ...(p.lamp ? [[at(c, p.lamp.word) - .06, 'click', -6]] : []), ...p.rows.filter(r => r.word).map(r => [at(c, r.word), 'click', r.hot ? -10 : -14]), [at(c, p.number.word), 'stamp', -6]] },
 
