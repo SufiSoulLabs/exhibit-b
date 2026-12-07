@@ -148,10 +148,18 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Opening: every premium episode sets `"opening": {"push": 0.05, "flare_gain": 10, "portrait": {...}}`, `lead_in` 1.0 and `"kinetic"` cards for line 1 (brand.md, "v16")
-(brand.md, "The portrait"); `"opening": {"push": 0.05}` alone (brand.md, "The opening"); `make_burn.py` also writes
-`build/sfx/flare.wav` from the licensed match, which the opening cues at 0.0 s. Check a 15-fps strip of 0-1 s: lamp
-settles with one stutter, ember flares, push visible, nothing leaves frame at the first cut.
+Opening (the series ident, champion ep005 v16; brand.md "The portrait" and "v16"). Every premium episode sets:
+- `"lead_in": 1.0`; `"opening": {"push": 0.05, "flare_gain": 10, "portrait": {"face", "screen", "ember", "zoom"}}`
+  (face/ember in desk coords of the bust; copy ep005's and adjust to the bust's position). Do not set `out` or `d`:
+  they follow the hook. `make_burn.py` writes `build/sfx/flare.wav`, cued at 0.0 s.
+- `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward. It slashes in after the
+  evidence's number and back on the villain word; the lamp and crane happen behind it.
+- `"kinetic"`: line 1 set as type, not captioned. Cards of `[text, "lead"|"big"|"hit", break?]`, the segments'
+  words in spoken order covering line 1 exactly (each lands on its first word). One `big` (the evidence) and one
+  crimson `hit` per card; 2-3 rows a card; `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
+  head, card 2 on the lit desk at y 1290+ (keep the doc above y 1270).
+Check a 10-fps strip of 0-8 s: flame flares and dies by the first word, type never touches the bust or the doc,
+the slash lands on the lit desk, nothing leaves frame.
 Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v16 (`episodes/ep005` at commit `a4922da`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
