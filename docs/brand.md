@@ -192,3 +192,5 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   FILM). On the one-take desk a real lens: sharp where the story is, softer toward the frame's edges (the bust stays
   sharp). The light moves with the plot: on the loss line the daylight cools and closes in from its key word
   (`lines[].light: {word, d}`); ep005 turns on "Two" (two extra years).
+- **Captions keep a filled highlight; no underlines (owner, 12.07.26: "underlined looks very clinical").** The ink-rule
+  option ('ink') is rejected; a dry-brush swipe ('brush') reads as a render error at caption size.

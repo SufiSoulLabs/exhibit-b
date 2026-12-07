@@ -650,13 +650,18 @@ const STAGE_SCALE = 1.05, STAGE_ORIGIN = '14%';   // scenes sit larger, filling 
 function capWord(w, t, noir, until = 1e9, kinetic = true) {
   const wipe = w.hl ? P(t, w.start - .06, .16, ease.out) : 0, off = w.hl ? P(t, until - .05, .1) : 0;
   const ink = (typeof EP !== 'undefined' && EP.caption_style === 'ink');
+  const brush = (typeof EP !== 'undefined' && EP.caption_style === 'brush');
   // 'ink' (proposal, owner 12.07.26): no box; the key word turns to Bodoni italic in crimson (gold in noir) and a thin
   // ink rule draws in under it as it is spoken. 'box' (approved): the crimson box wipes across the word.
-  const pill = !w.hl ? '' : ink
+  // 'brush' (proposal): a gouache swipe instead of a hard box: painted, dry-brushed edges, same wipe timing
+  const bcol = noir ? C.gold : C.crimson, seed = (w.text.length * 7 + Math.round(w.start * 10)) % 4;
+  const pill = !w.hl ? '' : brush
+    ? `<span style="position:absolute;left:-16px;right:-14px;top:2px;bottom:-4px;transform:scaleX(${wipe.toFixed(3)}) rotate(-1.2deg);transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"><svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="none" style="display:block;overflow:visible"><defs><filter id="gw${seed}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="2" seed="${seed + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5 .03" numOctaves="2" seed="${seed + 9}" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><path d="M4,14 C40,6 120,8 196,12 L198,48 C130,54 60,52 2,50 Z" fill="${bcol}" filter="url(#gw${seed})"/></svg></span>`
+    : ink
     ? `<span style="position:absolute;left:2px;right:2px;bottom:4px;height:4px;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"></span>`
     : `<span style="position:absolute;left:-10px;right:-10px;top:6px;bottom:0;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span>`;
   const lit = wipe > .5 && off < .5;
-  const col = ink ? (lit ? (noir ? C.gold : C.crimson) : (noir ? C.cream : C.ink)) : lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
+  const col = brush ? (lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink)) : ink ? (lit ? (noir ? C.gold : C.crimson) : (noir ? C.cream : C.ink)) : lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
   const face = ink && w.hl && lit ? "font-family:'Display';font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:0;" : '';
   // a word arrives as it is spoken: rises 16px out of a slight blur, no overshoot (the card bans bouncy captions)
   const e = kinetic ? P(t, w.start - .08, .2, ease.out) : 1;
