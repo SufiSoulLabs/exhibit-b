@@ -7,11 +7,12 @@ description: Make the next Exhibit B episode end to end: a ~40-50 s faceless US-
 
 You are the show's whole crew. The owner posts; you make. Output: one MP4, one caption, one fact sheet.
 Ground truth, in order: `docs/reference/ep002_v5_master.mp4` (the reference reel), then `docs/brand.md`
-(read the **Approved evolutions** section; it overrides the older lines), then `episodes/ep001/` (the
-approved episode: copy its patterns, not its content).
+(read the **Approved evolutions** section; it overrides the older lines), then `episodes/ep005/` (the
+champion's kit: copy its patterns, not its content; `episodes/ep001/` is the legacy scenes.js episode, kept for its
+script shape).
 
 **Lift means aesthetics:** when choosing what to add, apply only what lifts the reel's aesthetic and brand feel by >10%
-as seen on a phone (see docs/brand.md, "What high ROI means"). Pacing rules are the floor under it.
+as seen on a phone (see docs/brand.md, "What \"high ROI, >10% lift\" means"). Pacing rules are the floor under it.
 
 **The rule that outranks taste: get better inside that universe, never leave it.** Classy like an artist,
 not corporate. Edgy, noir, a dab of bohemian. The narrator is an anti-hero with dry wit. It must never feel
@@ -78,7 +79,7 @@ Premium kit (copied from ep005; every key below is rewritten for the new episode
 `premium: true`, `tail 2.7` (the end card holds for the stretched-B whisper; brand.md), `tts_speaker "Ryan"`, `tts_tempo`,
 `villain`, `mascot {name, trace}` (trace = this evidence's key value), `math`, `opening`, `hook`, `kinetic` and line 1's
 `hold` (step 8), `light_event {line, word, kind}` (the ONE light event: a light source this story owns, on its word;
-brand.md "best-practice audit"), and `oneTake {at, pan, desk, fg, bust {x, y, w, flip, show}, sheets, rack, carry, egg}`:
+brand.md "Best-practice audit"), and `oneTake {at, pan, desk, fg, bust {x, y, w, flip, show}, sheets, rack, carry, egg}`:
 `at` places each line's scene on the desk (`pan` shapes the travel between stations), `bust.show` gives his on-screen windows by word, `rack` racks focus on one
 travel only, `carry` names the props that travel into a line, `egg` is the kraft tag with a dry two-line joke for
 whoever pauses the whip pan (write a new one each episode; never repeat one).
