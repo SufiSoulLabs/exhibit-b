@@ -11,6 +11,7 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   Its key is injected by the cloud environment's network proxy: never ask for it, print it, or commit it.
 - Do not commit MP4s or `episodes/*/build/` (except `timeline.json`).
 - Facts: every number needs a primary source that was actually read. No source, no number.
+- Outside Claude Code: `docs/portability.md` lists every external dependency.
 - Standing decisions (owner, 12.07.26): the voice is parked: the owner has a plan; keep the current voice, and do not
   propose paid voices, recording or voice cloning unless asked. Changes that clear the "high ROI, >10% lift" bar
   (docs/brand.md) are applied without asking. Open idea, not yet approved: one hero shot per act break (the
