@@ -71,12 +71,21 @@ for the owner at the top of the fact sheet.
 ## 4. Episode files
 Copy `episodes/ep005/episode.json` (the champion's kit: premium, one take, the opening) into `episodes/epNNN/` and rewrite it, including its `plan` (step 7). No scenes.js:
 episodes are plans over the device library (ep001 is the one legacy scenes.js episode).
-`episode.json`: `id, case, topic, title, fps 30, lead_in .15 (premium: 1.0, see step 8), tail .5, acts[4] {name, tab}, lines[8]
+`episode.json`: `id, case, topic, title, fps 30, lead_in .15 (premium: 1.0, see step 8), acts[4] {name, tab}, lines[8]
 {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?, hold?}, music "noir_B_piano_c.wav",
-music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85, sources`.
+music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85 (premium: 2.7), sources`.
+Premium kit (copied from ep005; every key below is rewritten for the new episode, never inherited by accident):
+`premium: true`, `tail 2.7` (the end card holds for the stretched-B whisper; brand.md), `tts_speaker "Ryan"`, `tts_tempo`,
+`villain`, `mascot {name, trace}` (trace = this evidence's key value), `math`, `opening`, `hook`, `kinetic` and line 1's
+`hold` (step 8), `light_event {line, word, kind}` (the ONE light event: a light source this story owns, on its word;
+brand.md "best-practice audit"), and `oneTake {at, pan, desk, fg, bust {x, y, w, flip, show}, sheets, rack, carry, egg}`:
+`at` places each line's scene on the desk (`pan` shapes the travel between stations), `bust.show` gives his on-screen windows by word, `rack` racks focus on one
+travel only, `carry` names the props that travel into a line, `egg` is the kraft tag with a dry two-line joke for
+whoever pauses the whip pan (write a new one each episode; never repeat one).
 The signature (trial, ep002 v2): no case number or date. The last scene stamps EXHIBIT B by hand
 (`stamper` + `dustBurst` + `inkMark`, at `STAMP_T()`) onto the evidence in its frame-0 place, and frame 0
-already carries the mark, so the loop closes on it. Motion kit: `turn`, `land`, `coinArc`/`coinTimes`; `L` adds
+already carries the mark, so the loop closes on it (non-premium; premium frame 0 is the portrait ident, and the loop
+closes on the bust in the stamp's oval). Motion kit: `turn`, `land`, `coinArc`/`coinTimes`; `L` adds
 hand-held parallax (`MOTION.parallax 0` turns it off).
 Seams: `carry` (same shot), `left` (default slide), `up` (a reveal), `slash` (into/out of noir), `cut` (coda).
 Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of silence).
