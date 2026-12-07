@@ -64,6 +64,12 @@ async function shot(page, t, file, type = 'jpeg') {
 function mixAudio(cues) {
   const dur = TL.duration, out = path.join(build, 'mix.wav');
   const inputs = ['-i', path.join(build, 'vo.wav'), '-stream_loop', '-1', '-i', MUSIC];
+  // a cue with no take anywhere (e.g. flare.wav when the licensed match was not downloaded) is dropped with a warning,
+  // not fatal: the reel still renders (owner 12.07.26: portable outside Claude)
+  const has = n => fs.existsSync(path.join(build, 'sfx', n + '.wav')) || fs.existsSync(path.join(ROOT, 'assets/sfx', n + '.wav'));
+  const missing = [...new Set(cues.filter(c => !has(c.sfx)).map(c => c.sfx))];
+  if (missing.length) console.warn('WARNING: no sound file for cue(s) ' + missing.join(', ') + ': skipped (run make_burn.py for flare/burn)');
+  cues = cues.filter(c => has(c.sfx));
   const sfxNames = [...new Set(cues.map(c => c.sfx))];
   // a per-episode take (build/sfx/<name>.wav) wins over the house library: licensed recordings (Epidemic Sound,
 // licensed per video) live only in that episode's build/ and are never committed or reused across episodes

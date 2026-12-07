@@ -1,16 +1,16 @@
 # Running Exhibit B outside Claude Code (contingency, not a plan)
 
 The repo is the show: any coding agent with a shell can follow `.claude/skills/exhibit-b-reel/SKILL.md` (tell it
-to read that file, `CLAUDE.md` and `docs/brand.md` first; only Claude Code loads the skill automatically).
+to read that file, `CLAUDE.md` and `docs/brand.md` first; only Claude Code loads the skill automatically; in Antigravity or any other agent say: "Read CLAUDE.md, docs/brand.md and .claude/skills/exhibit-b-reel/SKILL.md, then make episode NNN following the runbook").
 Below: everything the pipeline reaches outside the repo, and how to connect it elsewhere. Never paste a key into a chat.
 
 | Dependency | Here (Claude Code cloud) | Elsewhere |
 |---|---|---|
-| Studio (voice, props): Modal app `engine/modal_app.py` | `engine/studio.py` sends `Authorization: Bearer <EXHIBIT_KEY>`; the key is injected by the environment's network proxy | Set `EXHIBIT_KEY` (same value as the GitHub secret of that name) in the tool's own secret store or your shell, never in a file. `EXHIBIT_API` overrides the URL if the app moves. |
+| Studio (voice, props): Modal app `engine/modal_app.py` | `engine/studio.py` sends `Authorization: Bearer <EXHIBIT_KEY>`; the key is injected by the environment's network proxy | Set `EXHIBIT_KEY` (same value as the GitHub secret of that name; GitHub never shows a secret again, so if you don't have it saved: make a new random key, set it as the GitHub secret `EXHIBIT_KEY`, re-run the deploy workflow, and update the Claude environment's network secret too) in the tool's own secret store or your shell, never in a file. `EXHIBIT_API` overrides the URL if the app moves. |
 | Studio deploys | GitHub Actions `deploy-modal.yml` (secrets `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`, `EXHIBIT_KEY`) | Unchanged: push to main deploys. |
-| Licensed match + paper Foley (Epidemic Sound) | Higgsfield connector `download_sound_effect` (IDs in the runbook), one download per track per delivered version | Needs your own Epidemic Sound licence and its download, same per-version rule; or replace with house Foley in `assets/sfx` (lower bar). |
+| Licensed match + paper Foley (Epidemic Sound) | Higgsfield connector `download_sound_effect` (IDs in the runbook), one download per track per delivered version | Your own Epidemic Sound licence: download both into `episodes/epNNN/build/sfx_dl/{match,paper}.mp3`, run make_burn.py. Without them the render warns and uses the house burn with no match flare (below the bar). |
 | Music beds | `assets/music/*` in the repo | Unchanged. |
-| Render toolchain | Node + Playwright Chromium, Python 3, ffmpeg, preinstalled | Install them; `npm install`. Render ~15 min for 45 s. |
+| Render toolchain | Node + Playwright Chromium, Python 3, ffmpeg, preinstalled | `npm install`; `pip install -r requirements.txt`; ffmpeg on PATH; Playwright is not in package.json (the cloud has it globally): `npm i --no-save playwright && npx playwright install chromium`. Render ~15 min for 50 s. |
 | Repo | GitHub `SufiSoulLabs/exhibit-b`, push to main | Any git client with push access. |
 | Champions to compare against | `docs/reference/ep002_v5_master.mp4`; ep005 v17 rebuilt from commit `ecc0176` | Same (rebuild needs the studio and fresh licensed Foley). |
 

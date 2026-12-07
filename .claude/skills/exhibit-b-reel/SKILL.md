@@ -20,8 +20,13 @@ like an ad.
 
 ## 0. Check the kit (2 min)
 - `npm install` if `node_modules/` is missing. Node, Python 3, ffmpeg and Playwright's Chromium are needed.
+- Outside Claude Code's cloud (Antigravity, Cursor, Codex, a laptop; full list in `docs/portability.md`):
+  `pip install -r requirements.txt`; if `node -e "require('playwright')"` fails, `npm i --no-save playwright` then
+  `npx playwright install chromium`; set `EXHIBIT_KEY` in the tool's secret store or your shell (never a file, never a
+  chat); on Windows run the commands in WSL or Git Bash (`python3` may be `python`). Claude-only tools named below
+  have a stated fallback: use it, don't skip the step.
 - The studio (voice + props) is the Modal app `engine/modal_app.py`, reached over HTTPS by `engine/studio.py`.
-  The key is injected by the session's network proxy; never ask for it, never print it. If a studio call
+  The key is injected by the session's network proxy (elsewhere: the `EXHIBIT_KEY` env var); never ask for it, never print it. If a studio call
   returns 401/403 or the host is refused, stop and tell the owner (the environment's network secret is missing).
 - Next case number: last row of `docs/log.md` + 1. Folder: `episodes/epNNN/`.
 
@@ -62,7 +67,7 @@ for the owner at the top of the fact sheet.
   (arithmetic only: + − × ÷ **, round, min, max). `plan_check.py` evaluates each one and FAILS if any number on
   screen (doc rows, drum values, the big number, strips) is not in a caption, a source quote or this block.
   Show screen values as the viewer's real case (ep005: interest from the rounded monthly payment, $8,045, not $8,044).
-- The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov),
+- (Claude cloud) The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov),
   ask once to add that exact host; never cite from memory instead.
 - Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
   self-only limit, state tax exceptions; growth figures: rate, years, before inflation). Put the growth
@@ -152,7 +157,13 @@ Hard rules, check every one on stills:
 - Cues: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s; pencil −9 dB or quieter.
 - The burn verdict's sound: download a fresh licensed match + burning-paper take for THIS episode (Higgsfield
   search_sound_effects → download_sound_effect; host pdn.epidemicsound.com) into `episodes/epNNN/build/sfx/burn.wav`
-  with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. Licence is per video: never commit it or copy it to another episode. Every delivered version (v16, v17…) needs a
+  with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. The champion's two takes (use these unless the owner
+  rules otherwise): match `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper
+  `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13` (download_sound_effect quality high; curl the returned URL
+  unchanged to `build/sfx_dl/{match,paper}.mp3`). Licence is per video: never commit it or copy it to another episode. Without the Higgsfield connector: the owner
+  downloads both tracks from Epidemic Sound under their own licence into `build/sfx_dl/{match,paper}.mp3`, then run
+  make_burn.py. With neither, the render still works (house burn, no match flare; it warns): tell the owner the reel
+  is below the bar. Every delivered version (v16, v17…) needs a
   fresh download of both tracks; internal re-renders before delivery may reuse them. `make_burn.py` also writes `flare.wav`.
 
 Craft rules from the repo review (`docs/research/repo-review-2026-12.md`): carry each beat out of the last,
@@ -160,7 +171,7 @@ punch-in/hard cuts on key words (aim for a cut every ~2.5–3 s like the referen
 parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the music before the stamp.
 
 ## 8. QC, then render
-(Run from `/home/user/exhibit-b`: the Skill tool only finds this runbook from that cwd.) Props: if the generator
+(Run every command from the repo root; in Claude Code the Skill tool only finds this runbook from there.) Props: if the generator
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
@@ -193,12 +204,13 @@ with the caption band, overlapping text, cut-off sheets, odd glyphs, empty cards
 elsewhere (ep005 v7: a taller sheet hit the captions on line 8).
 Then a 15-fps strip from 0.5 s before to 0.5 s after each slash: the page change must happen under the crimson
 band and the new page must already be set (1 fps steps over it; ep005 v8 showed the bare cut both ways).
-Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning. Give
+Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning (if your
+tool cannot, ask the owner to paste the same material and prompt into a fresh chat). Give
 it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-line topic; ask for SHIP or REVISE,
 the worst defect with its timestamp, and one upgrade. Fix a REVISE before delivering, or tell the owner why not.
 
 ## 9. Deliver
-- Send the owner `exhibitb_NNN_vN.mp4` (copy of build/reel.mp4, repo root, never committed) with SendUserFile, the
+- Send the owner `exhibitb_NNN_vN.mp4` (copy of build/reel.mp4, repo root, never committed) with SendUserFile (elsewhere: give the owner its path), the
   caption, and the fact sheet with sources. The Google Drive connector caps uploads at ~7.5 MB (a master is ~90 MB):
   don't squeeze the master to fit; the owner saves it from the chat. When the owner names a new champion, update
   CLAUDE.md, brand.md ("Champion"), this runbook ("Bar") and docs/portability.md with the commit hash.

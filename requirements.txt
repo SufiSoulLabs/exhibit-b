@@ -1,0 +1,6 @@
+# Python for the local pipeline (build_timeline, make_burn, qc, plan_check, studio client, whisper/score tools).
+# The Modal studio's own GPU dependencies live in engine/modal_app.py and are installed by Modal, not here.
+numpy>=2.0
+scipy>=1.13
+soundfile>=0.12
+Pillow>=10
