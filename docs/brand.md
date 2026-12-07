@@ -137,3 +137,6 @@ These override the lines above where they conflict.
   left to right (`strike: "burn"` on verdict_card). Never a red line again.
 - **The villain object keeps to its scenes (owner, 12.07.26):** the meter lives in the scenes that are about it; it is
   not carried into the formula strips or the fix. ep004 v12 is the current best ("pretty awesome").
+- **Music (owner, 12.07.26):** the original beds win (noir_B_piano day bed, noir_A_jazz on the noir cut, entered on its
+  clean downbeat). The ported score engine (`engine/score.py`, `episode.json "score"`) was A/B'd on ep004 and lost; it
+  stays available, unused. IG safe box (y 270-1375, x 64-888) is a hard rule for the bust, still life and stamp.
