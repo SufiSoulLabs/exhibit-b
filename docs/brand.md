@@ -144,3 +144,6 @@ These override the lines above where they conflict.
   travels between them (about 1 s, eased, motion blur), with the still life passing out of focus in the foreground
   (parallax) under the caption line. The noir act stays behind its slashes; the fix returns to the hook's station.
   `episode.json "oneTake"`. Cuts are still allowed for the bust's close-ups. This is what stops it reading as slides.
+- **Nothing covers the bust (owner, 12.07.26: "He's the main character"):** no paper, prop, caption or foreground
+  object may overlap him. He is drawn above the scene, placed clear of the caption band (y 1230-1375), and leaves the
+  frame (a cut, never a fade) when a close shot of the evidence would put him in front of it (`oneTake.bust.show`).
