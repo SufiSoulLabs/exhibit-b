@@ -72,7 +72,7 @@ const BRAND_T = () => TL.lines[TL.lines.length - 1].end + (EP.open.gap ?? .1);
 const STAMP_T = () => STAMP_END() ? BRAND_T() + .25 : OPEN_T + .11;
 function brandHTML(t) {
   const ts = STAMP_T(), x = 540, y = EP.mascot ? 1235 : 860;
-  return paperWorld(t, false) + (EP.mascot ? cabinetCard(t, ts + .3) : '') + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
+  return paperWorld(t, false) + (EP.premium ? stillLife(LIFE_END) : '') + (EP.mascot ? cabinetCard(t, ts + .3) : '') + (t >= ts ? inkMark(x, y, { size: 70, rot: -6 }) : '') +
     dustBurst(t, ts, x, y - 10, { rx: 300, ry: 80 }) + stamper(t, ts, x, y + 120, { w: 930, rot: -6 }) + sunlight(t, false);
 }
 function openHTML(t) {
@@ -103,6 +103,8 @@ const NOIR_FLOOR = `<div style="position:absolute;inset:0;pointer-events:none;ba
 // the reel's one light event (EP.light_event {line, word, kind}), placed where the story turns
 const lightEventAt = (j, t) => { const e = EP.light_event; return e && e.line === TL.lines[j].id ? lightEvent(t, anchor(j)(e.word) - .1, e.kind) : ''; };
 function reactionHTML(j, t, a, noir) {
+  if (EP.premium) return (noir ? noirRoom() : paperWorld(t, false, EP.lines[j].act ?? 0)) + stillLife(LIFE_CLOSE, noir) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
+    keyLight(t, noir, { x: 44, y: 34, r: 74 }) + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
   return (noir ? noirWorld() : paperWorld(t, false, EP.lines[j].act ?? 0)) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
     sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
 }
@@ -125,7 +127,7 @@ function shotHTML(j, t) {
   if (sh) {
     const mz = sh.mascot === false ? '' : mascotHTML(t, { noir, at: sh.mascot || MASCOT_BOX, blur: (sh.mascot || {}).blur || 0, trace: (sh.mascot || {}).trace ?? true });
     const front = sh.mascot && sh.mascot.front;
-    return (noir ? noirRoom() : paperWorld(t, false, spec.act ?? 0)) + (front ? '' : mz) +
+    return (noir ? noirRoom() : paperWorld(t, false, spec.act ?? 0)) + (sh.life ? stillLife(sh.life, noir) : '') + (front ? '' : mz) +
       mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
       sc.render(t, ctx) + '</div>' + (front ? mz : '') + keyLight(t, noir, sh.key || {}) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0], { at: sh.mascot || MASCOT_BOX });
   }

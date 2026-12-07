@@ -304,7 +304,10 @@ const DEVICES = {
       const cell = (ch, pos, col) => {
         if (!/\d/.test(ch)) return `<span style="display:inline-block;width:22px;text-align:center;${mono(44, col, 'font-weight:600;')}">${ch}</span>`;
         const strip = Array.from({ length: 11 }, (_, k) => `<div style="height:64px;line-height:64px">${k % 10}</div>`).join('');
-        return `<span style="display:inline-block;position:relative;width:40px;height:64px;margin:0 2px;overflow:hidden;border-radius:3px;background:linear-gradient(#0A101C,#26324A 22%,#2E3B55 50%,#26324A 78%,#0A101C);box-shadow:inset 0 0 0 1px rgba(242,197,107,.25)">` +
+        // p.paper: ivory counter wheels (a real mechanical counter) instead of navy display cells
+        const wheel = p.paper ? 'background:linear-gradient(#8E8572,#E9E2D2 18%,#FBF8F1 50%,#E9E2D2 82%,#8E8572);box-shadow:inset 0 0 0 1px rgba(29,26,23,.35),0 1px 0 rgba(255,255,255,.6)'
+          : 'background:linear-gradient(#0A101C,#26324A 22%,#2E3B55 50%,#26324A 78%,#0A101C);box-shadow:inset 0 0 0 1px rgba(242,197,107,.25)';
+        return `<span style="display:inline-block;position:relative;width:40px;height:64px;margin:0 2px;overflow:hidden;border-radius:3px;${wheel}">` +
           `<div style="position:absolute;left:0;right:0;top:${(-64 * pos).toFixed(1)}px;text-align:center;${mono(44, col, 'font-weight:600;')}">${strip}</div></span>`;
       };
       // odometer: digit i (from the right) turns only while every lower digit is rolling past 9
@@ -315,16 +318,18 @@ const DEVICES = {
       const row = (r, i) => {
         const tr = times[i]; if (T2(t) < tr) return '';
         const to = r.value, n = String(Math.round(to)).length, k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
-        const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = r.hot ? '#FF8A7A' : C.cream;
+        const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = p.paper ? (r.hot ? C.crimson : INK) : r.hot ? '#FF8A7A' : C.cream;
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
         const lead = q => q < n - 1 && v < Math.pow(10, n - 1 - q) - .5;
         for (let q = 0; q < n; q++) { if (q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
         return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:space-between;align-items:center;${rise(t, tr, { dy: 8, d: .25 })}">` +
-          `<span style="${mono(21, r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
+          `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
           `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
       };
-      const plate = `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
+      const plate = p.paper ? `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;background:${RELIEF} 0 0/1080px 1920px,#FBF8F1;background-blend-mode:overlay;border-top:5px solid ${C.ink};` +
+        `box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${R.map(row).join('')}</div>` :
+        `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
         `box-shadow:inset 0 0 0 3px ${C.brass},inset 0 0 0 5px rgba(0,0,0,.4),3px 6px 6px rgba(72,46,24,.22),16px 26px 36px rgba(72,46,24,.2)">${R.map(row).join('')}</div>`;
       return L(cm, .95, hero(t, p.prop, B, { t0: p.enter === false ? -9 : c.start + .05 }, times.map(x => x + .05))) +
         L(cm, 1, (p.enter === false ? plate : landing(t, c.start + .25, plate, { dx: 0, dy: 40, rot: 2, s0: 1.06, ox: 540, oy: PY + PH / 2 })) + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));

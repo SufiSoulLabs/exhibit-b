@@ -600,6 +600,14 @@ function keyLight(t, noir, k = {}) {
   return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse ${(r * .8 * br).toFixed(1)}% ${(r * .5 * br).toFixed(1)}% at ${x}% ${y}%, rgba(255,206,150,.16), rgba(255,190,120,.05) 55%, rgba(0,0,0,0) 80%)"></div>` +
     `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse ${r}% ${r * .62}% at ${x}% ${y}%, rgba(3,4,8,0) 30%, rgba(3,4,8,.55) 70%, rgba(3,4,8,.9) 100%)"></div>`;
 }
+// the bohemian still life (pen, ink, dried rose, keys) as a set piece beside the narrator: owner 12.07.26, it belongs
+// with the bust's close-ups and the last page, not as a border on every frame. b = { x, y, w, rot, mirror, blur }
+function stillLife(b, noir = false) {
+  const { x, y, w, rot = -4, mirror = 1, blur = 0 } = b;
+  return `<img src="${PROPS}desk.png" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg) scaleX(${mirror});filter:${noir ? 'brightness(.5) saturate(.55) contrast(1.1)' : 'brightness(.94) saturate(1.1)'}${blur ? ` blur(${blur}px)` : ''} drop-shadow(10px 16px 14px rgba(${noir ? '0,0,0,.5' : '72,46,24,.22'}))">`;
+}
+const LIFE_CLOSE = { x: 20, y: 845, w: 400, rot: -5 };   // beside the bust's base in the reaction close-up
+const LIFE_END = { x: 60, y: 1475, w: 440, rot: -4 };    // under the cabinet card on the last page
 // the noir room without the blueprint grid (the grid read as an interface): warm-black, grain only
 function noirRoom() {
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 38%, #1A1F2B 0%, #0C0F16 55%, #06080C 100%)"></div>
