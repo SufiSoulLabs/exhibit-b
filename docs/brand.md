@@ -179,3 +179,7 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   growing (`oneTake.carry: [{prop, into}]`), so the eye always has the main object. The bohemian still life travels
   the same way (prop `desk.png`): ONE still life rides the move, never copies scattered along the desk in between.
   Check a 10-fps strip of every travel.
+- **The pause egg (owner, 12.07.26):** one Easter egg per episode, hidden in the one-take whip pan, for whoever pauses:
+  a kraft tag on red twine, typeset (never handwritten), with a dry anti-hero line about the episode's theme and no
+  numbers (`oneTake.egg`). It sits clear of everything carried across the move and is readable on a paused frame.
+  ep005: "Most people never pause. That's the business model."

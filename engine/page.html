@@ -200,7 +200,17 @@ function oneTakeHTML(j, t) {
     if (!rack) return h; const b = k === cam.b ? 9 * (1 - cam.k) : 9 * cam.k;
     return b < .2 ? h : `<div style="position:absolute;inset:0;filter:blur(${b.toFixed(2)}px)">${h}</div>`; }).join('');
   const fg = (O.fg || []).map(f => { const d = f.d ?? 1.6; return stillLife({ ...f, x: f.x - cx * d, y: f.y - cy * d, blur: f.blur ?? 7 }); }).join('');
-  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}${bust}</div>` + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
+  // THE EASTER EGG (owner 12.07.26): a kraft tag on red twine lying on the desk mid-travel, typeset, with a dry line for
+  // whoever pauses the whip pan. It takes a fraction of the travel blur so a paused frame can read it.
+  // oneTake.egg = { x, y, rot, lines: [text, text] }
+  const E = O.egg, eb = Math.min(v * .35, 22) * .07;
+  const egg = !E ? '' : `<div style="position:absolute;left:${(E.x - cx).toFixed(1)}px;top:${(E.y - cy).toFixed(1)}px;width:470px;transform:rotate(${E.rot ?? -4}deg);filter:${eb > .3 ? `blur(${eb.toFixed(2)}px) ` : ''}drop-shadow(8px 14px 12px rgba(72,46,24,.26))">` +
+    `<svg width="380" height="60" style="position:absolute;left:-150px;top:28px;overflow:visible"><path d="M0,40 C60,8 110,46 168,22" stroke="${C.crimson}" stroke-width="3" fill="none" stroke-linecap="round"/></svg>` +
+    `<div style="position:relative;background:linear-gradient(135deg,#CDB287,#BE9F72);clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);padding:26px 30px 24px 62px;box-shadow:inset 0 0 0 1px rgba(90,62,30,.25)">` +
+    `<div style="position:absolute;left:24px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#EDE6D6;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)"></div>` +
+    `<div style="${mono(13, '#5A4128', 'font-weight:600;letter-spacing:.2em;')}margin-bottom:10px">EXHIBIT B // NOTE</div>` +
+    E.lines.map(l => `<div style="font-family:'Display';font-style:italic;font-weight:400;font-size:31px;line-height:1.2;white-space:nowrap;color:${INK}">${l}</div>`).join('') + '</div></div>';
+  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}${bust}</div>` + egg + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
 }
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
 const SHEET_D = .42;

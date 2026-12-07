@@ -561,7 +561,16 @@
         "prop": "desk.png",
         "into": 4
       }
-    ]
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "Most people never pause.",
+        "That&rsquo;s the business model."
+      ]
+    }
   },
   "math": {
     "payment_60": {
