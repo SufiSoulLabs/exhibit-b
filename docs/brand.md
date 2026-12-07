@@ -147,3 +147,8 @@ These override the lines above where they conflict.
 - **Nothing covers the bust (owner, 12.07.26: "He's the main character"):** no paper, prop, caption or foreground
   object may overlap him. He is drawn above the scene, placed clear of the caption band (y 1230-1375), and leaves the
   frame (a cut, never a fade) when a close shot of the evidence would put him in front of it (`oneTake.bust.show`).
+
+### Still life placement (owner, 12.07.26)
+The bohemian desk still life (rose, key, pen, inkwell) lives at the frame edges of the daylight/noir scenes
+(oneTake desk/fg, a dim corner in noir) and on the last page. It no longer sits beside the bust in his close-ups
+or the verdict: there the bust stands alone.

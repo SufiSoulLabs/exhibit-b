@@ -608,7 +608,7 @@ function stillLife(b, noir = false) {
   const { x, y, w, rot = -4, mirror = 1, blur = 0 } = b;
   return `<img src="${PROPS}desk.png" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;transform:rotate(${rot}deg) scaleX(${mirror});filter:${noir ? 'brightness(.5) saturate(.55) contrast(1.1)' : 'brightness(.94) saturate(1.1)'}${blur ? ` blur(${blur}px)` : ''} drop-shadow(10px 16px 14px rgba(${noir ? '0,0,0,.5' : '72,46,24,.22'}))">`;
 }
-const LIFE_CLOSE = { x: 20, y: 845, w: 400, rot: -5 };   // beside the bust's base in the reaction close-up
+// LIFE_CLOSE retired 12.07.26 (owner): the still life lives at the frame edges and on the last page, not beside the bust
 const LIFE_END = { x: 30, y: 1195, w: 300, rot: -4 };    // in front of the cabinet card's foot, inside IG's safe box (bottom 545 px is covered by IG's caption)
 // the noir room without the blueprint grid (the grid read as an interface): warm-black, grain only
 function noirRoom() {

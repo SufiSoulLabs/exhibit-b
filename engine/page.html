@@ -106,7 +106,7 @@ const NOIR_FLOOR = `<div style="position:absolute;inset:0;pointer-events:none;ba
 // the reel's one light event (EP.light_event {line, word, kind}), placed where the story turns
 const lightEventAt = (j, t) => { const e = EP.light_event; return e && e.line === TL.lines[j].id ? lightEvent(t, anchor(j)(e.word) - .1, e.kind) : ''; };
 function reactionHTML(j, t, a, noir) {
-  if (EP.premium) return (noir ? noirRoom() : paperWorld(t, false, EP.lines[j].act ?? 0)) + stillLife(LIFE_CLOSE, noir) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
+  if (EP.premium) return (noir ? noirRoom() : paperWorld(t, false, EP.lines[j].act ?? 0)) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
     keyLight(t, noir, { x: 44, y: 34, r: 74 }) + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
   return (noir ? noirWorld() : paperWorld(t, false, EP.lines[j].act ?? 0)) + mascotHTML(t, { noir, at: MASCOT_CLOSE }) +
     sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
