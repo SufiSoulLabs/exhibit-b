@@ -64,12 +64,12 @@ const DEVICES = {
     family: 'hook', render: (t, c, p) => {
       const H0 = p.at || { x: 260, y: 650 };
       const tp = at(c, p.punch), tt = at(c, p.tagWord);
-      const cm = camAt(t, shots([[0, [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
+      const cm = camAt(t, shots([[0, p.cam0 || [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
       const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
       const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
       const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';
-      return insertWin(L(cm, 1, center(380, `opacity:${ho}`, `<div style="${display(170, C.ink)}">${p.title}</div>`) +
-          center(548, slam(t, tt, -2) + `opacity:${ho};`, tag(p.tag, C.crimson, '#fff', 24)) +
+      return insertWin(L(cm, 1, center(p.titleY || 380, `opacity:${ho}`, `<div style="${display(p.titleSize || 170, C.ink)}">${p.title}</div>`) +
+          center(p.tagY || 548, slam(t, tt, -2) + `opacity:${ho};`, tag(p.tag, C.crimson, '#fff', 24)) +
           box(H0.x, H0.y, null, null, `transform:${turn(t, .25)}`, docHTML(p.doc)) + mult) +
         (p.aside ? L(cm, 1.04, scrawl(p.aside.x ?? H0.x + 340, p.aside.y ?? H0.y + 430, p.aside.text, t, at(c, p.aside.word) + .1, { size: 60 })) : ''), p.insert === true && !ho, tp - .06);
     },
@@ -190,18 +190,19 @@ const DEVICES = {
   verdict_card: {
     family: 'verdict', render: (t, c, p) => {
       const ta = at(c, p.strikeWord), tr = at(c, p.afterWord), td = at(c, p.aside?.word, c.end - .5);
-      const cm = camAt(t, shots([[c.start, WIDE, .04], [td - .05, frame(140, 495, 960, 1000, { fill: .96 }), .04]], c.end));   // the kicker stays in the box (never under the tabs)
+      const dy = p.dy || 0;
+      const cm = camAt(t, shots(p.plain ? [[c.start, WIDE, .03]] : [[c.start, WIDE, .04], [td - .05, frame(140, 495, 960, 1000, { fill: .96 }), .04]], c.end));   // the kicker stays in the box (never under the tabs)
       const gb = p.ghostMatch ? XRAY_END.pg : { x: 520, y: 470, w: 540 };
       const gop = p.ghostMatch ? lerp(.34, .16, P(t, c.start + .15, .6, ease.inOut)) : .16;
       const ghost = p.ghost ? `<img src="${PROPS}${p.ghost}.png" style="position:absolute;left:${gb.x}px;top:${gb.y}px;width:${gb.w}px;opacity:${gop.toFixed(3)};filter:grayscale(1) brightness(1.6)">` : '';
       // match cut from the x-ray: the ghost is seen through the x-ray's resting camera, so it holds the card's exact place
       const gcam = p.ghostMatch ? (([z, ax, ay, px, py]) => ({ z, ax, ay, px, py }))(XRAY_END.cam()) : cm;
       return L(gcam, p.ghostMatch ? 1 : .85, ghost) +
-        L(cm, 1, thesisRule(t, c.start, 500, 520) +
-          center(520, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`) +
-          center(600, rise(t, c.start + .1, { d: .35 }), `<div style="${display(118, C.cream)}">${p.before}</div>`) +
-          center(760, rise(t, tr - .12, { d: .35 }), `<div style="${display(118, C.cream)}">${p.after}</div>`) +
-          inkLayer(t, strikeAt(t, ta + .1, 150, 662, 930, { width: 9 }))) +
+        L(cm, 1, (p.plain ? '' : thesisRule(t, c.start, 500 + dy, 520) +
+          center(520 + dy, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`)) +
+          center(600 + dy, rise(t, c.start + .1, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.before}</div>`) +
+          center(760 + dy, rise(t, tr - .12, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.after}</div>`) +
+          inkLayer(t, strikeAt(t, ta + .1, p.strikeX?.[0] ?? 150, 662 + dy, p.strikeX?.[1] ?? 930, { width: 9 }))) +
         (p.aside ? L(cm, 1.08, scrawl(520, 900, p.aside.text, t, td, { size: 76, rot: -6, color: C.gold })) : '');
     },
     cues: (c, p) => [[at(c, p.strikeWord) + .1, 'click', -12], ...(p.aside ? [[at(c, p.aside.word), 'click', -15]] : [])] },
@@ -255,10 +256,11 @@ const DEVICES = {
         let glow = '';
         if (r.hot && p.lamp) { const d = t - (at(c, p.lamp.word) - .05), on2 = d < 0 ? 0 : d < .07 ? 1 : d < .13 ? .25 : 1;
           if (on2) glow = `<div style="position:absolute;left:-320px;right:-320px;top:-330px;bottom:-330px;pointer-events:none;mix-blend-mode:screen;opacity:${(on2 * .95).toFixed(2)};background:radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,214,140,.42), rgba(255,190,110,.14) 40%, rgba(0,0,0,0) 70%)"></div>`; }
+        if (p.paper) return `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px 14px;margin:0 -14px;border-bottom:2px dotted rgba(62,76,97,.3);opacity:${on ? 1 : 0};${lit ? `box-shadow:0 0 0 ${(3 * P(t, th + .05, .12)).toFixed(2)}px ${C.crimson};` : ''}${mono(25, r.hot ? C.ink : '#8A8273', 'font-weight:600;')}">${glow}<span>${r.label}</span><span style="color:${lit ? C.crimson : 'inherit'}">${r.value}</span></div>`;
         return `<div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:22px 14px;margin:0 -14px;border-bottom:2px dotted #3A4868;opacity:${on ? 1 : 0};${ring}${mono(25, r.hot ? C.cream : '#8C97B0', 'font-weight:600;')}">${glow}<span>${r.label}</span><span style="color:${lit ? C.gold : 'inherit'}">${r.value}</span></div>`;
       };
-      const head = `<div style="${mono(22, C.gold, 'font-weight:600;')}">${p.title}</div><div style="${mono(15, '#7F8CA8')}margin-top:8px">${p.sub || ''}</div><div style="height:3px;background:${C.gold};margin:16px 0 4px"></div>`;
-      const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: true, rule: C.gold, pad: 36 }));
+      const hc = p.paper ? FORM_INK : C.gold, head = `<div style="${mono(22, hc, 'font-weight:600;')}">${p.title}</div><div style="${mono(15, p.paper ? '#8A8273' : '#7F8CA8')}margin-top:8px">${p.sub || ''}</div><div style="height:3px;background:${p.paper ? C.ink : C.gold};margin:16px 0 4px"></div>`;
+      const doc = box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, slip(head + R.map(row).join(''), { w: Wd, noir: !p.paper, rule: p.paper ? C.ink : C.gold, pad: 36 }));
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
         `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px"><span style="color:${C.gold};font-style:italic">≈</span>${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
       const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;

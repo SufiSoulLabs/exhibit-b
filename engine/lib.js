@@ -289,8 +289,9 @@ function mascotEmber(t, B, { noir = false, flare = null } = {}) {
   }
   return smoke + glow;
 }
-function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null, trace = true } = {}) {
+function mascotHTML(t, { noir = false, at = MASCOT_BOX, flare = null, trace = true, blur = 0 } = {}) {
   const m = EP.mascot; if (!m) return '';
+  if (blur) return `<div style="position:absolute;inset:0;filter:blur(${blur}px)">${mascotHTML(t, { noir, at, flare, trace })}</div>`;
   const B = at, sc = B.w / 340, [ex, ey] = MPT().ear;
   const tr = m.trace && trace ? box(B.x + B.w * (ex - .04), B.y + B.w * (ey + .04), null, null,
     `transform:rotate(14deg) scale(${sc.toFixed(3)});transform-origin:10% 50%;background:#FBF8F1;padding:5px 10px 4px;box-shadow:2px 3px 4px rgba(${noir ? '6,10,20,.6' : '72,46,24,.3'});border-top:2px solid ${C.ink};filter:${noir ? 'brightness(.55) saturate(.7)' : 'none'}`,
@@ -589,6 +590,20 @@ function noirWorld() {
   return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, ${C.noir2} 0%, ${C.noir} 70%)"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,200,.07) 1px,transparent 1px),linear-gradient(rgba(120,150,200,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(120,150,200,.10) 2px,transparent 2px);background-size:45px 45px,45px 45px,270px 270px,270px 270px;background-position:0 0,0 0,-1px -1px,-1px -1px"></div>
     <div class="grain" style="opacity:.10;mix-blend-mode:screen"></div>` + crosses('#4D5D80');
+}
+// PREMIUM (owner 12.07.26: v9 is a 7, aim for 10): one key light per shot, from up-left, and a room that falls away.
+// k = { x, y, r } (the pool's centre and radius in % of the frame). Replaces sunlight/haze/floor on a 'shot' line.
+function keyLight(t, noir, k = {}) {
+  const x = k.x ?? 38, y = k.y ?? 34, r = k.r ?? 62, br = 1 + .02 * Math.sin(t * .4);
+  if (!noir) return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(128deg, rgba(255,236,204,.34) 0%, rgba(255,236,204,.08) 34%, rgba(255,236,204,0) 52%)"></div>` +
+    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse ${r}% ${r * .72}% at ${x}% ${y}%, rgba(80,58,44,0) 45%, rgba(80,58,44,.26) 78%, rgba(52,36,30,.5) 100%)"></div>`;
+  return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse ${(r * .8 * br).toFixed(1)}% ${(r * .5 * br).toFixed(1)}% at ${x}% ${y}%, rgba(255,206,150,.16), rgba(255,190,120,.05) 55%, rgba(0,0,0,0) 80%)"></div>` +
+    `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse ${r}% ${r * .62}% at ${x}% ${y}%, rgba(3,4,8,0) 30%, rgba(3,4,8,.55) 70%, rgba(3,4,8,.9) 100%)"></div>`;
+}
+// the noir room without the blueprint grid (the grid read as an interface): warm-black, grain only
+function noirRoom() {
+  return `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 40% 38%, #1A1F2B 0%, #0C0F16 55%, #06080C 100%)"></div>
+    <div class="grain" style="opacity:.14;mix-blend-mode:screen"></div>`;
 }
 function crosses(color) {
   const pts = [[72, 236], [1008, 236], [72, 1452], [1008, 1452]];

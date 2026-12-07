@@ -120,6 +120,15 @@ function shotHTML(j, t) {
   // edge: a hard punch-in (no ease, a cut) on the dry-wit word, held to the line's end
   const punch = 1;   // the punch no longer scales (nothing may leave the frame): the light closes in instead
   const s = cameraPush(t, sa, sb, spec.push ?? 0) * STAGE_SCALE;
+  // a premium 'shot' (spec.shot): a clean world (no desk still life, no grid), one key light, the bust placed by the shot
+  const sh = spec.shot;
+  if (sh) {
+    const mz = sh.mascot === false ? '' : mascotHTML(t, { noir, at: sh.mascot || MASCOT_BOX, blur: (sh.mascot || {}).blur || 0, trace: (sh.mascot || {}).trace ?? true });
+    const front = sh.mascot && sh.mascot.front;
+    return (noir ? noirRoom() : paperWorld(t, false, spec.act ?? 0)) + (front ? '' : mz) +
+      mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
+      sc.render(t, ctx) + '</div>' + (front ? mz : '') + keyLight(t, noir, sh.key || {}) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0], { at: sh.mascot || MASCOT_BOX });
+  }
   return (noir ? noirWorld() : paperWorld(t, true, spec.act ?? 0)) + mascotHTML(t, { noir }) +
     mb.def + `<div style="position:absolute;inset:0;${mb.css}transform-origin:50% ${STAGE_ORIGIN};opacity:${sm.op.toFixed(3)};transform:translate(${sm.dx.toFixed(1)}px,${sm.dy.toFixed(1)}px) scale(${s.toFixed(4)})">` +
     `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + lightEventAt(j, t) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0]);
@@ -165,7 +174,7 @@ window.renderAt = function (t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + sheetHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) ? '' :
+  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + sheetHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) || spec.shot ? '' :
     eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
       const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
       const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
