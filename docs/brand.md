@@ -152,6 +152,9 @@ These override the lines above where they conflict.
   whispered "Exhibit B" his ember flares once. No mouth movement, no expressions.
 - **Props must be well known (owner, 12.06.26):** a prop is an object anyone recognises at a glance (the brass taxi meter
   was replaced by a classic American parking meter). Bohemian detail yes, obscure objects no.
+- **Props must be aesthetic objects (owner 12.07.26, on ep006's piggy bank: "not aesthetic").** No cute, childish or
+  cartoon objects (piggy banks, toy cars, cartoon money bags). Pick the object an art director would light: worn
+  brass, leather, glass, lacquer, paper with age; the metaphor can be adult even when the idiom is childish.
 - **A Victorian touch (owner, 12.06.26):** the bust wears a loosely tied black silk cravat (no pocket watch: "not
   needed"). The end card is a Victorian cabinet card: cream mount, double engraved rule with corner rosettes, a
   gilt-bevelled oval onto a noir backdrop with the bust inside, "Case Nº NNN" imprint at the foot; the EXHIBIT B stamp

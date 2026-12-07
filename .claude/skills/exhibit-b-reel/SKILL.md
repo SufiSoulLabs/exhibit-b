@@ -122,7 +122,7 @@ without a summoning word. The adding machine is not a default: use it only when 
 being done (a total being added up, a tape printing numbers). The desk still-life is set dressing, not a prop.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
 Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
-reject and re-roll (`--seed 8, 9…`) if it has letters/numbers on it, is glossy, saturated orange, or the
+reject and re-roll (`--seed 8, 9…`) if it is cute or childish (no piggy banks: brand.md "Props must be aesthetic"), if it has letters/numbers on it, is glossy, saturated orange, or the
 cut-out ate part of the object. Shared props live in `assets/props/` (adding machine `adder.png`, `jar.png`,
 `jar_plain.png` for x-rays, `desk.png`); episode props in `episodes/epNNN/props/` (load with
 `../episodes/epNNN/props/<name>.png`, or copy into `assets/props/`).
