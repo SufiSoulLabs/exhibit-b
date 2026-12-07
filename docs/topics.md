@@ -6,7 +6,7 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [x] 401(k) fund fees (evidence: the expense ratio on the fund fact sheet)
 - [x] The 84-month car loan (evidence: the term line on the loan contract)
 - [ ] Your tax refund is an interest-free loan to the IRS (evidence: the W-4)
-- [ ] Overdraft fees (evidence: the bank statement line)
+- [x] Overdraft fees (evidence: the bank statement line)
 - [ ] Subscription creep (evidence: the recurring charges on a card statement)
 - [ ] ESPP discount left unclaimed (evidence: the enrolment form)
 - [ ] Roth vs traditional (evidence: W-2 box 12)

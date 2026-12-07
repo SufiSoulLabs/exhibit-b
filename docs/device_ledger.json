@@ -117,6 +117,52 @@
     "summon_prop:prop.x=660",
     "summon_prop:prop.y=880"
    ]
+  },
+  {
+   "id": "ep006",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "doc_marks",
+    "meter_run",
+    "meter_run",
+    "box_reveal",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:box_reveal",
+    "device:doc_marks",
+    "device:hook_document",
+    "device:meter_run",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:CHECKING STATEMENT #006",
+    "doc:THE FEE",
+    "hook_document:at.x=320",
+    "hook_document:at.y=630",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:doc_marks",
+    "line4:meter_run",
+    "line5:meter_run",
+    "line6:box_reveal",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "meter_run:box.w=440",
+    "meter_run:box.x=320",
+    "meter_run:box.y=370",
+    "prop:ep006_umbrella",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=300",
+    "refile_document:prop.x=668",
+    "refile_document:prop.y=800",
+    "summon_prop:prop.w=340",
+    "summon_prop:prop.x=650",
+    "summon_prop:prop.y=870"
+   ]
   }
  ]
 }
