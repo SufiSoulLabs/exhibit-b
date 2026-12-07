@@ -572,7 +572,11 @@
     ],
     "rack": [
       4
-    ]
+    ],
+    "carry": {
+      "prop": "ep005_odometer",
+      "into": 4
+    }
   },
   "math": {
     "payment_60": {

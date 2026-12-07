@@ -174,3 +174,6 @@ front, flakes lifting off. Never a faint dark copy of the words. Sound: a record
 never committed, downloaded again for every new episode). The synth `assets/sfx/burn.wav` is the fallback.
 - **Voice upgrade is parked, not dropped (owner, 12.07.26):** Ryan stays for now; a better narrator is the next big lift
   after the visuals. Raise it when the visuals are at the bar, don't swap voices mid-series without the owner.
+- **No empty frame on a one-take travel (owner, 12.07.26: "how do you populate the area in between?"):** the villain
+  object is carried across the move. One copy flies from its place in the old shot to its place in the new one,
+  growing (`oneTake.carry: {prop, into}`), so the eye always has the main object. Check a 10-fps strip of every travel.
