@@ -173,3 +173,30 @@ The files here are no longer byte for byte the originals. The full rule is in `c
 
 Measured values (duration, LUFS, true peak, gain applied) are in `catalog.json`; `node verify.mjs` checks
 them against the files.
+
+## editorial-dossier-studio Foley (16 effects, CC0), imported 12.07.26
+
+From the owner's earlier studio, `SufiSoulLabs/editorial-dossier-studio` (`assets/foley/`), whose
+`references/license_manifest.json` records each file's licence and source (copied below). Peak-normalized to
+-7 dBFS on import to match this library's levels.
+
+| File | Licence | Source |
+|---|---|---|
+| `box_thud.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `cardboard_tap.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `detent_click.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `dossier_slide.wav` | CC0-1.0 | Kenney Casino Audio card-slide-1.ogg, CC0-1.0 (https://kenney.nl/assets/casino-audio) |
+| `heavy_ink_stamp.wav` | CC0-1.0 | Kenney Impact/RPG Audio CC0-1.0 composite stamp-thud (https://kenney.nl/assets/impact-sounds) |
+| `highlighter_swipe.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `ink_stamp_soft.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `mechanical_click.wav` | CC0-1.0 | Kenney UI Audio click1.ogg, CC0-1.0 (https://kenney.nl/assets/ui-audio) |
+| `paper_flip_crisp.wav` | CC0-1.0 | Kenney RPG Audio bookFlip1.ogg, CC0-1.0 (https://kenney.nl/assets/rpg-audio) |
+| `paper_flip_soft.wav` | CC0-1.0 | Luckius Various Paper Sound Effects Paper Sound - 2.wav, CC0-1.0 (https://opengameart.org/content/various-paper-sound-effects) |
+| `paper_tick.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `pen_underline.wav` | CC0-1.0 | AntumDeluge/NachtmahrTV pencil_write.ogg, CC0-1.0 (https://opengameart.org/content/pencil-sounds) |
+| `pencil_notch.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `receipt_feed_zip.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `sub_boom.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+| `whip_whoosh.wav` | CC0-1.0 | reel-maker deterministic physical-model CC0-1.0 synthesis |
+
+`burn.wav`: synthesized here by `engine/synth_burn.py` (numpy noise, fixed seed), dedicated to CC0.

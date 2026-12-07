@@ -112,7 +112,7 @@ const DEVICES = {
         (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
         L(cm, 1.03, prop(pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 })), ins, tb - .04);
     },
-    cues: (c, p) => [[c.start + .05, 'paper', -9], [at(c, p.box.word) + .05, 'click', -13], [at(c, p.prop.word) - .1, 'click', -14], [at(c, p.prop.word) + .25, 'click', -8]] },
+    cues: (c, p) => [[c.start + .05, 'dossier_slide', -12], [at(c, p.box.word) + .05, 'pen_underline', -18], [at(c, p.prop.word) - .1, 'click', -14], [at(c, p.prop.word) + .25, 'click', -8]] },
 
   // FORMULA: the mechanism as ledger strips, one per step, each with its status; footnote and source line.
   ledger_strips: {
@@ -263,7 +263,7 @@ const DEVICES = {
       const ins = p.insert === true && t >= tb - .05 && t < tpr - .1;
       return `<div style="opacity:${out.toFixed(3)}">${insertWin(L(cm, 1, body), ins, tb - .05)}</div>`;
     },
-    cues: (c, p) => [[at(c, p.newRow.word) + .05, 'click', -14], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
+    cues: (c, p) => [[at(c, p.newRow.word) + .05, 'pen_underline', -18], ...(p.prop ? [[at(c, p.prop.word) - .05, 'click', -10]] : []),
       ...(p.tuck ? [[at(c, p.tuck.word) - .05, 'click', -12], [at(c, p.tuck.wallet.word) + .45, 'paper', -8]] : []), ...(p.aside ? [[at(c, p.aside.word) - .05, 'click', -15]] : []), [at(c, p.clear) + .05, 'paper', -6]] },
 
   // REFILE + METER (the fix in two shots): the fact sheet returns at the hook's place and size, its key row ruled and
@@ -385,7 +385,7 @@ const DEVICES = {
         L(cm, 1, (p.enter === false ? plate : landing(t, c.start + .25, plate, { dx: 0, dy: 40, rot: 2, s0: 1.06, ox: 540, oy: PY + PH / 2 })) + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));
     },
     cues: (c, p) => p.drums.flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
-      return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'click', -19 - (k % 3)]).concat([[t0 + d, 'click', -9]]); }) },
+      return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'detent_click', -25 - (k % 3)]).concat([[t0 + d, 'detent_click', -15]]); }) },
 };
 
 // SCENES from the plan
