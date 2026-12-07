@@ -150,7 +150,7 @@ These override the lines above where they conflict.
 
 ### Still life placement (owner, 12.07.26)
 The bohemian desk still life (rose, key, pen, inkwell) lives at the frame edges of the daylight/noir scenes
-(oneTake desk/fg, a dim corner in noir) and on the last page. It no longer sits beside the bust in his close-ups
+(oneTake desk/fg in daylight) and on the last page. Never in noir (owner 12.07.26: it looks wrong on the blue). It no longer sits beside the bust in his close-ups
 or the verdict: there the bust stands alone.
 
 ### Type (owner, 12.07.26)
