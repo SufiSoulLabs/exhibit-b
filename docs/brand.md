@@ -172,3 +172,5 @@ The burnt words turn to **ash**: mottled grey char with crumbled edges and holes
 front, flakes lifting off. Never a faint dark copy of the words. Sound: a recorded match flare + burning paper
 (licensed per video from Epidemic Sound through the Higgsfield connector; lives only in that episode's build/sfx/,
 never committed, downloaded again for every new episode). The synth `assets/sfx/burn.wav` is the fallback.
+- **Voice upgrade is parked, not dropped (owner, 12.07.26):** Ryan stays for now; a better narrator is the next big lift
+  after the visuals. Raise it when the visuals are at the bar, don't swap voices mid-series without the owner.
