@@ -362,7 +362,7 @@ const DEVICES = {
         `<div style="position:absolute;inset:0;transform-origin:${D.x + Wd / 2}px ${D.y + hS / 2}px;transform:rotate(-2.2deg)">` +
         `<div style="position:absolute;left:${D.x + 22}px;top:${D.y + 30}px;width:${Wd}px;height:${hS - 40}px;background:rgba(0,0,0,.75);filter:blur(16px)"></div>` + doc0 + '</div>';
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
-        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value, NUMFMT[p.number.fmt] || money)}</div></div>`) : '';
+        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(p.number.size || 140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value, NUMFMT[p.number.fmt] || money)}</div></div>`) : '';
       const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;
       // a slow push-in across the line (the camera breathes; a slide does not)
       const push = pool ? `transform-origin:476px ${D.y + 260}px;transform:translateX(-56px) scale(${(.78 + .04 * ease.inOut(clamp((t - c.start) / (c.end - c.start)))).toFixed(4)})` : '';   // centred on IG's safe box (x 64-888)

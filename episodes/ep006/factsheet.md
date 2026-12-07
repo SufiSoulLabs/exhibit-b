@@ -4,10 +4,13 @@
 - **The exhibit is fictional.** "CHECKING STATEMENT #006", the bank name, form and file labels (006-A/B) are
   exhibit labels. The statement shows one $26.00 debit card purchase on an empty account, a $35.00 overdraft fee,
   an ending balance of −$61.00 and 3 days overdrawn: the CFPB's typical case, filled in.
-- **The source is dated January 2024.** The $35 / under $26 / three days figures come from the CFPB's press release
-  of Jan. 17, 2024, which proposed an overdraft rule. The episode cites only those three figures, not the rule, and
-  makes no claim about whether that rule took effect. (I did not verify the rule's later status; it is not needed for
-  any line.) "$35" is what large banks (over $10 billion in assets) *typically* charge; some banks charge less or none.
+- **There is no federal overdraft fee cap today.** The $35 / under $26 / three days figures come from the CFPB's
+  press release of Jan. 17, 2024, which proposed an overdraft rule. The CFPB finalized it on Dec. 12, 2024
+  (89 FR 106768, effective date Oct. 1, 2025), and Congress disapproved it: Public Law 119-10 (S.J. Res. 18),
+  approved May 9, 2025, says the rule "shall have no force or effect". The episode cites only the three figures,
+  never the rule, and nothing in the script or caption implies a cap. (eCFR still displayed § 1026.62 "Overdraft
+  credit" on 12.07.26: a publication lag; the Public Law controls.) "$35" is what large banks (over $10 billion in
+  assets) *typically* charged in the CFPB's 2024 data; some banks charge less or none.
 - **"Under $26":** the CFPB says the majority of debit card overdrafts are *for less than* $26. The episode uses $26
   as the worked example. A smaller purchase gives a higher rate, so 16,378% is, if anything, an understatement.
 - **"16,378% a year" is our arithmetic, not a CFPB figure.** It prices the $35 fee as a finance charge on a $26 loan
@@ -31,7 +34,13 @@
    (f): "A consumer may also revoke consent at any time in the manner made available to the consumer for providing
    consent." Commentary 17(f): revoking "does not require the financial institution to waive or reverse any overdraft
    fees assessed ... prior to" it.
-3. Supporting (not quoted on screen): CFPB Data Point, "Checking account overdraft" (July 2014): "the median amount
+3. Public Law 119-10 (S.J. Res. 18), approved May 9, 2025
+   https://www.govinfo.gov/content/pkg/PLAW-119publ10/html/PLAW-119publ10.htm
+   "Congress disapproves the final rule submitted by the Bureau of Consumer Financial Protection relating to
+   ``Overdraft Lending: Very Large Financial Institutions'' (89 Fed. Reg. 106768 (December 30, 2024)), and such rule
+   shall have no force or effect." With the CFPB's final-rule page (issued Dec. 12, 2024; effective date Oct. 1, 2025):
+   https://www.consumerfinance.gov/rules-policy/final-rules/overdraft-lending-very-large-financial-institutions-final-rule/
+4. Supporting (not quoted on screen): CFPB Data Point, "Checking account overdraft" (July 2014): "the median amount
    that leads to an overdraft fee is $24" (debit card); "more than half becoming positive within three days".
    https://files.consumerfinance.gov/f/201407_cfpb_report_data-point_overdrafts.pdf
 

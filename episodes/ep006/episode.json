@@ -432,7 +432,8 @@
      "value": 16378,
      "kicker": "APR // ONE OVERDRAFT",
      "approx": false,
-     "fmt": "pct"
+     "fmt": "pct",
+     "size": 210
     },
     "lamp": {
      "word": "loan,"
@@ -510,6 +511,11 @@
    "claim": "No overdraft fee on ATM and one-time debit card transactions unless the consumer opted in; the opt-in can be revoked at any time (Regulation E, 12 CFR 1005.17(b)(1), (f))",
    "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/17/",
    "quote": "a financial institution holding a consumer's account shall not assess a fee or charge on a consumer's account for paying an ATM or one-time debit card transaction pursuant to the institution's overdraft service, unless the institution: ... (iii) Obtains the consumer's affirmative consent, or opt-in ... A consumer may also revoke consent at any time in the manner made available to the consumer for providing consent."
+  },
+  {
+   "claim": "No federal overdraft fee cap: the CFPB's Dec 2024 overdraft rule was disapproved by Congress (Public Law 119-10, May 9, 2025); the episode cites none of it",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ10/html/PLAW-119publ10.htm",
+   "quote": "Congress disapproves the final rule submitted by the Bureau of Consumer Financial Protection relating to ``Overdraft Lending: Very Large Financial Institutions'' (89 Fed. Reg. 106768 (December 30, 2024)), and such rule shall have no force or effect. Approved May 9, 2025."
   }
  ],
  "mascot": {
