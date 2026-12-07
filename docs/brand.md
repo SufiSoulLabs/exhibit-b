@@ -128,3 +128,10 @@ These override the lines above where they conflict.
 - **The bar (owner, 12.07.26):** ep004 v9 (commit 3e86c5c) is a 7/10, and a 7 is the floor, not the goal. Every new
   reel must be at least this good on every axis (story, mascot, paper motion, type, sound, voice, no static, no
   collisions) and better on at least one. We aim for 10. A reel that is worse than ep004 v9 anywhere does not ship.
+
+- **Premium look (owner, 12.07.26, ep004 v10-v12):** clean world per shot (no desk border, no noir grid, no header on
+  premium shots), one key light from up-left, the bust staged per shot (over-the-shoulder in the hook, off screen when
+  the evidence has the frame, the subject of the verdict). The bohemian still life belongs with the bust: his close-ups,
+  the verdict, and the last page (under the cabinet card). Counter wheels: ivory on paper, until something better.
+- **Cross-outs burn (owner, 12.07.26):** the red strike line is replaced by the narrator's match: the words burn to ash
+  left to right (`strike: "burn"` on verdict_card). Never a red line again.
