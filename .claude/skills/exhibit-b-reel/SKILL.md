@@ -129,7 +129,7 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
   captions, so frame the whole object (not one row of it), and hide titles that a punch-in would push under the header.
 Time everything to words with `c.at('word')`: nothing appears before it is spoken.
 Hard rules, check every one on stills:
-- Frame 0 is a finished composition: the evidence and the title are already there.
+- Frame 0 is a finished composition (premium: the portrait ident; otherwise the evidence and the title).
 - Nothing leaves the frame, ever (STAGE_SCALE is 1.05: keep content within x 60–1020).
 - No collisions with each other, the header (y < 300) or the caption band (y 1290–1420).
 - One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s.
