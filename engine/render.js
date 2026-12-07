@@ -170,7 +170,7 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
     // FILM (owner 12.07.26, "what lacks"): one photographed look over the whole reel. The brightest highlights (paper
     // under the key, the noir lamp) bloom softly with a warm halation; a gentle filmic curve (no pure black or white).
     const FILM = `[g0]split[gx][gy];[gy]format=gbrp,curves=all='0/0 0.72/0 1/1',gblur=sigma=26,colorchannelmixer=rr=1:gg=0.78:bb=0.5[gh];` +
-      `[gx]format=gbrp[gr];[gr][gh]blend=all_mode=screen:all_opacity=0.2,curves=master='0/0.015 0.25/0.235 0.75/0.775 1/0.985',noise=c0s=7:c0f=t[v]`;
+      `[gx]format=gbrp[gr];[gr][gh]blend=all_mode=screen:all_opacity=0.2,curves=master='0/0.015 0.25/0.235 0.75/0.775 1/0.985',format=yuv420p,noise=c0s=7:c0f=t[v]`;   // grain on luma (yuv), after the grade;
     const grade = nl.length
       ? `[0:v]split[a][b];[a]lut3d=file=${lut('day')}:interp=tetrahedral[d];[b]lut3d=file=${lut('noir')}:interp=tetrahedral[n];` +
         `[d][n]overlay=enable='between(t,${nl[0].start.toFixed(3)},${nl[nl.length - 1].next.toFixed(3)})'[g0];` + FILM
