@@ -120,6 +120,10 @@ These override the lines above where they conflict.
   trace slip): "we never know when we're gonna post."
 - **The slash hides the page change** between daylight and noir; nothing busy lands right after it (the x-ray came too
   close and is not needed in every episode). Give the first noir beat ~1 s of calm.
+- **The slash exists to cover the white ↔ noir change (owner, 12.07.26).** The page must never change bare. The bands
+  are centred on the cut and the change happens under the crimson band, as a wipe: the new world behind it, the old one
+  ahead of it (engine: `slashSeamAt` in page.html). The new page is already set when it is revealed: devices check
+  `c.afterSlash` and skip their entrance. Check on a 15-fps strip across both slashes: no frame shows a bare page.
 
 - **Noir music entry (owner, 12.06.26):** no static when the noir music starts after the slash. `noir_A_jazz_c.wav` opens
   with ~6.5 s of hiss wash; the mix enters at its first clean downbeat (`music_noir_in`, default 20.03 s). Any new

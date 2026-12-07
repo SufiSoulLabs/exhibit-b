@@ -291,7 +291,7 @@ const DEVICES = {
       }
       const row = ledgerRow(r.label, t >= tb ? typed(r.value, 91, { color: C.teal }) : typed(r.before, 92, { color: '#8A8273' }), { size: 22, color: FORM_INK, line: 'rgba(62,76,97,.28)' });
       const v = docValue(D.x, D.y, i, r.value), pr = p.prop ? { x: 650, y: 800, w: 330, ...p.prop } : null;
-      const body = landing(t, c.start + .12, box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, docHTML(d, [row])), { ox: D.x + 280, oy: D.y + 220 }) +
+      const body = landing(t, c.afterSlash ? c.start - 1 : c.start + .12, box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, docHTML(d, [row])), { ox: D.x + 280, oy: D.y + 220 }) +
         inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
         (pr ? prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +
         (p.aside ? scrawl(p.aside.x ?? 520, p.aside.y ?? 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');

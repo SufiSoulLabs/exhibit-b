@@ -117,7 +117,7 @@ function shotHTML(j, t) {
     if (a !== undefined && t >= a - .03) return reactionHTML(j, t, a, !!EP.lines[j].noir); }
   const ln = TL.lines[j], spec = EP.lines[j], sc = SCENES[ln.id], noir = !!spec.noir;
   const start = j === 0 ? 0 : ln.start;
-  const ctx = { t, line: ln, at: anchor(j), start, end: ln.next, noir, TL, EP };
+  const ctx = { t, line: ln, at: anchor(j), start, end: ln.next, noir, TL, EP, afterSlash: seamOf(j - 1) === 'slash' };   // a slash hides the cut: the new page must already be set
   const sm = seamOffset(t, start, ln.next, seamOf(j - 1), seamOf(j));
   // motion blur along the seam's travel (its speed in px per frame)
   const sm2 = seamOffset(t + 1 / 30, start, ln.next, seamOf(j - 1), seamOf(j));
@@ -160,7 +160,7 @@ function otCam(t) {
 }
 function otScene(k, t, cx, cy) {
   const ln = TL.lines[k], sc = SCENES[ln.id], spec = EP.lines[k], [wx, wy] = OT().at[ln.id];
-  const ctx = { t, line: ln, at: anchor(k), start: k === 0 ? 0 : ln.start, end: ln.next, noir: false, TL, EP };
+  const ctx = { t, line: ln, at: anchor(k), start: k === 0 ? 0 : ln.start, end: ln.next, noir: false, TL, EP, afterSlash: seamOf(k - 1) === 'slash' };
   const [sa, sb] = shotOf(k), s = cameraPush(Math.max(t, ln.start), sa, sb, spec.push ?? 0) * STAGE_SCALE;
   return `<div style="position:absolute;inset:0;transform:translate(${(wx - cx).toFixed(1)}px,${(wy - cy).toFixed(1)}px)"><div style="position:absolute;inset:0;transform-origin:50% ${STAGE_ORIGIN};transform:scale(${s.toFixed(4)})">${sc.render(t, ctx)}</div></div>`;
 }
@@ -207,19 +207,35 @@ function sheetHTML(i, t) {
   const y = (1 - ease.out(k)) * H, mb = mblur(Math.min((1 - k) * 18, 24), 'y');
   return mb.def + `<div style="position:absolute;inset:0;transform:translateY(${y.toFixed(1)}px);box-shadow:0 -14px 30px rgba(72,46,24,${(.28 * (1 - k)).toFixed(3)});${mb.css}">${shotHTML(i + 1, nx)}</div>`;
 }
-// the slash cut (the reference reel's move between daylight and noir): a hard cut, and over the
-// first frames of the new world a crimson band and a thin gold band sweep across on a diagonal.
+// the slash cut (the reference reel's move between daylight and noir). Its job is to HIDE the page change:
+// a crimson band and a thin gold band sweep across on a diagonal, centred on the cut, and the change
+// happens under the crimson band (a wipe): behind it the new world, ahead of it the old. The bare cut
+// is never on screen (owner, 12.07.26).
+const SLASH_D = .3;
 function slashTimes() {
   const out = [];
   for (let i = 0; i < TL.lines.length - 1; i++) if (seamOf(i) === 'slash') out.push(TL.lines[i].next);
   const hw = hookWin(); if (hw) out.push(...hw);
   return out;
 }
+// band position: k 0..1 across the window centred on the cut; slashX is the crimson band's left edge at y 1000
+function slashK(t, ns) { return (t - (ns - SLASH_D / 2)) / SLASH_D; }
+function slashX(k) { return lerp(-700, 1500, ease.inOut(k)); }
+const SLASH_TAN = Math.tan(14 * Math.PI / 180);
+// the seam whose wipe is running at t: {i (the line before), ns, k}
+function slashSeamAt(t) {
+  for (let i = 0; i < TL.lines.length - 1; i++) {
+    if (seamOf(i) !== 'slash') continue;
+    const ns = TL.lines[i].next, k = slashK(t, ns);
+    if (k >= 0 && k <= 1) return { i, ns, k };
+  }
+  return null;
+}
 function slashHTML(t) {
   for (const ns of slashTimes()) {
-    const k = (t - ns) / .3;
+    const k = slashK(t, ns);
     if (k < 0 || k > 1) continue;
-    const x = lerp(-700, 1500, ease.inOut(k));
+    const x = slashX(k);
     const band = (dx, w, col) => `<div style="position:absolute;left:${(x + dx).toFixed(1)}px;top:-200px;width:${w}px;height:2400px;background:${col};transform:skewX(-14deg)"></div>`;
     return `<div style="position:absolute;inset:0;overflow:hidden">${band(0, 230, C.crimson)}${band(-120, 54, C.gold)}</div>`;
   }
@@ -238,7 +254,17 @@ window.renderAt = function (t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  document.getElementById('stage').innerHTML = `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)">` + shotHTML(i, t) + sheetHTML(i, t) + openHTML(t) + '</div>' + slashHTML(t) + (punchOn(i, t) || spec.shot ? '' :
+  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + '</div>';
+  const sw = slashSeamAt(t);
+  let worlds;
+  if (sw) {
+    // the wipe: old world (frozen at its last frame once the cut has passed) everywhere; the new world
+    // (held at its first frame until the cut) to the left of the crimson band's centre line
+    const cx = slashX(sw.k) + 115, top = cx + SLASH_TAN * 1050, bot = cx - SLASH_TAN * 970;   // band skews about y 1000
+    worlds = world(sw.i, Math.min(t, sw.ns - .001)) +
+      world(sw.i + 1, Math.max(t, sw.ns), `polygon(-50px -50px, ${top.toFixed(1)}px -50px, ${bot.toFixed(1)}px 1970px, -50px 1970px)`);
+  } else worlds = world(i, t);
+  document.getElementById('stage').innerHTML = worlds + slashHTML(t) + (punchOn(i, t) || spec.shot ? '' :
     eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
       const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
       const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
