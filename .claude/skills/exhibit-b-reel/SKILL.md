@@ -135,6 +135,9 @@ Hard rules, check every one on stills:
 - One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s.
 - Props perform (a crank turns, coins drop, tape prints, paper lands); the camera moves only when the story moves.
 - Cues: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s; pencil −9 dB or quieter.
+- The burn verdict's sound: download a fresh licensed match + burning-paper take for THIS episode (Higgsfield
+  search_sound_effects → download_sound_effect; host pdn.epidemicsound.com) into `episodes/epNNN/build/sfx/burn.wav`
+  with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. Licence is per video: never commit it or copy it to another episode.
 
 Craft rules from the repo review (`docs/research/repo-review-2026-12.md`): carry each beat out of the last,
 punch-in/hard cuts on key words (aim for a cut every ~2.5–3 s like the reference), titles dead still once landed,

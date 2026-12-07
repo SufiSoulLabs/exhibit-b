@@ -59,6 +59,10 @@ const planOf = id => (EP.plan || []).find(e => e.line === id) || { p: {} };
 // the cross-out on a verdict (owner 12.07.26 asked for alternatives to the red line):
 // ink (red pencil line) | gold (a thin brass rule) | redact (a black censor bar) | void (a VOID rubber stamp)
 // | type (typewriter strikeover) | burn (the match burns the words to ash, left to right)
+// the burn's span: the italic display line's width, estimated (Bodoni Moda italic ~ .47 em per character), centred
+const burnSpan = (text, size) => { const w = text.length * size * DISPLAY_K * .47 + 50; return [540 - w / 2, 540 + w / 2]; };
+const burnClip = (t, t0, text, size) => { const [a, b] = burnSpan(text, size), k = P(t, t0, .9, ease.inOut);
+  return k <= 0 ? '' : `clip-path:inset(-40px 0 -40px ${(a + (b - a) * k).toFixed(0)}px);`; };
 function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   const k = P(t, t0, kind === 'burn' ? .9 : .28, ease.inOut);
   if (kind === 'ink') return inkLayer(t, strikeAt(t, t0, x1, y, x2, { width: 9 }));
@@ -71,10 +75,24 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
       `<div style="border:7px solid ${C.crimson};outline:2px solid ${C.crimson};outline-offset:6px;padding:10px 0 6px;text-align:center;${mono(86, C.crimson, 'font-weight:600;letter-spacing:.24em;line-height:1;')}">VOID</div>`); }
   if (kind === 'type') { const n = Math.round(text.length * 1.15), m = Math.floor(n * P(T2(t), t0, .5));
     return center(y - size * .5, '', `<div style="font-family:'Typed';font-size:${size * .92}px;line-height:1;color:${C.cream};opacity:.92;letter-spacing:.02em">${'X'.repeat(m)}<span style="opacity:0">${'X'.repeat(n - m)}</span></div>`); }
-  if (kind === 'burn') { const ex = x1 + w * k;
-    const ash = center(ty, `clip-path:inset(0 ${(1080 - ex).toFixed(0)}px 0 0)`, `<div style="${display(size, '#2B2A2A')}">${text}</div>`);
-    const edge = box(ex - 18, ty, 36, size * 1.25, `mix-blend-mode:screen;background:radial-gradient(closest-side, rgba(255,150,60,.95), rgba(255,90,30,.4) 50%, rgba(0,0,0,0))`, '');
-    return ash + (k < 1 ? edge : ''); }
+  if (kind === 'burn') {
+    // the match burns the words to ASH (owner 12.07.26: "should look like ash, not a faint line"): behind the front the
+    // glyphs turn to mottled grey char with crumbled edges and holes (#ash), the last strip still glows as embers,
+    // and flakes lift off the line and drift up. The cream words ahead of the front are clipped by burnClip().
+    const [bx1, bx2] = burnSpan(text, size), ex = bx1 + (bx2 - bx1) * k;
+    const glyphs = (st, extra = '') => center(ty, st, `<div style="${display(size, '#000', 'font-style:italic;' + extra)}">${text}</div>`);
+    const ash = glyphs(`clip-path:inset(-40px ${(1080 - ex).toFixed(0)}px -40px 0);opacity:.92;filter:url(#ash)`);
+    const cool = P(t, t0 + .9, .8);
+    const emb = glyphs(`clip-path:inset(-40px ${(1080 - ex).toFixed(0)}px -40px ${Math.max(0, ex - 90).toFixed(0)}px);opacity:${(.95 * (1 - cool)).toFixed(3)};mix-blend-mode:screen;filter:blur(1.2px) drop-shadow(0 0 10px rgba(255,110,30,.9))`, 'color:#FF8A3A;');
+    const edge = box(ex - 22, ty - size * .1, 44, size * 1.3, `mix-blend-mode:screen;background:radial-gradient(closest-side, rgba(255,190,90,.95), rgba(255,90,30,.45) 55%, rgba(0,0,0,0))`, '');
+    const N = 22, fl = Array.from({ length: N }, (_, i) => {
+      const h = Math.sin(i * 12.9898) * 43758.5453, r = h - Math.floor(h), r2 = (r * 7.31) % 1;
+      const ts = t0 + .9 * (i + .5) / N, a = t - ts; if (a < 0 || a > 1.9) return '';
+      const ember = i % 4 === 0, q = a / 1.9, x = bx1 + (bx2 - bx1) * (i + .5) / N + Math.sin(a * 3 + i) * 14 + (r - .5) * 30;
+      const y = ty + size * (.25 + .5 * r2) - a * (70 + 90 * r), sz = (ember ? 3 : 4 + 5 * r) * (1 - .5 * q);
+      const op = (ember ? 1 - Math.min(1, a / .6) : .8 * (1 - q)) * Math.min(1, a / .08);
+      return op <= 0 ? '' : box(x, y, sz, sz * (ember ? 1 : .7), `border-radius:${ember ? 50 : 20}%;transform:rotate(${(a * 200 * (r - .5)).toFixed(0)}deg);opacity:${op.toFixed(3)};background:${ember ? '#FFB060' : r2 > .5 ? '#8E8780' : '#5E5852'};${ember ? 'box-shadow:0 0 6px #FF7A2A' : ''}`, ''); }).join('');
+    return ash + (k > 0 && cool < 1 ? emb : '') + (k < 1 ? edge : '') + fl; }
   return '';
 }
 // ---------- the devices ----------
@@ -228,8 +246,8 @@ const DEVICES = {
       return L(gcam, p.ghostMatch ? 1 : .85, ghost) +
         L(cm, 1, (p.plain ? '' : thesisRule(t, c.start, 500 + dy, 520) +
           center(520 + dy, rise(t, c.start, { d: .3 }), `<div style="${mono(24, C.gold, 'font-weight:600;')}">${p.kicker}</div>`)) +
-          center(600 + dy, rise(t, c.start + .1, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.before}</div>`) +
-          center(760 + dy, rise(t, tr - .12, { d: .35 }), `<div style="${display(p.size || 118, C.cream)}">${p.after}</div>`) +
+          center(600 + dy, rise(t, c.start + .1, { d: .35 }) + (p.strike === 'burn' ? burnClip(t, ta + .1, p.before, p.size || 118) : ''), `<div style="${display(p.size || 118, C.cream, 'font-style:italic;')}">${p.before}</div>`) +
+          center(760 + dy, rise(t, tr - .12, { d: .35 }), `<div style="${display(p.size || 118, C.cream, 'font-style:italic;')}">${p.after}</div>`) +
           strikeStyle(t, ta + .1, p.strike || 'ink', p.strikeX?.[0] ?? 150, 662 + dy, p.strikeX?.[1] ?? 930, p.before, 600 + dy, p.size || 118)) +
         (p.aside ? L(cm, 1.08, scrawl(520, 900, p.aside.text, t, td, { size: 76, rot: -6, color: C.gold })) : '');
     },

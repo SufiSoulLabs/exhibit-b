@@ -412,8 +412,11 @@ const paperStamp = (text, { right = 196, bottom = 14, rot = -6, color = '#161F30
 
 const mono = (size, color, extra = '') =>
   `font-family:'Plex Mono';font-weight:500;font-size:${size}px;letter-spacing:.16em;color:${color};text-transform:uppercase;font-variant-numeric:tabular-nums;${extra}`;
+// display face: Bodoni Moda (owner, 12.07.26; was Instrument Serif). Bodoni is wider, so sizes keep their old
+// layouts at DISPLAY_K; use it big only (its hairlines thin out under IG compression at small sizes)
+const DISPLAY_K = .8;
 const display = (size, color, extra = '') =>
-  `font-family:'Instrument Serif';font-size:${size}px;line-height:.92;color:${color};letter-spacing:-.005em;font-variant-numeric:tabular-nums;${extra}`;
+  `font-family:'Display';font-size:${(size * DISPLAY_K).toFixed(1)}px;line-height:.92;color:${color};letter-spacing:-.005em;font-variant-numeric:tabular-nums;${extra}`;
 
 function stamp(text, color, size = 30) {
   return `<span style="display:inline-block;border:5px solid ${color};outline:2px solid ${color};outline-offset:4px;${mono(size, color, 'font-weight:600;')}padding:10px 20px;border-radius:4px;opacity:.92;mix-blend-mode:multiply">${text}</span>`;
@@ -655,7 +658,7 @@ function capWord(w, t, noir, until = 1e9, kinetic = true) {
 }
 // full: show the whole line at once (the hook on frame 0), highlight still lands on its word
 function caption(tl, t, noir, full = false) {
-  const style = size => `font-family:'Newsreader';font-weight:600;font-size:${size}px;line-height:1.25;text-align:center;max-width:960px;letter-spacing:-.005em`;
+  const style = size => `font-family:'Caption';font-weight:700;font-size:${(size * .92).toFixed(1)}px;line-height:1.25;text-align:center;max-width:960px;letter-spacing:-.005em`;
   if (full) {
     const ln = tl.lines.find(l => t >= (l === tl.lines[0] ? 0 : l.start) && t < l.next) || tl.lines[0];
     return center(CAPTION_Y, '', `<div style="${style(68)}">${ln.chunks.flatMap(c => c.words).map(w => capWord(w, t, noir, 1e9, false)).join('')}</div>`);
@@ -670,6 +673,7 @@ function caption(tl, t, noir, full = false) {
 const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
   ${[0, 1, 2, 3].map(i => `<filter id="boil${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${i * 7 + 3}"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>`).join('')}
   <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4.2 3.3" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9" result="p"/><feColorMatrix in="p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.1" result="q"/><feComposite in="m" in2="q" operator="arithmetic" k1="1" result="mq"/><feComposite in="SourceGraphic" in2="mq" operator="in"/><feDisplacementMap scale="3"/></filter>
+  <filter id="ash" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="17" result="f"/><feColorMatrix in="f" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4.6 0 0 0 3.05" result="holes"/><feComposite in="d" in2="holes" operator="in" result="cut"/><feColorMatrix in="f" type="matrix" values=".62 0 0 0 .07  .58 0 0 0 .07  .54 0 0 0 .07  0 0 0 0 1" result="speck"/><feComposite in="speck" in2="cut" operator="in"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
   <filter id="goldEdge"><feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="e"/><feFlood flood-color="${C.gold}"/><feComposite in2="e" operator="in"/></filter>
 </defs></svg>`;

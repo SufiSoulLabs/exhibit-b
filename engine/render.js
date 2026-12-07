@@ -65,7 +65,10 @@ function mixAudio(cues) {
   const dur = TL.duration, out = path.join(build, 'mix.wav');
   const inputs = ['-i', path.join(build, 'vo.wav'), '-stream_loop', '-1', '-i', MUSIC];
   const sfxNames = [...new Set(cues.map(c => c.sfx))];
-  sfxNames.forEach(n => inputs.push('-i', path.join(ROOT, 'assets/sfx', n + '.wav')));
+  // a per-episode take (build/sfx/<name>.wav) wins over the house library: licensed recordings (Epidemic Sound,
+// licensed per video) live only in that episode's build/ and are never committed or reused across episodes
+sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
+  inputs.push('-i', fs.existsSync(own) ? own : path.join(ROOT, 'assets/sfx', n + '.wav')); });
   // music: low bed, fades in; dead-silent "vacuum" before the noir twist; bass removed in the coda
   // the music clears 0.3 s before the end stamp (a gap is how the ear finds the hit); else it fades at the end
   const endStamp = cues.find(c => c.dry && c.sfx === 'stamp');

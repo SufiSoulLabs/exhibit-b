@@ -152,3 +152,14 @@ These override the lines above where they conflict.
 The bohemian desk still life (rose, key, pen, inkwell) lives at the frame edges of the daylight/noir scenes
 (oneTake desk/fg, a dim corner in noir) and on the last page. It no longer sits beside the bust in his close-ups
 or the verdict: there the bust stands alone.
+
+### Type (owner, 12.07.26)
+Display: **Bodoni Moda** (titles, the verdict in italic, the big number), used big only (its hairlines thin out under
+IG compression when small). Captions: **Libre Caslon Text** bold. Labels stay IBM Plex Mono; the stamp Courier Prime.
+Replaces Instrument Serif + Newsreader (read as trendy, not classy). Options sheet: docs/reviews/font_options.png.
+
+### The burn (owner, 12.07.26)
+The burnt words turn to **ash**: mottled grey char with crumbled edges and holes, an ember strip that cools behind the
+front, flakes lifting off. Never a faint dark copy of the words. Sound: a recorded match flare + burning paper
+(licensed per video from Epidemic Sound through the Higgsfield connector; lives only in that episode's build/sfx/,
+never committed, downloaded again for every new episode). The synth `assets/sfx/burn.wav` is the fallback.
