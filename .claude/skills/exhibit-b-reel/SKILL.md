@@ -1,6 +1,6 @@
 ---
 name: exhibit-b-reel
-description: Make the next Exhibit B episode end to end: a ~40 s faceless US-finance Instagram reel (script, fact check, voice, props, scenes, render, QC) plus its caption, delivered to the owner to post. Use for "make today's reel", "next episode", "run the daily reel", or the daily scheduled task.
+description: Make the next Exhibit B episode end to end: a ~40-50 s faceless US-finance Instagram reel (script, fact check, voice, props, scenes, render, QC) plus its caption, delivered to the owner to post. Use for "make today's reel", "next episode", "run the daily reel", or the daily scheduled task.
 ---
 
 # Exhibit B: the daily reel
@@ -28,7 +28,7 @@ like an ad.
 Take the top unchecked line of `docs/topics.md` unless the owner named one. Every episode is built on ONE
 physical piece of evidence (a pay-stub line, a statement box, a contract clause). Its name is the hook.
 
-## 2. Script (8 lines, 38–44 s, ~150 wpm)
+## 2. Script (8 lines, 38–44 s of voice, ~150 wpm)
 Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict ·
 3–4 the formula and the real numbers · 5 the loss, ending on a quiet twist word → slash into noir ·
 6 the x-ray / compounding payoff (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending
@@ -93,7 +93,8 @@ Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of si
 ## 5. Voice
     python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
-Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), whole reel 38–45 s, no clipped words.
+Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), voice 38–44 s, no clipped words. A premium reel
+runs ~48–50 s in all (1.0 s match before the first word, the 0.8 s hold, the 2.7 s end card; ep005 v17: 49.6 s).
 - Qwen3-TTS sometimes loops or drags: any line over 7 s or over ~2.6 words/s too slow is re-rolled
   (`--only N --seed 11`, then 12…). If the whole read is slow, set `"tts_tempo": 1.06` in episode.json and
   run `python3 engine/studio.py dsp episodes/epNNN` (re-processes `vo/raw/`, no GPU call).
@@ -121,7 +122,8 @@ every parameter. Words in `p` are spoken words: everything lands on its word. Th
 Fix every FAIL. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
 device into `engine/devices.js` + `docs/devices.json`: each episode should add or vary at least one rotating device,
 so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
-`docs/device_ledger.json`). The craft rules below apply to every device.
+`docs/device_ledger.json`), and again after every redelivery that changes the plan (ep005's entry was stale
+until 12.07.26). ep004 is not in the ledger (recorded out of order it would fail similarity against ep005). The craft rules below apply to every device.
 ### Legacy notes (scene craft)
 Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
 `prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
