@@ -30,6 +30,11 @@ quiet, sunlit, analog, and authoritative."
    crowded dashboards, frame-0 number spoilers.
 
 ---
+## North star (owner, 12.07.26)
+**Pure aesthetic delight.** Nothing in the niche looks like this, so we do not benchmark against finance reels; we
+benchmark against the best-made things on a phone. Every frame should be worth pausing on. When a choice is between
+"clearer" and "more beautiful" and both are true to the facts, choose beautiful, then make it clear.
+
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.
 - **Signature open, the Exhibit Stamp:** at 0.12 s a crimson rubber stamp "EXHIBIT B / CASE Nº NNN · FILED MM.DD.YY" slams onto
