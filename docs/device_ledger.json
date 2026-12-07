@@ -117,6 +117,54 @@
     "summon_prop:prop.x=660",
     "summon_prop:prop.y=880"
    ]
+  },
+  {
+   "id": "ep006",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "meter_run",
+    "meter_run",
+    "meter_run",
+    "xray_growth",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:hook_document",
+    "device:meter_run",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "device:xray_growth",
+    "doc:FORM W-4",
+    "doc:THE FORM",
+    "hook_document:at.x=310",
+    "hook_document:at.y=610",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:meter_run",
+    "line4:meter_run",
+    "line5:meter_run",
+    "line6:xray_growth",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "meter_run:box.w=400",
+    "meter_run:box.x=350",
+    "meter_run:box.y=390",
+    "prop:ep006_piggy",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=270",
+    "refile_document:prop.x=680",
+    "refile_document:prop.y=850",
+    "summon_prop:prop.w=310",
+    "summon_prop:prop.x=670",
+    "summon_prop:prop.y=890",
+    "xray_growth:at.w=380",
+    "xray_growth:at.x=350",
+    "xray_growth:at.y=590"
+   ]
   }
  ]
 }

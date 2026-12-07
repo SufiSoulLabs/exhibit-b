@@ -1,0 +1,722 @@
+{
+  "id": "ep006",
+  "case": "006",
+  "topic": "Your tax refund is an interest-free loan to the IRS",
+  "title": "The piggy bank on your W-4",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "acts": [
+    {
+      "name": "THE FORM",
+      "tab": "01 FORM"
+    },
+    {
+      "name": "THE LOAN",
+      "tab": "02 LOAN"
+    },
+    {
+      "name": "THE YEARS",
+      "tab": "03 YEARS"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "bank": {
+    "name": "DEPARTMENT OF THE TREASURY",
+    "form": "W-4 · 2026"
+  },
+  "hook": {
+    "after_word": "$280",
+    "until_word": "piggy",
+    "kicker": "TEN YEARS // LENT AT 0%",
+    "value": "$33,660",
+    "sub": "THE AVERAGE REFUND"
+  },
+  "kinetic": [
+    [
+      [
+        "Your",
+        "lead"
+      ],
+      [
+        "W-4",
+        "big",
+        true
+      ],
+      [
+        "says extra withholding:",
+        "lead",
+        true
+      ],
+      [
+        "$280 a month.",
+        "hit"
+      ]
+    ],
+    [
+      [
+        "That's a",
+        "lead",
+        true
+      ],
+      [
+        "piggy bank,",
+        "big",
+        true
+      ],
+      [
+        "for the IRS.",
+        "hit"
+      ]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.06,
+  "villain": "ep006_piggy",
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "month.",
+        "sec": 0.8
+      },
+      "act": 0,
+      "spoken": "Your W-four says extra withholding: two eighty a month. That's a piggy bank, for the I.R.S.",
+      "caption": "Your *W-4* says *extra withholding:* *$280* a month. That's a *piggy bank,* for the *IRS.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You see it in April, when the piggy bank pays out. A bonus. Generous.",
+      "caption": "You see it in *April,* when the *piggy bank* pays out. A *bonus.* *Generous.*",
+      "seam": "sheet",
+      "punch": [
+        "generous"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Per the I.R.S., this year's average piggy bank held three thousand three hundred sixty-six.",
+      "caption": "Per the *IRS,* this year's *average* piggy bank held *$3,366.*",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "Twelve months of feeding the piggy bank. Interest the I.R.S. pays you: zero.",
+      "caption": "*12 months* of *feeding* the piggy bank. *Interest* the IRS pays you: *$0.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Pay their piggy bank a dollar late, and they charge seven percent. Fair.",
+      "caption": "Pay their *piggy bank* a dollar *late,* and they charge *7%.* *Fair.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "fair"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "7%",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "Ten years of piggy banks: thirty-three thousand dollars, lent at zero. It never grew a cent.",
+      "caption": "Ten *years* of piggy banks: *$33,000,* lent at *zero.* It never *grew* a cent.",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never a refund. It was a loan, at zero.",
+      "caption": "So it was never a *refund.* It was a *loan,* at *zero.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Run the I.R.S. withholding estimator. Hand in a new W-four. Starve the piggy bank. Otherwise...",
+      "caption": "Run the IRS *withholding estimator.* Hand in a *new W-4.* *Starve* the *piggy bank.* *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE FORM",
+        "tag": "4(C) $280.50 / MO",
+        "tagWord": "$280",
+        "doc": {
+          "title": "FORM W-4",
+          "sub": "EMPLOYEE'S WITHHOLDING CERTIFICATE",
+          "rows": [
+            [
+              "FILING STATUS",
+              "SINGLE",
+              "dim"
+            ],
+            [
+              "DEPENDENTS (3)",
+              "$0.00",
+              "dim"
+            ],
+            [
+              "DEDUCTIONS (4B)",
+              "$0.00",
+              "dim"
+            ],
+            [
+              "EXTRA WITHHOLDING (4C)",
+              "$280.50"
+            ]
+          ],
+          "file": "006-A",
+          "seed": 61
+        },
+        "row": 3,
+        "punch": "piggy",
+        "cam0": [
+          1.14,
+          540,
+          660,
+          0,
+          0
+        ],
+        "titleSize": 180,
+        "titleY": 330,
+        "tagY": 530,
+        "at": {
+          "x": 310,
+          "y": 610
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "April,",
+          "row": 3
+        },
+        "prop": {
+          "name": "ep006_piggy",
+          "word": "piggy",
+          "w": 310,
+          "x": 670,
+          "y": 890,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "meter_run",
+      "p": {
+        "prop": "ep006_piggy",
+        "box": {
+          "x": 350,
+          "y": 390,
+          "w": 400
+        },
+        "rows": 4,
+        "job": "metaphor",
+        "paper": true,
+        "label": "SOURCE · IRS FILING SEASON STATISTICS, 2026",
+        "drums": [
+          {
+            "word": "IRS,",
+            "label": "AVERAGE REFUND",
+            "value": 3366,
+            "prefix": "$",
+            "until": "$3,366."
+          }
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "device": "meter_run",
+      "p": {
+        "prop": "ep006_piggy",
+        "box": {
+          "x": 350,
+          "y": 390,
+          "w": 400
+        },
+        "rows": 4,
+        "job": "metaphor",
+        "paper": true,
+        "enter": false,
+        "coins": {
+          "word": "feeding",
+          "n": 6,
+          "fx": 0.45,
+          "fy": 0.12
+        },
+        "drums": [
+          {
+            "word": "12",
+            "label": "AVERAGE REFUND",
+            "from": 3366,
+            "value": 3366,
+            "prefix": "$"
+          },
+          {
+            "word": "12",
+            "label": "MONTHS FED",
+            "value": 12,
+            "d": 0.8
+          },
+          {
+            "word": "$0.",
+            "label": "INTEREST PAID",
+            "value": 0,
+            "prefix": "$",
+            "d": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "line": 5,
+      "device": "meter_run",
+      "p": {
+        "prop": "ep006_piggy",
+        "box": {
+          "x": 350,
+          "y": 390,
+          "w": 400
+        },
+        "rows": 4,
+        "job": "metaphor",
+        "paper": true,
+        "enter": false,
+        "drums": [
+          {
+            "word": "Pay",
+            "label": "AVERAGE REFUND",
+            "from": 3366,
+            "value": 3366,
+            "prefix": "$"
+          },
+          {
+            "word": "Pay",
+            "label": "MONTHS FED",
+            "from": 12,
+            "value": 12
+          },
+          {
+            "word": "Pay",
+            "label": "INTEREST PAID",
+            "from": 0,
+            "value": 0,
+            "prefix": "$"
+          },
+          {
+            "word": "7%.",
+            "label": "THEIR RATE",
+            "value": 7,
+            "suffix": "%",
+            "hot": true,
+            "d": 0.6
+          }
+        ]
+      }
+    },
+    {
+      "line": 6,
+      "device": "xray_growth",
+      "p": {
+        "prop": "ep006_piggy",
+        "xray": "piggy",
+        "growth": {
+          "word": "$33,000,",
+          "years": 10,
+          "ymax": 36000,
+          "ticks": [
+            0,
+            5,
+            10
+          ],
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  3366
+                ],
+                [
+                  2,
+                  6732
+                ],
+                [
+                  3,
+                  10098
+                ],
+                [
+                  4,
+                  13464
+                ],
+                [
+                  5,
+                  16830
+                ],
+                [
+                  6,
+                  20196
+                ],
+                [
+                  7,
+                  23562
+                ],
+                [
+                  8,
+                  26928
+                ],
+                [
+                  9,
+                  30294
+                ],
+                [
+                  10,
+                  33660
+                ]
+              ],
+              "color": "gold"
+            }
+          ]
+        },
+        "number": {
+          "word": "zero.",
+          "value": 33660,
+          "kicker": "TEN YEARS // LENT AT 0%",
+          "approx": false,
+          "assumes": "ASSUMES $3,366 A YEAR · NO INTEREST PAID"
+        },
+        "at": {
+          "x": 350,
+          "y": 590,
+          "w": 380
+        }
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE REFUND",
+        "before": "A tax refund.",
+        "after": "A loan at zero.",
+        "strikeWord": "refund.",
+        "afterWord": "loan,",
+        "plain": true,
+        "dy": -265,
+        "size": 112,
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "FORM W-4",
+          "sub": "EMPLOYEE'S WITHHOLDING CERTIFICATE",
+          "rows": [
+            [
+              "FILING STATUS",
+              "SINGLE",
+              "dim"
+            ],
+            [
+              "DEPENDENTS (3)",
+              "$0.00",
+              "dim"
+            ],
+            [
+              "DEDUCTIONS (4B)",
+              "$0.00",
+              "dim"
+            ]
+          ],
+          "file": "006-B",
+          "seed": 61
+        },
+        "newRow": {
+          "label": "EXTRA WITHHOLDING (4C)",
+          "before": "$280.50",
+          "value": "$0.00",
+          "word": "new"
+        },
+        "prop": {
+          "name": "ep006_piggy",
+          "word": "piggy",
+          "x": 680,
+          "y": 850,
+          "w": 270,
+          "job": "payoff"
+        },
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Average refund amount, 2026 filing season (cumulative through Oct. 16, 2026): $3,366",
+      "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026",
+      "quote": "2026 Filing season statistics — individual income tax returns. Cumulative statistics comparing Oct. 17, 2025, and Oct. 16, 2026. ... Average refund amount $3,052 $3,366 10.3"
+    },
+    {
+      "claim": "IRS interest rate on individual underpayments, quarter beginning Oct. 1, 2026: 7%",
+      "url": "https://www.irs.gov/newsroom/interest-rates-remain-the-same-for-the-fourth-quarter-of-2026",
+      "quote": "interest rates will remain the same for the calendar quarter beginning Oct. 1, 2026. For individuals, the rate for overpayments and underpayments will be 7% per year, compounded daily."
+    },
+    {
+      "claim": "No interest on a refund paid within the IRS's administrative window; overpayment interest starts no earlier than the filing due date",
+      "url": "https://www.irs.gov/payments/interest",
+      "quote": "In general, we pay interest on the amount you overpay starting from the later of the: Tax return filing due date ... Exception: We have administrative time (typically 45 days) to issue your refund without paying interest on it."
+    },
+    {
+      "claim": "Form W-4 (2026) Step 4(c) Extra withholding; the IRS Tax Withholding Estimator",
+      "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+      "quote": "(c) Extra withholding. Enter any additional tax you want withheld each pay period ... Consider using the estimator at www.irs.gov/W4App to determine the most accurate withholding"
+    }
+  ],
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "4(C)"
+  },
+  "premium": true,
+  "oneTake": {
+    "at": {
+      "1": [
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0
+      ],
+      "3": [
+        3400,
+        -60
+      ],
+      "4": [
+        3400,
+        -60
+      ],
+      "5": [
+        3400,
+        -60
+      ],
+      "8": [
+        0,
+        0
+      ]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": 4330,
+        "y": 1130,
+        "w": 300,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [
+          8
+        ]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -20,
+      "y": 880,
+      "w": 300,
+      "flip": true,
+      "blur": 0,
+      "lines": [
+        1,
+        2
+      ],
+      "show": [
+        [
+          1,
+          null,
+          "piggy"
+        ],
+        [
+          2,
+          "piggy",
+          null
+        ]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2990,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [
+      3
+    ],
+    "carry": [
+      {
+        "prop": "ep006_piggy",
+        "into": 3
+      },
+      {
+        "prop": "desk.png",
+        "into": 3
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "A refund is a thank-you note",
+        "written in your own money."
+      ]
+    }
+  },
+  "math": {
+    "withheld_per_month": {
+      "expr": "3366/12",
+      "expected": 280.5
+    },
+    "ten_years_of_refunds": {
+      "expr": "3366*10",
+      "expected": 33660
+    }
+  }
+}

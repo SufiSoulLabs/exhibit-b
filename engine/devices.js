@@ -245,13 +245,13 @@ const DEVICES = {
           if (kx >= 1) return '';
           const X = r => (pg.x + pg.w * r / 100).toFixed(1);
           return `<div style="position:absolute;inset:0;clip-path:polygon(${X(q + 9)}px 0,100% 0,100% 100%,${X(q - 9)}px 100%)">` +
-            prop(p.prop, t, { ...pg, t0: mB ? -9 : c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
+            prop(p.prop, t, { ...pg, t0: mB || c.afterSlash ? -9 : c.start + .02, seed: 4, noir: true, foot: .995 }) + '</div>'; })() +
         `<div style="opacity:${(1 - .72 * P(t, tm - .04, .25)).toFixed(3)}">` + xray(p.prop, t, { ...pg, t0: tx, d: 1.1, seed: 4, inner: '' }) + '</div>' + chart) +
         L(cm, 1.08, t >= tm ? box(320, 300, 620, null, `text-align:right;white-space:nowrap;${rise(t, tm, { dy: 10, d: .3 })}`,
           `<div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(p.number.size || 150, C.cream)}margin-top:10px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tm, .7, 0, p.number.value)}</div>` +
           (p.number.assumes && t >= tm + .5 ? `<div style="${mono(18, '#7F8CA8')}margin-top:14px;opacity:${P(t, tm + .5, .4)}">${p.number.assumes}</div>` : '')) : '');
     },
-    cues: (c, p) => [[c.start, 'boom', 2], [at(c, p.xray) + .05, 'laser', -12], [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
+    cues: (c, p) => [[c.start, 'boom', 2], ...(EP.premium ? [] : [[at(c, p.xray) + .05, 'laser', -12]]), [at(c, p.growth.word), 'paper', -6], [at(c, p.number.word), 'stamp', -6]] },
 
   // VERDICT (noir): the thesis card: gold kicker, crimson rule, the wrong name struck, the right one under it.
   verdict_card: {
@@ -397,7 +397,7 @@ const DEVICES = {
   meter_run: {
     family: 'number', render: (t, c, p) => {
       const B = p.box || { x: 300, y: 430, w: 480 }, R = p.drums, rowH = 92, PY = B.y + B.w * .98 + 30;
-      const PX = 150, PW = 780, PH = 40 + rowH * R.length;
+      const PX = 150, PW = 780, PH = 40 + rowH * Math.max(R.length, p.rows || 0);   // p.rows: reserve the card's full height when later lines add rows (no jump at the seam)
       const times = R.map(r => at(c, r.word)), last = Math.max(...times), tc = at(c, p.close);
       const cm = camAt(t, shots([[c.start, frame(PX - 20, B.y - 20, PX + PW + 20, PY + PH + 20, { fill: .9 }), .03],
         [tc - .05, frame(PX - 10, PY - 10, PX + PW + 10, PY + PH + 10, { fill: 1.0 }), .04]], c.end));
@@ -433,11 +433,15 @@ const DEVICES = {
         `box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${R.map(row).join('')}</div>` :
         `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:10px;background:${C.ink};` +
         `box-shadow:inset 0 0 0 3px ${C.brass},inset 0 0 0 5px rgba(0,0,0,.4),3px 6px 6px rgba(72,46,24,.22),16px 26px 36px rgba(72,46,24,.2)">${R.map(row).join('')}</div>`;
-      return L(cm, .95, hero(t, p.prop, B, { t0: p.enter === false ? -9 : c.start + .05 }, times.map(x => x + .05))) +
+      // p.coins {word, n}: coins leave the counter card and drop into the villain's slot on that word (each one lands as a hit)
+      const Cn = p.coins, ct = Cn ? at(c, Cn.word) : 1e9, drops = Cn ? coinTimes(ct, Cn.n || 5, { d: .5, gap: .16 }) : [];
+      const coins = Cn ? coinArc(t, ct, Cn.n || 5, PX + PW * .5, PY + 30, B.x + B.w * (Cn.fx ?? .5), B.y + B.w * (Cn.fy ?? .3), { arc: 160, d: .5, gap: .16, r: 22 }) : '';
+      return L(cm, .95, hero(t, p.prop, B, { t0: p.enter === false ? -9 : c.start + .05 }, [...times.map(x => x + .05), ...drops]) + coins) +
         L(cm, 1, (p.enter === false ? plate : landing(t, c.start + .25, plate, { dx: 0, dy: 40, rot: 2, s0: 1.06, ox: 540, oy: PY + PH / 2 })) + (p.label ? center(B.y - 34, `opacity:${P(t, c.start + .3, .4)}`, label(p.label)) : ''));
     },
-    cues: (c, p) => p.drums.flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
-      return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'detent_click', -25 - (k % 3)]).concat([[t0 + d, 'detent_click', -15]]); }) },
+    cues: (c, p) => p.drums.filter(r => r.from == null || r.from !== r.value).flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
+      return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'detent_click', -25 - (k % 3)]).concat([[t0 + d, 'detent_click', -15]]); })
+      .concat(p.coins ? coinTimes(at(c, p.coins.word), p.coins.n || 5, { d: .5, gap: .16 }).map((x, i) => [x, 'coin', -9 - (i % 3)]) : []) },
 };
 
 // SCENES from the plan

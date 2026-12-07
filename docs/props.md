@@ -28,3 +28,5 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | wallet | money back under your control (ep003) |
 | adding machine | the formula, the bank's arithmetic (shared) |
 | parking meter | a fee that runs whether you use it or not (ep004) |
+| odometer | the time a loan keeps you (ep005) |
+| piggy bank | your own money held for someone else, at no interest (ep006) |
