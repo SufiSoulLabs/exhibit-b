@@ -135,3 +135,5 @@ These override the lines above where they conflict.
   the verdict, and the last page (under the cabinet card). Counter wheels: ivory on paper, until something better.
 - **Cross-outs burn (owner, 12.07.26):** the red strike line is replaced by the narrator's match: the words burn to ash
   left to right (`strike: "burn"` on verdict_card). Never a red line again.
+- **The villain object keeps to its scenes (owner, 12.07.26):** the meter lives in the scenes that are about it; it is
+  not carried into the formula strips or the fix. ep004 v12 is the current best ("pretty awesome").
