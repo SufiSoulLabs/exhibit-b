@@ -157,6 +157,10 @@ true peak ≤ −1 dBTP, IG re-encode SSIM ≥ 0.90 on the open and the noir; wr
 Slides test: our reels never freeze (qc.py's motion numbers are information only); "looks like slides" is
 composition. On the stills, every daylight frame must show the desk at an edge (oneTake.sheets / desk / fg),
 never a lone object on blank paper, and keep the centre calm.
+Full-reel scan (every delivery, after the render, owner 12.07.26 "lot of errors"): one frame per second of the MP4
+(`ffmpeg -i reel.mp4 -vf fps=1,scale=216:384 f%02d.png`, numbered contact sheets) and look at every frame for collisions
+with the caption band, overlapping text, cut-off sheets, odd glyphs, empty cards. Hand-picked stills miss what changed
+elsewhere (ep005 v7: a taller sheet hit the captions on line 8).
 Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning. Give
 it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-line topic; ask for SHIP or REVISE,
 the worst defect with its timestamp, and one upgrade. Fix a REVISE before delivering, or tell the owner why not.
