@@ -124,6 +124,11 @@ These override the lines above where they conflict.
   are centred on the cut and the change happens under the crimson band, as a wipe: the new world behind it, the old one
   ahead of it (engine: `slashSeamAt` in page.html). The new page is already set when it is revealed: devices check
   `c.afterSlash` and skip their entrance. Check on a 15-fps strip across both slashes: no frame shows a bare page.
+- **Paper in noir sits in a lamp pool (owner, 12.07.26: "does it look like slides?").** Never an evenly lit white card
+  on black. Use one warm lamp from up-left, falloff to umber at the far corner, a slight tilt, a real cast shadow and a
+  warm spill on the desk, with a slow push-in across the line (box_reveal does this when `paper` is on in a noir line).
+- **The fix opens on the evidence at full size**, not a small sheet centred on an empty page (refile_document `tight`),
+  with at most one still life at the frame edge (oneTake desk item with `lines`).
 
 - **Noir music entry (owner, 12.06.26):** no static when the noir music starts after the slash. `noir_A_jazz_c.wav` opens
   with ~6.5 s of hiss wash; the mix enters at its first clean downbeat (`music_noir_in`, default 20.03 s). Any new
