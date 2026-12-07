@@ -56,6 +56,10 @@ in `episode.json` → `"sources": [{"claim", "url", "quote"}]`. Read the page; q
 numbers yourself and show the arithmetic in the fact sheet. If a claim cannot be verified from a source
 you actually read, rewrite the line or drop it. Never ship an unverified number; list anything doubtful
 for the owner at the top of the fact sheet.
+- Every derived number is also a formula in `episode.json` → `"math": {"key": {"expr", "expected", "tol"?}}`
+  (arithmetic only: + − × ÷ **, round, min, max). `plan_check.py` evaluates each one and FAILS if any number on
+  screen (doc rows, drum values, the big number, strips) is not in a caption, a source quote or this block.
+  Show screen values as the viewer's real case (ep005: interest from the rounded monthly payment, $8,045, not $8,044).
 - The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov),
   ask once to add that exact host; never cite from memory instead.
 - Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
@@ -144,10 +148,15 @@ paints text or numerals on a dial or label, repaint that area in code rather tha
 Floor: ep004 v15 (`episodes/ep004p`, rebuild with `node engine/render.js episodes/ep004p`), the owner's "pretty awesome".
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
-Gate (fix and re-render until all pass): `python3 engine/energy.py docs/reference/ep002_v5_master.mp4 <reel>`
-(hard cuts and big moves near the reference's rate); loudness −16 ±1 LUFS and true peak ≤ −1 dBFS
-(`ffmpeg -i reel.mp4 -af ebur128=peak=true -f null -`); the stamp lands by 0.25 s; no static (no noise
-bed, no stacked whooshes); captions match the voice; every number on screen is in the fact sheet.
+Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (loudness −16 ±1 LUFS,
+true peak ≤ −1 dBTP, IG re-encode SSIM ≥ 0.90 on the open and the noir; writes build/qc.json); the stamp lands by
+0.25 s; no static (no noise bed, no stacked whooshes); captions match the voice; plan_check is OK.
+Slides test: our reels never freeze (qc.py's motion numbers are information only); "looks like slides" is
+composition. On the stills, every daylight frame must show the desk at an edge (oneTake.sheets / desk / fg),
+never a lone object on blank paper, and keep the centre calm.
+Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning. Give
+it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-line topic; ask for SHIP or REVISE,
+the worst defect with its timestamp, and one upgrade. Fix a REVISE before delivering, or tell the owner why not.
 
 ## 9. Deliver
 - Send the owner `exhibitb_NNN.mp4` (copy of build/reel.mp4), the caption, and the fact sheet with sources.

@@ -5,7 +5,8 @@
     python3 engine/plan_check.py episodes/ep003 --record   # check, then add it to docs/device_ledger.json
 
 Checks: every device exists in engine/devices.js and docs/devices.json; every cue word is spoken in its line
-(needs build/timeline.json); every number shown on screen is in the captions or a source quote; rotating devices
+(needs build/timeline.json); every number shown on screen is in a caption, a source quote or the episode's checked "math" formulas;
+every "math" formula evaluates to its expected value; rotating devices
 respect their cooldown; the episode's fingerprint is not too similar to the last episodes (Jaccard over features:
 device per line, props, documents, numbers, stamp text, layout constants that were overridden).
 """
@@ -18,6 +19,26 @@ ROOT = Path(__file__).resolve().parent.parent
 CAT = json.loads((ROOT / "docs/devices.json").read_text())
 LEDGER = ROOT / "docs/device_ledger.json"
 WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord"}
+
+
+import ast, operator
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+        ast.Pow: operator.pow, ast.USub: operator.neg, ast.UAdd: operator.pos}
+
+
+def calc(expr):
+    """Arithmetic only (numbers, + - * / **, round, min, max): no names, no calls beyond those three."""
+    def go(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)):
+            return n.value
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](go(n.left), go(n.right))
+        if isinstance(n, ast.UnaryOp) and type(n.op) in _OPS:
+            return _OPS[type(n.op)](go(n.operand))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("round", "min", "max") and not n.keywords:
+            return {"round": round, "min": min, "max": max}[n.func.id](*[go(a) for a in n.args])
+        raise ValueError(f"not allowed: {ast.dump(n)[:40]}")
+    return float(go(ast.parse(expr, mode="eval").body))
 
 
 def walk(o, path=""):
@@ -105,16 +126,38 @@ def main():
             fails.append(f"villain {vil} never performs in the middle acts")
         if last not in on:
             fails.append(f"villain {vil} is not put away in the last line")
-    # numbers on screen are said or sourced
+    # math: every derived number is a formula with its expected result (episode.json "math")
+    mvals = []
+    for k, m in (ep.get("math") or {}).items():
+        try:
+            got = calc(m["expr"])
+        except Exception as x:
+            fails.append(f"math {k}: bad formula ({x})"); continue
+        if abs(got - float(m["expected"])) > float(m.get("tol", 0.01)):
+            fails.append(f"math {k}: {m['expr']} = {got:.4f}, not {m['expected']}")
+        mvals.append(float(m["expected"]))
+    if "math" not in ep:
+        warns.append('no "math" block: derived numbers are unchecked (legacy episodes warn; new ones fail)')
+    # numbers on screen are said, sourced or computed (owner: no source, no number). Every string and every
+    # drum/number value in the plan is scanned, not just a few keys.
     said = " ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("quote", "") + " " + s.get("claim", "") + " " + s.get("url", "") for s in ep.get("sources", []))
-    said_n = {n.rstrip(".") for n in re.findall(r"\d[\d,.]*", said.replace(",", ""))}
+    said_n = {n.rstrip(".") for n in re.findall(r"\d[\d.]*", said.replace(",", ""))}
+    def grounded(x):
+        x = float(x)
+        return any(abs(x - float(n)) < 1e-9 for n in said_n if n.replace(".", "", 1).isdigit()) or any(abs(x - m) <= max(.006, abs(m) * 1e-6) for m in mvals)
     for e in ep["plan"]:
         for k, v in walk(e["p"]):
-            if isinstance(v, str) and k.split(".")[-1] in ("text", "kicker", "assumes", "status"):
-                for n in re.findall(r"\d[\d,.]*", v.replace(",", "")):
-                    n = n.rstrip(".")
-                    if len(n) > 1 and n not in said_n and not re.fullmatch(r"0\d+", n):
-                        warns.append(f"line {e['line']}: on-screen number {n} ({k}) not found in captions or source quotes")
+            leaf = k.split(".")[-1].split("[")[0]
+            if leaf in WORD_KEYS or leaf in ("file", "seed", "name", "prop"):
+                continue
+            nums = []
+            if isinstance(v, str):
+                nums = [n.rstrip(".") for n in re.findall(r"\d[\d,.]*", v.replace(",", ""))]
+            elif leaf in ("value", "from") and isinstance(v, (int, float)) and not isinstance(v, bool):
+                nums = [str(v)]
+            for n in nums:
+                if n and n.replace(".", "", 1).isdigit() and len(n.replace(".", "")) > 1 and not re.fullmatch(r"0\d+", n) and not grounded(n):
+                    (fails if "math" in ep else warns).append(f"line {e['line']}: on-screen number {n} ({k}) is not in a caption, a source quote or the math")
     # cooldowns and similarity against the ledger
     led = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"episodes": []}
     prev = [x for x in led["episodes"] if x["id"] != ep["id"]][-CAT["window"]:]

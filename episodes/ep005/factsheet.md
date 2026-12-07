@@ -19,11 +19,11 @@
      41,742 41,727 41,705 n.a." → **$41,705, 2026 Q2**.
    https://www.federalreserve.gov/releases/g19/current/default.htm
 
-## Arithmetic (standard amortization: P = 41,705, r = 7.17% / 12, payment M = P·r / (1 − (1+r)^−n))
-- 60 months: M = **$829.16**; total interest 829.16 × 60 − 41,705 = **$8,044** (said "eight thousand")
-- 84 months: M = **$632.91** (said "six thirty-three"); total interest 632.91 × 84 − 41,705 = **$11,460**
-  (said "eleven and a half thousand"; on screen the counter lands on $11,460)
-- Extra cost of the two extra years: 11,460 − 8,044 = **$3,415**
+## Arithmetic (checked by `plan_check.py` from episode.json "math") (standard amortization: P = 41,705, r = 7.17% / 12, payment M = P·r / (1 − (1+r)^−n))
+- 60 months: M = **$829.16**; total interest 829.16 × 60 − 41,705 = **$8,045** (said "eight thousand")
+- 84 months: M = **$632.91** (said "six thirty-three"); total interest 632.91 × 84 − 41,705 = **$11,459**
+  (said "eleven and a half thousand"; on screen the counter lands on $11,459)
+- Extra cost of the two extra years: 11,459 − 8,045 = **$3,414**
 - Payment saved per month: 829.16 − 632.91 = $196.25
 - Balance still owed on the 84-month loan after payment 60: P(1+r)^60 − M·((1+r)^60 − 1)/r = **$14,112**
   (said "fourteen thousand")
