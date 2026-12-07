@@ -28,6 +28,7 @@ like an ad.
 - The studio (voice + props) is the Modal app `engine/modal_app.py`, reached over HTTPS by `engine/studio.py`.
   The key is injected by the session's network proxy (elsewhere: the `EXHIBIT_KEY` env var); never ask for it, never print it. If a studio call
   returns 401/403 or the host is refused, stop and tell the owner (the environment's network secret is missing).
+  A 502/504 is a cold start, not an error: wait 60 s and retry, up to 3 times, before telling the owner.
 - Next case number: last row of `docs/log.md` + 1. Folder: `episodes/epNNN/`.
 
 ## 1. Topic and evidence
@@ -41,6 +42,8 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 "Otherwise..." so the loop restarts on line 1.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
 - Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
+- One number, one value: if a figure is on screen anywhere (flash-forward, x-ray, doc), the voice and caption say that
+  same figure, not a rounded one (ep006 showed $33,660 while the caption read $33,000).
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
   (3–4 words per chunk, one highlight per chunk). Line 1 still needs its `caption` (it times the words) but
   is shown as kinetic type, not captions (step 8, Opening).
@@ -83,7 +86,8 @@ music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85 (pr
 Premium kit (copied from ep005; every key below is rewritten for the new episode, never inherited by accident):
 `premium: true`, `tail 2.7` (the end card holds for the stretched-B whisper; brand.md), `tts_speaker "Ryan"`, `tts_tempo`,
 `villain`, `mascot {name, trace}` (trace = this evidence's key value), `math`, `opening`, `hook`, `kinetic` and line 1's
-`hold` (step 8), `light_event {line, word, kind}` (the ONE light event: a light source this story owns, on its word;
+`hold` (step 8), `light_event {line, word, kind}` (optional, at most ONE: only when the story owns a light source, e.g. ep005's
+headlight; most reels have none;
 brand.md "Best-practice audit"), and `oneTake {at, pan, desk, fg, bust {x, y, w, flip, show}, sheets, rack, carry, egg}`:
 `at` places each line's scene on the desk (`pan` shapes the travel between stations), `bust.show` gives his on-screen windows by word, `rack` racks focus on one
 travel only, `carry` names the props that travel into a line, `egg` is the kraft tag with a dry two-line joke for
@@ -101,7 +105,9 @@ Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of si
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
 Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), voice 38–44 s, no clipped words. A premium reel
 runs ~48–50 s in all (1.0 s match before the first word, the 0.8 s hold, the 2.7 s end card; ep005 v17: 49.6 s).
-- Qwen3-TTS sometimes loops or drags: any line over 7 s or over ~2.6 words/s too slow is re-rolled
+- There is no speech recognition here: the listen-check is by numbers (durations, words/s) plus the owner's ears on
+  delivery; say so in the delivery note. Qwen3-TTS sometimes loops or drags: any line over 7 s or slower than
+  2.6 words/s is re-rolled
   (`--only N --seed 11`, then 12…). If the whole read is slow, set `"tts_tempo": 1.06` in episode.json and
   run `python3 engine/studio.py dsp episodes/epNNN` (re-processes `vo/raw/`, no GPU call).
 - The studio's first call of the day is a cold start (~80 s voice, up to 8 min props if the model cache is cold).
@@ -122,10 +128,14 @@ cut-out ate part of the object. Shared props live in `assets/props/` (adding mac
 ## 7. Scenes: a plan over the device library
 `episode.json` → `"plan": [{ "line": N, "device": "<name>", "p": { ... } }]`, one entry per line. Devices live in
 `engine/devices.js` (catalogue, layers and cooldowns in `docs/devices.json`); ep002's plan is the worked example of
-every parameter. Words in `p` are spoken words: everything lands on its word. Then:
+every parameter. Words in `p` land on their word, and are matched against the line's CAPTION tokens (write "7%",
+"$3,366", "W-4" as the caption does, not the spoken "seven"); a word that isn't in the caption crashes the render.
+A prop is summoned by ONE caption word, and that word must appear in every line the prop performs on ("piggy bank"
+can't summon; name it `ep006_piggy` and summon on "piggy"); check this before voicing, or you re-voice a line. Then:
     python3 engine/plan_check.py episodes/epNNN            # devices exist, cue words spoken, numbers sourced,
                                                             # cooldowns, similarity to the last 10 episodes
-Fix every FAIL. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
+Fix every FAIL. A cooldown WARN never clears by changing parameters (plan_check can't see them): vary the device or
+note in the log why it's reused; never more than 2 episodes in a row. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
 device into `engine/devices.js` + `docs/devices.json`: each episode should add or vary at least one rotating device,
 so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
 `docs/device_ledger.json`), and again after every redelivery that changes the plan (ep005's entry was stale
@@ -142,7 +152,12 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
   (`engine/make_luts.py`). Post with Instagram's "Upload at highest quality" switched on.
 - The x-ray is a prop piece, not a word in the script. Its inside stays an empty blueprint: no coins or money drawn
   in it (the owner: "the point is not the coins"). The number and the growth line carry the payoff; the box stays
-  the hero-size, then recedes behind the number when it lands.
+  the hero-size, then recedes behind the number when it lands: recede means it shrinks and fades clear of it, never
+  overlaps it (check the still at the number's word). In premium reels the x-rayed prop is already set when the slash
+  lands (no fade-in after the slash) and there is no laser sound (cut for good, brand.md).
+- `meter_run` (the counter card): a row carried over from the previous line must be repeated in this line's `drums`
+  with a word from THIS line (else the render crashes); set `rows` to the card's final row count so it never jumps in
+  height; `coins {word, n}` drops coins from the card into the villain's slot (ep006).
 - Ruled boxes on a document (`docValue` in devices.js, re-measured 12.07.26: rows 68 px apart) must sit centred on
   their figure: zoom a full-res still on every box (the owner caught one 12 px low). A marked figure is inked, never dim.
 - Punch-ins: build cameras with `shots()` + `frame()`; `frame()` keeps the framed box between the header and the
@@ -175,21 +190,25 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
+Iterate on `--stills` (any times, ~4 s each) and `--until <s>` (a partial render from 0); do the full ~13 min render
+once the stills are right. Audio-only changes: `--audio-only`, then remux (no re-render).
 Opening (the series ident, champion ep005 v17; brand.md "The portrait" and "v16"). Every premium episode sets:
 - `"lead_in": 1.0`; `"opening": {"push": 0.05, "flare_gain": 10, "portrait": {"face", "screen", "ember", "zoom"}}`
-  (face/ember in desk coords of the bust; copy ep005's and adjust to the bust's position). Do not set `out` or `d`:
-  they follow the hook. `make_burn.py` writes `build/sfx/flare.wav`, cued at 0.0 s.
+  (`portrait` is optional: the engine derives face/ember/zoom from `oneTake.bust`; set it only to override. Never set
+  `out` or `d`: they follow the hook.) `make_burn.py` writes `build/sfx/flare.wav`, cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward. It slashes in after the
   evidence's number and back on the villain word; the lamp and crane happen behind it.
   Give it room: on line 1 set `"hold": {"after": "<last word of the evidence phrase, ep005: months>", "sec": 0.8}` (build_timeline
   opens a silent beat in the voice at that pause, so the card holds ~2 s; owner 12.07.26).
 - `"kinetic"`: line 1 set as type, not captioned. Cards of `[text, "lead"|"big"|"hit", break?]`, the segments'
   words in spoken order covering line 1 exactly (each lands on its first word). One `big` (the evidence) and one
-  crimson `hit` per card; 2-3 rows a card; `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
+  crimson `hit` per card; at most 3 rows a card (a 4th row runs into the bust's head: ep006); `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
   head, card 2 on the lit desk at y 1290+ (keep the doc above y 1270).
 Check a 10-fps strip of 0-8 s: flame flares and dies by the first word, type never touches the bust or the doc,
 the slash lands on the lit desk, nothing leaves frame.
-Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v17 (`episodes/ep005` at commit `ecc0176`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
+Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v17 (`episodes/ep005` at commit `ecc0176`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building. The champion's MP4 isn't in git: compare by rendering ep005 stills at the same story
+beats (`node engine/render.js episodes/ep005 --stills ...`; no licensed downloads needed) beside yours, and ask the
+owner for their saved copy for sound.
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
 Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (loudness −16 ±1 LUFS,
@@ -199,7 +218,7 @@ Slides test: our reels never freeze (qc.py's motion numbers are information only
 composition. On the stills, every daylight frame must show the desk at an edge (oneTake.sheets / desk / fg),
 never a lone object on blank paper, and keep the centre calm.
 Full-reel scan (every delivery, after the render, owner 12.07.26 "lot of errors"): one frame per second of the MP4
-(`ffmpeg -i reel.mp4 -vf fps=1,scale=216:384 f%02d.png`, numbered contact sheets) and look at every frame for collisions
+(`python3 engine/contact.py episodes/epNNN/build/reel.mp4`; dense strips: `--fps 10 --from 3 --to 5`) and look at every frame for collisions
 with the caption band, overlapping text, cut-off sheets, odd glyphs, empty cards. Hand-picked stills miss what changed
 elsewhere (ep005 v7: a taller sheet hit the captions on line 8).
 Then a 15-fps strip from 0.5 s before to 0.5 s after each slash: the page change must happen under the crimson
@@ -216,5 +235,6 @@ the worst defect with its timestamp, and one upgrade. Fix a REVISE before delive
   CLAUDE.md, brand.md ("Champion"), this runbook ("Bar") and docs/portability.md with the commit hash.
 - Caption: one line that works before the "... more" cut, two short lines of substance, no CTA, ≤ 5 hashtags.
 - Suggest posting as a Trial Reel; the numbers to watch are skip rate, average watch time, sends and saves.
-- Commit the episode sources (not the MP4, not build/) and update `docs/log.md` and `docs/topics.md`;
-  push to `main`.
+- Commit the episode sources (not the MP4, not build/), update `docs/log.md`, tick the topic in `docs/topics.md` at
+  delivery, and `plan_check.py --record`. Push to `main`; if the session may only push its own branch, push that and
+  tell the owner the branch name (a session with main access fast-forwards it).

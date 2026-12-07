@@ -1,5 +1,5 @@
 # Topic backlog (US personal finance). One physical piece of evidence per episode: the "line item".
-Pick the top unchecked one unless the owner names another. Strike it when published (see docs/log.md).
+Pick the top unchecked one unless the owner names another. Tick it at delivery (see docs/log.md).
 
 - [x] HSA: the triple tax break hiding on the pay stub (evidence: the HSA deduction line)
 - [x] Credit card minimum payment (evidence: the statement's "Minimum Payment Warning" box)
