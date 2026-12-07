@@ -53,7 +53,7 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   flares above the tip (a burst bigger than its steady burn), throws warm light on his face and the velvet, flickers,
   and dies back to the ember just before the first word (`lead_in` 1.0). Line 1 is SET, not captioned (`EP.kinetic`:
   cards of [text, lead|big|hit, break?], each segment landing on its first spoken word, Bodoni: lead italic, big caps,
-  hit crimson). In the portrait the type sits in the velvet above his head (cream); the room stays dark through the
+  hit crimson; in the dark velvet the hit is GOLD, owner 12.07.26: crimson on oxblood doesn't read on a phone). In the portrait the type sits in the velvet above his head (cream); the room stays dark through the
   first sentence; with `EP.hook` the lamp and crane happen behind the flash-forward, so the slash back lands on the lit
   desk, where the second card sets in ink in the lower third (y 1290+). Supersedes the older lead_in and timings in "The opening" and "The portrait".
 - **The portrait (owner 12.07.26: "something bigger, more aesthetic"; "more color in the beginning").** The reel opens

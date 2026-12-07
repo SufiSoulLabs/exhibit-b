@@ -376,7 +376,7 @@ function kineticHTML(t) {
     const k = P(t, sg.st - .04, .22, ease.out); if (k <= 0) return `<span style="visibility:hidden;${display(SZ[sg.style], col)}">${sg.text}</span>`;
     const big = sg.style !== 'lead', txt = sg.style === 'big' ? sg.text.toUpperCase() : sg.text;
     const sz = fit(txt, SZ[sg.style], sg.style === 'big' ? .66 : .5);
-    const c2 = sg.style === 'hit' ? C.crimson : col;
+    const c2 = sg.style === 'hit' ? (dk > .5 ? C.gold : C.crimson) : col;   // owner 12.07.26: crimson is unreadable on the oxblood velvet; gold in the dark, crimson on the lit desk
     return `<span style="display:inline-block;${display(sz, c2, sg.style === 'lead' ? 'font-style:italic;' : (sg.style === 'big' ? 'letter-spacing:.04em;' : ''))}opacity:${k.toFixed(3)};transform:translateY(${((1 - k) * 16).toFixed(1)}px) scale(${(1 + (big ? .05 : .02) * (1 - k)).toFixed(4)});transform-origin:50% 80%">${txt}</span>`;
   }).join('') + '</div>').join('');
   return `<div style="position:absolute;left:0;right:0;top:${dk > .5 && PORT() ? 330 : 1290}px;pointer-events:none;text-shadow:${dk > .5 ? '0 2px 18px rgba(0,0,0,.5)' : 'none'}">${html}</div>`;

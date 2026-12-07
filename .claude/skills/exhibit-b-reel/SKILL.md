@@ -202,7 +202,7 @@ Opening (the series ident, champion ep005 v17; brand.md "The portrait" and "v16"
   opens a silent beat in the voice at that pause, so the card holds ~2 s; owner 12.07.26).
 - `"kinetic"`: line 1 set as type, not captioned. Cards of `[text, "lead"|"big"|"hit", break?]`, the segments'
   words in spoken order covering line 1 exactly (each lands on its first word). One `big` (the evidence) and one
-  crimson `hit` per card; at most 3 rows a card (a 4th row runs into the bust's head: ep006); `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
+  `hit` per card (gold in the dark velvet, crimson on the lit desk: automatic); at most 3 rows a card (a 4th row runs into the bust's head: ep006); `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
   head, card 2 on the lit desk at y 1290+ (keep the doc above y 1270).
 Check a 10-fps strip of 0-8 s: flame flares and dies by the first word, type never touches the bust or the doc,
 the slash lands on the lit desk, nothing leaves frame.
@@ -233,6 +233,9 @@ the worst defect with its timestamp, and one upgrade. Fix a REVISE before delive
   caption, and the fact sheet with sources. The Google Drive connector caps uploads at ~7.5 MB (a master is ~90 MB):
   don't squeeze the master to fit; the owner saves it from the chat. When the owner names a new champion, update
   CLAUDE.md, brand.md ("Champion"), this runbook ("Bar") and docs/portability.md with the commit hash.
+- Review copy (every delivery; under 10 MB so it uploads to a chat; never committed, *.mp4 is gitignored):
+      ffmpeg -i exhibitb_NNN_vN.mp4 -vf scale=720:-2 -c:v libx264 -crf 30 -preset slow -c:a aac -b:a 96k exhibitb_NNN_vN_review.mp4
+  Send both. The review copy is for checking only, never for posting.
 - Caption: one line that works before the "... more" cut, two short lines of substance, no CTA, ≤ 5 hashtags.
 - Suggest posting as a Trial Reel; the numbers to watch are skip rate, average watch time, sends and saves.
 - Commit the episode sources (not the MP4, not build/), update `docs/log.md`, tick the topic in `docs/topics.md` at
