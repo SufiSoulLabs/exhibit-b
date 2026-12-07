@@ -176,4 +176,6 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   after the visuals. Raise it when the visuals are at the bar, don't swap voices mid-series without the owner.
 - **No empty frame on a one-take travel (owner, 12.07.26: "how do you populate the area in between?"):** the villain
   object is carried across the move. One copy flies from its place in the old shot to its place in the new one,
-  growing (`oneTake.carry: {prop, into}`), so the eye always has the main object. Check a 10-fps strip of every travel.
+  growing (`oneTake.carry: [{prop, into}]`), so the eye always has the main object. The bohemian still life travels
+  the same way (prop `desk.png`): ONE still life rides the move, never copies scattered along the desk in between.
+  Check a 10-fps strip of every travel.

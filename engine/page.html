@@ -174,7 +174,11 @@ function oneTakeHTML(j, t) {
   const desk = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px;background-position:${(-cx).toFixed(1)}px ${(-cy).toFixed(1)}px"></div>
     <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${(-cx).toFixed(0)}px ${(-cy).toFixed(0)}px"></div>`;
-  const world = (O.desk || []).filter(d => !d.lines || d.lines.includes(TL.lines[j].id)).map(d => stillLife({ ...d, x: d.x - cx, y: d.y - cy })).join('');   // d.lines: only on those lines
+  const world = (O.desk || []).filter(d => !d.lines || d.lines.includes(TL.lines[j].id)).map(d => {   // d.lines: only on those lines
+    const h = stillLife({ ...d, x: d.x - cx, y: d.y - cy });
+    if (!d.fade || !d.lines) return h;                                   // d.fade: eases in after its line starts (no pop)
+    const k = TL.lines.findIndex(l => l.id === d.lines[0]), op = clamp((t - TL.lines[k].start - .3) / .5);
+    return `<div style="opacity:${op.toFixed(3)}">${h}</div>`; }).join('');
   // the evidence left lying on the desk (oneTake.sheets: [{line, x, y, rot, s}]): the camera's later stations keep its
   // edge in frame, so a close scene reads as a corner of the same desk, not a fresh slide. Edges only (calm space).
   const sheets = (O.sheets || []).map(d => { const dp = planOf(d.line || 1).p.doc;
@@ -275,48 +279,54 @@ function renderBase(t) {
 // oneTake.carry {prop, into}, the villain object does not slide out with one station and back in with the next: one
 // copy of it flies from where it sat in the old shot to where it sits in the new one, growing, so the whip pan always
 // has the main object to follow (a match move). Rects are measured from the rendered DOM at the travel's two ends.
+// carry may be a list; the bohemian still life (prop "desk.png") travels the same way: ONE still life, never copies
+// scattered along the desk (owner 12.07.26).
 const CARRY = {};
-function propRect(t, name) {
+// an image's own rotation and mirror (its transform matrix), and its unrotated size from its bounding box
+function imgPose(im, r) {
+  const m = new DOMMatrixReadOnly(getComputedStyle(im).transform === 'none' ? undefined : getComputedStyle(im).transform);
+  const mir = m.a * m.d - m.b * m.c < 0 ? -1 : 1, th = Math.atan2(m.b, m.a * mir);
+  const ar = (im.naturalHeight || 1) / (im.naturalWidth || 1), c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
+  const w = r.width / (c + ar * s);
+  return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w, h: w * ar, th, mir, filter: getComputedStyle(im).filter };
+}
+function propPose(t, name) {
   renderBase(t);
   const st = document.getElementById('stage').getBoundingClientRect();
   let best = null;
   for (const im of document.querySelectorAll(`#stage img[src*="${name}"]`)) {
     const r = im.getBoundingClientRect(); if (r.width * r.height < 400) continue;
-    const box = { x: r.left - st.left, y: r.top - st.top, w: r.width, h: r.height };
-    if (box.x + box.w < 0 || box.x > 1080 || box.y + box.h < 0 || box.y > 1920) continue;   // only what is in frame
-    if (!best || box.w * box.h > best.w * best.h) best = box;
+    if (r.right < st.left || r.left > st.right || r.bottom < st.top || r.top > st.bottom) continue;   // only what is in frame
+    const p = imgPose(im, r); p.cx -= st.left; p.cy -= st.top; p.src = im.getAttribute('src');
+    if (!best || p.w > best.w) best = p;
   }
   return best;
 }
 window.renderAt = function (t) {
-  const O = OT(), cf = O && O.carry;
-  const cam = cf && otOn(sceneAt(t)) ? otCam(t) : null;
-  const on = cam && cam.k > 0 && cam.k < 1 && TL.lines[cam.b].id === cf.into;
-  if (on) {
-    const key = cam.b;
-    // measured once the images have loaded (an unloaded img has no height): an empty measurement is not cached
-    if (!CARRY[key]) { const tb = TL.lines[key].start;
-      const m = { a: propRect(tb - (O.pre ?? .15) - .001, cf.prop), b: propRect(tb + (O.post ?? .85) + .001, cf.prop) };
-      if (m.a && m.b) CARRY[key] = m; }
-    const C0 = CARRY[key] || {};
-    renderBase(t);
-    if (C0.a && C0.b) {
-      const stage = document.getElementById('stage'), imgs = [...stage.querySelectorAll(`#stage img[src*="${cf.prop}"]`)];
-      const src = imgs.length ? imgs[0].getAttribute('src') : null;
-      imgs.forEach(im => { im.style.visibility = 'hidden'; });
-      if (src) {
-        const k = cam.k, A = C0.a, B = C0.b, x = lerp(A.x, B.x, k), y = lerp(A.y, B.y, k), w = lerp(A.w, B.w, k), h = lerp(A.h, B.h, k);
-        const v = Math.abs(ease.inOut(Math.min(1, k + .04)) - ease.inOut(Math.max(0, k - .04)));   // speed, for a touch of blur
-        const el = document.createElement('img'); el.src = src;
-        el.style.cssText = `position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;` +
-          `filter:drop-shadow(${(10 + 8 * v).toFixed(1)}px ${(16 + 10 * v).toFixed(1)}px ${(14 + 10 * v).toFixed(1)}px rgba(72,46,24,.28)) blur(${Math.min(3, v * 18).toFixed(2)}px)`;
-                // above the world (the stage's first child), under the header and caption that follow it
-        stage.insertBefore(el, stage.children[1] || null);
-      }
-    }
-    return;
-  }
+  const O = OT(), cfs = O && O.carry ? [].concat(O.carry) : [];
+  const cam = cfs.length && otOn(sceneAt(t)) ? otCam(t) : null;
+  const act = cam && cam.k > 0 && cam.k < 1 ? cfs.filter(cf => TL.lines[cam.b].id === cf.into) : [];
+  if (!act.length) { renderBase(t); return; }
+  const tb = TL.lines[cam.b].start;
+  // measured once the images have loaded (an unloaded img has no height): an empty measurement is not cached
+  for (const cf of act) { const key = cam.b + ':' + cf.prop;
+    if (!CARRY[key]) { const m = { a: propPose(tb - (O.pre ?? .15) - .001, cf.prop), b: propPose(tb + (O.post ?? .85) + .001, cf.prop) };
+      if (m.a && m.b) CARRY[key] = m; } }
   renderBase(t);
+  const stage = document.getElementById('stage'), k = cam.k;
+  const v = Math.abs(ease.inOut(Math.min(1, k + .04)) - ease.inOut(Math.max(0, k - .04)));   // speed, for a touch of blur
+  for (const cf of act) {
+    const C0 = CARRY[cam.b + ':' + cf.prop]; if (!C0) continue;
+    stage.querySelectorAll(`#stage img[src*="${cf.prop}"]`).forEach(im => { im.style.visibility = 'hidden'; });
+    const A = C0.a, B = C0.b, w = lerp(A.w, B.w, k), h = lerp(A.h, B.h, k), cx = lerp(A.cx, B.cx, k), cy = lerp(A.cy, B.cy, k);
+    const th = lerp(A.th, B.th, k), mir = k < .5 ? A.mir : B.mir;
+    const el = document.createElement('img'); el.src = B.src;
+    const f = (B.filter && B.filter !== 'none' ? B.filter : '') + ` blur(${Math.min(3, v * 18).toFixed(2)}px)`;
+    el.style.cssText = `position:absolute;left:${(cx - w / 2).toFixed(1)}px;top:${(cy - h / 2).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;` +
+      `transform:rotate(${th.toFixed(4)}rad) scaleX(${mir});filter:${f}`;
+    // above the world (the stage's first child), under the header and caption that follow it
+    stage.insertBefore(el, stage.children[1] || null);
+  }
 };
 // sound cues: every scene may list [time, sound, gainDb]
 window.collectCues = function () {
