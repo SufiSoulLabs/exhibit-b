@@ -36,7 +36,8 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
 - Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
-  (3–4 words per chunk, one highlight per chunk).
+  (3–4 words per chunk, one highlight per chunk). Line 1 still needs its `caption` (it times the words) but
+  is shown as kinetic type, not captions (step 8, Opening).
 
 **Story, not spreadsheet:** pick the villain object first (`"villain"` in episode.json: set up in act 1, performs
 in the middle, put away in the last line). At most one table per act; every other number is said as an object doing
@@ -68,10 +69,10 @@ for the owner at the top of the fact sheet.
 - Fictional exhibit labels ("LINE 22", "PAY STUB #022") are fine; say so in the fact sheet.
 
 ## 4. Episode files
-Copy `episodes/ep002/episode.json` into `episodes/epNNN/` and rewrite it, including its `plan` (step 7). No scenes.js:
+Copy `episodes/ep005/episode.json` (the champion's kit: premium, one take, the opening) into `episodes/epNNN/` and rewrite it, including its `plan` (step 7). No scenes.js:
 episodes are plans over the device library (ep001 is the one legacy scenes.js episode).
-`episode.json`: `id, case, topic, title, fps 30, lead_in .15, tail .5, acts[4] {name, tab}, lines[8]
-{id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?}, music "noir_B_piano_c.wav",
+`episode.json`: `id, case, topic, title, fps 30, lead_in .15 (premium: 1.0, see step 8), tail .5, acts[4] {name, tab}, lines[8]
+{id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?, hold?}, music "noir_B_piano_c.wav",
 music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"}, tail .85, sources`.
 The signature (trial, ep002 v2): no case number or date. The last scene stamps EXHIBIT B by hand
 (`stamper` + `dustBurst` + `inkMark`, at `STAMP_T()`) onto the evidence in its frame-0 place, and frame 0
@@ -125,6 +126,8 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
 - The x-ray is a prop piece, not a word in the script. Its inside stays an empty blueprint: no coins or money drawn
   in it (the owner: "the point is not the coins"). The number and the growth line carry the payoff; the box stays
   the hero-size, then recedes behind the number when it lands.
+- Ruled boxes on a document (`docValue` in devices.js, re-measured 12.07.26: rows 68 px apart) must sit centred on
+  their figure: zoom a full-res still on every box (the owner caught one 12 px low). A marked figure is inked, never dim.
 - Punch-ins: build cameras with `shots()` + `frame()`; `frame()` keeps the framed box between the header and the
   captions, so frame the whole object (not one row of it), and hide titles that a punch-in would push under the header.
 Time everything to words with `c.at('word')`: nothing appears before it is spoken.
@@ -137,7 +140,8 @@ Hard rules, check every one on stills:
 - Cues: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s; pencil −9 dB or quieter.
 - The burn verdict's sound: download a fresh licensed match + burning-paper take for THIS episode (Higgsfield
   search_sound_effects → download_sound_effect; host pdn.epidemicsound.com) into `episodes/epNNN/build/sfx/burn.wav`
-  with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. Licence is per video: never commit it or copy it to another episode.
+  with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. Licence is per video: never commit it or copy it to another episode. Every delivered version (v16, v17…) needs a
+  fresh download of both tracks; internal re-renders before delivery may reuse them. `make_burn.py` also writes `flare.wav`.
 
 Craft rules from the repo review (`docs/research/repo-review-2026-12.md`): carry each beat out of the last,
 punch-in/hard cuts on key words (aim for a cut every ~2.5–3 s like the reference), titles dead still once landed,
@@ -148,26 +152,26 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Opening (the series ident, champion ep005 v16; brand.md "The portrait" and "v16"). Every premium episode sets:
+Opening (the series ident, champion ep005 v17; brand.md "The portrait" and "v16"). Every premium episode sets:
 - `"lead_in": 1.0`; `"opening": {"push": 0.05, "flare_gain": 10, "portrait": {"face", "screen", "ember", "zoom"}}`
   (face/ember in desk coords of the bust; copy ep005's and adjust to the bust's position). Do not set `out` or `d`:
   they follow the hook. `make_burn.py` writes `build/sfx/flare.wav`, cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward. It slashes in after the
   evidence's number and back on the villain word; the lamp and crane happen behind it.
   Give it room: on line 1 set `"hold": {"after": "<last word of the evidence phrase, ep005: months>", "sec": 0.8}` (build_timeline
-  opens a silent beat in the voice at that pause, so the card holds ~1.9 s; owner 12.07.26).
+  opens a silent beat in the voice at that pause, so the card holds ~2 s; owner 12.07.26).
 - `"kinetic"`: line 1 set as type, not captioned. Cards of `[text, "lead"|"big"|"hit", break?]`, the segments'
   words in spoken order covering line 1 exactly (each lands on its first word). One `big` (the evidence) and one
   crimson `hit` per card; 2-3 rows a card; `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his
   head, card 2 on the lit desk at y 1290+ (keep the doc above y 1270).
 Check a 10-fps strip of 0-8 s: flame flares and dies by the first word, type never touches the bust or the doc,
 the slash lands on the lit desk, nothing leaves frame.
-Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v16 (`episodes/ep005` at commit `a4922da`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
+Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v17 (`episodes/ep005` at commit `ecc0176`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
 Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (loudness −16 ±1 LUFS,
-true peak ≤ −1 dBTP, IG re-encode SSIM ≥ 0.90 on the open and the noir; writes build/qc.json); the stamp lands by
-0.25 s; no static (no noise bed, no stacked whooshes); captions match the voice; plan_check is OK.
+true peak ≤ −1 dBTP, IG re-encode SSIM ≥ 0.90 on the open and the noir; writes build/qc.json); the end stamp lands
+before the music clears; no static (no noise bed, no stacked whooshes); captions match the voice; plan_check is OK.
 Slides test: our reels never freeze (qc.py's motion numbers are information only); "looks like slides" is
 composition. On the stills, every daylight frame must show the desk at an edge (oneTake.sheets / desk / fg),
 never a lone object on blank paper, and keep the centre calm.
@@ -182,7 +186,10 @@ it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-li
 the worst defect with its timestamp, and one upgrade. Fix a REVISE before delivering, or tell the owner why not.
 
 ## 9. Deliver
-- Send the owner `exhibitb_NNN.mp4` (copy of build/reel.mp4), the caption, and the fact sheet with sources.
+- Send the owner `exhibitb_NNN_vN.mp4` (copy of build/reel.mp4, repo root, never committed) with SendUserFile, the
+  caption, and the fact sheet with sources. The Google Drive connector caps uploads at ~7.5 MB (a master is ~90 MB):
+  don't squeeze the master to fit; the owner saves it from the chat. When the owner names a new champion, update
+  CLAUDE.md, brand.md ("Champion"), this runbook ("Bar") and docs/portability.md with the commit hash.
 - Caption: one line that works before the "... more" cut, two short lines of substance, no CTA, ≤ 5 hashtags.
 - Suggest posting as a Trial Reel; the numbers to watch are skip rate, average watch time, sends and saves.
 - Commit the episode sources (not the MP4, not build/) and update `docs/log.md` and `docs/topics.md`;

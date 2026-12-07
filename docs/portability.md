@@ -12,7 +12,7 @@ Below: everything the pipeline reaches outside the repo, and how to connect it e
 | Music beds | `assets/music/*` in the repo | Unchanged. |
 | Render toolchain | Node + Playwright Chromium, Python 3, ffmpeg, preinstalled | Install them; `npm install`. Render ~15 min for 45 s. |
 | Repo | GitHub `SufiSoulLabs/exhibit-b`, push to main | Any git client with push access. |
-| Champions to compare against | `docs/reference/ep002_v5_master.mp4`; ep005 v16 rebuilt from commit `a4922da` | Same (rebuild needs the studio and fresh licensed Foley). |
+| Champions to compare against | `docs/reference/ep002_v5_master.mp4`; ep005 v17 rebuilt from commit `ecc0176` | Same (rebuild needs the studio and fresh licensed Foley). |
 
 Taste does not travel by file alone: whoever builds must look at every still and the 0-8 s strip, and compare with
 both champions before shipping.

@@ -39,7 +39,7 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   (2) the light event now fires in premium (one-take) reels too: ep005 line 6, a headlight sweeps the contract on "car";
   (3) an anamorphic streak rides the light event's hot edge at the evidence's height, soft (blur 5, ≤ .45), never a hard line.
   Rejected by the audit: gobo blinds, inserts, paper wobble, typed jitter, gold-line redraws.
-- **Champion (owner, 12.07.26):** ep005 v16 (commit a4922da: the real match ignition and the kinetic open) replaces v13, which had replaced v8, as the second champion, beside the ep002 v5 reference reel.
+- **Champion (owner, 12.07.26):** ep005 v17 (commit ecc0176: v16's match ignition and kinetic open, the flash-forward held ~2 s, the doc boxes true) replaces v16 (which replaced v13, which replaced v8) as the second champion, beside the ep002 v5 reference reel.
 - **The opening (owner 12.07.26, "work on the first 5 seconds"; research: reports/Reel hooks first five seconds.md).**
   Aesthetics is the hook. The first second is ONE event: frame 0 is the finished composition in a lamp still settling
   (about 70%, never black); the lamp catches with one stutter as the match between the bust's lips flares (the licensed
