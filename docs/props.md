@@ -29,4 +29,5 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | adding machine | the formula, the bank's arithmetic (shared) |
 | parking meter | a fee that runs whether you use it or not (ep004) |
 | odometer | the time a loan keeps you (ep005) |
-| piggy bank | your own money held for someone else, at no interest (ep006) |
+| piggy bank | your own money held for someone else, at no interest (ep006 W-4 test run, not shipped; cut as "not aesthetic") |
+| umbrella | "coverage" you are billed for: overdraft protection (ep006; open in the fee, furled in the fix) |
