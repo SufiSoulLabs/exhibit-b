@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAT = json.loads((ROOT / "docs/devices.json").read_text())
 LEDGER = ROOT / "docs/device_ledger.json"
-WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord"}
+WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord", "until"}
 
 
 import ast, operator
@@ -93,6 +93,23 @@ def main():
                 if key in WORD_KEYS and isinstance(v, str):
                     if not any(v.lower() in w for w in tl.get(e["line"], [])):
                         fails.append(f"line {e['line']}: cue word '{v}' ({k}) is not spoken in the line")
+        # episode-level cue words (ep006 run 2: a bad one passed here and crashed the render)
+        L1 = ep["lines"][0]["id"]
+        cues = [(L1, (ep.get("hook") or {}).get(k), "hook." + k) for k in ("after_word", "until_word")]
+        cues += [(l["id"], (l.get("hold") or {}).get("after"), f"line {l['id']} hold.after") for l in ep["lines"]]
+        le = ep.get("light_event") or {}
+        cues.append((le.get("line"), le.get("word"), "light_event.word"))
+        for ln, v, k in cues:
+            if v and not any(v.lower() in w for w in tl.get(ln, [])):
+                fails.append(f"{k} '{v}' is not spoken in line {ln}")
+        # one highlight per caption chunk (runbook step 2)
+        # (the punch word and the closing "Otherwise…" are signature beats, exempt; a breach warns: ep005 has one)
+        punch = {p.lower() for l in ep["lines"] for p in (l.get("punch") or [])}
+        for l in json.loads(tlp.read_text())["lines"]:
+            for c in l["chunks"]:
+                n = sum(1 for w in c["words"] if w.get("hl") and re.sub(r"[^\w]", "", w["text"].lower()) not in punch | {"otherwise"})
+                if n > 1:
+                    warns.append(f"line {l['id']}: chunk '{' '.join(w['text'] for w in c['words'])}' has {n} highlights (max 1)")
     else:
         warns.append("no build/timeline.json yet: cue words not checked")
     # a prop appears only on a line that names it (owner's ruling, 12.06.26): ep003_card needs "card" in that line

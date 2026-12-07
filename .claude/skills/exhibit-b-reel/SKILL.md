@@ -72,8 +72,9 @@ for the owner at the top of the fact sheet.
   (arithmetic only: + − × ÷ **, round, min, max). `plan_check.py` evaluates each one and FAILS if any number on
   screen (doc rows, drum values, the big number, strips) is not in a caption, a source quote or this block.
   Show screen values as the viewer's real case (ep005: interest from the rounded monthly payment, $8,045, not $8,044).
-- (Claude cloud) The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov),
-  ask once to add that exact host; never cite from memory instead.
+- (Claude cloud) The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov; for any law, rule or repeal also congress.gov and govinfo.gov),
+  ask once to add that exact host; never cite from memory instead. For a rule's current status, check the enacting
+  record (congress.gov / the Federal Register), not eCFR alone: eCFR lagged the 2025 overdraft-rule repeal.
 - Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
   self-only limit, state tax exceptions; growth figures: rate, years, before inflation). Put the growth
   assumption on screen as a small mono line under the chart.
@@ -108,10 +109,12 @@ Put a `vacuum_after` of .26 on the line before the slash into noir (a beat of si
 Listen-check by numbers: each line 4–6.5 s (~150–160 wpm), voice 38–44 s, no clipped words. A premium reel
 runs ~48–50 s in all (1.0 s match before the first word, the 0.8 s hold, the 2.7 s end card; ep005 v17: 49.6 s).
 - There is no speech recognition here: the listen-check is by numbers (durations, words/s) plus the owner's ears on
-  delivery; say so in the delivery note. Qwen3-TTS sometimes loops or drags: any line over 7 s or slower than
-  2.6 words/s is re-rolled
+  delivery; say so in the delivery note. Qwen3-TTS sometimes loops or drags: any line over 7 s, or slower than
+  2.0 words/s (the champion runs 2.0-2.4), is re-rolled
   (`--only N --seed 11`, then 12…). If the whole read is slow, set `"tts_tempo": 1.06` in episode.json and
   run `python3 engine/studio.py dsp episodes/epNNN` (re-processes `vo/raw/`, no GPU call).
+- Read too long (voice over 44 s): first cut words from the longest lines, then raise `tts_tempo` (max 1.10);
+  never speed the read past ep005's feel to save a cut.
 - The studio's first call of the day is a cold start (~80 s voice, up to 8 min props if the model cache is cold).
 
 ## 6. Props (every prop is cast from the script)
@@ -124,8 +127,8 @@ being done (a total being added up, a tape printing numbers). The desk still-lif
 Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
 reject and re-roll (`--seed 8, 9…`) if it is cute or childish (no piggy banks: brand.md "Props must be aesthetic"), if it has letters/numbers on it, is glossy, saturated orange, or the
 cut-out ate part of the object. Shared props live in `assets/props/` (adding machine `adder.png`, `jar.png`,
-`jar_plain.png` for x-rays, `desk.png`); episode props in `episodes/epNNN/props/` (load with
-`../episodes/epNNN/props/<name>.png`, or copy into `assets/props/`).
+`jar_plain.png` for x-rays, `desk.png`); episode props are generated into `episodes/epNNN/props/` and MUST be copied into `assets/props/`
+(the renderer only reads there).
 
 ## 7. Scenes: a plan over the device library
 `episode.json` → `"plan": [{ "line": N, "device": "<name>", "p": { ... } }]`, one entry per line. Devices live in
@@ -137,11 +140,13 @@ can't summon; name it `ep006_piggy` and summon on "piggy"); check this before vo
     python3 engine/plan_check.py episodes/epNNN            # devices exist, cue words spoken, numbers sourced,
                                                             # cooldowns, similarity to the last 10 episodes
 Fix every FAIL. A cooldown WARN never clears by changing parameters (plan_check can't see them): vary the device or
-note in the log why it's reused; never more than 2 episodes in a row. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
+note in the log why it's reused. The premium spine (`hook_document` open, `summon_prop`, `refile_document` fix) is
+exempt: it is the series' frame. Every other device: never more than 2 episodes in a row. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
 device into `engine/devices.js` + `docs/devices.json`: each episode should add or vary at least one rotating device,
 so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
 `docs/device_ledger.json`), and again after every redelivery that changes the plan (ep005's entry was stale
-until 12.07.26). ep004 is not in the ledger (recorded out of order it would fail similarity against ep005). The craft rules below apply to every device.
+until 12.07.26). A test run that doesn't ship is removed from the ledger (and its folder renamed `epNNN_<topic>_test`), or it
+skews the next episode's cooldown and similarity checks. ep004 is not in the ledger (recorded out of order it would fail similarity against ep005). The craft rules below apply to every device.
 ### Legacy notes (scene craft)
 Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
 `prop`, `machine`/`tape` (from ep001), `slip`/`docHead`/`ledgerRow`/`barcode` (documents), `specimen`,
@@ -157,6 +162,8 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
   the hero-size, then recedes behind the number when it lands: recede means it shrinks and fades clear of it, never
   overlaps it (check the still at the number's word). In premium reels the x-rayed prop is already set when the slash
   lands (no fade-in after the slash) and there is no laser sound (cut for good, brand.md).
+- A prop that returns changed by the fix (ep006's umbrella opened → furled) keeps its summoning name and swaps the
+  picture with `prop.img` in the fix device. `box_reveal`'s payoff number takes `format: "pct"` and `size` (ep006).
 - `meter_run` (the counter card): a row carried over from the previous line must be repeated in this line's `drums`
   with a word from THIS line (else the render crashes); set `rows` to the card's final row count so it never jumps in
   height; `coins {word, n}` drops coins from the card into the villain's slot (ep006).
@@ -177,7 +184,8 @@ Hard rules, check every one on stills:
   with `python3 engine/make_burn.py episodes/epNNN match.mp3 paper.mp3`. The champion's two takes (use these unless the owner
   rules otherwise): match `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper
   `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13` (download_sound_effect quality high; curl the returned URL
-  unchanged to `build/sfx_dl/{match,paper}.mp3`). Licence is per video: never commit it or copy it to another episode. Without the Higgsfield connector: the owner
+  unchanged to `build/sfx_dl/{match,paper}.mp3`). If the file comes back at a lower bitrate than requested (seen:
+  64 kbps), it's acceptable: make_burn filters and levels it, and the burn sits under the mix. Note it in the log. Licence is per video: never commit it or copy it to another episode. Without the Higgsfield connector: the owner
   downloads both tracks from Epidemic Sound under their own licence into `build/sfx_dl/{match,paper}.mp3`, then run
   make_burn.py. With neither, the render still works (house burn, no match flare; it warns): tell the owner the reel
   is below the bar. Every delivered version (v16, v17…) needs a
@@ -228,7 +236,8 @@ band and the new page must already be set (1 fps steps over it; ep005 v8 showed 
 Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning (if your
 tool cannot, ask the owner to paste the same material and prompt into a fresh chat). Give
 it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-line topic; ask for SHIP or REVISE,
-the worst defect with its timestamp, and one upgrade. Fix a REVISE before delivering, or tell the owner why not.
+the worst defect with its timestamp, and one upgrade. Give it the ep005 contact sheet too, and triage its REVISE
+against ep005: a "defect" that the champion does on purpose (the noir slash, the burn, the punch-word card) is not one. Fix a REVISE before delivering, or tell the owner why not.
 
 ## 9. Deliver
 - Send the owner `exhibitb_NNN_vN.mp4` (copy of build/reel.mp4, repo root, never committed) with SendUserFile (elsewhere: give the owner its path), the
