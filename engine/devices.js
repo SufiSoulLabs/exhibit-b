@@ -97,6 +97,8 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
     return ash + (k > 0 && cool < 1 ? emb : '') + (k < 1 ? edge : '') + fl; }
   return '';
 }
+// number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%' };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -298,7 +300,7 @@ const DEVICES = {
       const v = docValue(D.x, D.y, i, r.value), pr = p.prop ? { x: 650, y: 800, w: 330, ...p.prop } : null;
       const body = landing(t, c.afterSlash ? c.start - 1 : c.start + .12, box(D.x, D.y, null, null, `transform:${turn(t, .25)}`, docHTML(d, [row])), { ox: D.x + 280, oy: D.y + 220 }) +
         inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry)) +
-        (pr ? prop(pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +
+        (pr ? prop(pr.img || pr.name, t, { ...pr, t0: tpr - .05, seed: 5, foot: .995 }) : '') + tuck +   // p.prop.img: the hero returns changed (ep006: the umbrella furled)
         (p.aside ? scrawl(p.aside.x ?? 520, p.aside.y ?? 1135, p.aside.text, t, at(c, p.aside.word) - .05, { size: 62, rot: -5 }) : '');
       const ins = p.insert === true && t >= tb - .05 && t < tpr - .1;
       return `<div style="opacity:${out.toFixed(3)}">${insertWin(L(cm, 1, body), ins, tb - .05)}</div>`;
@@ -360,7 +362,7 @@ const DEVICES = {
         `<div style="position:absolute;inset:0;transform-origin:${D.x + Wd / 2}px ${D.y + hS / 2}px;transform:rotate(-2.2deg)">` +
         `<div style="position:absolute;left:${D.x + 22}px;top:${D.y + 30}px;width:${Wd}px;height:${hS - 40}px;background:rgba(0,0,0,.75);filter:blur(16px)"></div>` + doc0 + '</div>';
       const num = t >= tn ? center(yB + 70, rise(t, tn, { dy: 10, d: .3 }),
-        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value)}</div></div>`) : '';
+        `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${p.number.kicker}</div><div style="${display(140, C.cream)}margin-top:6px">${p.number.approx === false ? '' : `<span style="color:${C.gold};font-style:italic">≈</span>`}${count(t, tn, .7, 0, p.number.value, NUMFMT[p.number.fmt] || money)}</div></div>`) : '';
       const ins = p.insert === true && hot >= 0 && t >= th - .05 && t < tn - .05;
       // a slow push-in across the line (the camera breathes; a slide does not)
       const push = pool ? `transform-origin:476px ${D.y + 260}px;transform:translateX(-56px) scale(${(.78 + .04 * ease.inOut(clamp((t - c.start) / (c.end - c.start)))).toFixed(4)})` : '';   // centred on IG's safe box (x 64-888)

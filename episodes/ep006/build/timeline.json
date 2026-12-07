@@ -1,102 +1,96 @@
 {
  "fps": 30,
- "duration": 50.417,
+ "duration": 49.033,
  "lines": [
   {
    "id": 1,
    "start": 1.0,
-   "end": 8.367,
-   "next": 8.667,
+   "end": 8.055,
+   "next": 8.355,
    "words": [
     {
      "text": "Your",
      "hl": false,
      "start": 1.0,
-     "end": 1.306
+     "end": 1.277
     },
     {
-     "text": "W-4",
+     "text": "bank",
+     "hl": false,
+     "start": 1.277,
+     "end": 1.554
+    },
+    {
+     "text": "statement",
+     "hl": false,
+     "start": 1.554,
+     "end": 2.177
+    },
+    {
+     "text": "says:",
+     "hl": false,
+     "start": 2.177,
+     "end": 2.453
+    },
+    {
+     "text": "overdraft",
+     "hl": false,
+     "start": 2.453,
+     "end": 3.337
+    },
+    {
+     "text": "fee,",
+     "hl": false,
+     "start": 3.337,
+     "end": 3.545
+    },
+    {
+     "text": "$35.",
      "hl": true,
-     "start": 1.306,
-     "end": 1.628
-    },
-    {
-     "text": "says",
-     "hl": false,
-     "start": 1.628,
-     "end": 1.934
-    },
-    {
-     "text": "extra",
-     "hl": false,
-     "start": 1.934,
-     "end": 2.45
-    },
-    {
-     "text": "withholding:",
-     "hl": false,
-     "start": 2.45,
-     "end": 3.292
-    },
-    {
-     "text": "$280",
-     "hl": true,
-     "start": 3.292,
-     "end": 4.71
-    },
-    {
-     "text": "a",
-     "hl": false,
-     "start": 4.71,
-     "end": 4.901
-    },
-    {
-     "text": "month.",
-     "hl": false,
-     "start": 4.901,
-     "end": 6.415
+     "start": 3.545,
+     "end": 4.466
     },
     {
      "text": "That's",
      "hl": false,
-     "start": 6.415,
-     "end": 6.798
+     "start": 4.466,
+     "end": 6.114
     },
     {
-     "text": "a",
+     "text": "an",
      "hl": false,
-     "start": 6.798,
-     "end": 6.989
+     "start": 6.114,
+     "end": 6.287
     },
     {
-     "text": "piggy",
-     "hl": false,
-     "start": 6.989,
-     "end": 7.372
-    },
-    {
-     "text": "bank,",
-     "hl": false,
-     "start": 7.372,
-     "end": 7.678
-    },
-    {
-     "text": "for",
-     "hl": false,
-     "start": 7.678,
-     "end": 7.908
-    },
-    {
-     "text": "the",
-     "hl": false,
-     "start": 7.908,
-     "end": 8.138
-    },
-    {
-     "text": "IRS.",
+     "text": "umbrella,",
      "hl": true,
-     "start": 8.138,
-     "end": 8.367
+     "start": 6.287,
+     "end": 6.84
+    },
+    {
+     "text": "and",
+     "hl": false,
+     "start": 6.84,
+     "end": 7.259
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 7.259,
+     "end": 7.466
+    },
+    {
+     "text": "rented",
+     "hl": true,
+     "start": 7.466,
+     "end": 7.882
+    },
+    {
+     "text": "it.",
+     "hl": false,
+     "start": 7.882,
+     "end": 8.055
     }
    ],
    "chunks": [
@@ -107,118 +101,106 @@
        "text": "Your",
        "hl": false,
        "start": 1.0,
-       "end": 1.306
+       "end": 1.277
       },
       {
-       "text": "W-4",
-       "hl": true,
-       "start": 1.306,
-       "end": 1.628
-      },
-      {
-       "text": "says",
+       "text": "bank",
        "hl": false,
-       "start": 1.628,
-       "end": 1.934
+       "start": 1.277,
+       "end": 1.554
+      },
+      {
+       "text": "statement",
+       "hl": false,
+       "start": 1.554,
+       "end": 2.177
+      },
+      {
+       "text": "says:",
+       "hl": false,
+       "start": 2.177,
+       "end": 2.453
       }
      ],
-     "end": 1.934
+     "end": 2.453
     },
     {
-     "start": 1.934,
+     "start": 2.453,
      "words": [
       {
-       "text": "extra",
+       "text": "overdraft",
        "hl": false,
-       "start": 1.934,
-       "end": 2.45
+       "start": 2.453,
+       "end": 3.337
       },
       {
-       "text": "withholding:",
+       "text": "fee,",
        "hl": false,
-       "start": 2.45,
-       "end": 3.292
-      }
-     ],
-     "end": 3.292
-    },
-    {
-     "start": 3.292,
-     "words": [
+       "start": 3.337,
+       "end": 3.545
+      },
       {
-       "text": "$280",
+       "text": "$35.",
        "hl": true,
-       "start": 3.292,
-       "end": 4.71
-      },
-      {
-       "text": "a",
-       "hl": false,
-       "start": 4.71,
-       "end": 4.901
-      },
-      {
-       "text": "month.",
-       "hl": false,
-       "start": 4.901,
-       "end": 6.415
+       "start": 3.545,
+       "end": 4.466
       }
      ],
-     "end": 6.415
+     "end": 4.466
     },
     {
-     "start": 6.415,
+     "start": 4.466,
      "words": [
       {
        "text": "That's",
        "hl": false,
-       "start": 6.415,
-       "end": 6.798
+       "start": 4.466,
+       "end": 6.114
       },
       {
-       "text": "a",
+       "text": "an",
        "hl": false,
-       "start": 6.798,
-       "end": 6.989
+       "start": 6.114,
+       "end": 6.287
       },
       {
-       "text": "piggy",
-       "hl": false,
-       "start": 6.989,
-       "end": 7.372
-      },
-      {
-       "text": "bank,",
-       "hl": false,
-       "start": 7.372,
-       "end": 7.678
+       "text": "umbrella,",
+       "hl": true,
+       "start": 6.287,
+       "end": 6.84
       }
      ],
-     "end": 7.678
+     "end": 6.84
     },
     {
-     "start": 7.678,
+     "start": 6.84,
      "words": [
       {
-       "text": "for",
+       "text": "and",
        "hl": false,
-       "start": 7.678,
-       "end": 7.908
+       "start": 6.84,
+       "end": 7.259
       },
       {
-       "text": "the",
+       "text": "you",
        "hl": false,
-       "start": 7.908,
-       "end": 8.138
+       "start": 7.259,
+       "end": 7.466
       },
       {
-       "text": "IRS.",
+       "text": "rented",
        "hl": true,
-       "start": 8.138,
-       "end": 8.367
+       "start": 7.466,
+       "end": 7.882
+      },
+      {
+       "text": "it.",
+       "hl": false,
+       "start": 7.882,
+       "end": 8.055
       }
      ],
-     "end": 8.667
+     "end": 8.355
     }
    ],
    "noir": false,
@@ -227,209 +209,161 @@
   },
   {
    "id": 2,
-   "start": 8.667,
-   "end": 13.422,
-   "next": 13.722,
+   "start": 8.355,
+   "end": 14.389,
+   "next": 14.689,
    "words": [
     {
-     "text": "You",
+     "text": "Feels",
      "hl": false,
-     "start": 8.667,
-     "end": 8.887
+     "start": 8.355,
+     "end": 8.755
     },
     {
-     "text": "see",
+     "text": "like",
      "hl": false,
-     "start": 8.887,
-     "end": 9.107
+     "start": 8.755,
+     "end": 9.075
     },
     {
-     "text": "it",
-     "hl": false,
-     "start": 9.107,
-     "end": 9.29
-    },
-    {
-     "text": "in",
-     "hl": false,
-     "start": 9.29,
-     "end": 9.473
-    },
-    {
-     "text": "April,",
+     "text": "coverage.",
      "hl": true,
-     "start": 9.473,
-     "end": 9.967
+     "start": 9.075,
+     "end": 9.97
     },
     {
-     "text": "when",
+     "text": "The",
      "hl": false,
-     "start": 9.967,
-     "end": 10.26
+     "start": 9.97,
+     "end": 10.21
+    },
+    {
+     "text": "card",
+     "hl": false,
+     "start": 10.21,
+     "end": 10.53
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 10.53,
+     "end": 10.93
+    },
+    {
+     "text": "declines;",
+     "hl": true,
+     "start": 10.93,
+     "end": 12.205
     },
     {
      "text": "the",
      "hl": false,
-     "start": 10.26,
-     "end": 10.48
+     "start": 12.205,
+     "end": 12.445
     },
     {
-     "text": "piggy",
+     "text": "umbrella",
      "hl": false,
-     "start": 10.48,
-     "end": 10.846
+     "start": 12.445,
+     "end": 13.086
     },
     {
-     "text": "bank",
+     "text": "opens.",
      "hl": false,
-     "start": 10.846,
-     "end": 11.139
-    },
-    {
-     "text": "pays",
-     "hl": false,
-     "start": 11.139,
-     "end": 11.796
-    },
-    {
-     "text": "out.",
-     "hl": false,
-     "start": 11.796,
-     "end": 12.015
-    },
-    {
-     "text": "A",
-     "hl": false,
-     "start": 12.015,
-     "end": 12.199
-    },
-    {
-     "text": "bonus.",
-     "hl": true,
-     "start": 12.199,
-     "end": 12.836
+     "start": 13.086,
+     "end": 13.749
     },
     {
      "text": "Generous.",
      "hl": true,
-     "start": 12.836,
-     "end": 13.422
+     "start": 13.749,
+     "end": 14.389
     }
    ],
    "chunks": [
     {
-     "start": 8.667,
+     "start": 8.355,
      "words": [
       {
-       "text": "You",
+       "text": "Feels",
        "hl": false,
-       "start": 8.667,
-       "end": 8.887
+       "start": 8.355,
+       "end": 8.755
       },
       {
-       "text": "see",
+       "text": "like",
        "hl": false,
-       "start": 8.887,
-       "end": 9.107
+       "start": 8.755,
+       "end": 9.075
       },
       {
-       "text": "it",
-       "hl": false,
-       "start": 9.107,
-       "end": 9.29
-      }
-     ],
-     "end": 9.29
-    },
-    {
-     "start": 9.29,
-     "words": [
-      {
-       "text": "in",
-       "hl": false,
-       "start": 9.29,
-       "end": 9.473
-      },
-      {
-       "text": "April,",
+       "text": "coverage.",
        "hl": true,
-       "start": 9.473,
-       "end": 9.967
+       "start": 9.075,
+       "end": 9.97
       }
      ],
-     "end": 9.967
+     "end": 9.97
     },
     {
-     "start": 9.967,
+     "start": 9.97,
      "words": [
       {
-       "text": "when",
+       "text": "The",
        "hl": false,
-       "start": 9.967,
-       "end": 10.26
+       "start": 9.97,
+       "end": 10.21
       },
+      {
+       "text": "card",
+       "hl": false,
+       "start": 10.21,
+       "end": 10.53
+      },
+      {
+       "text": "never",
+       "hl": false,
+       "start": 10.53,
+       "end": 10.93
+      },
+      {
+       "text": "declines;",
+       "hl": true,
+       "start": 10.93,
+       "end": 12.205
+      }
+     ],
+     "end": 12.205
+    },
+    {
+     "start": 12.205,
+     "words": [
       {
        "text": "the",
        "hl": false,
-       "start": 10.26,
-       "end": 10.48
+       "start": 12.205,
+       "end": 12.445
       },
       {
-       "text": "piggy",
+       "text": "umbrella",
        "hl": false,
-       "start": 10.48,
-       "end": 10.846
-      }
-     ],
-     "end": 10.846
-    },
-    {
-     "start": 10.846,
-     "words": [
-      {
-       "text": "bank",
-       "hl": false,
-       "start": 10.846,
-       "end": 11.139
+       "start": 12.445,
+       "end": 13.086
       },
       {
-       "text": "pays",
+       "text": "opens.",
        "hl": false,
-       "start": 11.139,
-       "end": 11.796
-      },
-      {
-       "text": "out.",
-       "hl": false,
-       "start": 11.796,
-       "end": 12.015
-      }
-     ],
-     "end": 12.015
-    },
-    {
-     "start": 12.015,
-     "words": [
-      {
-       "text": "A",
-       "hl": false,
-       "start": 12.015,
-       "end": 12.199
-      },
-      {
-       "text": "bonus.",
-       "hl": true,
-       "start": 12.199,
-       "end": 12.836
+       "start": 13.086,
+       "end": 13.749
       },
       {
        "text": "Generous.",
        "hl": true,
-       "start": 12.836,
-       "end": 13.422
+       "start": 13.749,
+       "end": 14.389
       }
      ],
-     "end": 13.722
+     "end": 14.689
     }
    ],
    "noir": false,
@@ -438,149 +372,149 @@
   },
   {
    "id": 3,
-   "start": 13.722,
-   "end": 19.521,
-   "next": 19.821,
+   "start": 14.689,
+   "end": 19.051,
+   "next": 19.351,
    "words": [
     {
-     "text": "Per",
+     "text": "The",
      "hl": false,
-     "start": 13.722,
-     "end": 14.024
+     "start": 14.689,
+     "end": 14.91
     },
     {
-     "text": "the",
-     "hl": false,
-     "start": 14.024,
-     "end": 14.326
-    },
-    {
-     "text": "IRS,",
+     "text": "CFPB's",
      "hl": true,
-     "start": 14.326,
-     "end": 14.629
+     "start": 14.91,
+     "end": 15.28
     },
     {
-     "text": "this",
+     "text": "numbers:",
      "hl": false,
-     "start": 14.629,
-     "end": 15.307
+     "start": 15.28,
+     "end": 15.797
     },
     {
-     "text": "year's",
+     "text": "most",
      "hl": false,
-     "start": 15.307,
-     "end": 15.811
+     "start": 15.797,
+     "end": 16.289
     },
     {
-     "text": "average",
+     "text": "debit",
+     "hl": false,
+     "start": 16.289,
+     "end": 16.659
+    },
+    {
+     "text": "card",
+     "hl": false,
+     "start": 16.659,
+     "end": 16.954
+    },
+    {
+     "text": "overdrafts",
+     "hl": false,
+     "start": 16.954,
+     "end": 17.693
+    },
+    {
+     "text": "are",
+     "hl": false,
+     "start": 17.693,
+     "end": 17.914
+    },
+    {
+     "text": "under",
+     "hl": false,
+     "start": 17.914,
+     "end": 18.283
+    },
+    {
+     "text": "$26.",
      "hl": true,
-     "start": 15.811,
-     "end": 16.517
-    },
-    {
-     "text": "piggy",
-     "hl": false,
-     "start": 16.517,
-     "end": 17.021
-    },
-    {
-     "text": "bank",
-     "hl": false,
-     "start": 17.021,
-     "end": 17.424
-    },
-    {
-     "text": "held",
-     "hl": false,
-     "start": 17.424,
-     "end": 17.827
-    },
-    {
-     "text": "$3,366.",
-     "hl": true,
-     "start": 17.827,
-     "end": 19.521
+     "start": 18.283,
+     "end": 19.051
     }
    ],
    "chunks": [
     {
-     "start": 13.722,
+     "start": 14.689,
      "words": [
       {
-       "text": "Per",
+       "text": "The",
        "hl": false,
-       "start": 13.722,
-       "end": 14.024
+       "start": 14.689,
+       "end": 14.91
       },
       {
-       "text": "the",
-       "hl": false,
-       "start": 14.024,
-       "end": 14.326
-      },
-      {
-       "text": "IRS,",
+       "text": "CFPB's",
        "hl": true,
-       "start": 14.326,
-       "end": 14.629
+       "start": 14.91,
+       "end": 15.28
+      },
+      {
+       "text": "numbers:",
+       "hl": false,
+       "start": 15.28,
+       "end": 15.797
       }
      ],
-     "end": 14.629
+     "end": 15.797
     },
     {
-     "start": 14.629,
+     "start": 15.797,
      "words": [
       {
-       "text": "this",
+       "text": "most",
        "hl": false,
-       "start": 14.629,
-       "end": 15.307
+       "start": 15.797,
+       "end": 16.289
       },
       {
-       "text": "year's",
+       "text": "debit",
        "hl": false,
-       "start": 15.307,
-       "end": 15.811
+       "start": 16.289,
+       "end": 16.659
       },
       {
-       "text": "average",
-       "hl": true,
-       "start": 15.811,
-       "end": 16.517
+       "text": "card",
+       "hl": false,
+       "start": 16.659,
+       "end": 16.954
       }
      ],
-     "end": 16.517
+     "end": 16.954
     },
     {
-     "start": 16.517,
+     "start": 16.954,
      "words": [
       {
-       "text": "piggy",
+       "text": "overdrafts",
        "hl": false,
-       "start": 16.517,
-       "end": 17.021
+       "start": 16.954,
+       "end": 17.693
       },
       {
-       "text": "bank",
+       "text": "are",
        "hl": false,
-       "start": 17.021,
-       "end": 17.424
+       "start": 17.693,
+       "end": 17.914
       },
       {
-       "text": "held",
+       "text": "under",
        "hl": false,
-       "start": 17.424,
-       "end": 17.827
+       "start": 17.914,
+       "end": 18.283
       },
       {
-       "text": "$3,366.",
+       "text": "$26.",
        "hl": true,
-       "start": 17.827,
-       "end": 19.521
+       "start": 18.283,
+       "end": 19.051
       }
      ],
-     "end": 19.821
+     "end": 19.351
     }
    ],
    "noir": false,
@@ -589,191 +523,119 @@
   },
   {
    "id": 4,
-   "start": 19.821,
-   "end": 24.053,
-   "next": 24.353,
+   "start": 19.351,
+   "end": 24.497,
+   "next": 24.797,
    "words": [
     {
-     "text": "12",
-     "hl": false,
-     "start": 19.821,
-     "end": 20.211
-    },
-    {
-     "text": "months",
-     "hl": false,
-     "start": 20.211,
-     "end": 20.577
-    },
-    {
-     "text": "of",
-     "hl": false,
-     "start": 20.577,
-     "end": 20.729
-    },
-    {
-     "text": "feeding",
+     "text": "Repaid",
      "hl": true,
-     "start": 20.729,
-     "end": 21.156
+     "start": 19.351,
+     "end": 19.943
     },
     {
-     "text": "the",
+     "text": "within",
      "hl": false,
-     "start": 21.156,
-     "end": 21.339
+     "start": 19.943,
+     "end": 20.535
     },
     {
-     "text": "piggy",
+     "text": "3",
      "hl": false,
-     "start": 21.339,
-     "end": 21.908
+     "start": 20.535,
+     "end": 20.85
     },
     {
-     "text": "bank.",
+     "text": "days.",
      "hl": false,
-     "start": 21.908,
-     "end": 22.152
+     "start": 20.85,
+     "end": 21.245
     },
     {
-     "text": "Interest",
+     "text": "The",
+     "hl": false,
+     "start": 21.245,
+     "end": 21.777
+    },
+    {
+     "text": "umbrella's",
+     "hl": false,
+     "start": 21.777,
+     "end": 23.176
+    },
+    {
+     "text": "fee:",
+     "hl": false,
+     "start": 23.176,
+     "end": 23.472
+    },
+    {
+     "text": "$35.",
      "hl": true,
-     "start": 22.152,
-     "end": 22.639
-    },
-    {
-     "text": "the",
-     "hl": false,
-     "start": 22.639,
-     "end": 22.822
-    },
-    {
-     "text": "IRS",
-     "hl": false,
-     "start": 22.822,
-     "end": 23.005
-    },
-    {
-     "text": "pays",
-     "hl": false,
-     "start": 23.005,
-     "end": 23.249
-    },
-    {
-     "text": "you:",
-     "hl": false,
-     "start": 23.249,
-     "end": 23.614
-    },
-    {
-     "text": "$0.",
-     "hl": true,
-     "start": 23.614,
-     "end": 24.053
+     "start": 23.472,
+     "end": 24.497
     }
    ],
    "chunks": [
     {
-     "start": 19.821,
+     "start": 19.351,
      "words": [
       {
-       "text": "12",
-       "hl": false,
-       "start": 19.821,
-       "end": 20.211
+       "text": "Repaid",
+       "hl": true,
+       "start": 19.351,
+       "end": 19.943
       },
       {
-       "text": "months",
+       "text": "within",
        "hl": false,
-       "start": 20.211,
-       "end": 20.577
+       "start": 19.943,
+       "end": 20.535
       },
       {
-       "text": "of",
+       "text": "3",
        "hl": false,
-       "start": 20.577,
-       "end": 20.729
+       "start": 20.535,
+       "end": 20.85
+      },
+      {
+       "text": "days.",
+       "hl": false,
+       "start": 20.85,
+       "end": 21.245
       }
      ],
-     "end": 20.729
+     "end": 21.245
     },
     {
-     "start": 20.729,
+     "start": 21.245,
      "words": [
       {
-       "text": "feeding",
+       "text": "The",
+       "hl": false,
+       "start": 21.245,
+       "end": 21.777
+      },
+      {
+       "text": "umbrella's",
+       "hl": false,
+       "start": 21.777,
+       "end": 23.176
+      },
+      {
+       "text": "fee:",
+       "hl": false,
+       "start": 23.176,
+       "end": 23.472
+      },
+      {
+       "text": "$35.",
        "hl": true,
-       "start": 20.729,
-       "end": 21.156
-      },
-      {
-       "text": "the",
-       "hl": false,
-       "start": 21.156,
-       "end": 21.339
-      },
-      {
-       "text": "piggy",
-       "hl": false,
-       "start": 21.339,
-       "end": 21.908
-      },
-      {
-       "text": "bank.",
-       "hl": false,
-       "start": 21.908,
-       "end": 22.152
+       "start": 23.472,
+       "end": 24.497
       }
      ],
-     "end": 22.152
-    },
-    {
-     "start": 22.152,
-     "words": [
-      {
-       "text": "Interest",
-       "hl": true,
-       "start": 22.152,
-       "end": 22.639
-      },
-      {
-       "text": "the",
-       "hl": false,
-       "start": 22.639,
-       "end": 22.822
-      },
-      {
-       "text": "IRS",
-       "hl": false,
-       "start": 22.822,
-       "end": 23.005
-      }
-     ],
-     "end": 23.005
-    },
-    {
-     "start": 23.005,
-     "words": [
-      {
-       "text": "pays",
-       "hl": false,
-       "start": 23.005,
-       "end": 23.249
-      },
-      {
-       "text": "you:",
-       "hl": false,
-       "start": 23.249,
-       "end": 23.614
-      },
-      {
-       "text": "$0.",
-       "hl": true,
-       "start": 23.614,
-       "end": 24.053
-      }
-     ],
-     "end": 24.353
+     "end": 24.797
     }
    ],
    "noir": false,
@@ -782,179 +644,149 @@
   },
   {
    "id": 5,
-   "start": 24.353,
-   "end": 29.577,
-   "next": 30.137,
+   "start": 24.797,
+   "end": 29.682,
+   "next": 30.242,
    "words": [
     {
-     "text": "Pay",
+     "text": "$26",
      "hl": false,
-     "start": 24.353,
-     "end": 24.597
+     "start": 24.797,
+     "end": 25.605
     },
     {
-     "text": "their",
+     "text": "cost",
      "hl": false,
-     "start": 24.597,
-     "end": 25.004
+     "start": 25.605,
+     "end": 25.915
     },
     {
-     "text": "piggy",
+     "text": "you",
      "hl": false,
-     "start": 25.004,
-     "end": 25.411
+     "start": 25.915,
+     "end": 26.148
     },
     {
-     "text": "bank",
-     "hl": false,
-     "start": 25.411,
-     "end": 25.736
-    },
-    {
-     "text": "a",
-     "hl": false,
-     "start": 25.736,
-     "end": 25.94
-    },
-    {
-     "text": "dollar",
-     "hl": false,
-     "start": 25.94,
-     "end": 26.428
-    },
-    {
-     "text": "late,",
+     "text": "$61:",
      "hl": true,
-     "start": 26.428,
-     "end": 27.018
+     "start": 26.148,
+     "end": 27.277
     },
     {
-     "text": "and",
+     "text": "3",
      "hl": false,
-     "start": 27.018,
-     "end": 27.262
+     "start": 27.277,
+     "end": 27.525
     },
     {
-     "text": "they",
+     "text": "days",
      "hl": false,
-     "start": 27.262,
-     "end": 27.588
+     "start": 27.525,
+     "end": 27.836
     },
     {
-     "text": "charge",
+     "text": "under",
      "hl": false,
-     "start": 27.588,
-     "end": 28.076
+     "start": 27.836,
+     "end": 28.224
     },
     {
-     "text": "7%.",
+     "text": "an",
+     "hl": false,
+     "start": 28.224,
+     "end": 28.418
+    },
+    {
+     "text": "umbrella.",
+     "hl": false,
+     "start": 28.418,
+     "end": 29.372
+    },
+    {
+     "text": "Cozy.",
      "hl": true,
-     "start": 28.076,
-     "end": 28.743
-    },
-    {
-     "text": "Fair.",
-     "hl": true,
-     "start": 28.743,
-     "end": 29.577
+     "start": 29.372,
+     "end": 29.682
     }
    ],
    "chunks": [
     {
-     "start": 24.353,
+     "start": 24.797,
      "words": [
       {
-       "text": "Pay",
+       "text": "$26",
        "hl": false,
-       "start": 24.353,
-       "end": 24.597
+       "start": 24.797,
+       "end": 25.605
       },
       {
-       "text": "their",
+       "text": "cost",
        "hl": false,
-       "start": 24.597,
-       "end": 25.004
+       "start": 25.605,
+       "end": 25.915
       },
       {
-       "text": "piggy",
+       "text": "you",
        "hl": false,
-       "start": 25.004,
-       "end": 25.411
+       "start": 25.915,
+       "end": 26.148
+      },
+      {
+       "text": "$61:",
+       "hl": true,
+       "start": 26.148,
+       "end": 27.277
       }
      ],
-     "end": 25.411
+     "end": 27.277
     },
     {
-     "start": 25.411,
+     "start": 27.277,
      "words": [
       {
-       "text": "bank",
+       "text": "3",
        "hl": false,
-       "start": 25.411,
-       "end": 25.736
+       "start": 27.277,
+       "end": 27.525
       },
       {
-       "text": "a",
+       "text": "days",
        "hl": false,
-       "start": 25.736,
-       "end": 25.94
+       "start": 27.525,
+       "end": 27.836
       },
       {
-       "text": "dollar",
+       "text": "under",
        "hl": false,
-       "start": 25.94,
-       "end": 26.428
-      },
-      {
-       "text": "late,",
-       "hl": true,
-       "start": 26.428,
-       "end": 27.018
+       "start": 27.836,
+       "end": 28.224
       }
      ],
-     "end": 27.018
+     "end": 28.224
     },
     {
-     "start": 27.018,
+     "start": 28.224,
      "words": [
       {
-       "text": "and",
+       "text": "an",
        "hl": false,
-       "start": 27.018,
-       "end": 27.262
+       "start": 28.224,
+       "end": 28.418
       },
       {
-       "text": "they",
+       "text": "umbrella.",
        "hl": false,
-       "start": 27.262,
-       "end": 27.588
+       "start": 28.418,
+       "end": 29.372
       },
       {
-       "text": "charge",
-       "hl": false,
-       "start": 27.588,
-       "end": 28.076
-      },
-      {
-       "text": "7%.",
+       "text": "Cozy.",
        "hl": true,
-       "start": 28.076,
-       "end": 28.743
+       "start": 29.372,
+       "end": 29.682
       }
      ],
-     "end": 28.743
-    },
-    {
-     "start": 28.743,
-     "words": [
-      {
-       "text": "Fair.",
-       "hl": true,
-       "start": 28.743,
-       "end": 29.577
-      }
-     ],
-     "end": 30.137
+     "end": 30.242
     }
    ],
    "noir": false,
@@ -963,209 +795,107 @@
   },
   {
    "id": 6,
-   "start": 30.137,
-   "end": 36.563,
-   "next": 36.863,
+   "start": 30.242,
+   "end": 36.015,
+   "next": 36.315,
    "words": [
     {
-     "text": "Ten",
+     "text": "As",
      "hl": false,
-     "start": 30.137,
-     "end": 30.382
-    },
-    {
-     "text": "years",
-     "hl": true,
-     "start": 30.382,
-     "end": 30.791
-    },
-    {
-     "text": "of",
-     "hl": false,
-     "start": 30.791,
-     "end": 30.996
-    },
-    {
-     "text": "piggy",
-     "hl": false,
-     "start": 30.996,
-     "end": 31.405
-    },
-    {
-     "text": "banks:",
-     "hl": false,
-     "start": 31.405,
-     "end": 31.814
-    },
-    {
-     "text": "$33,000,",
-     "hl": true,
-     "start": 31.814,
-     "end": 33.909
-    },
-    {
-     "text": "lent",
-     "hl": false,
-     "start": 33.909,
-     "end": 34.236
-    },
-    {
-     "text": "at",
-     "hl": false,
-     "start": 34.236,
-     "end": 34.441
-    },
-    {
-     "text": "zero.",
-     "hl": true,
-     "start": 34.441,
-     "end": 34.768
-    },
-    {
-     "text": "It",
-     "hl": false,
-     "start": 34.768,
-     "end": 35.295
-    },
-    {
-     "text": "never",
-     "hl": false,
-     "start": 35.295,
-     "end": 35.704
-    },
-    {
-     "text": "grew",
-     "hl": true,
-     "start": 35.704,
-     "end": 36.031
+     "start": 30.242,
+     "end": 30.556
     },
     {
      "text": "a",
      "hl": false,
-     "start": 36.031,
-     "end": 36.236
+     "start": 30.556,
+     "end": 30.87
     },
     {
-     "text": "cent.",
+     "text": "loan,",
+     "hl": true,
+     "start": 30.87,
+     "end": 31.558
+    },
+    {
+     "text": "that's",
      "hl": false,
-     "start": 36.236,
-     "end": 36.563
+     "start": 31.558,
+     "end": 32.186
+    },
+    {
+     "text": "16,378%",
+     "hl": true,
+     "start": 32.186,
+     "end": 35.061
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 35.061,
+     "end": 35.513
+    },
+    {
+     "text": "year.",
+     "hl": false,
+     "start": 35.513,
+     "end": 36.015
     }
    ],
    "chunks": [
     {
-     "start": 30.137,
+     "start": 30.242,
      "words": [
       {
-       "text": "Ten",
+       "text": "As",
        "hl": false,
-       "start": 30.137,
-       "end": 30.382
+       "start": 30.242,
+       "end": 30.556
       },
-      {
-       "text": "years",
-       "hl": true,
-       "start": 30.382,
-       "end": 30.791
-      },
-      {
-       "text": "of",
-       "hl": false,
-       "start": 30.791,
-       "end": 30.996
-      }
-     ],
-     "end": 30.996
-    },
-    {
-     "start": 30.996,
-     "words": [
-      {
-       "text": "piggy",
-       "hl": false,
-       "start": 30.996,
-       "end": 31.405
-      },
-      {
-       "text": "banks:",
-       "hl": false,
-       "start": 31.405,
-       "end": 31.814
-      },
-      {
-       "text": "$33,000,",
-       "hl": true,
-       "start": 31.814,
-       "end": 33.909
-      }
-     ],
-     "end": 33.909
-    },
-    {
-     "start": 33.909,
-     "words": [
-      {
-       "text": "lent",
-       "hl": false,
-       "start": 33.909,
-       "end": 34.236
-      },
-      {
-       "text": "at",
-       "hl": false,
-       "start": 34.236,
-       "end": 34.441
-      },
-      {
-       "text": "zero.",
-       "hl": true,
-       "start": 34.441,
-       "end": 34.768
-      }
-     ],
-     "end": 34.768
-    },
-    {
-     "start": 34.768,
-     "words": [
-      {
-       "text": "It",
-       "hl": false,
-       "start": 34.768,
-       "end": 35.295
-      },
-      {
-       "text": "never",
-       "hl": false,
-       "start": 35.295,
-       "end": 35.704
-      },
-      {
-       "text": "grew",
-       "hl": true,
-       "start": 35.704,
-       "end": 36.031
-      }
-     ],
-     "end": 36.031
-    },
-    {
-     "start": 36.031,
-     "words": [
       {
        "text": "a",
        "hl": false,
-       "start": 36.031,
-       "end": 36.236
+       "start": 30.556,
+       "end": 30.87
       },
       {
-       "text": "cent.",
-       "hl": false,
-       "start": 36.236,
-       "end": 36.563
+       "text": "loan,",
+       "hl": true,
+       "start": 30.87,
+       "end": 31.558
       }
      ],
-     "end": 36.863
+     "end": 31.558
+    },
+    {
+     "start": 31.558,
+     "words": [
+      {
+       "text": "that's",
+       "hl": false,
+       "start": 31.558,
+       "end": 32.186
+      },
+      {
+       "text": "16,378%",
+       "hl": true,
+       "start": 32.186,
+       "end": 35.061
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 35.061,
+       "end": 35.513
+      },
+      {
+       "text": "year.",
+       "hl": false,
+       "start": 35.513,
+       "end": 36.015
+      }
+     ],
+     "end": 36.315
     }
    ],
    "noir": true,
@@ -1174,179 +904,167 @@
   },
   {
    "id": 7,
-   "start": 36.863,
-   "end": 41.069,
-   "next": 41.369,
+   "start": 36.315,
+   "end": 39.659,
+   "next": 39.959,
    "words": [
     {
      "text": "So",
      "hl": false,
-     "start": 36.863,
-     "end": 37.093
+     "start": 36.315,
+     "end": 36.496
     },
     {
      "text": "it",
      "hl": false,
-     "start": 37.093,
-     "end": 37.323
+     "start": 36.496,
+     "end": 36.676
     },
     {
      "text": "was",
      "hl": false,
-     "start": 37.323,
-     "end": 37.599
+     "start": 36.676,
+     "end": 36.892
     },
     {
      "text": "never",
      "hl": false,
-     "start": 37.599,
-     "end": 38.059
+     "start": 36.892,
+     "end": 37.253
+    },
+    {
+     "text": "coverage.",
+     "hl": true,
+     "start": 37.253,
+     "end": 37.83
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 37.83,
+     "end": 38.046
     },
     {
      "text": "a",
      "hl": false,
-     "start": 38.059,
-     "end": 38.289
+     "start": 38.046,
+     "end": 38.469
     },
     {
-     "text": "refund.",
+     "text": "loan",
      "hl": true,
-     "start": 38.289,
-     "end": 38.841
+     "start": 38.469,
+     "end": 38.757
     },
     {
-     "text": "It",
+     "text": "with",
      "hl": false,
-     "start": 38.841,
-     "end": 39.343
-    },
-    {
-     "text": "was",
-     "hl": false,
-     "start": 39.343,
-     "end": 39.619
+     "start": 38.757,
+     "end": 39.046
     },
     {
      "text": "a",
      "hl": false,
-     "start": 39.619,
-     "end": 39.849
+     "start": 39.046,
+     "end": 39.226
     },
     {
-     "text": "loan,",
+     "text": "handle.",
      "hl": true,
-     "start": 39.849,
-     "end": 40.471
-    },
-    {
-     "text": "at",
-     "hl": false,
-     "start": 40.471,
-     "end": 40.701
-    },
-    {
-     "text": "zero.",
-     "hl": true,
-     "start": 40.701,
-     "end": 41.069
+     "start": 39.226,
+     "end": 39.659
     }
    ],
    "chunks": [
     {
-     "start": 36.863,
+     "start": 36.315,
      "words": [
       {
        "text": "So",
        "hl": false,
-       "start": 36.863,
-       "end": 37.093
+       "start": 36.315,
+       "end": 36.496
       },
       {
        "text": "it",
        "hl": false,
-       "start": 37.093,
-       "end": 37.323
+       "start": 36.496,
+       "end": 36.676
       },
       {
        "text": "was",
        "hl": false,
-       "start": 37.323,
-       "end": 37.599
+       "start": 36.676,
+       "end": 36.892
       }
      ],
-     "end": 37.599
+     "end": 36.892
     },
     {
-     "start": 37.599,
+     "start": 36.892,
      "words": [
       {
        "text": "never",
        "hl": false,
-       "start": 37.599,
-       "end": 38.059
+       "start": 36.892,
+       "end": 37.253
+      },
+      {
+       "text": "coverage.",
+       "hl": true,
+       "start": 37.253,
+       "end": 37.83
+      }
+     ],
+     "end": 37.83
+    },
+    {
+     "start": 37.83,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 37.83,
+       "end": 38.046
       },
       {
        "text": "a",
        "hl": false,
-       "start": 38.059,
-       "end": 38.289
+       "start": 38.046,
+       "end": 38.469
       },
       {
-       "text": "refund.",
+       "text": "loan",
        "hl": true,
-       "start": 38.289,
-       "end": 38.841
+       "start": 38.469,
+       "end": 38.757
       }
      ],
-     "end": 38.841
+     "end": 38.757
     },
     {
-     "start": 38.841,
+     "start": 38.757,
      "words": [
       {
-       "text": "It",
+       "text": "with",
        "hl": false,
-       "start": 38.841,
-       "end": 39.343
-      },
-      {
-       "text": "was",
-       "hl": false,
-       "start": 39.343,
-       "end": 39.619
+       "start": 38.757,
+       "end": 39.046
       },
       {
        "text": "a",
        "hl": false,
-       "start": 39.619,
-       "end": 39.849
+       "start": 39.046,
+       "end": 39.226
       },
       {
-       "text": "loan,",
+       "text": "handle.",
        "hl": true,
-       "start": 39.849,
-       "end": 40.471
+       "start": 39.226,
+       "end": 39.659
       }
      ],
-     "end": 40.471
-    },
-    {
-     "start": 40.471,
-     "words": [
-      {
-       "text": "at",
-       "hl": false,
-       "start": 40.471,
-       "end": 40.701
-      },
-      {
-       "text": "zero.",
-       "hl": true,
-       "start": 40.701,
-       "end": 41.069
-      }
-     ],
-     "end": 41.369
+     "end": 39.959
     }
    ],
    "noir": true,
@@ -1355,227 +1073,209 @@
   },
   {
    "id": 8,
-   "start": 41.369,
-   "end": 47.717,
-   "next": 50.417,
+   "start": 39.959,
+   "end": 46.333,
+   "next": 49.033,
    "words": [
     {
-     "text": "Run",
-     "hl": false,
-     "start": 41.369,
-     "end": 41.591
-    },
-    {
-     "text": "the",
-     "hl": false,
-     "start": 41.591,
-     "end": 41.814
-    },
-    {
-     "text": "IRS",
-     "hl": false,
-     "start": 41.814,
-     "end": 42.037
-    },
-    {
-     "text": "withholding",
-     "hl": false,
-     "start": 42.037,
-     "end": 42.853
-    },
-    {
-     "text": "estimator.",
-     "hl": false,
-     "start": 42.853,
-     "end": 43.989
-    },
-    {
-     "text": "Hand",
-     "hl": false,
-     "start": 43.989,
-     "end": 44.285
-    },
-    {
-     "text": "in",
-     "hl": false,
-     "start": 44.285,
-     "end": 44.471
-    },
-    {
-     "text": "a",
-     "hl": false,
-     "start": 44.471,
-     "end": 44.656
-    },
-    {
-     "text": "new",
-     "hl": false,
-     "start": 44.656,
-     "end": 44.879
-    },
-    {
-     "text": "W-4.",
-     "hl": false,
-     "start": 44.879,
-     "end": 45.191
-    },
-    {
-     "text": "Starve",
+     "text": "Revoke",
      "hl": true,
-     "start": 45.191,
-     "end": 45.902
+     "start": 39.959,
+     "end": 40.387
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 40.387,
+     "end": 40.672
+    },
+    {
+     "text": "debit",
+     "hl": false,
+     "start": 40.672,
+     "end": 41.029
+    },
+    {
+     "text": "card",
+     "hl": false,
+     "start": 41.029,
+     "end": 41.314
+    },
+    {
+     "text": "opt-in.",
+     "hl": true,
+     "start": 41.314,
+     "end": 41.917
+    },
+    {
+     "text": "No",
+     "hl": false,
+     "start": 41.917,
+     "end": 42.095
+    },
+    {
+     "text": "opt-in,",
+     "hl": false,
+     "start": 42.095,
+     "end": 42.451
+    },
+    {
+     "text": "no",
+     "hl": false,
+     "start": 42.451,
+     "end": 42.81
+    },
+    {
+     "text": "overdraft",
+     "hl": false,
+     "start": 42.81,
+     "end": 43.452
+    },
+    {
+     "text": "fee.",
+     "hl": true,
+     "start": 43.452,
+     "end": 43.666
+    },
+    {
+     "text": "Close",
+     "hl": false,
+     "start": 43.666,
+     "end": 44.457
     },
     {
      "text": "the",
      "hl": false,
-     "start": 45.902,
-     "end": 46.124
+     "start": 44.457,
+     "end": 44.671
     },
     {
-     "text": "piggy",
+     "text": "umbrella.",
      "hl": false,
-     "start": 46.124,
-     "end": 46.495
-    },
-    {
-     "text": "bank.",
-     "hl": false,
-     "start": 46.495,
-     "end": 47.049
+     "start": 44.671,
+     "end": 45.691
     },
     {
      "text": "Otherwise\u2026",
      "hl": true,
-     "start": 47.049,
-     "end": 47.717
+     "start": 45.691,
+     "end": 46.333
     }
    ],
    "chunks": [
     {
-     "start": 41.369,
+     "start": 39.959,
      "words": [
       {
-       "text": "Run",
-       "hl": false,
-       "start": 41.369,
-       "end": 41.591
-      },
-      {
-       "text": "the",
-       "hl": false,
-       "start": 41.591,
-       "end": 41.814
-      },
-      {
-       "text": "IRS",
-       "hl": false,
-       "start": 41.814,
-       "end": 42.037
-      }
-     ],
-     "end": 42.037
-    },
-    {
-     "start": 42.037,
-     "words": [
-      {
-       "text": "withholding",
-       "hl": false,
-       "start": 42.037,
-       "end": 42.853
-      },
-      {
-       "text": "estimator.",
-       "hl": false,
-       "start": 42.853,
-       "end": 43.989
-      }
-     ],
-     "end": 43.989
-    },
-    {
-     "start": 43.989,
-     "words": [
-      {
-       "text": "Hand",
-       "hl": false,
-       "start": 43.989,
-       "end": 44.285
-      },
-      {
-       "text": "in",
-       "hl": false,
-       "start": 44.285,
-       "end": 44.471
-      },
-      {
-       "text": "a",
-       "hl": false,
-       "start": 44.471,
-       "end": 44.656
-      }
-     ],
-     "end": 44.656
-    },
-    {
-     "start": 44.656,
-     "words": [
-      {
-       "text": "new",
-       "hl": false,
-       "start": 44.656,
-       "end": 44.879
-      },
-      {
-       "text": "W-4.",
-       "hl": false,
-       "start": 44.879,
-       "end": 45.191
-      }
-     ],
-     "end": 45.191
-    },
-    {
-     "start": 45.191,
-     "words": [
-      {
-       "text": "Starve",
+       "text": "Revoke",
        "hl": true,
-       "start": 45.191,
-       "end": 45.902
+       "start": 39.959,
+       "end": 40.387
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 40.387,
+       "end": 40.672
+      },
+      {
+       "text": "debit",
+       "hl": false,
+       "start": 40.672,
+       "end": 41.029
+      }
+     ],
+     "end": 41.029
+    },
+    {
+     "start": 41.029,
+     "words": [
+      {
+       "text": "card",
+       "hl": false,
+       "start": 41.029,
+       "end": 41.314
+      },
+      {
+       "text": "opt-in.",
+       "hl": true,
+       "start": 41.314,
+       "end": 41.917
+      }
+     ],
+     "end": 41.917
+    },
+    {
+     "start": 41.917,
+     "words": [
+      {
+       "text": "No",
+       "hl": false,
+       "start": 41.917,
+       "end": 42.095
+      },
+      {
+       "text": "opt-in,",
+       "hl": false,
+       "start": 42.095,
+       "end": 42.451
+      }
+     ],
+     "end": 42.451
+    },
+    {
+     "start": 42.451,
+     "words": [
+      {
+       "text": "no",
+       "hl": false,
+       "start": 42.451,
+       "end": 42.81
+      },
+      {
+       "text": "overdraft",
+       "hl": false,
+       "start": 42.81,
+       "end": 43.452
+      },
+      {
+       "text": "fee.",
+       "hl": true,
+       "start": 43.452,
+       "end": 43.666
+      }
+     ],
+     "end": 43.666
+    },
+    {
+     "start": 43.666,
+     "words": [
+      {
+       "text": "Close",
+       "hl": false,
+       "start": 43.666,
+       "end": 44.457
       },
       {
        "text": "the",
        "hl": false,
-       "start": 45.902,
-       "end": 46.124
+       "start": 44.457,
+       "end": 44.671
       },
       {
-       "text": "piggy",
+       "text": "umbrella.",
        "hl": false,
-       "start": 46.124,
-       "end": 46.495
+       "start": 44.671,
+       "end": 45.691
       },
-      {
-       "text": "bank.",
-       "hl": false,
-       "start": 46.495,
-       "end": 47.049
-      }
-     ],
-     "end": 47.049
-    },
-    {
-     "start": 47.049,
-     "words": [
       {
        "text": "Otherwise\u2026",
        "hl": true,
-       "start": 47.049,
-       "end": 47.717
+       "start": 45.691,
+       "end": 46.333
       }
      ],
-     "end": 48.117
+     "end": 46.733
     }
    ],
    "noir": false,
