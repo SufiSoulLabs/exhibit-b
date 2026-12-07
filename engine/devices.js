@@ -233,7 +233,7 @@ const DEVICES = {
           strikeStyle(t, ta + .1, p.strike || 'ink', p.strikeX?.[0] ?? 150, 662 + dy, p.strikeX?.[1] ?? 930, p.before, 600 + dy, p.size || 118)) +
         (p.aside ? L(cm, 1.08, scrawl(520, 900, p.aside.text, t, td, { size: 76, rot: -6, color: C.gold })) : '');
     },
-    cues: (c, p) => [[at(c, p.strikeWord) + .1, ...(p.strike === 'burn' ? ['paper', -15] : ['click', -12])], ...(p.aside ? [[at(c, p.aside.word), 'click', -15]] : [])] },
+    cues: (c, p) => [[at(c, p.strikeWord) + .1, ...(p.strike === 'burn' ? ['burn', -8] : ['click', -12])], ...(p.aside ? [[at(c, p.aside.word), 'click', -15]] : [])] },
 
   // FIX: the document re-filed with the new row; its value boxed; the everyday prop paid separately; the desk clears.
   refile_document: {
