@@ -17,9 +17,10 @@ const WORKERS = Number(process.env.WORKERS || 3);
 const build = path.join(ep, 'build');
 const EP = JSON.parse(fs.readFileSync(path.join(ep, 'episode.json'), 'utf8'));
 const TL = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json'), 'utf8'));
-const MUSIC = path.join(ROOT, 'assets/music', EP.music || 'bed01.mp3');
+// EP.score: an original score composed to this episode's timeline (engine/score.py -> build/score.wav) replaces the beds
+const MUSIC = EP.score ? path.join(build, 'score.wav') : path.join(ROOT, 'assets/music', EP.music || 'bed01.mp3');
 // optional second score for the noir act: the music changes world with the picture, on the cut
-const MUSIC_NOIR = EP.music_noir ? path.join(ROOT, 'assets/music', EP.music_noir) : null;
+const MUSIC_NOIR = EP.music_noir && !EP.score ? path.join(ROOT, 'assets/music', EP.music_noir) : null;
 
 // Serve the repo over http so CSS masks / images are same-origin.
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -69,7 +70,7 @@ function mixAudio(cues) {
   // the music clears 0.3 s before the end stamp (a gap is how the ear finds the hit); else it fades at the end
   const endStamp = cues.find(c => c.dry && c.sfx === 'stamp');
   const musicEnd = endStamp ? endStamp.t - .3 : dur - .1;
-  let vol = `volume=0.17`;
+  let vol = `volume=${EP.score ? (EP.score.gain ?? .25) : .17}`;   // the score is matched to the beds' loudness in the mix
   const fx = [];
   TL.lines.forEach((l, i) => {
     if (l.vacuum_after) {
