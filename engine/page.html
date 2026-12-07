@@ -266,6 +266,13 @@ function storyLight(j, t) {
   return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:rgba(188,204,228,${(.30 * k).toFixed(3)})"></div>` +
     `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse 58% 46% at 46% 40%, rgba(255,255,255,0) 38%, rgba(46,54,74,${(.42 * k).toFixed(3)}) 100%)"></div>`;
 }
+// THE SOLO SPOT (owner 12.07.26): when the bust takes his reaction close-up on the punch word, the caption shows only
+// from that word on: nothing from the shot before shares his spotlight.
+function soloFrom(j, t) {
+  if (!EP.mascot) return null;
+  const a = (EP.lines[j].punch || []).map(x => anchor(j)(x))[0];
+  return a !== undefined && t >= a - .03 ? a : null;
+}
 function renderBase(t) {
   NOW = t;
   const hw = hookWin();
@@ -294,7 +301,7 @@ function renderBase(t) {
       const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
       const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
       return clamp((t - a) / (b - a)); })(), t)) +
-    caption(TL, t, noir, spec.caption_mode === 'full');
+    caption(TL, t, noir, spec.caption_mode === 'full', soloFrom(i, t));
 }
 // THE CARRY (owner 12.07.26: "how do you populate the area in between?"): on a one-take travel INTO a line named in
 // oneTake.carry {prop, into}, the villain object does not slide out with one station and back in with the next: one

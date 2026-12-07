@@ -668,7 +668,7 @@ function capWord(w, t, noir, until = 1e9, kinetic = true) {
   return `<span style="position:relative;display:inline-block;margin:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);filter:blur(${((1 - e) * 3).toFixed(2)}px)"><span style="position:relative;z-index:1;color:${col};${face}">${w.text}</span>${pill}</span>`;
 }
 // full: show the whole line at once (the hook on frame 0), highlight still lands on its word
-function caption(tl, t, noir, full = false) {
+function caption(tl, t, noir, full = false, solo = null) {
   const style = size => `font-family:'Caption';font-weight:700;font-size:${(size * .92).toFixed(1)}px;line-height:1.25;text-align:center;max-width:960px;letter-spacing:-.005em`;
   if (full) {
     const ln = tl.lines.find(l => t >= (l === tl.lines[0] ? 0 : l.start) && t < l.next) || tl.lines[0];
@@ -677,7 +677,9 @@ function caption(tl, t, noir, full = false) {
   let chunk = null;
   for (const ln of tl.lines) for (const c of ln.chunks) if (t >= c.start - .03 && t < c.end) chunk = c;
   if (!chunk) return '';
-  return center(CAPTION_Y, `opacity:${P(t, chunk.start - .03, .12)};`, `<div style="${style(62)}">${chunk.words.map((w, i) => capWord(w, t, noir, (chunk.words.slice(i + 1).find(v => v.hl) || {}).start)).join('')}</div>`);
+  const ws = solo == null ? chunk.words : chunk.words.filter(w => w.start >= solo - .06);   // the solo spot: only his word
+  if (!ws.length) return '';
+  return center(CAPTION_Y, `opacity:${P(t, chunk.start - .03, .12)};`, `<div style="${style(62)}">${ws.map((w, i) => capWord(w, t, noir, (ws.slice(i + 1).find(v => v.hl) || {}).start)).join('')}</div>`);
 }
 
 // shared SVG defs: boil displacement (4 seeds), laser glow, gold edge for x-ray

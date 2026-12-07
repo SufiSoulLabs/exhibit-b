@@ -194,3 +194,5 @@ never committed, downloaded again for every new episode). The synth `assets/sfx/
   (`lines[].light: {word, d}`); ep005 turns on "Two" (two extra years).
 - **Captions keep a filled highlight; no underlines (owner, 12.07.26: "underlined looks very clinical").** The ink-rule
   option ('ink') is rejected; a dry-brush swipe ('brush') reads as a render error at caption size.
+- **The solo spot is his alone (owner, 12.07.26):** when the bust takes his reaction close-up on the punch word, the
+  caption shows only that word on; nothing from the shot before stays on screen (engine: `soloFrom`).
