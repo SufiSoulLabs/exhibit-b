@@ -112,6 +112,7 @@ function reactionHTML(j, t, a, noir) {
     sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + irisHTML(j, t) + mascotKiss(t, a, { at: MASCOT_CLOSE });
 }
 function shotHTML(j, t) {
+  if (otOn(j)) return oneTakeHTML(j, t);
   { const a = EP.mascot ? (EP.lines[j].punch || []).map(x => anchor(j)(x))[0] : undefined;
     if (a !== undefined && t >= a - .03) return reactionHTML(j, t, a, !!EP.lines[j].noir); }
   const ln = TL.lines[j], spec = EP.lines[j], sc = SCENES[ln.id], noir = !!spec.noir;
@@ -139,10 +140,52 @@ function shotHTML(j, t) {
     `<div style="position:absolute;inset:0;transform-origin:50% 60%;transform:scale(${punch})">` + sc.render(t, ctx) + '</div></div>' + sunlight(t, noir) + (noir ? haze(t) + NOIR_FLOOR : '') + lightEventAt(j, t) + irisHTML(j, t) + mascotKiss(t, (EP.lines[j].punch || []).map(x => anchor(j)(x))[0]);
 }
 // the sheet seam (a material transition, no crossfade): over the last SHEET_D s of the line, the next scene arrives
+// ONE TAKE (prototype, owner 12.07.26: "do our videos still look like slides?"): the daylight lines live at stations on
+// one large desk and the camera travels between them instead of swapping cards. EP.oneTake = { at: {lineId: [x, y]},
+// pan: s, fg: [{x, y, w, rot, mirror, blur, d}], desk: [{x, y, w, rot, mirror}], bust: {x, y, w, line ids} }.
+// World objects (desk props, the bust) move with the desk; foreground props move faster (d > 1) and sit out of focus.
+const OT = () => EP.oneTake;
+const otOn = j => !!(OT() && OT().at[TL.lines[j].id]);
+function otCam(t) {
+  const A = OT().at, L = TL.lines, pan = OT().pan ?? .5;
+  let j = sceneAt(t); const here = A[L[j].id] || [0, 0];
+  for (const b of [j, j + 1]) {                          // a boundary near t between two stations: travel
+    if (b <= 0 || b >= L.length) continue;
+    const pa = A[L[b - 1].id], pb = A[L[b].id], tb = L[b].start;
+    if (!pa || !pb || (pa[0] === pb[0] && pa[1] === pb[1])) continue;
+    const t0 = tb - (OT().pre ?? .15), t1 = tb + (OT().post ?? .85);   // the move starts on the cut back from a close-up
+    if (t >= t0 && t <= t1) { const k = ease.inOut((t - t0) / (t1 - t0)); return { x: lerp(pa[0], pb[0], k), y: lerp(pa[1], pb[1], k), k, b }; }
+  }
+  return { x: here[0], y: here[1], k: -1 };
+}
+function otScene(k, t, cx, cy) {
+  const ln = TL.lines[k], sc = SCENES[ln.id], spec = EP.lines[k], [wx, wy] = OT().at[ln.id];
+  const ctx = { t, line: ln, at: anchor(k), start: k === 0 ? 0 : ln.start, end: ln.next, noir: false, TL, EP };
+  const [sa, sb] = shotOf(k), s = cameraPush(Math.max(t, ln.start), sa, sb, spec.push ?? 0) * STAGE_SCALE;
+  return `<div style="position:absolute;inset:0;transform:translate(${(wx - cx).toFixed(1)}px,${(wy - cy).toFixed(1)}px)"><div style="position:absolute;inset:0;transform-origin:50% ${STAGE_ORIGIN};transform:scale(${s.toFixed(4)})">${sc.render(t, ctx)}</div></div>`;
+}
+function oneTakeHTML(j, t) {
+  { const a = EP.mascot ? (EP.lines[j].punch || []).map(x => anchor(j)(x))[0] : undefined;
+    if (a !== undefined && t >= a - .03) return reactionHTML(j, t, a, false); }
+  const O = OT(), cam = otCam(t), cx = cam.x, cy = cam.y;
+  const v = (() => { const c2 = otCam(t + 1 / 30); return Math.hypot(c2.x - cx, c2.y - cy); })();
+  const mb = mblur(Math.min(v * .35, 22), 'x');
+  // the desk itself: its grid and grain travel with the camera
+  const desk = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%, #F3F1E8 0%, #ECE9E0 45%, #DCD8CE 100%)"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px;background-position:${(-cx).toFixed(1)}px ${(-cy).toFixed(1)}px"></div>
+    <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${(-cx).toFixed(0)}px ${(-cy).toFixed(0)}px"></div>`;
+  const world = (O.desk || []).map(d => stillLife({ ...d, x: d.x - cx, y: d.y - cy })).join('') +
+    (O.bust && O.bust.lines.some(id => Math.abs(O.at[id][0] - cx) < 1400) ? mascotHTML(t, { at: { ...O.bust, x: O.bust.x - cx, y: O.bust.y - cy }, blur: O.bust.blur || 0, flip: !!O.bust.flip }) : '');
+  // scenes: this line's, plus the neighbour the camera is travelling to or from
+  const ks = new Set([j]); if (cam.k >= 0) { ks.add(cam.b - 1); ks.add(cam.b); }
+  const scenes = [...ks].filter(k => k >= 0 && otOn(k)).map(k => otScene(k, t, cx, cy)).join('');
+  const fg = (O.fg || []).map(f => { const d = f.d ?? 1.6; return stillLife({ ...f, x: f.x - cx * d, y: f.y - cy * d, blur: f.blur ?? 7 }); }).join('');
+  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${scenes}</div>` + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
+}
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
 const SHEET_D = .42;
 function sheetHTML(i, t) {
-  if (seamOf(i) !== 'sheet') return '';
+  if (seamOf(i) !== 'sheet' || (otOn(i) && i + 1 < TL.lines.length && otOn(i + 1))) return '';
   const nx = TL.lines[i].next, k = clamp((t - (nx - SHEET_D)) / SHEET_D);
   if (k <= 0) return '';
   const y = (1 - ease.out(k)) * H, mb = mblur(Math.min((1 - k) * 18, 24), 'y');
@@ -199,7 +242,7 @@ window.collectCues = function () {
   let n = 0;
   TL.lines.forEach((ln, i) => {
     if (SEAM_DIR[seamOf(i)]) out.push({ t: ln.next - SEAM.exit * .8, sfx: n++ % 2 ? 'slide2' : 'slide', gain: -4 });
-    if (seamOf(i) === 'sheet') out.push({ t: ln.next - SHEET_D, sfx: 'page', gain: -6 });
+    if (seamOf(i) === 'sheet' && !(otOn(i) && otOn(i + 1))) out.push({ t: ln.next - SHEET_D, sfx: 'page', gain: -6 });
   });
   // the slash cut: one quick paper swish on the cut
   TL.lines.forEach((ln, i) => { if (seamOf(i) === 'slash') out.push({ t: ln.next - .04, sfx: 'slide2', gain: EP.lines[i].noir ? -10 : -3 }); });   // softer on the way back to daylight

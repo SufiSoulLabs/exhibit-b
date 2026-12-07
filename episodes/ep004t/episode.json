@@ -1,0 +1,561 @@
+{
+ "id": "ep004",
+ "case": "004",
+ "topic": "401(k) fund fees",
+ "title": "The meter on your fund sheet",
+ "fps": 30,
+ "lead_in": 0.15,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE METER",
+   "tab": "01 METER"
+  },
+  {
+   "name": "THE FARE",
+   "tab": "02 FARE"
+  },
+  {
+   "name": "THE CUT",
+   "tab": "03 CUT"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "villain": "ep004_meter",
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "spoken": "This tiny number on your four-oh-one-k fund sheet is a meter. It's been running since your first paycheck.",
+   "caption": "This *tiny* number on your 401(k) *fund sheet* is a *meter.* It's been *running* since your first *paycheck.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "One percent a year. The meter barely ticks. Harmless.",
+   "caption": "*1%* a year. The *meter* barely ticks. *Harmless.*",
+   "seam": "sheet",
+   "punch": [
+    "harmless"
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "Nobody bills you. It comes out of the fund itself, every year, win or lose.",
+   "caption": "*Nobody* bills you. It comes out of the *fund* itself, every *year,* win or *lose.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "Put a hundred thousand dollars on the meter. Twenty years. Four percent a year.",
+   "caption": "Put *$100,000* on the *meter.* *20* years. *4%* a year.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Quarter-percent fees: the meter leaves two hundred nine thousand. One percent: one eighty-one. Generous.",
+   "caption": "*Quarter-percent* fees: the *meter* leaves *$209,000.* *1%:* *$181,000.* *Generous.*",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "seam": "slash",
+   "punch": [
+    "generous"
+   ],
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "That three-quarter point cost you twenty-eight thousand dollars.",
+   "caption": "That *three-quarter* point cost you *$28,000.*",
+   "vacuum_after": 0.5,
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never a one percent fee. It's a partner who never put in a dollar.",
+   "caption": "So it was never a *1% fee.* It's a *partner* who never put in a *dollar.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 255,
+     "y": 700,
+     "w": 570
+    },
+    "life": {
+     "x": 20,
+     "y": 1010,
+     "w": 360,
+     "rot": -5
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Find the expense ratio. Pick the cheapest index fund on your menu. Slow the meter down. Otherwise...",
+   "caption": "Find the *expense ratio.* Pick the *cheapest* index fund on your *menu.* Slow the *meter* down. *Otherwise…*",
+   "gap_after": 0.1,
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE METER",
+    "tag": "EXPENSE RATIO",
+    "tagWord": "tiny",
+    "doc": {
+     "title": "FUND FACT SHEET #004",
+     "sub": "BALANCED FUND I // AS OF 11/30",
+     "rows": [
+      [
+       "YOUR BALANCE",
+       "$100,000.00",
+       "dim"
+      ],
+      [
+       "EXPENSE RATIO",
+       "1.00%"
+      ],
+      [
+       "INVOICE SENT",
+       "NEVER",
+       "dim"
+      ]
+     ],
+     "file": "004-A",
+     "seed": 44
+    },
+    "row": 1,
+    "punch": "meter",
+    "aside": {
+     "word": "running",
+     "text": "still running."
+    },
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "1%",
+     "row": 1
+    },
+    "prop": {
+     "name": "ep004_meter",
+     "word": "meter",
+     "w": 360,
+     "x": 610,
+     "y": 740,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "ledger_strips",
+   "p": {
+    "eyebrow": "THE METER // HOW IT RUNS",
+    "strips": [
+     {
+      "word": "bills",
+      "label": "01 · INVOICE SENT",
+      "status": "NEVER",
+      "statusWord": "bills"
+     },
+     {
+      "word": "fund",
+      "label": "02 · TAKEN FROM FUND ASSETS",
+      "status": "EVERY YEAR",
+      "statusWord": "year",
+      "color": "crimson"
+     },
+     {
+      "word": "win",
+      "label": "03 · MARKET UP OR DOWN",
+      "status": "STILL RUNNING",
+      "statusWord": "lose",
+      "color": "crimson"
+     }
+    ],
+    "fig": {
+     "word": "year",
+     "text": "FIG 1. SEC, INVESTOR.GOV: EXPENSE RATIO"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "meter_run",
+   "p": {
+    "prop": "ep004_meter",
+    "box": {
+     "x": 330,
+     "y": 400,
+     "w": 420
+    },
+    "drums": [
+     {
+      "word": "$100,000",
+      "label": "FARE IN",
+      "value": 100000,
+      "prefix": "$",
+      "d": 0.9
+     },
+     {
+      "word": "20",
+      "label": "YEARS",
+      "value": 20,
+      "d": 0.6
+     },
+     {
+      "word": "4%",
+      "label": "RETURN / YR",
+      "value": 4,
+      "suffix": "%",
+      "d": 0.5
+     }
+    ],
+    "job": "metaphor",
+    "paper": true
+   }
+  },
+  {
+   "line": 5,
+   "device": "meter_run",
+   "p": {
+    "prop": "ep004_meter",
+    "box": {
+     "x": 330,
+     "y": 400,
+     "w": 420
+    },
+    "enter": false,
+    "drums": [
+     {
+      "word": "Quarter-percent",
+      "label": "FEE 0.25%",
+      "from": 100000,
+      "value": 208815,
+      "prefix": "$",
+      "until": "$209,000."
+     },
+     {
+      "word": "1%:",
+      "label": "FEE 1.00%",
+      "from": 100000,
+      "value": 180611,
+      "prefix": "$",
+      "hot": true,
+      "until": "$181,000."
+     }
+    ],
+    "job": "metaphor",
+    "paper": true
+   }
+  },
+  {
+   "line": 6,
+   "device": "box_reveal",
+   "p": {
+    "title": "FUND FACT SHEET #004",
+    "sub": "$100,000 · 4% A YEAR · 20 YEARS",
+    "rows": [
+     {
+      "label": "FEE 0.25%",
+      "value": "$208,815",
+      "word": "That"
+     },
+     {
+      "label": "FEE 1.00%",
+      "value": "$180,611",
+      "word": "three-quarter",
+      "hot": true
+     }
+    ],
+    "number": {
+     "word": "$28,000.",
+     "value": 28000,
+     "kicker": "THE METER'S CUT // 20 YRS"
+    },
+    "lamp": {
+     "word": "point"
+    },
+    "paper": true
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE METER",
+    "before": "A 1% fee.",
+    "after": "A silent partner.",
+    "strikeWord": "fee.",
+    "afterWord": "partner",
+    "plain": true,
+    "dy": -265,
+    "size": 112,
+    "strikeX": [
+     290,
+     790
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "FUND FACT SHEET #004",
+     "sub": "INDEX FUND I // AS OF 12/31",
+     "rows": [
+      [
+       "YOUR BALANCE",
+       "$100,000.00",
+       "dim"
+      ],
+      [
+       "EXPENSE RATIO",
+       "1.00%",
+       "dim"
+      ],
+      [
+       "INVOICE SENT",
+       "NEVER",
+       "dim"
+      ]
+     ],
+     "file": "004-B",
+     "seed": 44
+    },
+    "newRow": {
+     "label": "NEW FUND",
+     "before": "1.00%",
+     "value": "0.25%",
+     "word": "cheapest"
+    },
+    "prop": {
+     "name": "ep004_meter",
+     "word": "meter",
+     "x": 640,
+     "y": 820,
+     "w": 320,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    }
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Expense ratio: a percentage of the fund's assets taken each year for operating expenses; found in the prospectus fee table",
+   "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/expense-ratio",
+   "quote": "The percentage of a fund's average net assets used each year to pay the fund's operating expenses, which can include management fees, distribution and/or service fees (called 12b-1 fees), acquired fund fees and expenses, and other expenses. You'll find this figure in the fund's prospectus fee table."
+  },
+  {
+   "claim": "$100,000, 4% annual return, 20 years, 0.25% vs 1.00% annual fee: about $30,000 less",
+   "url": "https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf",
+   "quote": "Portfolio Value From Investing $100,000 Over 20 Years ... 4% annual return less 0.25% annual fee ... In 20 years, 1.00% annual fees reduce portfolio value by nearly $30,000, compared to a portfolio with a 0.25% annual fee."
+  },
+  {
+   "claim": "Fees compound: you lose the return on the fee too; 401(k) plan costs can be passed to participants on top of fund expenses",
+   "url": "https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf",
+   "quote": "not only is your investment balance reduced by the fee, but you also lose any return you would have earned on that fee ... The expenses for operating and administering 401(k) plans may be passed along to its participants. This is in addition to the annual operating expenses of the mutual fund investments that you may hold in your plan."
+  },
+  {
+   "claim": "Derived (SEC's model, return less fee, compounded yearly): 100,000 x 1.0375^20 = 208,815; 100,000 x 1.03^20 = 180,611; difference 28,204",
+   "url": "episodes/ep004/factsheet.md",
+   "quote": "computed: 208815 at 0.25%; 180611 at 1.00%; difference 28204; 0.25% 1.00% 3.75% 3%"
+  }
+ ],
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "1.00%"
+ },
+ "premium": true,
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    1700,
+    220
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": 1150,
+    "y": 1120,
+    "w": 360,
+    "rot": -8
+   },
+   {
+    "x": 2850,
+    "y": 1100,
+    "w": 330,
+    "rot": 6,
+    "mirror": -1
+   }
+  ],
+  "fg": [
+   {
+    "x": 1745,
+    "y": 1100,
+    "w": 760,
+    "rot": -6,
+    "d": 1.7,
+    "blur": 7
+   },
+   {
+    "x": 4635,
+    "y": 1150,
+    "w": 720,
+    "rot": 5,
+    "mirror": -1,
+    "d": 1.7,
+    "blur": 7
+   }
+  ],
+  "bust": {
+   "x": -40,
+   "y": 1035,
+   "w": 350,
+   "flip": true,
+   "blur": 1.2,
+   "lines": [
+    1,
+    2
+   ]
+  }
+ }
+}
