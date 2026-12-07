@@ -175,6 +175,10 @@ function oneTakeHTML(j, t) {
     <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(22,31,48,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(22,31,48,.04) 1px,transparent 1px);background-size:54px 54px;background-position:${(-cx).toFixed(1)}px ${(-cy).toFixed(1)}px"></div>
     <div class="grain" style="opacity:.2;mix-blend-mode:multiply;background-position:${(-cx).toFixed(0)}px ${(-cy).toFixed(0)}px"></div>`;
   const world = (O.desk || []).map(d => stillLife({ ...d, x: d.x - cx, y: d.y - cy })).join('');
+  // the evidence left lying on the desk (oneTake.sheets: [{line, x, y, rot, s}]): the camera's later stations keep its
+  // edge in frame, so a close scene reads as a corner of the same desk, not a fresh slide. Edges only (calm space).
+  const sheets = (O.sheets || []).map(d => { const dp = planOf(d.line || 1).p.doc;
+    return `<div style="position:absolute;left:${(d.x - cx).toFixed(1)}px;top:${(d.y - cy).toFixed(1)}px;transform-origin:0 0;transform:rotate(${d.rot || 0}deg) scale(${d.s || 1});filter:drop-shadow(10px 18px 18px rgba(72,46,24,.22))">${docHTML(dp)}</div>`; }).join('');
   // the bust is the main character: drawn ABOVE the scenes (nothing covers him; owner 12.07.26) and shown only in the
   // windows the episode gives him (bust.show: [[lineId, fromWord | null, toWord | null]]), so a close shot of the
   // evidence never has him in front of it
@@ -187,7 +191,7 @@ function oneTakeHTML(j, t) {
   const ks = new Set([j]); if (cam.k >= 0) { ks.add(cam.b - 1); ks.add(cam.b); }
   const scenes = [...ks].filter(k => k >= 0 && otOn(k)).map(k => otScene(k, t, cx, cy)).join('');
   const fg = (O.fg || []).map(f => { const d = f.d ?? 1.6; return stillLife({ ...f, x: f.x - cx * d, y: f.y - cy * d, blur: f.blur ?? 7 }); }).join('');
-  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${scenes}${bust}</div>` + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
+  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}${bust}</div>` + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
 }
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
 const SHEET_D = .42;
