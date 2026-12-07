@@ -47,7 +47,7 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   ends at the first cut. Only the light and the push move in the first second. `EP.opening = {push, flare_gain}`.
   The opening lamp is the series ritual, not the episode's one light event (assumed; owner may rule otherwise).
   The match gets its due (owner 12.07.26): the first word waits until the catch has been heard and seen
-  (`lead_in` 0.75; the catch burns ~1.3 s under it).
+  (`lead_in` 1.0 since v16; the flame burns under it).
 - **v16: the match and the kinetic open (owner 12.07.26: "the matchstick still doesn't get its due"; "kinetic
   typography is of use if it begins in the cold open").** The match is a real ignition: at 0.0 s a teardrop flame
   flares above the tip (a burst bigger than its steady burn), throws warm light on his face and the velvet, flickers,
@@ -55,19 +55,21 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   cards of [text, lead|big|hit, break?], each segment landing on its first spoken word, Bodoni: lead italic, big caps,
   hit crimson). In the portrait the type sits in the velvet above his head (cream); the room stays dark through the
   first sentence; with `EP.hook` the lamp and crane happen behind the flash-forward, so the slash back lands on the lit
-  desk, where the second card sets in ink in the lower third (y 1290+). Supersedes the lead_in and timings below.
+  desk, where the second card sets in ink in the lower third (y 1290+). Supersedes the older lead_in and timings in "The opening" and "The portrait".
 - **The portrait (owner 12.07.26: "something bigger, more aesthetic"; "more color in the beginning").** The reel opens
   on HIM, not the evidence: frame 0 is the bust's face at about 3x, on an oxblood velvet backdrop glowing behind his
   head (the brand crimson, deep and low-key), the plaster warm, the match at his lips; the hold creeps in. The match
-  catches at 0.0 s; on the first word (0.75 s) the lamp snaps on with one stutter and the camera cranes out in one
-  move onto the desk, landing on the title and the evidence by the second phrase. The bust is re-drawn natively above
+  catches at 0.0 s; the room stays dark through the first sentence (v16); the lamp snaps on with one stutter and the
+  camera cranes out onto the desk behind the flash-forward (with no `hook`: on the first word, landing on the title
+  and the evidence by the second phrase). The bust is re-drawn natively above
   the room during the move (crisp at 3x) and handed back as it lands. Overrides "frame 0 shows the evidence and the
-  title" for premium reels. `EP.opening.portrait {face, screen, ember, zoom, out, d}`; keep screen.x <= face.x * zoom.
+  title" for premium reels. `EP.opening.portrait {face, screen, ember, zoom}` (`out`/`d` follow the hook; don't set them); keep screen.x <= face.x * zoom.
 - **The cold open (owner 12.07.26: "something more in the beginning, something big").** Right after line 1 names the
   term, the crimson slash cuts to a noir flash-forward of the cost (`EP.hook {after_word, until_word, kicker, value, sub}`):
   the noir room's lamp pool, a gold mono kicker, the cost in 232 px Bodoni landing on one low boom, a short crimson
   rule, the sub. The slash back lands on `until_word` (ep005: "84" → "odometer"). The value must already be in the
-  episode's fact sheet (ep005: $14,112 owed at month 60).
+  episode's fact sheet (ep005: $14,112 owed at month 60). It holds ~2 s (v17, owner 12.07.26: "extend the time it
+  stays"): line 1's `hold` opens a 0.8 s silent beat in the voice under it.
 
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.
