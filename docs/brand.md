@@ -46,6 +46,20 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   match's catch, `flare.wav` from make_burn.py, at 0.0 s); the opening shot's push is ease-out, fastest on frame 0, and
   ends at the first cut. Only the light and the push move in the first second. `EP.opening = {push, flare_gain}`.
   The opening lamp is the series ritual, not the episode's one light event (assumed; owner may rule otherwise).
+  The match gets its due (owner 12.07.26): the first word waits until the catch has been heard and seen
+  (`lead_in` 0.75; the catch burns ~1.3 s under it).
+- **The portrait (owner 12.07.26: "something bigger, more aesthetic"; "more color in the beginning").** The reel opens
+  on HIM, not the evidence: frame 0 is the bust's face at about 3x, on an oxblood velvet backdrop glowing behind his
+  head (the brand crimson, deep and low-key), the plaster warm, the match at his lips; the hold creeps in. The match
+  catches at 0.0 s; on the first word (0.75 s) the lamp snaps on with one stutter and the camera cranes out in one
+  move onto the desk, landing on the title and the evidence by the second phrase. The bust is re-drawn natively above
+  the room during the move (crisp at 3x) and handed back as it lands. Overrides "frame 0 shows the evidence and the
+  title" for premium reels. `EP.opening.portrait {face, screen, ember, zoom, out, d}`; keep screen.x <= face.x * zoom.
+- **The cold open (owner 12.07.26: "something more in the beginning, something big").** Right after line 1 names the
+  term, the crimson slash cuts to a noir flash-forward of the cost (`EP.hook {after_word, until_word, kicker, value, sub}`):
+  the noir room's lamp pool, a gold mono kicker, the cost in 232 px Bodoni landing on one low boom, a short crimson
+  rule, the sub. The slash back lands on `until_word` (ep005: "84" → "odometer"). The value must already be in the
+  episode's fact sheet (ep005: $14,112 owed at month 60).
 
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.

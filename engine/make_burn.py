@@ -29,7 +29,7 @@ run("-i", str(comp), "-af", f"volume={-21 - mean:.2f}dB,alimiter=limit=0.89", st
 raw.unlink(); comp.unlink()
 print(out / "burn.wav")
 # the opening (EP.opening): the same licensed match, strike + first flare only, under the opening's first word -> flare.wav
-run("-i", a.match, "-af", f"atrim={m0}:{m0 + .9},asetpts=PTS-STARTPTS,afade=t=out:st=0.35:d=0.55,aresample=48000,"
+run("-i", a.match, "-af", f"atrim={m0}:{m0 + 1.3},asetpts=PTS-STARTPTS,afade=t=out:st=0.7:d=0.6,aresample=48000,"
     "pan=stereo|c0=c0|c1=c0,highpass=f=120,acompressor=threshold=-26dB:ratio=4:attack=2:release=90,alimiter=limit=0.7",
     str(out / "flare_raw.wav"))
 e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(out / "flare_raw.wav"), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr

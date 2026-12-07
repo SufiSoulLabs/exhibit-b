@@ -50,10 +50,20 @@ function hookWin() {
   const h = EP.hook; if (!h) return null;
   const w = TL.lines[0].words.find(x => x.text.toLowerCase().includes(h.after_word.toLowerCase()));
   const a = w ? (w.end ?? w.start + .4) - .04 : (h.at ?? 1.5);
-  return [a, a + (h.dur ?? .72)];
+  // until_word: the slash back lands on that word (the return cuts in on the beat)
+  const u = h.until_word && TL.lines[0].words.find(x => x.start > a && x.text.toLowerCase().includes(h.until_word.toLowerCase()));
+  return [a, u ? u.start - .05 : a + (h.dur ?? .72)];
 }
 function hookHTML(t, a) {
   const h = EP.hook, k = t - a, land = 1 + .07 * Math.exp(-k * 14);
+  // premium reels: the flash-forward lives in the noir room (lamp pool, haze, grain), set centred like a title card
+  if (EP.premium) return noirRoom() +
+    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 62% 30% at 50% 43%, rgba(255,226,180,.16), rgba(255,226,180,0) 70%)"></div>` +
+    center(640, '', `<div style="${mono(26, C.gold, 'font-weight:600;letter-spacing:.32em;')}opacity:${clamp(k / .12).toFixed(3)}">${h.kicker}</div>`) +
+    center(700, '', `<div style="${display(232, C.cream)}white-space:nowrap;transform:scale(${land.toFixed(4)});transform-origin:50% 60%;text-shadow:0 0 40px rgba(255,220,170,.18)">${h.value}</div>`) +
+    center(1010, '', `<div style="width:${(140 * P(t, a + .05, .3, ease.out)).toFixed(1)}px;height:3px;background:${C.crimson}"></div>`) +
+    center(1046, '', `<div style="${mono(22, '#8E97AB', 'font-weight:600;letter-spacing:.3em;')}">${h.sub || ''}</div>`) +
+    haze(t) + NOIR_FLOOR + sunlight(t, true);
   return noirWorld() +
     thesisRule(t, a - .05, 600, 470) +
     box(110, 610, 960, null, '', `<div style="${mono(26, C.gold, 'font-weight:600;')}">${h.kicker}</div>
@@ -190,7 +200,7 @@ function oneTakeHTML(j, t) {
     const k = TL.lines.findIndex(l => l.id === id); if (k < 0) return false;
     const ta = a ? anchor(k)(a) - .06 : (k === 0 ? 0 : TL.lines[k].start), tb = b ? anchor(k)(b) - .06 : TL.lines[k].next;
     return t >= ta && t < tb; });
-  const bust = bshow ? mascotHTML(t, { at: { ...O.bust, x: O.bust.x - cx, y: O.bust.y - cy }, blur: O.bust.blur || 0, flip: !!O.bust.flip }) : '';
+  const bust = bshow && !(PORT() && portK(t) < .8) ? mascotHTML(t, { at: { ...O.bust, x: O.bust.x - cx, y: O.bust.y - cy }, blur: O.bust.blur || 0, flip: !!O.bust.flip }) : '';
   // scenes: this line's, plus the neighbour the camera is travelling to or from
   const ks = new Set([j]); if (cam.k >= 0) { ks.add(cam.b - 1); ks.add(cam.b); }
   // rack focus (oneTake.rack: [lineId]): on the travel INTO that line, the scene left behind goes soft as the one arriving
@@ -278,9 +288,56 @@ function soloFrom(j, t) {
 // stutter as the match between the bust's lips flares (the licensed match's catch, build/sfx/flare.wav), and the
 // camera is already moving: the opening shot's push (hook_document) runs ease-out, fastest on frame 0, until its first cut.
 // Frame 0 stays a finished frame; only the light and the push are in motion. EP.opening = {push, flare_gain}.
-const HOOK = () => EP.opening || null;
+const HOOK = () => EP.opening || (EP.premium ? {} : null);
+// THE PORTRAIT (owner 12.07.26: "something bigger, more aesthetic"): the reel opens on HIM. Frame 0 is darkness and
+// the bust's face filling the frame, lit only by the match between his lips; the match catches (flare.wav, 0.0 s).
+// On the first word the lamp snaps on (one stutter) and the camera cranes out in one move, past his shoulder, onto
+// the desk: the evidence and the title land by the second phrase. EP.opening.portrait = {face: [x, y], zoom, out, d}.
+// the series ident (owner 12.07.26: "the same beginning in every reel"): on by default in every premium one-take reel;
+// face/ember are derived from where the episode's bust sits (fractions of its box measured on ep005), unless given
+let _PORT;
+const PORT = () => {
+  if (_PORT !== undefined) return _PORT;
+  const o = EP.opening || {}, O = OT();
+  if (o.portrait === false || !(EP.premium && O && O.bust)) return (_PORT = null);
+  const b = O.bust, fl = !!b.flip, fx = f => b.x + b.w * (fl ? f : 1 - f), Z = 3.2;
+  const face = [fx(.573), b.y + b.w * .233], ember = [fx(.717), b.y + b.w * .383];
+  return (_PORT = { face, ember, zoom: Z, out: .8, d: 1.5, screen: [Math.min(480, face[0] * Z - 12), 860], ...(o.portrait || {}) });
+};
+const portDark = t => { const p = PORT(); if (!p) return 0; const o = p.out ?? .8; return 1 - ease.out(clamp((t - o - .02) / .32)); };
+const portK = t => { const p = PORT(); return p ? ease.inOut(clamp((t - (p.out ?? .8)) / (p.d ?? 1.5))) : 1; };
+// the room moves by a transform (zoom about his face, his face eased from p.screen back to where it sits); the bust
+// itself is re-drawn ABOVE the room at its on-screen size (natively, so the plaster stays crisp at 3x), lit from the
+// match through a falloff mask until the lamp is up, and handed back to the room as the move lands
+function portraitPose(t) {   // (the hold creeps in on his face: Z grows 3.5% before the move)
+  const p = PORT(), Z = (p.zoom ?? 3.2) * (1 + .035 * ease.out(clamp(t / (p.out ?? .8)))), k = portK(t), s = Z + (1 - Z) * k, w = (s - 1) / (Z - 1), [fx, fy] = p.face, [sx, sy] = p.screen || [480, 860];
+  return { s, ox: (sx - fx) * w, oy: (sy - fy) * w, fx, fy, map: (x, y) => [fx + (sx - fx) * w + (x - fx) * s, fy + (sy - fy) * w + (y - fy) * s] };
+}
+function portraitCam(t) {
+  if (!PORT() || portK(t) >= 1) return ['', ''];
+  const q = portraitPose(t);
+  return [`transform-origin:${q.fx}px ${q.fy}px;`, ` translate(${q.ox.toFixed(2)}px,${q.oy.toFixed(2)}px) scale(${q.s.toFixed(5)})`];
+}
+function portraitLight(t) {
+  const p = PORT(); if (!p) return '';
+  const k = portK(t), o = p.out ?? .8, lk = ease.out(clamp((t - o - .02) / .32)), stut = Math.exp(-Math.pow((t - o - .11) / .03, 2));
+  const dark = clamp((1 - lk) + .6 * stut * lk), copy = 1 - clamp((k - .8) / .2);
+  if (copy <= 0 && dark < .004) return '';
+  const q = portraitPose(t), O = OT(), cam = otCam(t), [bx, by] = q.map(O.bust.x - cam.x, O.bust.y - cam.y), [ex, ey] = q.map(...(p.ember || [195, 995]));
+  const m = 1 - dark;   // the mask opens as the lamp comes up
+  // colour (owner 12.07.26: "more color in the beginning"): a portrait-studio backdrop of oxblood velvet glowing behind
+  // his head, the match's amber raking his face, a cold blue rim on the far edge of the plaster (the palette's warm/cold)
+  const [hx, hy] = q.map(...(p.face || [152, 950]));
+  const back = `radial-gradient(ellipse ${(260 * q.s).toFixed(0)}px ${(330 * q.s).toFixed(0)}px at ${(hx + 40 * q.s).toFixed(0)}px ${(hy - 20 * q.s).toFixed(0)}px, rgba(98,20,28,1) 0%, rgba(60,11,18,1) 40%, rgba(22,6,9,1) 74%, rgba(7,4,5,1) 100%)`;
+  const B = { x: bx, y: by, w: O.bust.w * q.s }, fl = !!O.bust.flip;
+  // the shadow side: a solid copy of him, unlit (so the plaster never turns translucent against the velvet)
+  const shade = `<div style="position:absolute;inset:0;pointer-events:none;opacity:${(copy * dark).toFixed(3)};filter:brightness(.32) sepia(.4) saturate(1.4)">` + mascotHTML(t, { at: B, flip: fl }) + '</div>';
+  return (dark > .004 ? `<div style="position:absolute;inset:0;pointer-events:none;opacity:${dark.toFixed(3)};background:${back}"></div>` : '') +
+    (copy > 0 ? shade + `<div style="position:absolute;inset:0;pointer-events:none;opacity:${copy.toFixed(3)};filter:sepia(${(.3 * dark).toFixed(3)}) saturate(${(1 + .3 * dark).toFixed(3)});-webkit-mask-image:radial-gradient(circle ${(80 * q.s).toFixed(0)}px at ${ex.toFixed(1)}px ${ey.toFixed(1)}px, #000 28%, rgba(0,0,0,${(.5 + .5 * m).toFixed(3)}) 62%, rgba(0,0,0,${(.16 + .84 * m).toFixed(3)}) 100%)">` +
+      mascotHTML(t, { at: { x: bx, y: by, w: O.bust.w * q.s }, flip: !!O.bust.flip }) + '</div>' : '');
+}
 function hookLamp(t) {
-  if (!HOOK() || t > .7) return '';
+  if (!HOOK() || PORT() || t > .7) return '';
   const k = ease.out(clamp((t - .03) / .36)), stut = .16 * Math.exp(-Math.pow((t - .15) / .028, 2));
   const a = clamp(.3 * (1 - k) + stut);
   if (a < .004) return '';
@@ -299,7 +356,8 @@ function renderBase(t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + storyLight(j, tt) + hookLamp(tt) + '</div>';
+  const pc = portraitCam(t);
+  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;${pc[0]}transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${pc[1]}${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + storyLight(j, tt) + hookLamp(tt) + '</div>';
   const sw = slashSeamAt(t);
   let worlds;
   if (sw) {
@@ -309,12 +367,12 @@ function renderBase(t) {
     worlds = world(sw.i, Math.min(t, sw.ns - .001)) +
       world(sw.i + 1, Math.max(t, sw.ns), `polygon(-50px -50px, ${top.toFixed(1)}px -50px, ${bot.toFixed(1)}px 1970px, -50px 1970px)`);
   } else worlds = world(i, t);
-  document.getElementById('stage').innerHTML = worlds + slashHTML(t) + (punchOn(i, t) || spec.shot ? '' :
+  document.getElementById('stage').innerHTML = worlds + portraitLight(t) + slashHTML(t) + (punchOn(i, t) || spec.shot || portK(t) < .7 ? '' :
     eyebrow(EP, clamp(t / TL.duration), spec.act, noir, (() => {
       const ls = TL.lines.filter((l, j) => EP.lines[j].act === spec.act);
       const a = ls[0] === TL.lines[0] ? 0 : ls[0].start, b = ls[ls.length - 1].next;
       return clamp((t - a) / (b - a)); })(), t)) +
-    caption(TL, t, noir, spec.caption_mode === 'full', soloFrom(i, t));
+    caption(TL, t, noir || portDark(t) > .5, spec.caption_mode === 'full', soloFrom(i, t));
 }
 // THE CARRY (owner 12.07.26: "how do you populate the area in between?"): on a one-take travel INTO a line named in
 // oneTake.carry {prop, into}, the villain object does not slide out with one station and back in with the next: one
@@ -391,7 +449,7 @@ window.collectCues = function () {
   if (STAMP_END()) { const ts = STAMP_T() - .01;
     out.push({ t: ts, sfx: 'stamp', gain: 4, dry: true }, { t: ts, sfx: 'boom', gain: 6, dry: true }, { t: ts, sfx: 'synth/stamp', gain: 2, dry: true },
       { t: ts + .3, sfx: 'whisper_exhibit_b', gain: EP.open.whisper_gain ?? 9, dry: true }); }
-  if (HOOK()) out.push({ t: 0, sfx: 'flare', gain: EP.opening.flare_gain ?? 3 });
+  if (HOOK()) out.push({ t: 0, sfx: 'flare', gain: HOOK().flare_gain ?? 10 });
   const hw = hookWin();
   if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
   return out;

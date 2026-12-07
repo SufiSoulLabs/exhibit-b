@@ -148,7 +148,8 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
-Opening: every episode sets `"opening": {"push": 0.05}` (brand.md, "The opening"); `make_burn.py` also writes
+Opening: every premium episode sets `"opening": {"push": 0.05, "flare_gain": 10, "portrait": {...}}` and `lead_in` 0.75
+(brand.md, "The portrait"); `"opening": {"push": 0.05}` alone (brand.md, "The opening"); `make_burn.py` also writes
 `build/sfx/flare.wav` from the licensed match, which the opening cues at 0.0 s. Check a 15-fps strip of 0-1 s: lamp
 settles with one stutter, ember flares, push visible, nothing leaves frame at the first cut.
 Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v13 (`episodes/ep005` at commit `56b001b`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.

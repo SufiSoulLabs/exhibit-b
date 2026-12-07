@@ -104,7 +104,7 @@ const DEVICES = {
     family: 'hook', render: (t, c, p) => {
       const H0 = p.at || { x: 260, y: 650 };
       const tp = at(c, p.punch), tt = at(c, p.tagWord);
-      const cm = camAt(t, shots([[0, p.cam0 || [1.08, 540, 700, 0, 0], ...(EP.opening ? [EP.opening.push ?? .05, ease.out] : [.03])], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
+      const cm = camAt(t, shots([[0, p.cam0 || [1.08, 540, 700, 0, 0], ...(EP.opening || EP.premium ? [(EP.opening || {}).push ?? .05, ease.out] : [.03])], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
       const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
       const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
       const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';

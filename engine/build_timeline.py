@@ -102,7 +102,8 @@ def main(ep):
     build = ep / "build"
     build.mkdir(exist_ok=True)
 
-    lead_in, tail = spec.get("lead_in", LEAD_IN), spec.get("tail", TAIL)
+    # premium reels open on the portrait ident: the first word waits for the match (brand.md, "The portrait")
+    lead_in, tail = spec.get("lead_in", .75 if spec.get("premium") else LEAD_IN), spec.get("tail", TAIL)
     parts, lines, t = [], [], lead_in
     filter_in = []
     for i, line in enumerate(spec["lines"]):

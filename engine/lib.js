@@ -273,7 +273,7 @@ function speakAt(t) {
 // phrase and a thread of smoke leaves the tip. flare = a time when it flares once (the whispered sign-off).
 function mascotEmber(t, B, { noir = false, flare = null } = {}) {
   const [tx, ty] = MPT().tip, X = B.x + B.w * tx, Y = B.y + B.w * ty, sc = B.w / 340;
-  if (flare == null && EP.opening && t < 3) flare = .0;   // the hook: the match catches on frame 0 (see page.html, THE HOOK)
+  if (flare == null && (EP.opening || EP.premium) && t < 3) flare = .0;   // the hook: the match catches on frame 0 (see page.html, THE HOOK)
   const fl = flare == null ? 0 : (t < flare ? 0 : Math.exp(-(t - flare) * 1.6) * P(t, flare, .08));
   const glowNow = (noir ? .22 : .1) + .85 * speakAt(t) + 1.1 * fl;
   const r = (7 + 9 * glowNow) * sc;
