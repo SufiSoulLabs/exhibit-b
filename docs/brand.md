@@ -124,3 +124,7 @@ These override the lines above where they conflict.
 - **Noir music entry (owner, 12.06.26):** no static when the noir music starts after the slash. `noir_A_jazz_c.wav` opens
   with ~6.5 s of hiss wash; the mix enters at its first clean downbeat (`music_noir_in`, default 20.03 s). Any new
   track: check its head with a spectrogram and set the entry on a clean attack.
+
+- **The bar (owner, 12.07.26):** ep004 v9 (commit 3e86c5c) is a 7/10, and a 7 is the floor, not the goal. Every new
+  reel must be at least this good on every axis (story, mascot, paper motion, type, sound, voice, no static, no
+  collisions) and better on at least one. We aim for 10. A reel that is worse than ep004 v9 anywhere does not ship.
