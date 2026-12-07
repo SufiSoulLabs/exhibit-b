@@ -140,3 +140,7 @@ These override the lines above where they conflict.
 - **Music (owner, 12.07.26):** the original beds win (noir_B_piano day bed, noir_A_jazz on the noir cut, entered on its
   clean downbeat). The ported score engine (`engine/score.py`, `episode.json "score"`) was A/B'd on ep004 and lost; it
   stays available, unused. IG safe box (y 270-1375, x 64-888) is a hard rule for the bust, still life and stamp.
+- **One take (owner, 12.07.26: "I like it"):** the daylight lines are stations on one continuous desk and the camera
+  travels between them (about 1 s, eased, motion blur), with the still life passing out of focus in the foreground
+  (parallax) under the caption line. The noir act stays behind its slashes; the fix returns to the hook's station.
+  `episode.json "oneTake"`. Cuts are still allowed for the bust's close-ups. This is what stops it reading as slides.
