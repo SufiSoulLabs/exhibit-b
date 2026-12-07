@@ -36,6 +36,13 @@ props_image = (
                  "pillow", "rembg[cpu]")   # diffusers 0.43 needs huggingface-hub >= 1.32, so transformers 5
     .env(ENV)
 )
+# Chatterbox (Resemble AI, MIT): zero-shot clone with an exaggeration dial (how much it acts) and a pace dial (cfg)
+cbx_image = (
+    modal.Image.debian_slim(python_version="3.11")
+    .apt_install("ffmpeg")
+    .pip_install("chatterbox-tts", "soundfile", "numpy")
+    .env(ENV)
+)
 api_image = modal.Image.debian_slim(python_version="3.11").pip_install("fastapi[standard]")
 
 
@@ -131,6 +138,30 @@ class VoiceLab:
         return out
 
 
+@app.cls(gpu="T4", image=cbx_image, volumes={"/cache": cache}, timeout=900, scaledown_window=60)
+class Chatter:
+    @modal.enter()
+    def load(self):
+        from chatterbox.tts import ChatterboxTTS
+        self.m = ChatterboxTTS.from_pretrained(device="cuda")
+        cache.commit()
+
+    @modal.method()
+    def speak(self, lines: list[str], ref_b64: str, exaggeration: float = .6, cfg: float = .4, temperature: float = .8,
+              seed: int = 7) -> list[bytes]:
+        import base64, tempfile
+        import torch
+        ref = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        ref.write(base64.b64decode(ref_b64)); ref.close()
+        out = []
+        for i, line in enumerate(lines):
+            torch.manual_seed(seed + i)
+            wav = self.m.generate(line, audio_prompt_path=ref.name, exaggeration=exaggeration, cfg_weight=cfg,
+                                  temperature=temperature)
+            out += _wavs([wav.squeeze(0).cpu().numpy()], self.m.sr)
+        return out
+
+
 @app.cls(gpu="L4", image=props_image, volumes={"/cache": cache}, timeout=1500, memory=32768, scaledown_window=60)
 class Props:
     @modal.enter()
@@ -194,6 +225,13 @@ def api():
         check(authorization)
         wavs = VoiceLab().clone.remote(body["lines"], body["ref_b64"], body["ref_text"], body.get("language", "English"),
                                        body.get("seed", 7))
+        return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
+
+    @web.post("/chatter")
+    def chatter(body: dict, authorization: str = Header(None)):
+        check(authorization)
+        wavs = Chatter().speak.remote(body["lines"], body["ref_b64"], body.get("exaggeration", .6), body.get("cfg", .4),
+                                      body.get("temperature", .8), body.get("seed", 7))
         return {"wavs": [base64.b64encode(w).decode() for w in wavs]}
 
     @web.post("/props")
