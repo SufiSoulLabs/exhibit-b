@@ -154,6 +154,8 @@ Opening (the series ident, champion ep005 v16; brand.md "The portrait" and "v16"
   they follow the hook. `make_burn.py` writes `build/sfx/flare.wav`, cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward. It slashes in after the
   evidence's number and back on the villain word; the lamp and crane happen behind it.
+  Give it room: on line 1 set `"hold": {"after": "<last word of the evidence phrase, ep005: months>", "sec": 0.8}` (build_timeline
+  opens a silent beat in the voice at that pause, so the card holds ~1.9 s; owner 12.07.26).
 - `"kinetic"`: line 1 set as type, not captioned. Cards of `[text, "lead"|"big"|"hit", break?]`, the segments'
   words in spoken order covering line 1 exactly (each lands on its first word). One `big` (the evidence) and one
   crimson `hit` per card; 2-3 rows a card; `big` and `hit` ≤ ~14 characters. Card 1 plays in the velvet above his

@@ -96,6 +96,33 @@ def chunk(words, max_words=3):
     return merged
 
 
+def held(path, line, build):
+    """`"hold": {"after": "<word>", "sec": .8}`: open a silent beat in the line at the pause after that word
+    (owner 12.07.26: let the flash-forward breathe). Writes build/line<N>_held.wav and returns it."""
+    h = line["hold"]
+    segs, total = voiced_segments(path)
+    words = tokens(line["caption"])
+    ws = [word_weight(w["text"]) for w in words]
+    k = next(i for i, w in enumerate(words) if w["text"].lower().startswith(h["after"].lower()))
+    voiced = sum(e - s for s, e in segs)
+    target, acc = sum(ws[:k + 1]) / sum(ws) * voiced, 0.0
+    for s, e in segs:   # the word's end in file time
+        if acc + (e - s) >= target:
+            t_end = s + target - acc
+            break
+        acc += e - s
+    gaps = [(segs[i][1], segs[i + 1][0]) for i in range(len(segs) - 1)]
+    g = min(gaps, key=lambda g: abs((g[0] + g[1]) / 2 - t_end))
+    cut = (g[0] + g[1]) / 2
+    out = build / f"line{line['id']}_held.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-filter_complex",
+         f"[0:a]atrim=0:{cut:.3f},asetpts=N/SR/TB,apad=pad_dur={h['sec']}[x];"
+         f"[0:a]atrim={cut:.3f},asetpts=N/SR/TB[y];[x][y]concat=n=2:v=0:a=1[o]",
+         "-map", "[o]", "-ar", str(SR), str(out)])
+    print(f"  hold: line{line['id']} +{h['sec']}s at {cut:.2f}s (after '{words[k]['text']}')")
+    return out
+
+
 def main(ep):
     ep = Path(ep)
     spec = json.loads((ep / "episode.json").read_text())
@@ -108,6 +135,8 @@ def main(ep):
     filter_in = []
     for i, line in enumerate(spec["lines"]):
         path = ep / "vo" / f"line{line['id']}.mp3"
+        if line.get("hold"):
+            path = held(path, line, build)
         segs, total = voiced_segments(path)
         a = max(segs[0][0] - KEEP_EDGE, 0)
         b = min(segs[-1][1] + KEEP_EDGE, total)

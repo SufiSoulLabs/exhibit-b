@@ -42,7 +42,7 @@
   "villain": "ep005_odometer",
   "lines": [
     {
-      "id": 1,
+      "id": 1, "hold": {"after": "months", "sec": 0.8},
       "act": 0,
       "spoken": "Your car loan's term line says eighty-four months. That's an odometer, counting you.",
       "caption": "Your car loan's *term line* says *84 months.* That's an *odometer,* *counting* you.",

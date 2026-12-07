@@ -42,7 +42,8 @@ function insertFrame(x, y, i, text) {
 // where a row's value sits on a document placed at (x, y): the ruled box goes around it (measured on ep002's stub)
 function docValue(x, y, i, text) {
   const half = String(text).length * 16.7 / 2;
-  return { cx: x + 530 - half, cy: y + 183 + 62 * i, rx: half + 34, ry: 30 };   // +31: the bank's line above the title
+  // re-measured 12.07.26 on ep005 (rows are ~68 px apart, not 62: the old fit only held on row 3)
+  return { cx: x + 530 - half, cy: y + 165 + 68 * i, rx: half + 24, ry: 28 };   // +31: the bank's line above the title
 }
 const docRows = d => d.rows.length;
 // a hero prop that takes hits (a coin lands, a padlock snaps): a squash at its base
@@ -140,7 +141,9 @@ const DEVICES = {
   doc_marks: {
     family: 'formula', render: (t, c, p) => {
       const prev = planOf(c.id - 1).p, D = p.docAt || prev.docAt || { x: 100, y: 430 };
-      const doc = p.doc || prev.doc || planOf(1).p.doc, pr = p.prop || prev.prop;
+      const doc0 = p.doc || prev.doc || planOf(1).p.doc, pr = p.prop || prev.prop;
+      // a marked figure is the evidence now: inked, not left dimmed (owner 12.07.26, v16 at 0:16)
+      const doc = { ...doc0, rows: doc0.rows.map((r, i) => (p.marks || []).some(m => m.row === i) ? [r[0], r[1]] : r) };
       const H = 183 + 62 * doc.rows.length + 90;
       const cm = camAt(t, shots([[c.start, frame(Math.min(D.x, pr ? pr.x : 1e9) - 10, D.y - 10, Math.max(D.x + 560, pr ? pr.x + pr.w : 0), Math.max(D.y + H + 60, pr ? pr.y + pr.w : 0), { fill: .97 }), .04]], c.end));
       const ink = (p.marks || []).map(m => { const v = docValue(D.x, D.y, m.row, doc.rows[m.row][1]); return circleAt(t, at(c, m.word) + .05, v.cx, v.cy, v.rx, v.ry); }).join('');
