@@ -17,3 +17,6 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   (docs/brand.md) are applied without asking. Open idea, not yet approved: one hero shot per act break (the
   opening's craft: one colour, one motivated light, macro, depth; ~1.5 s; never the oxblood velvet), prototyped
   first at ep005's odometer reveal as stills for the owner to judge.
+- Next (owner, 12.07.26): a couple more test runs of the runbook in fresh chats (gap lists folded back in) to finalize it;
+  THEN the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
+  10-15 candidates shown as stills (sources: reports/, brand.md audit, gaps in docs/devices.json). Not before.
