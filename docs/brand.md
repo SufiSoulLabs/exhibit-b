@@ -40,6 +40,12 @@ benchmark against the best-made things on a phone. Every frame should be worth p
   (3) an anamorphic streak rides the light event's hot edge at the evidence's height, soft (blur 5, ≤ .45), never a hard line.
   Rejected by the audit: gobo blinds, inserts, paper wobble, typed jitter, gold-line redraws.
 - **Champion (owner, 12.07.26):** ep005 v13 replaces v8 as the second champion, beside the ep002 v5 reference reel.
+- **The opening (owner 12.07.26, "work on the first 5 seconds"; research: reports/Reel hooks first five seconds.md).**
+  Aesthetics is the hook. The first second is ONE event: frame 0 is the finished composition in a lamp still settling
+  (about 70%, never black); the lamp catches with one stutter as the match between the bust's lips flares (the licensed
+  match's catch, `flare.wav` from make_burn.py, at 0.0 s); the opening shot's push is ease-out, fastest on frame 0, and
+  ends at the first cut. Only the light and the push move in the first second. `EP.opening = {push, flare_gain}`.
+  The opening lamp is the series ritual, not the episode's one light event (assumed; owner may rule otherwise).
 
 ## Approved evolutions (owner-approved, Dec 2026, ep001 v1 → v19)
 These override the lines above where they conflict.

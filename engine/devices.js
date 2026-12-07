@@ -8,9 +8,10 @@
 // a camera of hard cuts: each shot [t, frameKey, push] holds until the next one, pushing in slowly
 function shots(list, end) {
   const keys = [];
-  list.forEach(([t0, f, push = .03], i) => {
+  list.forEach(([t0, f, push = .03, e], i) => {   // e: the push's easing (default ease.inOut)
     const t1 = i + 1 < list.length ? list[i + 1][0] - .0005 : end;
-    keys.push([t0, ...f], [t1, f[0] * (1 + push), ...f.slice(1)]);
+    const ff = [...f]; while (ff.length < 5) ff.push(0);
+    keys.push(e ? [t0, ...ff, e] : [t0, ...f], [t1, f[0] * (1 + push), ...f.slice(1)]);
   });
   return keys;
 }
@@ -103,7 +104,7 @@ const DEVICES = {
     family: 'hook', render: (t, c, p) => {
       const H0 = p.at || { x: 260, y: 650 };
       const tp = at(c, p.punch), tt = at(c, p.tagWord);
-      const cm = camAt(t, shots([[0, p.cam0 || [1.08, 540, 700, 0, 0], .03], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
+      const cm = camAt(t, shots([[0, p.cam0 || [1.08, 540, 700, 0, 0], ...(EP.opening ? [EP.opening.push ?? .05, ease.out] : [.03])], [tp - .06, p.insert !== true ? frame(H0.x - 10, H0.y - 10, H0.x + 710, H0.y + 350, { fill: .97 }) : insertFrame(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]), .05]], c.end));
       const ho = t < tp - .06 ? 1 : 0;                      // the title leaves on the punch-in cut
       const v = docValue(H0.x, H0.y, p.row ?? 2, p.doc.rows[p.row ?? 2][1]);
       const mult = p.mult && t >= at(c, p.mult.word) ? box(H0.x + 578, v.cy - 24, null, null, slam(t, at(c, p.mult.word), 0), `<div style="${mono(34, C.crimson, 'font-weight:600;letter-spacing:.04em;')}">${p.mult.text}</div>`) : '';

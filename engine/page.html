@@ -273,6 +273,19 @@ function soloFrom(j, t) {
   const a = (EP.lines[j].punch || []).map(x => anchor(j)(x))[0];
   return a !== undefined && t >= a - .03 ? a : null;
 }
+// THE HOOK (owner 12.07.26, research "Reel hooks first five seconds"): the first second is ONE event. On frame 0 the
+// finished composition sits in a lamp that is still settling (about 70%, never black); the lamp catches with one
+// stutter as the match between the bust's lips flares (the licensed match's catch, build/sfx/flare.wav), and the
+// camera is already moving: the opening shot's push (hook_document) runs ease-out, fastest on frame 0, until its first cut.
+// Frame 0 stays a finished frame; only the light and the push are in motion. EP.opening = {push, flare_gain}.
+const HOOK = () => EP.opening || null;
+function hookLamp(t) {
+  if (!HOOK() || t > .7) return '';
+  const k = ease.out(clamp((t - .03) / .36)), stut = .16 * Math.exp(-Math.pow((t - .15) / .028, 2));
+  const a = clamp(.3 * (1 - k) + stut);
+  if (a < .004) return '';
+  return `<div style="position:absolute;inset:-60px;pointer-events:none;background:radial-gradient(ellipse 70% 52% at 56% 46%, rgba(18,13,9,${(a * .78).toFixed(3)}), rgba(18,13,9,${a.toFixed(3)}) 100%)"></div>`;
+}
 function renderBase(t) {
   NOW = t;
   const hw = hookWin();
@@ -286,7 +299,7 @@ function renderBase(t) {
     return;
   }
   const i = sceneAt(t), spec = EP.lines[i], noir = !!spec.noir, [shx, shy] = openShake(t);
-  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + storyLight(j, tt) + '</div>';
+  const world = (j, tt, clip) => `<div style="position:absolute;inset:0;transform:translate(${shx.toFixed(1)}px,${shy.toFixed(1)}px)${clip ? ';clip-path:' + clip : ''}">` + shotHTML(j, tt) + sheetHTML(j, tt) + openHTML(tt) + storyLight(j, tt) + hookLamp(tt) + '</div>';
   const sw = slashSeamAt(t);
   let worlds;
   if (sw) {
@@ -378,6 +391,7 @@ window.collectCues = function () {
   if (STAMP_END()) { const ts = STAMP_T() - .01;
     out.push({ t: ts, sfx: 'stamp', gain: 4, dry: true }, { t: ts, sfx: 'boom', gain: 6, dry: true }, { t: ts, sfx: 'synth/stamp', gain: 2, dry: true },
       { t: ts + .3, sfx: 'whisper_exhibit_b', gain: EP.open.whisper_gain ?? 9, dry: true }); }
+  if (HOOK()) out.push({ t: 0, sfx: 'flare', gain: EP.opening.flare_gain ?? 3 });
   const hw = hookWin();
   if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
   return out;
