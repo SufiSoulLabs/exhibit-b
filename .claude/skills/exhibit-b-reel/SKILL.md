@@ -152,7 +152,7 @@ Opening: every premium episode sets `"opening": {"push": 0.05, "flare_gain": 10,
 (brand.md, "The portrait"); `"opening": {"push": 0.05}` alone (brand.md, "The opening"); `make_burn.py` also writes
 `build/sfx/flare.wav` from the licensed match, which the opening cues at 0.0 s. Check a 15-fps strip of 0-1 s: lamp
 settles with one stutter, ember flares, push visible, nothing leaves frame at the first cut.
-Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v13 (`episodes/ep005` at commit `56b001b`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
+Bar: the owner's two champions, the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and ep005 v16 (`episodes/ep005` at commit `a4922da`, rebuild with `node engine/render.js episodes/ep005`; music and burn re-downloaded per the licence). Watch both before building.
 Start a new episode from its episode.json (premium, oneTake, bust drawn on top in show windows, burn verdict) and keep
 every ruling in docs/brand.md. Compare side by side; worse anywhere = not shipped; name the one axis this reel beats it on.
 Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (loudness −16 ±1 LUFS,
