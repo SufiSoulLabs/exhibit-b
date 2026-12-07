@@ -73,6 +73,12 @@
    "layer": "rotating",
    "cooldown": 3,
    "what": "numbers on an object: the villain object over a brass-rimmed drum counter; each row rolls like an odometer on its word, the object takes a hit, a soft ratchet ticks"
+  },
+  "doc_marks": {
+   "family": "formula",
+   "layer": "rotating",
+   "cooldown": 1,
+   "what": "the same document stays put; each spoken figure gets a ruled box on its row; a source line is typed under the sheet (numbers on the evidence, not on strips)"
   }
  },
  "seams": {
@@ -81,7 +87,7 @@
   "carry": "same shot",
   "slash": "daylight <-> noir (fixed)",
   "cut": "coda",
-  "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, ≤2 per episode)"
+  "sheet": "material transition: the next scene arrives on a fresh sheet sliding up over the old one (rotating, \u22642 per episode)"
  },
  "_rules": [
   "A prop appears only on a line that names it (plan_check fails otherwise).",

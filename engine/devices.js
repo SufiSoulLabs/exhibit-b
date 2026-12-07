@@ -132,6 +132,23 @@ const DEVICES = {
     },
     cues: (c, p) => [[c.start + .05, 'dossier_slide', -12], [at(c, p.box.word) + .05, 'pen_underline', -18], [at(c, p.prop.word) - .1, 'click', -14], [at(c, p.prop.word) + .25, 'click', -8]] },
 
+  // EVIDENCE MARKS (owner 12.07.26, "does it still look like a slide?"): the numbers are marked ON the evidence, not
+  // re-typed on strips. The same document stays where the last line left it (no entrance), the villain prop stays at its
+  // side, each spoken figure gets a ruled box on its row, and an optional source line is typed under the sheet.
+  // p: { marks: [{word, row}], fig?: {word, text}, docAt?, prop? {name,x,y,w} (defaults: the previous line's) }
+  doc_marks: {
+    family: 'formula', render: (t, c, p) => {
+      const prev = planOf(c.id - 1).p, D = p.docAt || prev.docAt || { x: 100, y: 430 };
+      const doc = p.doc || prev.doc || planOf(1).p.doc, pr = p.prop || prev.prop;
+      const H = 183 + 62 * doc.rows.length + 90;
+      const cm = camAt(t, shots([[c.start, frame(Math.min(D.x, pr ? pr.x : 1e9) - 10, D.y - 10, Math.max(D.x + 560, pr ? pr.x + pr.w : 0), Math.max(D.y + H + 60, pr ? pr.y + pr.w : 0), { fill: .97 }), .04]], c.end));
+      const ink = (p.marks || []).map(m => { const v = docValue(D.x, D.y, m.row, doc.rows[m.row][1]); return circleAt(t, at(c, m.word) + .05, v.cx, v.cy, v.rx, v.ry); }).join('');
+      const fig = p.fig ? box(D.x + 6, D.y + H + 14, 560, null, `opacity:${P(t, at(c, p.fig.word), .3).toFixed(3)}`, `<div style="${mono(15, FORM_INK, 'letter-spacing:.2em;')}">${p.fig.text}</div>`) : '';
+      return L(cm, 1, box(D.x, D.y, null, null, '', docHTML(doc)) + fig + inkLayer(t, ink)) +
+        (pr ? L(cm, 1.03, prop(pr.name, t, { ...pr, t0: -9, seed: 5, foot: .995 })) : '');
+    },
+    cues: (c, p) => (p.marks || []).map(m => [at(c, m.word) + .05, 'pen_underline', -18]) },
+
   // FORMULA: the mechanism as ledger strips, one per step, each with its status; footnote and source line.
   ledger_strips: {
     family: 'formula', render: (t, c, p) => {
@@ -384,15 +401,15 @@ const DEVICES = {
           out.unshift(base + (i === 0 ? v % 1 : Math.max(0, lower - (p10 - 1)))); }
         return { s, pos: out }; };
       const row = (r, i) => {
-        const tr = times[i]; if (T2(t) < tr) return '';
+        const tr = times[i]; if (T2(t) < tr && r.from == null) return '';   // a drum carried from the last line (r.from) holds its old value until its word
         const to = r.value, n = Math.max(String(Math.round(to)).length, String(Math.round(r.from ?? 0)).length, (r.dec || 0) + 1), k = P(T2(t), tr + .05, rollD(c, r), ease.inOut);
         const v = lerp(r.from ?? 0, to, k), o = odo(v, n), col = p.paper ? (p.wheel === 'black' ? (r.hot ? '#FF8A7A' : C.cream) : r.hot ? C.crimson : INK) : r.hot ? '#FF8A7A' : C.cream;
         // thousands separators sit between drums as fixed glyphs
         let html = '', j = 0;
         const lead = q => q < n - 1 && !(r.dec && q >= n - r.dec - 1) && v < Math.pow(10, n - 1 - q) - .5;
         for (let q = 0; q < n; q++) { if (r.dec && q === n - r.dec) html += cell('.', 0, col); else if (!r.dec && q && (n - q) % 3 === 0 && n > 3) html += lead(q) ? cell('\u00a0', 0, col) : cell(',', 0, col); html += lead(q) ? cell(' ', 0, col).replace(/<span style="display:inline-block;width:22px/, '<span style="display:inline-block;width:40px;margin:0 2px') : cell(o.s[q], o.pos[q] % 10, col); j++; }
-        return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:space-between;align-items:center;${rise(t, tr, { dy: 8, d: .25 })}">` +
-          `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` +
+        return `<div style="position:absolute;left:36px;right:36px;top:${24 + rowH * i}px;height:${rowH - 12}px;display:flex;justify-content:${r.label ? 'space-between' : 'center'};align-items:center;${rise(t, r.from == null ? tr : -9, { dy: 8, d: .25 })}">` +
+          (r.label ? `<span style="${mono(21, p.paper ? (r.hot ? C.crimson : FORM_INK) : r.hot ? '#FF8A7A' : C.gold, 'font-weight:600;letter-spacing:.14em;')}">${r.label}</span>` : '') +
           `<span style="display:flex;align-items:center">${r.prefix ? cell(r.prefix, 0, col) : ''}${html}${r.suffix ? `<span style="${mono(30, col, 'font-weight:600;')}margin-left:8px">${r.suffix}</span>` : ''}</span></div>`;
       };
       const plate = p.paper ? `<div style="position:absolute;left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;background:${RELIEF} 0 0/1080px 1920px,${p.card === 'manila' ? '#D9C49A' : '#FBF8F1'};background-blend-mode:overlay;border-top:5px solid ${C.ink};` +

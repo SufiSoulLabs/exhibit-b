@@ -206,6 +206,10 @@
        "dim"
       ],
       [
+       "APR",
+       "7.17%"
+      ],
+      [
        "TERM",
        "84 MONTHS"
       ],
@@ -217,7 +221,7 @@
      "file": "005-A",
      "seed": 55
     },
-    "row": 1,
+    "row": 2,
     "punch": "odometer",
     "aside": {
      "word": "counting",
@@ -245,7 +249,7 @@
    "p": {
     "box": {
      "word": "payment.",
-     "row": 2
+     "row": 3
     },
     "prop": {
      "name": "ep005_odometer",
@@ -259,32 +263,21 @@
   },
   {
    "line": 3,
-   "device": "ledger_strips",
+   "device": "doc_marks",
    "p": {
-    "strips": [
-     {
-      "word": "Fed's",
-      "label": "01 \u00b7 SOURCE",
-      "status": "FED G.19",
-      "statusWord": "numbers:"
-     },
+    "marks": [
      {
       "word": "$41,700",
-      "label": "02 \u00b7 NEW CAR, AMOUNT FINANCED",
-      "status": "$41,705",
-      "statusWord": "$41,700"
+      "row": 0
      },
      {
-      "word": "about",
-      "label": "03 \u00b7 BANK RATE, NEW CAR",
-      "status": "7.17%",
-      "statusWord": "7%.",
-      "color": "crimson"
+      "word": "7%.",
+      "row": 1
      }
     ],
     "fig": {
-     "word": "7%.",
-     "text": "FIG 1. FEDERAL RESERVE G.19, TERMS OF CREDIT"
+     "word": "Fed's",
+     "text": "SOURCE \u00b7 FEDERAL RESERVE, G.19"
     }
    }
   },
@@ -301,13 +294,13 @@
     "drums": [
      {
       "word": "60",
-      "label": "TERM, MONTHS",
+      "label": "",
       "value": 60,
       "d": 0.6
      },
      {
       "word": "$8,000",
-      "label": "INTEREST",
+      "label": "",
       "value": 8045,
       "prefix": "$",
       "d": 0.9
@@ -331,14 +324,14 @@
     "drums": [
      {
       "word": "84:",
-      "label": "TERM, MONTHS",
+      "label": "",
       "from": 60,
       "value": 84,
       "d": 0.6
      },
      {
       "word": "$11,500.",
-      "label": "INTEREST",
+      "label": "",
       "from": 8045,
       "value": 11459,
       "prefix": "$",
@@ -413,6 +406,11 @@
        "dim"
       ],
       [
+       "APR",
+       "7.17%",
+       "dim"
+      ],
+      [
        "TERM",
        "84 MONTHS",
        "dim"
@@ -476,8 +474,8 @@
     0
    ],
    "3": [
-    1700,
-    220
+    0,
+    0
    ],
    "4": [
     3400,
@@ -559,11 +557,14 @@
   "sheets": [
    {
     "line": 1,
-    "x": 1450,
-    "y": 1150,
-    "rot": -8,
+    "x": 2990,
+    "y": 640,
+    "rot": -7,
     "s": 0.85
    }
+  ],
+  "rack": [
+   4
   ]
  },
  "math": {

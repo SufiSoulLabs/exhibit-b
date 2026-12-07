@@ -189,7 +189,12 @@ function oneTakeHTML(j, t) {
   const bust = bshow ? mascotHTML(t, { at: { ...O.bust, x: O.bust.x - cx, y: O.bust.y - cy }, blur: O.bust.blur || 0, flip: !!O.bust.flip }) : '';
   // scenes: this line's, plus the neighbour the camera is travelling to or from
   const ks = new Set([j]); if (cam.k >= 0) { ks.add(cam.b - 1); ks.add(cam.b); }
-  const scenes = [...ks].filter(k => k >= 0 && otOn(k)).map(k => otScene(k, t, cx, cy)).join('');
+  // rack focus (oneTake.rack: [lineId]): on the travel INTO that line, the scene left behind goes soft as the one arriving
+  // sharpens, like a lens pulling focus. Use once per episode (owner 12.07.26): every move racking reads as a gimmick.
+  const rack = cam.k >= 0 && (O.rack || []).includes(TL.lines[cam.b].id);
+  const scenes = [...ks].filter(k => k >= 0 && otOn(k)).map(k => { const h = otScene(k, t, cx, cy);
+    if (!rack) return h; const b = k === cam.b ? 9 * (1 - cam.k) : 9 * cam.k;
+    return b < .2 ? h : `<div style="position:absolute;inset:0;filter:blur(${b.toFixed(2)}px)">${h}</div>`; }).join('');
   const fg = (O.fg || []).map(f => { const d = f.d ?? 1.6; return stillLife({ ...f, x: f.x - cx * d, y: f.y - cy * d, blur: f.blur ?? 7 }); }).join('');
   return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}${bust}</div>` + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
 }
