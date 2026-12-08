@@ -44,6 +44,8 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 "Otherwise..." so the loop restarts on line 1.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
 - Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
+- One highlight per chunk. If a chunk seems to need two (a comparison: ep005's "to 84: $11,500"), plan_check warns:
+  don't decide it yourself, flag it to the owner at delivery (owner 12.08.26: "discuss it if it happens again").
 - One number, one value: if a figure is on screen anywhere (flash-forward, x-ray, doc), the voice and caption say that
   same figure, not a rounded one (ep006 showed $33,660 while the caption read $33,000).
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
