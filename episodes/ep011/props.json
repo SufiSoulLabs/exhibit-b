@@ -1,0 +1,14 @@
+[
+ {
+  "name": "ep011_cask",
+  "seed": 8,
+  "prompt": "a small worn oak whiskey cask lying on its side in a simple wooden cradle, dark iron hoops with flecks of rust, a cork bung on top, a sprig of dried lavender tucked under one hoop, plain unmarked staves, no tap, no label, nothing written on it",
+  "note": "villain: the pre-tax 401(k), aging with a silent partner's share inside (the angel's share). Seed 7 (prompt without 'plain unmarked staves') painted faint letters on the staves; seed 8 kept. Desaturated in code (PIL Color 0.78) to drop the orange cast; both casks the same, so one finish."
+ },
+ {
+  "name": "ep011_cask_sealed",
+  "seed": 7,
+  "prompt": "a small worn oak whiskey cask lying on its side in a simple wooden cradle, dark iron hoops with flecks of rust, its bung sealed under a round blob of dark red sealing wax, red twine bound twice around the middle, a sprig of dried lavender tucked under one hoop, plain unmarked staves, no tap, no label, nothing written on it",
+  "note": "the fix (prop.img): the cask sealed and bound, yours (Roth: tax paid, the growth kept). Desaturated in code (PIL Color 0.78) to drop the orange cast; both casks the same, so one finish."
+ }
+]

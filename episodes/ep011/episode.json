@@ -1,0 +1,710 @@
+{
+ "id": "ep011",
+ "case": "011",
+ "topic": "Roth vs traditional 401(k)",
+ "title": "The cask on your W-2",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "premium": true,
+ "acts": [
+  {
+   "name": "THE FORM",
+   "tab": "01 FORM"
+  },
+  {
+   "name": "THE SHARE",
+   "tab": "02 SHARE"
+  },
+  {
+   "name": "THE YEARS",
+   "tab": "03 YEARS"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "$10,000.",
+  "until_word": "cask,",
+  "kicker": "THIRTY YEARS // HIS SHARE",
+  "value": "$66,000",
+  "sub": "22% OF $300,000 · BEFORE GROWTH"
+ },
+ "kinetic": [
+  [
+   [
+    "Your W-2's",
+    "lead"
+   ],
+   [
+    "box 12",
+    "big",
+    true
+   ],
+   [
+    "says code D,",
+    "lead"
+   ],
+   [
+    "$10,000.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "That's a",
+    "lead",
+    true
+   ],
+   [
+    "cask,",
+    "big",
+    true
+   ],
+   [
+    "shared.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.1,
+ "villain": "ep011_cask",
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "CODE D"
+ },
+ "send": {
+  "to": "a friend who just started a 401(k) at a new job",
+  "says": "check box 12 on your W-2. code D means the IRS owns a slice of that cask. ask if they offer Roth"
+ },
+ "bank": {
+  "name": "HARLOW & VANE FREIGHT CO.",
+  "form": "W-2 COPY B"
+ },
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "hold": {
+    "after": "$10,000.",
+    "sec": 1.2
+   },
+   "spoken": "Your W-2's box twelve says code D, ten thousand. That's a cask, shared.",
+   "caption": "Your W-2's *box 12* says code D, *$10,000.* That's a *cask,* shared.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You think the tax is saved. The cask is all yours. Settled.",
+   "caption": "You think the *tax* is saved. The *cask* is all yours. *Settled.*",
+   "seam": "sheet",
+   "punch": [
+    "settled"
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "Code D means pre-tax. The IRS waits, and its share sits in the cask.",
+   "caption": "Code D means *pre-tax.* The IRS waits, and its *share* sits in the *cask.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "At twenty-two percent, twenty-two cents of every dollar in the cask is his.",
+   "caption": "At *22%,* 22 cents of every *dollar* in the cask is *his.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Thirty years of that: three hundred thousand in the cask. His share? Aging.",
+   "caption": "30 *years* of that: *$300,000* in the cask. His share? *Aging.*",
+   "seam": "slash",
+   "punch": [
+    "aging"
+   ],
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "light": {
+    "word": "30",
+    "d": 1.4
+   },
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "spoken": "At today's twenty-two percent, sixty-six thousand of the cask is his. Before growth.",
+   "caption": "At today's 22%, *$66,000* of the cask is *his.* Before *growth.*",
+   "seam": "up",
+   "noir": true,
+   "vacuum_after": 0.5,
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "spoken": "So it was never a tax cut. It's a partner, with terms to follow.",
+   "caption": "So it was never a *tax cut.* It's a *partner,* with terms to *follow.*",
+   "seam": "slash",
+   "noir": true,
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "spoken": "Code double A is Roth: tax paid now, the cask is yours. Choose on purpose. Otherwise...",
+   "caption": "Code *AA* is Roth: tax paid now, the *cask* is yours. *Choose* on purpose. *Otherwise…*",
+   "seam": "cut",
+   "coda": true,
+   "gap_after": 0.1,
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "math": {
+  "share_per_dollar_cents": {
+   "expr": "100*22/100",
+   "expected": 22
+  },
+  "thirty_years_in": {
+   "expr": "30*10000",
+   "expected": 300000
+  },
+  "his_share": {
+   "expr": "30*10000*22/100",
+   "expected": 66000
+  },
+  "under_limit": {
+   "expr": "min(10000, 24500)",
+   "expected": 10000
+  }
+ },
+ "sources": [
+  {
+   "claim": "W-2 box 12 code D = pre-tax 401(k) elective deferrals; code AA = designated Roth 401(k) contributions (General Instructions for Forms W-2 and W-3, 2026)",
+   "url": "https://www.irs.gov/instructions/iw2w3",
+   "quote": "Code D—Elective deferrals under a section 401(k) cash or deferred arrangement (plan). ... Code AA—Designated Roth contributions under a section 401(k) plan."
+  },
+  {
+   "claim": "22% is a 2026 federal income tax bracket (single filers over $50,400)",
+   "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+   "quote": "22% for incomes over $50,400 ($100,800 for married couples filing jointly)"
+  },
+  {
+   "claim": "The $10,000 example is under the 2026 401(k) deferral limit of $24,500",
+   "url": "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500",
+   "quote": "the amount individuals can contribute to their 401(k) plans in 2026 has increased to $24,500, up from $23,500 for 2025"
+  },
+  {
+   "claim": "Pre-tax (tax-deferred) deferrals are not part of your cost, so payments from them are fully taxable when received",
+   "url": "https://www.irs.gov/publications/p575",
+   "quote": "The pension or annuity payments that you receive are fully taxable if you have no cost in the contract ... Amounts withheld from your pay on a tax-deferred basis aren't considered part of the cost of the pension or annuity payment."
+  },
+  {
+   "claim": "Roth 401(k): taxed in the year contributed; eligible (qualified) distributions, earnings included, generally tax-free",
+   "url": "https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts",
+   "quote": "The amount contributed to a designated Roth account is includible in gross income in the year of the contribution, but eligible distributions from the account (including earnings) are generally tax-free."
+  },
+  {
+   "claim": "Qualified Roth distribution: after a 5-taxable-year period and at 59½, death or disability (caveat)",
+   "url": "https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts",
+   "quote": "A qualified distribution is generally a distribution that is made after a 5-taxable-year period of participation and is either: made on or after the date you attain age 59½ made after your death, or"
+  },
+  {
+   "claim": "Pre-tax and Roth can be split in any proportion in the same year (the fix: choose on purpose)",
+   "url": "https://www.irs.gov/retirement-plans/retirement-plans-faqs-on-designated-roth-accounts",
+   "quote": "Yes, you can contribute to both a designated Roth account and a traditional, pre-tax account in the same year in any proportion you choose"
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE W-2",
+    "tag": "CODE D · $10,000",
+    "tagWord": "$10,000.",
+    "doc": {
+     "title": "FORM W-2 · EXHIBIT 011",
+     "sub": "WAGE AND TAX STATEMENT // 2026",
+     "rows": [
+      [
+       "BOX 12a · CODE D",
+       "$10,000"
+      ],
+      [
+       "BOX 12b · CODE AA",
+       "BLANK",
+       "dim"
+      ],
+      [
+       "BOX 1 · WAGES",
+       "ON FILE",
+       "dim"
+      ],
+      [
+       "TAX YEAR",
+       "2026",
+       "dim"
+      ]
+     ],
+     "file": "011-A",
+     "seed": 111
+    },
+    "row": 0,
+    "punch": "cask,",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 300,
+     "y": 640
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "tax",
+     "row": 0
+    },
+    "prop": {
+     "name": "ep011_cask",
+     "word": "cask",
+     "w": 330,
+     "x": 620,
+     "y": 875,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "doc_marks",
+   "p": {
+    "marks": [
+     {
+      "word": "D",
+      "row": 0
+     },
+     {
+      "word": "waits,",
+      "row": 1
+     }
+    ],
+    "fig": {
+     "word": "share",
+     "text": "SOURCE · IRS W-2 INSTRUCTIONS · BOX 12"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "share_line",
+   "p": {
+    "prop": {
+     "name": "ep011_cask",
+     "x": 100,
+     "y": 600,
+     "w": 560
+    },
+    "body": [
+     0.2,
+     0.95
+    ],
+    "split": {
+     "word": "22%,",
+     "frac": 0.22,
+     "top": "HIS SHARE",
+     "bottom": "YOURS"
+    },
+    "count": {
+     "word": "dollar",
+     "label": "OF EVERY DOLLAR",
+     "value": 22,
+     "fmt": "pct"
+    },
+    "sub": {
+     "word": "his.",
+     "text": "TAXED WHEN IT COMES OUT"
+    },
+    "counterAt": {
+     "x": 280,
+     "y": 390
+    },
+    "job": "measure",
+    "frame": [
+     80,
+     380,
+     1020,
+     1200
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "device": "share_line",
+   "p": {
+    "prop": {
+     "name": "ep011_cask",
+     "x": 100,
+     "y": 600,
+     "w": 560
+    },
+    "body": [
+     0.2,
+     0.95
+    ],
+    "enter": false,
+    "split": {
+     "frac": 0.22,
+     "top": "HIS SHARE",
+     "bottom": "YOURS"
+    },
+    "count": {
+     "word": "$300,000",
+     "label": "IN THE CASK · 30 YEARS",
+     "value": 300000,
+     "from": 22,
+     "hot": true
+    },
+    "sub": {
+     "word": "$300,000",
+     "text": "$10,000 A YEAR × 30"
+    },
+    "counterAt": {
+     "x": 280,
+     "y": 390
+    },
+    "job": "measure",
+    "frame": [
+     80,
+     380,
+     1020,
+     1200
+    ]
+   }
+  },
+  {
+   "line": 6,
+   "device": "share_line",
+   "p": {
+    "prop": {
+     "name": "ep011_cask",
+     "x": 200,
+     "y": 300,
+     "w": 600
+    },
+    "body": [
+     0.2,
+     0.95
+    ],
+    "noir": true,
+    "split": {
+     "word": "22%,",
+     "frac": 0.22,
+     "top": "HIS",
+     "bottom": "YOURS"
+    },
+    "count": {
+     "word": "$66,000",
+     "label": "HIS SHARE // 30 YEARS",
+     "value": 66000,
+     "size": 190
+    },
+    "assumes": "22% OF $300,000 · BEFORE GROWTH",
+    "numDy": 50,
+    "cut": {
+     "word": "his.",
+     "frame": [
+      210,
+      450,
+      1010,
+      1240
+     ]
+    }
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE W-2",
+    "before": "A tax cut.",
+    "after": "A partner, terms to follow.",
+    "strikeWord": "cut.",
+    "afterWord": "partner,",
+    "plain": true,
+    "dy": -265,
+    "size": 92,
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "FORM W-2 · EXHIBIT 011",
+     "sub": "WAGE AND TAX STATEMENT // 2026",
+     "rows": [
+      [
+       "BOX 12a · CODE D",
+       "$10,000",
+       "dim"
+      ],
+      [
+       "BOX 1 · WAGES",
+       "ON FILE",
+       "dim"
+      ],
+      [
+       "TAX YEAR",
+       "2026",
+       "dim"
+      ]
+     ],
+     "file": "011-B",
+     "seed": 111
+    },
+    "newRow": {
+     "label": "BOX 12b · CODE AA",
+     "before": "BLANK",
+     "value": "YOUR CALL",
+     "word": "AA"
+    },
+    "prop": {
+     "name": "ep011_cask",
+     "img": "ep011_cask_sealed",
+     "word": "cask",
+     "x": 615,
+     "y": 870,
+     "w": 340,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": -70,
+    "y": 1120,
+    "w": 300,
+    "rot": -5,
+    "lines": [
+     3
+    ],
+    "fade": true
+   },
+   {
+    "x": 4330,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "cask,"
+    ],
+    [
+     2,
+     "cask",
+     null
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 2990,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "ep011_cask",
+    "into": 4
+   },
+   {
+    "prop": "desk.png",
+    "into": 4
+   }
+  ],
+  "egg": {
+   "x": 2080,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "Distillers call it the angel&rsquo;s share.",
+    "The IRS is no angel."
+   ]
+  }
+ }
+}

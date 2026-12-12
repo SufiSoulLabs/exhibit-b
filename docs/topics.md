@@ -9,7 +9,7 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [x] Overdraft fees (evidence: the bank statement line)
 - [x] Subscription creep (evidence: the recurring charges on a card statement)
 - [x] ESPP discount left unclaimed (evidence: the enrolment form)
-- [ ] Roth vs traditional (evidence: W-2 box 12)
+- [x] Roth vs traditional (evidence: W-2 box 12)
 - [ ] Cash sitting at 0.01% APY (evidence: the account summary's APY line)
 - [ ] Active fund vs index fund fees (evidence: the prospectus fee table)
 - [ ] The vesting cliff (evidence: the offer letter)

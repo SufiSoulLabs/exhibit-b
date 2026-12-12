@@ -1,0 +1,1512 @@
+{
+ "fps": 30,
+ "duration": 50.505,
+ "lines": [
+  {
+   "hold": {
+    "at": 4.809,
+    "sec": 1.2
+   },
+   "id": 1,
+   "start": 1.0,
+   "end": 7.751,
+   "next": 8.051,
+   "words": [
+    {
+     "text": "Your",
+     "hl": false,
+     "start": 1.0,
+     "end": 1.291
+    },
+    {
+     "text": "W-2's",
+     "hl": false,
+     "start": 1.291,
+     "end": 1.669
+    },
+    {
+     "text": "box",
+     "hl": false,
+     "start": 1.669,
+     "end": 1.887
+    },
+    {
+     "text": "12",
+     "hl": false,
+     "start": 1.887,
+     "end": 2.352
+    },
+    {
+     "text": "says",
+     "hl": false,
+     "start": 2.352,
+     "end": 2.642
+    },
+    {
+     "text": "code",
+     "hl": false,
+     "start": 2.642,
+     "end": 2.933
+    },
+    {
+     "text": "D,",
+     "hl": false,
+     "start": 2.933,
+     "end": 3.115
+    },
+    {
+     "text": "$10,000.",
+     "hl": true,
+     "start": 3.115,
+     "end": 4.568
+    },
+    {
+     "text": "That's",
+     "hl": false,
+     "start": 6.25,
+     "end": 6.679
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 6.679,
+     "end": 6.893
+    },
+    {
+     "text": "cask,",
+     "hl": true,
+     "start": 6.893,
+     "end": 7.236
+    },
+    {
+     "text": "shared.",
+     "hl": false,
+     "start": 7.236,
+     "end": 7.751
+    }
+   ],
+   "chunks": [
+    {
+     "start": 1.0,
+     "words": [
+      {
+       "text": "Your",
+       "hl": false,
+       "start": 1.0,
+       "end": 1.291
+      },
+      {
+       "text": "W-2's",
+       "hl": false,
+       "start": 1.291,
+       "end": 1.669
+      },
+      {
+       "text": "box",
+       "hl": false,
+       "start": 1.669,
+       "end": 1.887
+      }
+     ],
+     "end": 1.887
+    },
+    {
+     "start": 1.887,
+     "words": [
+      {
+       "text": "12",
+       "hl": false,
+       "start": 1.887,
+       "end": 2.352
+      },
+      {
+       "text": "says",
+       "hl": false,
+       "start": 2.352,
+       "end": 2.642
+      },
+      {
+       "text": "code",
+       "hl": false,
+       "start": 2.642,
+       "end": 2.933
+      },
+      {
+       "text": "D,",
+       "hl": false,
+       "start": 2.933,
+       "end": 3.115
+      }
+     ],
+     "end": 3.115
+    },
+    {
+     "start": 3.115,
+     "words": [
+      {
+       "text": "$10,000.",
+       "hl": true,
+       "start": 3.115,
+       "end": 4.568
+      }
+     ],
+     "end": 6.25
+    },
+    {
+     "start": 6.25,
+     "words": [
+      {
+       "text": "That's",
+       "hl": false,
+       "start": 6.25,
+       "end": 6.679
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 6.679,
+       "end": 6.893
+      },
+      {
+       "text": "cask,",
+       "hl": true,
+       "start": 6.893,
+       "end": 7.236
+      },
+      {
+       "text": "shared.",
+       "hl": false,
+       "start": 7.236,
+       "end": 7.751
+      }
+     ],
+     "end": 8.051
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 2,
+   "start": 8.051,
+   "end": 12.413,
+   "next": 12.713,
+   "words": [
+    {
+     "text": "You",
+     "hl": false,
+     "start": 8.051,
+     "end": 8.291
+    },
+    {
+     "text": "think",
+     "hl": false,
+     "start": 8.291,
+     "end": 8.69
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 8.69,
+     "end": 8.93
+    },
+    {
+     "text": "tax",
+     "hl": true,
+     "start": 8.93,
+     "end": 9.17
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 9.17,
+     "end": 9.37
+    },
+    {
+     "text": "saved.",
+     "hl": false,
+     "start": 9.37,
+     "end": 9.985
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 9.985,
+     "end": 10.225
+    },
+    {
+     "text": "cask",
+     "hl": true,
+     "start": 10.225,
+     "end": 10.545
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 10.545,
+     "end": 10.877
+    },
+    {
+     "text": "all",
+     "hl": false,
+     "start": 10.877,
+     "end": 11.117
+    },
+    {
+     "text": "yours.",
+     "hl": false,
+     "start": 11.117,
+     "end": 11.517
+    },
+    {
+     "text": "Settled.",
+     "hl": true,
+     "start": 11.517,
+     "end": 12.413
+    }
+   ],
+   "chunks": [
+    {
+     "start": 8.051,
+     "words": [
+      {
+       "text": "You",
+       "hl": false,
+       "start": 8.051,
+       "end": 8.291
+      },
+      {
+       "text": "think",
+       "hl": false,
+       "start": 8.291,
+       "end": 8.69
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 8.69,
+       "end": 8.93
+      }
+     ],
+     "end": 8.93
+    },
+    {
+     "start": 8.93,
+     "words": [
+      {
+       "text": "tax",
+       "hl": true,
+       "start": 8.93,
+       "end": 9.17
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 9.17,
+       "end": 9.37
+      },
+      {
+       "text": "saved.",
+       "hl": false,
+       "start": 9.37,
+       "end": 9.985
+      }
+     ],
+     "end": 9.985
+    },
+    {
+     "start": 9.985,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 9.985,
+       "end": 10.225
+      },
+      {
+       "text": "cask",
+       "hl": true,
+       "start": 10.225,
+       "end": 10.545
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 10.545,
+       "end": 10.877
+      }
+     ],
+     "end": 10.877
+    },
+    {
+     "start": 10.877,
+     "words": [
+      {
+       "text": "all",
+       "hl": false,
+       "start": 10.877,
+       "end": 11.117
+      },
+      {
+       "text": "yours.",
+       "hl": false,
+       "start": 11.117,
+       "end": 11.517
+      },
+      {
+       "text": "Settled.",
+       "hl": true,
+       "start": 11.517,
+       "end": 12.413
+      }
+     ],
+     "end": 12.713
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 3,
+   "start": 12.713,
+   "end": 18.173,
+   "next": 18.473,
+   "words": [
+    {
+     "text": "Code",
+     "hl": false,
+     "start": 12.713,
+     "end": 13.068
+    },
+    {
+     "text": "D",
+     "hl": false,
+     "start": 13.068,
+     "end": 13.29
+    },
+    {
+     "text": "means",
+     "hl": false,
+     "start": 13.29,
+     "end": 13.734
+    },
+    {
+     "text": "pre-tax.",
+     "hl": true,
+     "start": 13.734,
+     "end": 14.266
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 14.266,
+     "end": 14.532
+    },
+    {
+     "text": "IRS",
+     "hl": false,
+     "start": 14.532,
+     "end": 15.229
+    },
+    {
+     "text": "waits,",
+     "hl": false,
+     "start": 15.229,
+     "end": 15.673
+    },
+    {
+     "text": "and",
+     "hl": false,
+     "start": 15.673,
+     "end": 15.939
+    },
+    {
+     "text": "its",
+     "hl": false,
+     "start": 15.939,
+     "end": 16.531
+    },
+    {
+     "text": "share",
+     "hl": true,
+     "start": 16.531,
+     "end": 16.975
+    },
+    {
+     "text": "sits",
+     "hl": false,
+     "start": 16.975,
+     "end": 17.33
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 17.33,
+     "end": 17.551
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 17.551,
+     "end": 17.818
+    },
+    {
+     "text": "cask.",
+     "hl": true,
+     "start": 17.818,
+     "end": 18.173
+    }
+   ],
+   "chunks": [
+    {
+     "start": 12.713,
+     "words": [
+      {
+       "text": "Code",
+       "hl": false,
+       "start": 12.713,
+       "end": 13.068
+      },
+      {
+       "text": "D",
+       "hl": false,
+       "start": 13.068,
+       "end": 13.29
+      },
+      {
+       "text": "means",
+       "hl": false,
+       "start": 13.29,
+       "end": 13.734
+      },
+      {
+       "text": "pre-tax.",
+       "hl": true,
+       "start": 13.734,
+       "end": 14.266
+      }
+     ],
+     "end": 14.266
+    },
+    {
+     "start": 14.266,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 14.266,
+       "end": 14.532
+      },
+      {
+       "text": "IRS",
+       "hl": false,
+       "start": 14.532,
+       "end": 15.229
+      },
+      {
+       "text": "waits,",
+       "hl": false,
+       "start": 15.229,
+       "end": 15.673
+      }
+     ],
+     "end": 15.673
+    },
+    {
+     "start": 15.673,
+     "words": [
+      {
+       "text": "and",
+       "hl": false,
+       "start": 15.673,
+       "end": 15.939
+      },
+      {
+       "text": "its",
+       "hl": false,
+       "start": 15.939,
+       "end": 16.531
+      },
+      {
+       "text": "share",
+       "hl": true,
+       "start": 16.531,
+       "end": 16.975
+      }
+     ],
+     "end": 16.975
+    },
+    {
+     "start": 16.975,
+     "words": [
+      {
+       "text": "sits",
+       "hl": false,
+       "start": 16.975,
+       "end": 17.33
+      },
+      {
+       "text": "in",
+       "hl": false,
+       "start": 17.33,
+       "end": 17.551
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 17.551,
+       "end": 17.818
+      },
+      {
+       "text": "cask.",
+       "hl": true,
+       "start": 17.818,
+       "end": 18.173
+      }
+     ],
+     "end": 18.473
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 4,
+   "start": 18.473,
+   "end": 23.906,
+   "next": 24.206,
+   "words": [
+    {
+     "text": "At",
+     "hl": false,
+     "start": 18.473,
+     "end": 18.714
+    },
+    {
+     "text": "22%,",
+     "hl": true,
+     "start": 18.714,
+     "end": 19.817
+    },
+    {
+     "text": "22",
+     "hl": false,
+     "start": 19.817,
+     "end": 20.435
+    },
+    {
+     "text": "cents",
+     "hl": false,
+     "start": 20.435,
+     "end": 21.151
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 21.151,
+     "end": 21.393
+    },
+    {
+     "text": "every",
+     "hl": false,
+     "start": 21.393,
+     "end": 21.876
+    },
+    {
+     "text": "dollar",
+     "hl": true,
+     "start": 21.876,
+     "end": 22.456
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 22.456,
+     "end": 22.698
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 22.698,
+     "end": 22.988
+    },
+    {
+     "text": "cask",
+     "hl": false,
+     "start": 22.988,
+     "end": 23.374
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 23.374,
+     "end": 23.616
+    },
+    {
+     "text": "his.",
+     "hl": true,
+     "start": 23.616,
+     "end": 23.906
+    }
+   ],
+   "chunks": [
+    {
+     "start": 18.473,
+     "words": [
+      {
+       "text": "At",
+       "hl": false,
+       "start": 18.473,
+       "end": 18.714
+      },
+      {
+       "text": "22%,",
+       "hl": true,
+       "start": 18.714,
+       "end": 19.817
+      }
+     ],
+     "end": 19.817
+    },
+    {
+     "start": 19.817,
+     "words": [
+      {
+       "text": "22",
+       "hl": false,
+       "start": 19.817,
+       "end": 20.435
+      },
+      {
+       "text": "cents",
+       "hl": false,
+       "start": 20.435,
+       "end": 21.151
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 21.151,
+       "end": 21.393
+      }
+     ],
+     "end": 21.393
+    },
+    {
+     "start": 21.393,
+     "words": [
+      {
+       "text": "every",
+       "hl": false,
+       "start": 21.393,
+       "end": 21.876
+      },
+      {
+       "text": "dollar",
+       "hl": true,
+       "start": 21.876,
+       "end": 22.456
+      },
+      {
+       "text": "in",
+       "hl": false,
+       "start": 22.456,
+       "end": 22.698
+      }
+     ],
+     "end": 22.698
+    },
+    {
+     "start": 22.698,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 22.698,
+       "end": 22.988
+      },
+      {
+       "text": "cask",
+       "hl": false,
+       "start": 22.988,
+       "end": 23.374
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 23.374,
+       "end": 23.616
+      },
+      {
+       "text": "his.",
+       "hl": true,
+       "start": 23.616,
+       "end": 23.906
+      }
+     ],
+     "end": 24.206
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 5,
+   "start": 24.206,
+   "end": 29.457,
+   "next": 30.017,
+   "words": [
+    {
+     "text": "30",
+     "hl": false,
+     "start": 24.206,
+     "end": 24.602
+    },
+    {
+     "text": "years",
+     "hl": true,
+     "start": 24.602,
+     "end": 24.911
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 24.911,
+     "end": 25.066
+    },
+    {
+     "text": "that:",
+     "hl": false,
+     "start": 25.066,
+     "end": 25.664
+    },
+    {
+     "text": "$300,000",
+     "hl": true,
+     "start": 25.664,
+     "end": 27.099
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 27.099,
+     "end": 27.254
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 27.254,
+     "end": 27.893
+    },
+    {
+     "text": "cask.",
+     "hl": false,
+     "start": 27.893,
+     "end": 28.14
+    },
+    {
+     "text": "His",
+     "hl": false,
+     "start": 28.14,
+     "end": 28.326
+    },
+    {
+     "text": "share?",
+     "hl": false,
+     "start": 28.326,
+     "end": 29.148
+    },
+    {
+     "text": "Aging.",
+     "hl": true,
+     "start": 29.148,
+     "end": 29.457
+    }
+   ],
+   "chunks": [
+    {
+     "start": 24.206,
+     "words": [
+      {
+       "text": "30",
+       "hl": false,
+       "start": 24.206,
+       "end": 24.602
+      },
+      {
+       "text": "years",
+       "hl": true,
+       "start": 24.602,
+       "end": 24.911
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 24.911,
+       "end": 25.066
+      },
+      {
+       "text": "that:",
+       "hl": false,
+       "start": 25.066,
+       "end": 25.664
+      }
+     ],
+     "end": 25.664
+    },
+    {
+     "start": 25.664,
+     "words": [
+      {
+       "text": "$300,000",
+       "hl": true,
+       "start": 25.664,
+       "end": 27.099
+      },
+      {
+       "text": "in",
+       "hl": false,
+       "start": 27.099,
+       "end": 27.254
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 27.254,
+       "end": 27.893
+      },
+      {
+       "text": "cask.",
+       "hl": false,
+       "start": 27.893,
+       "end": 28.14
+      }
+     ],
+     "end": 28.14
+    },
+    {
+     "start": 28.14,
+     "words": [
+      {
+       "text": "His",
+       "hl": false,
+       "start": 28.14,
+       "end": 28.326
+      },
+      {
+       "text": "share?",
+       "hl": false,
+       "start": 28.326,
+       "end": 29.148
+      },
+      {
+       "text": "Aging.",
+       "hl": true,
+       "start": 29.148,
+       "end": 29.457
+      }
+     ],
+     "end": 30.017
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0.26
+  },
+  {
+   "id": 6,
+   "start": 30.017,
+   "end": 35.711,
+   "next": 36.011,
+   "words": [
+    {
+     "text": "At",
+     "hl": false,
+     "start": 30.017,
+     "end": 30.208
+    },
+    {
+     "text": "today's",
+     "hl": false,
+     "start": 30.208,
+     "end": 30.665
+    },
+    {
+     "text": "22%,",
+     "hl": false,
+     "start": 30.665,
+     "end": 31.535
+    },
+    {
+     "text": "$66,000",
+     "hl": true,
+     "start": 31.535,
+     "end": 33.314
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 33.314,
+     "end": 33.505
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 33.505,
+     "end": 33.734
+    },
+    {
+     "text": "cask",
+     "hl": false,
+     "start": 33.734,
+     "end": 34.039
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 34.039,
+     "end": 34.23
+    },
+    {
+     "text": "his.",
+     "hl": true,
+     "start": 34.23,
+     "end": 34.796
+    },
+    {
+     "text": "Before",
+     "hl": false,
+     "start": 34.796,
+     "end": 35.254
+    },
+    {
+     "text": "growth.",
+     "hl": true,
+     "start": 35.254,
+     "end": 35.711
+    }
+   ],
+   "chunks": [
+    {
+     "start": 30.017,
+     "words": [
+      {
+       "text": "At",
+       "hl": false,
+       "start": 30.017,
+       "end": 30.208
+      },
+      {
+       "text": "today's",
+       "hl": false,
+       "start": 30.208,
+       "end": 30.665
+      },
+      {
+       "text": "22%,",
+       "hl": false,
+       "start": 30.665,
+       "end": 31.535
+      }
+     ],
+     "end": 31.535
+    },
+    {
+     "start": 31.535,
+     "words": [
+      {
+       "text": "$66,000",
+       "hl": true,
+       "start": 31.535,
+       "end": 33.314
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 33.314,
+       "end": 33.505
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 33.505,
+       "end": 33.734
+      }
+     ],
+     "end": 33.734
+    },
+    {
+     "start": 33.734,
+     "words": [
+      {
+       "text": "cask",
+       "hl": false,
+       "start": 33.734,
+       "end": 34.039
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 34.039,
+       "end": 34.23
+      },
+      {
+       "text": "his.",
+       "hl": true,
+       "start": 34.23,
+       "end": 34.796
+      }
+     ],
+     "end": 34.796
+    },
+    {
+     "start": 34.796,
+     "words": [
+      {
+       "text": "Before",
+       "hl": false,
+       "start": 34.796,
+       "end": 35.254
+      },
+      {
+       "text": "growth.",
+       "hl": true,
+       "start": 35.254,
+       "end": 35.711
+      }
+     ],
+     "end": 36.011
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0.5
+  },
+  {
+   "id": 7,
+   "start": 36.011,
+   "end": 41.105,
+   "next": 41.405,
+   "words": [
+    {
+     "text": "So",
+     "hl": false,
+     "start": 36.011,
+     "end": 36.225
+    },
+    {
+     "text": "it",
+     "hl": false,
+     "start": 36.225,
+     "end": 36.439
+    },
+    {
+     "text": "was",
+     "hl": false,
+     "start": 36.439,
+     "end": 36.695
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 36.695,
+     "end": 37.123
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 37.123,
+     "end": 37.336
+    },
+    {
+     "text": "tax",
+     "hl": false,
+     "start": 37.336,
+     "end": 37.593
+    },
+    {
+     "text": "cut.",
+     "hl": false,
+     "start": 37.593,
+     "end": 37.849
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 37.849,
+     "end": 38.106
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 38.106,
+     "end": 38.319
+    },
+    {
+     "text": "partner,",
+     "hl": true,
+     "start": 38.319,
+     "end": 39.237
+    },
+    {
+     "text": "with",
+     "hl": false,
+     "start": 39.237,
+     "end": 39.579
+    },
+    {
+     "text": "terms",
+     "hl": false,
+     "start": 39.579,
+     "end": 40.379
+    },
+    {
+     "text": "to",
+     "hl": false,
+     "start": 40.379,
+     "end": 40.593
+    },
+    {
+     "text": "follow.",
+     "hl": true,
+     "start": 40.593,
+     "end": 41.105
+    }
+   ],
+   "chunks": [
+    {
+     "start": 36.011,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 36.011,
+       "end": 36.225
+      },
+      {
+       "text": "it",
+       "hl": false,
+       "start": 36.225,
+       "end": 36.439
+      },
+      {
+       "text": "was",
+       "hl": false,
+       "start": 36.439,
+       "end": 36.695
+      }
+     ],
+     "end": 36.695
+    },
+    {
+     "start": 36.695,
+     "words": [
+      {
+       "text": "never",
+       "hl": false,
+       "start": 36.695,
+       "end": 37.123
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 37.123,
+       "end": 37.336
+      },
+      {
+       "text": "tax",
+       "hl": false,
+       "start": 37.336,
+       "end": 37.593
+      },
+      {
+       "text": "cut.",
+       "hl": false,
+       "start": 37.593,
+       "end": 37.849
+      }
+     ],
+     "end": 37.849
+    },
+    {
+     "start": 37.849,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 37.849,
+       "end": 38.106
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 38.106,
+       "end": 38.319
+      },
+      {
+       "text": "partner,",
+       "hl": true,
+       "start": 38.319,
+       "end": 39.237
+      }
+     ],
+     "end": 39.237
+    },
+    {
+     "start": 39.237,
+     "words": [
+      {
+       "text": "with",
+       "hl": false,
+       "start": 39.237,
+       "end": 39.579
+      },
+      {
+       "text": "terms",
+       "hl": false,
+       "start": 39.579,
+       "end": 40.379
+      },
+      {
+       "text": "to",
+       "hl": false,
+       "start": 40.379,
+       "end": 40.593
+      },
+      {
+       "text": "follow.",
+       "hl": true,
+       "start": 40.593,
+       "end": 41.105
+      }
+     ],
+     "end": 41.405
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 8,
+   "start": 41.405,
+   "end": 47.805,
+   "next": 50.505,
+   "words": [
+    {
+     "text": "Code",
+     "hl": false,
+     "start": 41.405,
+     "end": 41.769
+    },
+    {
+     "text": "AA",
+     "hl": true,
+     "start": 41.769,
+     "end": 41.996
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 41.996,
+     "end": 42.222
+    },
+    {
+     "text": "Roth:",
+     "hl": false,
+     "start": 42.222,
+     "end": 42.586
+    },
+    {
+     "text": "tax",
+     "hl": false,
+     "start": 42.586,
+     "end": 42.858
+    },
+    {
+     "text": "paid",
+     "hl": false,
+     "start": 42.858,
+     "end": 43.221
+    },
+    {
+     "text": "now,",
+     "hl": false,
+     "start": 43.221,
+     "end": 43.494
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 43.494,
+     "end": 43.766
+    },
+    {
+     "text": "cask",
+     "hl": true,
+     "start": 43.766,
+     "end": 44.342
+    },
+    {
+     "text": "is",
+     "hl": false,
+     "start": 44.342,
+     "end": 44.569
+    },
+    {
+     "text": "yours.",
+     "hl": false,
+     "start": 44.569,
+     "end": 45.023
+    },
+    {
+     "text": "Choose",
+     "hl": true,
+     "start": 45.023,
+     "end": 45.751
+    },
+    {
+     "text": "on",
+     "hl": false,
+     "start": 45.751,
+     "end": 45.978
+    },
+    {
+     "text": "purpose.",
+     "hl": false,
+     "start": 45.978,
+     "end": 46.614
+    },
+    {
+     "text": "Otherwise\u2026",
+     "hl": true,
+     "start": 46.614,
+     "end": 47.805
+    }
+   ],
+   "chunks": [
+    {
+     "start": 41.405,
+     "words": [
+      {
+       "text": "Code",
+       "hl": false,
+       "start": 41.405,
+       "end": 41.769
+      },
+      {
+       "text": "AA",
+       "hl": true,
+       "start": 41.769,
+       "end": 41.996
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 41.996,
+       "end": 42.222
+      },
+      {
+       "text": "Roth:",
+       "hl": false,
+       "start": 42.222,
+       "end": 42.586
+      }
+     ],
+     "end": 42.586
+    },
+    {
+     "start": 42.586,
+     "words": [
+      {
+       "text": "tax",
+       "hl": false,
+       "start": 42.586,
+       "end": 42.858
+      },
+      {
+       "text": "paid",
+       "hl": false,
+       "start": 42.858,
+       "end": 43.221
+      },
+      {
+       "text": "now,",
+       "hl": false,
+       "start": 43.221,
+       "end": 43.494
+      }
+     ],
+     "end": 43.494
+    },
+    {
+     "start": 43.494,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 43.494,
+       "end": 43.766
+      },
+      {
+       "text": "cask",
+       "hl": true,
+       "start": 43.766,
+       "end": 44.342
+      },
+      {
+       "text": "is",
+       "hl": false,
+       "start": 44.342,
+       "end": 44.569
+      },
+      {
+       "text": "yours.",
+       "hl": false,
+       "start": 44.569,
+       "end": 45.023
+      }
+     ],
+     "end": 45.023
+    },
+    {
+     "start": 45.023,
+     "words": [
+      {
+       "text": "Choose",
+       "hl": true,
+       "start": 45.023,
+       "end": 45.751
+      },
+      {
+       "text": "on",
+       "hl": false,
+       "start": 45.751,
+       "end": 45.978
+      },
+      {
+       "text": "purpose.",
+       "hl": false,
+       "start": 45.978,
+       "end": 46.614
+      },
+      {
+       "text": "Otherwise\u2026",
+       "hl": true,
+       "start": 46.614,
+       "end": 47.805
+      }
+     ],
+     "end": 48.205
+    }
+   ],
+   "noir": false,
+   "coda": true,
+   "vacuum_after": 0
+  }
+ ]
+}

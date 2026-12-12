@@ -369,6 +369,56 @@
     "summon_prop:prop.x=590",
     "summon_prop:prop.y=860"
    ]
+  },
+  {
+   "id": "ep011",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "doc_marks",
+    "share_line",
+    "share_line",
+    "share_line",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:doc_marks",
+    "device:hook_document",
+    "device:refile_document",
+    "device:share_line",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:FORM W-2 · EXHIBIT 011",
+    "doc:THE W-2",
+    "hook_document:at.x=300",
+    "hook_document:at.y=640",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:doc_marks",
+    "line4:share_line",
+    "line5:share_line",
+    "line6:share_line",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep011_cask",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=340",
+    "refile_document:prop.x=615",
+    "refile_document:prop.y=870",
+    "share_line:counterAt.x=280",
+    "share_line:counterAt.y=390",
+    "share_line:prop.w=560",
+    "share_line:prop.w=600",
+    "share_line:prop.x=100",
+    "share_line:prop.x=200",
+    "share_line:prop.y=300",
+    "share_line:prop.y=600",
+    "summon_prop:prop.w=330",
+    "summon_prop:prop.x=620",
+    "summon_prop:prop.y=875"
+   ]
   }
  ]
 }

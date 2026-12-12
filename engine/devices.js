@@ -705,6 +705,70 @@ const DEVICES = {
       (p.rows || []).forEach((r, i) => { if (!(p.enter === false && i > 0 && r.word === p.rows[0].word)) out.push([at(c, r.word) + .02, 'paper_tick', -14]); });
       return out;
     } },
+
+  // SHARE LINE (ep011): a number as a share OF the villain object. A ruled crimson line is drawn across the prop at the
+  // share's height on its word (left to right, with end ticks); the part above it takes a fine crimson hatch masked by
+  // the prop's own silhouette (it can never spill off the object), and two small typeset labels name the parts. A
+  // typeset counter beside lands the figure (count.from carries); an optional sub line types under it; enter:false
+  // carries the prop and the line already drawn. Noir: the object in a lamp pool, already x-rayed to an empty
+  // blueprint when the slash lands, the share line in gold over it, the payoff counts up under it, `assumes` in mono.
+  // p: { prop {name,word?,x,y,w}, body [y0,y1] (the object's top and bottom as fractions of its square), split {word, frac,
+  //      top, bottom} (frac of the body from the top), count {word,label,value,from,fmt,hot,size}, counterAt, sub {word,text},
+  //      enter, frame [x0,y0,x1,y1], noir, assumes, numDy }
+  share_line: {
+    family: 'share', render: (t, c, p) => {
+      const K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false, S = p.split || {};
+      const [b0, b1] = p.body || [.2, .95];
+      const tl = enter || p.noir ? at(c, S.word, c.start) : -9;           // carried: the line is already drawn
+      const ly = B.y + B.w * (b0 + (b1 - b0) * (S.frac ?? .22));            // the line's height on the object
+      const noir = !!p.noir, col = noir ? C.gold : C.crimson, k = noir && c.afterSlash && tl < c.start + .1 ? 1 : P(T2(t), tl, .4, ease.inOut);
+      const x0 = B.x + B.w * .03, x1 = B.x + B.w + 24, xe = lerp(x0, x1, k);
+      const img = `${PROPS}${B.name}.png`, mask = `-webkit-mask-image:url('${img}');-webkit-mask-size:100% 100%;mask-image:url('${img}');mask-size:100% 100%;`;
+      // the hatch above the line, inside the silhouette only; it fills in behind the rule as it is drawn
+      const hatch = k <= 0 ? '' : `<div style="position:absolute;left:${B.x}px;top:${B.y}px;width:${B.w}px;height:${B.w}px;transform-origin:50% 90%;transform:${turn(T2(t), 1)};${mask}` +
+        `clip-path:inset(0 ${(100 * (1 - (xe - B.x) / B.w)).toFixed(2)}% ${(100 * (1 - (ly - B.y) / B.w)).toFixed(2)}% 0);` +
+        `background:repeating-linear-gradient(-45deg, rgba(${noir ? '242,197,107' : '150,22,22'},${noir ? .7 : .62}) 0 ${noir ? 5 : 4}px, transparent ${noir ? 5 : 4}px 13px);mix-blend-mode:${noir ? 'screen' : 'multiply'}"></div>`;
+      const tick = x => `<div style="position:absolute;left:${(x - 1.5).toFixed(1)}px;top:${(ly - 16).toFixed(1)}px;width:3px;height:32px;background:${col}"></div>`;
+      const rule = k <= 0 ? '' : `<div style="position:absolute;left:${x0}px;top:${(ly - 2).toFixed(1)}px;width:${(xe - x0).toFixed(1)}px;height:4px;background:${col};${noir ? 'box-shadow:0 0 8px rgba(242,197,107,.55)' : ''}"></div>` +
+        tick(x0) + (k >= 1 ? tick(x1) : '');
+      const lab = (txt, y, o) => `<div style="position:absolute;left:${x1 + 14}px;top:${y.toFixed(1)}px;white-space:nowrap;opacity:${o.toFixed(3)};${mono(noir ? 32 : 27, noir ? C.gold : C.crimson, 'font-weight:600;letter-spacing:.16em;')}">${txt}</div>`;
+      const lo = P(t, tl + .35, .3), labels = S.top && lo > 0 ? lab(S.top, ly - 46, lo) + (S.bottom ? lab(S.bottom, ly + 14, lo * (noir ? .8 : .7)).replace(noir ? C.gold : C.crimson, noir ? '#A7B3CC' : C.label) : '') : '';
+      if (noir) {
+        const A = p.frame || [B.x - 60, B.y + B.w * b0 - 120, B.x + B.w + 220, B.y + B.w + 330];
+        // p.cut {word}: a cut in to the object and the number once the payoff has landed (no frozen hold)
+        const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, A2 = p.cut && p.cut.frame || [B.x + B.w * .05, B.y + B.w * b0 - 70, B.x + B.w * .95 + 60, B.y + B.w + 300];
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .92 }), .07], ...(p.cut ? [[tc, frame(...A2, { fill: .95 }), .04]] : [])], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 700px 620px at ${B.x + B.w / 2}px ${B.y + B.w * .7}px, rgba(255,196,130,.22), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        // the blueprint keeps the object's own drawing faintly inside (staves, hoops): it reads as the object, not a blob
+        const ghost = `<img src="${img}" style="position:absolute;left:${B.x}px;top:${B.y}px;width:${B.w}px;opacity:.34;mix-blend-mode:screen;filter:grayscale(1) contrast(1.6) brightness(1.05)">`;
+        const obj = prop(B.name, t, { ...B, t0: -9, seed: 4, noir: true, foot: .995 }) + xray(B.name, t, { ...B, t0: c.start - 3, d: .1, seed: 4 }) + ghost;
+        const ny = B.y + B.w + (p.numDy ?? 20);
+        const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 170, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(20, '#9AA6BE')}margin-top:12px;opacity:${P(t, tk + .5, .4).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + obj + hatch + rule + labels) + L(cm, 1.04, num);
+      }
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;             // no word: the prop was carried in (oneTake.carry)
+      const obj = hero(t, B.name, B, { t0: tp }, [tl + .4]);                 // the object takes the line like a hit
+      const CB = p.counterAt || { x: 500, y: 420 };
+      const pk = prev.count, oc = K.from != null && pk && t < tk;
+      const lb = oc ? pk.label : K.label, val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !oc && K.hot;
+      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 520, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+        `<div style="${mono(25, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lb}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const SB = p.sub, ts = SB ? at(c, SB.word) : 1e9;
+      const sub = SB && t >= ts ? box(CB.x, CB.y + 250, 520, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(25, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${SB.text}</div>`) : '';
+      const F = p.frame || [60, 380, 1020, 1170];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .88 }), .03], [tk - .05, frame(...F, { fill: .92 }), .03]], c.end));
+      return L(cm, .97, obj + hatch + rule + labels) + L(cm, 1, counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) return [[c.start, 'boom', 2], ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
+      if (p.enter !== false) { if (p.prop.word) out.push([at(c, p.prop.word) - .05, 'click', -12]); if (p.split) out.push([at(c, p.split.word) + .05, 'pen_underline', -16]); }
+      return out;
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,

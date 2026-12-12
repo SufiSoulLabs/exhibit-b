@@ -103,6 +103,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers on a hanging tag (ep010): a kraft tag on red twine hangs from the villain prop; each figure is typed onto it on its word and the tag swings on a damped pendulum as it lands; enter:false carries the prop and flips the tag over to new figures; a typeset counter beside lands the result (count.from carries), an optional sub line. Daylight only so far."
+  },
+  "share_line": {
+   "family": "share",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "a number as a share OF the villain object (ep011): a ruled crimson line is drawn across the prop at the share's height on its word, the part above it hatched inside the prop's own silhouette, two small labels name the parts; a typeset counter beside lands the figure (count.from carries), an optional sub line; enter:false carries the prop and the line. Noir: the object x-rayed to an empty blueprint in a lamp pool, the line in gold, the payoff counts up under it, `assumes` in mono."
   }
  },
  "seams": {
