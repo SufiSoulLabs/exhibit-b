@@ -211,6 +211,57 @@
     "summon_prop:prop.x=650",
     "summon_prop:prop.y=860"
    ]
+  },
+  {
+   "id": "ep008",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "specimen_number",
+    "envelope_stack",
+    "envelope_stack",
+    "envelope_stack",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:envelope_stack",
+    "device:hook_document",
+    "device:refile_document",
+    "device:specimen_number",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:FORM W-4 · EXHIBIT 008",
+    "doc:THE FORM",
+    "envelope_stack:at.x=300",
+    "envelope_stack:at.x=540",
+    "envelope_stack:at.y=1150",
+    "envelope_stack:at.y=960",
+    "envelope_stack:counterAt.x=520",
+    "envelope_stack:counterAt.y=560",
+    "hook_document:at.x=310",
+    "hook_document:at.y=630",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:specimen_number",
+    "line4:envelope_stack",
+    "line5:envelope_stack",
+    "line6:envelope_stack",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep008_envelope",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=296",
+    "refile_document:prop.x=668",
+    "refile_document:prop.y=820",
+    "specimen_number:box.w=500",
+    "specimen_number:box.x=290",
+    "specimen_number:box.y=560",
+    "summon_prop:prop.w=340",
+    "summon_prop:prop.x=640",
+    "summon_prop:prop.y=840"
+   ]
   }
  ]
 }
