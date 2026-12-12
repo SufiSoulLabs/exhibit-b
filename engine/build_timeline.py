@@ -202,6 +202,10 @@ def main(ep):
     for ln in lines:
         print(f"  line{ln['id']}: {ln['start']:6.2f} -> {ln['end']:6.2f}  "
               + " | ".join(" ".join(w["text"] for w in c["words"]) for c in ln["chunks"]))
+    # slash cuts (page.html slashTimes: a slash seam cuts at the line's "next"); strip times for the 15-fps check
+    sl = [lines[i]["next"] for i in range(len(lines) - 1) if spec["lines"][i].get("seam") == "slash"]
+    if sl:
+        print("  slashes at: " + ", ".join(f"{t:.2f}s" for t in sl) + "  (plus the hook's in/out; strip each ±0.5 s)")
 
 
 if __name__ == "__main__":

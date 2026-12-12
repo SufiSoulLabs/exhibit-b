@@ -29,11 +29,16 @@ const MUSIC_NOIR = EP.music_noir && !EP.score ? path.join(ROOT, 'assets/music', 
 
 // Serve the repo over http so CSS masks / images are same-origin.
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
+const MISSING = new Set();
+process.on('exit', () => { if (MISSING.size) { process.exitCode = 1; } if (MISSING.size) console.error('MISSING IMAGES (rendered as broken):\n  ' + [...MISSING].join('\n  ') + '\nCopy the props into assets/props/ and re-render.'); });
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rsp) => {
       const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
-      if (!f.startsWith(ROOT) || !fs.existsSync(f)) { rsp.writeHead(404); return rsp.end(); }
+      if (!f.startsWith(ROOT) || !fs.existsSync(f)) {
+        if (/\.(png|jpe?g|webp)$/i.test(f)) MISSING.add(path.relative(ROOT, f));   // a prop that isn't there
+        rsp.writeHead(404); return rsp.end();
+      }
       rsp.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(rsp);
     }).listen(0, '127.0.0.1', () => res(srv));
