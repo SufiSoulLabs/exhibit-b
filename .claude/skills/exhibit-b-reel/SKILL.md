@@ -48,6 +48,10 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
 - Line 1 names the evidence AND its number (ep005: "term line says eighty-four months"); the metaphor comes second.
   The payoff number is spoken by ~15 s.
+- Before writing, sketch three different story shapes for the topic (a different villain or way in each) and drop
+  the first: the first idea is usually the genre cliché.
+- Withhold the label: don't name the concept (Roth, ESPP, APR) until the evidence and the villain have hooked;
+  name it when it pays off.
 - Lines connect by BUT, SO or EXCEPT, never "and then": each line turns the last one, or it's a list. Open a
   second question before the slash into noir (line 4 or 5) so the payoff answers two things at once.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats (`"punch": ["word"]`).
