@@ -209,9 +209,9 @@
    "seam": "up",
    "shot": {
     "key": {
-     "x": 45,
-     "y": 34,
-     "r": 70
+     "x": 48,
+     "y": 44,
+     "r": 82
     },
     "mascot": false
    }
@@ -426,23 +426,25 @@
     "noir": true,
     "at": {
      "x": 540,
-     "y": 880
+     "y": 960
     },
-    "ew": 270,
+    "ew": 460,
     "n": 10,
     "pre": 1,
     "drop": {
      "word": "envelopes:",
      "until": "$33,660,"
     },
-    "thick": 17,
+    "thick": 20,
     "count": {
      "word": "$33,660,",
      "label": "TEN YEARS // LENT AT 0%",
-     "value": 33660
+     "value": 33660,
+     "size": 160
     },
     "assumes": "ASSUMES $3,366 A YEAR · NO INTEREST PAID",
-    "job": "payoff"
+    "job": "payoff",
+    "numDy": 70
    }
   },
   {

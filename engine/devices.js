@@ -535,12 +535,12 @@ const DEVICES = {
       }).join('');
       const top = A.y - ew * .8 - (n - 1) * th;                 // the pile's highest edge
       if (p.noir) {
-        const cm = camAt(t, shots([[c.start, frame(A.x - ew / 2 - 60, top - 120, A.x + ew / 2 + 60, A.y + 330, { fill: .86 }), .03],
-          [tk - .05, frame(A.x - ew / 2 - 80, top - 140, A.x + ew / 2 + 80, A.y + 360, { fill: .9 }), .03]], c.end));
-        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 620px 560px at ${A.x}px ${A.y - 180}px, rgba(255,196,130,.2), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
-        const num = t >= tk ? center(A.y + 40, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+        // one slow push across the whole line (the camera breathes; it does not cut on the number)
+        const cm = camAt(t, shots([[c.start, frame(A.x - ew / 2 - 60, top - 100, A.x + ew / 2 + 60, A.y + 310, { fill: .92 }), .07]], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 680px 720px at ${A.x}px ${A.y - 60}px, rgba(255,196,130,.24), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const num = t >= tk ? center(A.y + (p.numDy ?? 40), rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;')}">${K.label}</div>` +
           `<div style="${display(K.size || 170, C.cream)}margin-top:4px">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
-          (p.assumes ? `<div style="${mono(18, '#7F8CA8')}margin-top:12px;opacity:${P(t, tk + .5, .4).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+          (p.assumes ? `<div style="${mono(20, '#9AA6BE')}margin-top:12px;opacity:${P(t, tk + .5, .4).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
         return L(cm, 1, pool + pile) + L(cm, 1.04, num);
       }
       const CB = p.counterAt || { x: 500, y: 520 };
@@ -548,7 +548,7 @@ const DEVICES = {
       const pk = prev.count, old = K.from != null && pk && t < tk;
       const lab = old ? pk.label : K.label, val = old ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !old && K.hot;
       const counter = !(old || t >= tk) ? '' : box(CB.x, CB.y, 520, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
-        `<div style="${mono(21, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px">${val}</div>`);
+        `<div style="${mono(25, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px">${val}</div>`);
       const S = p.sub, ts = S ? at(c, S.word) : 1e9;
       const sub = S && t >= ts ? box(CB.x, CB.y + 250, 520, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(25, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${S.text}</div>`) : '';
       return L(cm, .97, pile) + L(cm, 1, counter + sub);
