@@ -148,7 +148,8 @@ syrup" → the bottle drops in on "syrup"; line 4 "never expires" → the padloc
 without a summoning word. The adding machine is not a default: use it only when the line is arithmetic
 being done (a total being added up, a tape printing numbers). The desk still-life is set dressing, not a prop.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
-Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
+Record every prop in `episodes/epNNN/props.json` (`[{name, prompt, seed, note?}]`): the render workflow reads it, and it
+is how a later session regenerates or audits a prop. Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
 If after 3 seeds the model still won't draw the pose or state, change the plan to fit a good picture you have,
 and update that prop's prompt in `props.json` so prompt and picture match. Reject and re-roll (`--seed 8, 9…`) if it is cute or childish (no piggy banks: brand.md "Props must be aesthetic"), if it has letters/numbers on it, is glossy, saturated orange, or the
 cut-out ate part of the object. Shared props live in `assets/props/` (adding machine `adder.png`, `jar.png`,
@@ -174,7 +175,8 @@ device into `engine/devices.js` + `docs/devices.json`: each episode should add o
 so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
 `docs/device_ledger.json`), and again after every redelivery that changes the plan (ep005's entry was stale
 until 12.07.26). A test run that doesn't ship is removed from the ledger (and its folder renamed `epNNN_<topic>_test`) by the
-session that makes the replacement episode, as its first step, or it
+session that makes the replacement episode, as its first step (also rename its pictures in `assets/props/` to
+`epNNN_<topic>_test_*`, or the new episode may pick up a test run's prop under the same name), or it
 skews the next episode's cooldown and similarity checks. ep004 is not in the ledger (recorded out of order it would fail similarity against ep005). The craft rules below apply to every device.
 ### Legacy notes (scene craft)
 Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
