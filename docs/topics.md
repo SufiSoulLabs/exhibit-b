@@ -14,7 +14,7 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [ ] Active fund vs index fund fees (evidence: the prospectus fee table)
 - [ ] The vesting cliff (evidence: the offer letter)
 - [ ] Mortgage: row 1 of the amortization schedule
-- [ ] Buy now, pay later (evidence: the receipt)
+- [x] Buy now, pay later (evidence: the receipt)
 - [ ] Credit utilization (evidence: the credit report)
 - [ ] Whole life vs term insurance (evidence: the policy illustration)
 - [ ] Capitalized student-loan interest (evidence: the loan statement)

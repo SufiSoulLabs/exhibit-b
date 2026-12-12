@@ -169,11 +169,13 @@ const DEVICES = {
         return sk === 1 || !h ? h : `<div style="position:absolute;inset:0;transform-origin:540px ${y0 + gap * i + 36}px;transform:scale(${sk})">${h}</div>`; };
       return (p.meter ? L(cm, .95, hero(t, p.meter.name, p.meter, { t0: -9 }, S.map(s => at(c, s.word) + .05))) : '') +
         L(cm, 1, (p.eyebrow ? center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) : '') +
+          // p.head {word, text, kicker?, y?} (ep007): the whole figure lands over the strips on its word, before they cut it up
+          (p.head && t >= at(c, p.head.word) ? center(p.head.y ?? 392, slam(t, at(c, p.head.word), 0), `<div style="text-align:center">${p.head.kicker ? `<div style="${mono(21, C.label, 'font-weight:600;letter-spacing:.18em;')}">${p.head.kicker}</div>` : ''}<div style="${display(p.head.size || 120, C.ink)}">${p.head.text}</div></div>`) : '') +
           S.map(st).join('') +
           (p.footnote && t >= at(c, p.footnote.word) ? center(y0 + gap * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(19, C.label)}">${p.footnote.text}</div>`) : '') +
           (p.fig ? figLine(p.fig.y ?? y0 + gap * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
     },
-    cues: (c, p) => p.strips.map((s, i) => [at(c, s.word) - .15, 'paper', -6 - (i % 2)]) },
+    cues: (c, p) => [...(p.head ? [[at(c, p.head.word), 'click', -12]] : []), ...p.strips.map((s, i) => [at(c, s.word) - .15, 'paper', -6 - (i % 2)])] },
 
   // SPECIMEN: the hero object with the number that defines it; coins drop in, one light sweep, a close-up on the
   // detail word (the whole object, nothing crops), the aside.
@@ -444,7 +446,83 @@ const DEVICES = {
     cues: (c, p) => p.drums.filter(r => r.from == null || r.from !== r.value).flatMap(r => { const t0 = at(c, r.word) + .05, d = rollD(c, r);
       return Array.from({ length: Math.floor(d / .09) }, (_, k) => [t0 + k * .09, 'detent_click', -25 - (k % 3)]).concat([[t0 + d, 'detent_click', -15]]); })
       .concat(p.coins ? coinTimes(at(c, p.coins.word), p.coins.n || 5, { d: .5, gap: .16 }).map((x, i) => [x, 'coin', -9 - (i % 3)]) : []) },
+
+  // DEAL (ep007): the villain deck deals the loans out as hands of four face-down cards, so the hands ARE the number
+  // (story, not spreadsheet). Daylight: the deck at the top left deals p.hands hands onto the desk, one per beat, on
+  // p.deal (a half hand is two cards); p.spread fans every hand open on its word; a typeset counter beside the deck
+  // lands each spoken figure (the next line can carry the layout and swap the figure: count.from). Noir (p.noir):
+  // hands overlap in a lamp pool on the dark desk (several loans at once); p.more deals one more hand per word,
+  // p.rival lands a hand with a different back (another lender), the payoff counts up under them, p.sub types below it.
+  // p: { deck? {name, x, y, w, word?}, deal?, hands, enter?, spread? {word}, count {word, label, value, from?, dec?, fmt?, hot?},
+  //      noir?, more?: [{word}], rival? {word}, sub? {word, text} }
+  deal_hand: {
+    family: 'deal', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = (v, k) => k.fmt ? NUMFMT[k.fmt](v) : k.dec ? v.toFixed(k.dec) : Math.round(v).toLocaleString('en-US');
+      const handHTML = (n, s, seed, back, w, lit = 1) => {
+        const h = w * 1.43; let out = '';
+        for (let i = 0; i < n; i++) { const q = i - (n - 1) / 2, j = (rand(seed * 7 + i) - .5);
+          const a = lerp(j * 4, q * 9, s), x = lerp(j * 4, q * w * .19, s), y = lerp(-i * 1.4, Math.abs(q) * w * .05, s);
+          out += `<div style="position:absolute;left:${(-w / 2 + x).toFixed(1)}px;top:${(-h / 2 + y).toFixed(1)}px;transform-origin:50% 88%;transform:rotate(${a.toFixed(2)}deg)">${cardBack(w, back, lit)}</div>`; }
+        return out; };
+      const place = (cx, cy, rot, k, html, noir) => k <= 0 ? '' :
+        `<div style="position:absolute;left:${cx}px;top:${cy}px;opacity:${clamp(k * 3).toFixed(3)};transform:translateY(${(-46 * (1 - k)).toFixed(1)}px) rotate(${(rot + 7 * (1 - k)).toFixed(2)}deg) scale(${(1 + .16 * (1 - k)).toFixed(4)});` +
+        `filter:drop-shadow(1.5px 2px 1.5px rgba(${noir ? '6,10,20,.6' : '72,46,24,.26'})) drop-shadow(${(9 + 14 * (1 - k)).toFixed(1)}px ${(14 + 20 * (1 - k)).toFixed(1)}px ${(12 + 16 * (1 - k)).toFixed(1)}px rgba(${noir ? '4,8,18,.55' : '72,46,24,.2'}))">${html}</div>`;
+      if (p.noir) {
+        const S = [[430, 640, -11], [590, 600, 4], [470, 730, 9], [650, 720, -5], [560, 660, 15]];
+        const times = [...Array(p.hands || 2).fill(-9), ...(p.more || []).map(m => at(c, m.word))];
+        const tr = p.rival ? at(c, p.rival.word) : 1e9;
+        const cm = camAt(t, shots([[c.start, frame(250, 520, 830, 1210, { fill: .86 }), .04], [tk - .05, frame(240, 520, 840, 1230, { fill: .9 }), .03]], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 620px 520px at 540px 760px, rgba(255,196,130,.2), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const hands = times.map((t0, i) => place(S[i][0], S[i][1], S[i][2], P(t2, t0, .3, ease.out), handHTML(4, .85, 11 + i, 'oxblood', 150, .92), true)).join('') +
+          (p.rival ? place(S[4][0], S[4][1], S[4][2], P(t2, tr, .3, ease.out), handHTML(4, .85, 23, 'slate', 150, .92), true) : '');
+        const num = t >= tk ? center(950, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(20, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 190, C.cream)}margin-top:4px">${count(t, tk, .7, 0, K.value, v => fmt(v, K))}</div></div>`) : '';
+        const sub = p.sub && t >= at(c, p.sub.word) ? center(1170, `opacity:${P(t, at(c, p.sub.word), .3).toFixed(3)}`, `<div style="${mono(20, '#B9C2D6', 'font-weight:600;letter-spacing:.16em;')}">${p.sub.text}</div>`) : '';
+        return L(cm, 1, pool + hands) + L(cm, 1.04, num + sub);
+      }
+      const D = { x: 110, y: 390, w: 300, ...(p.deck || prev.deck || {}) }, N = Math.ceil(p.hands), half = p.hands % 1 > 0;
+      const td = p.enter === false ? -9 : at(c, p.deal), tEnd = p.enter === false ? -9 : Math.max(td + .6, tk + .15);
+      const gap = Math.min(.16, (tEnd - td) / N);
+      const ts = p.spread ? at(c, p.spread.word) : 1e9;
+      const cm = camAt(t, shots([[c.start, frame(60, 380, 1020, 1170, { fill: .86 }), .03], [tk - .05, frame(60, 380, 1020, 1170, { fill: .9 }), .03]], c.end));
+      const times = Array.from({ length: N }, (_, i) => td + i * gap);
+      const hands = times.map((t0, i) => { const cx = 540 + (i % 5 - 2) * 184, cy = 840 + Math.floor(i / 5) * 236;
+        const s = P(t2, ts + i * .03, .35, ease.inOut);
+        return place(cx, cy, (rand(i + 3) - .5) * 8, P(t2, t0, .26, ease.out), handHTML(half && i === N - 1 ? 2 : 4, s, 5 + i, 'oxblood', 100), false); }).join('');
+      // the counter beside the deck: the previous line's figure holds until this line's word (count.from)
+      const pk = prev.count, old = K.from != null && pk && t < tk;
+      const lab = old ? pk.label : K.label, val = old ? fmt(K.from, pk) : fmt(K.value, K), hot = !old && K.hot;
+      const shown = old || t >= tk;
+      const counter = !shown ? '' : box(450, 430, 540, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
+        `<div style="${mono(21, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(170, hot ? C.crimson : C.ink)}margin-top:2px">${val}</div>`);
+      const tdeck = p.enter === false ? -9 : at(c, (p.deck || {}).word, td) - .12;
+      return L(cm, .97, hero(t, D.name, D, { t0: tdeck }, times.map(x => x + .02))) + L(cm, 1, hands + counter);
+    },
+    cues: (c, p) => {
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.more || []).map((m, i) => [at(c, m.word) + .05, 'paper_flip_crisp', -12 - i]),
+        ...(p.rival ? [[at(c, p.rival.word) + .05, 'paper_flip_crisp', -10]] : []), [at(c, p.count.word), 'stamp', -6]];
+      const N = Math.ceil(p.hands), td = at(c, p.deal), tk = at(c, p.count.word);
+      const gap = p.enter === false ? 0 : Math.min(.16, (Math.max(td + .6, tk + .15) - td) / N);
+      return [...(p.enter === false ? [] : Array.from({ length: N }, (_, i) => [td + i * gap + .05, 'paper_flip_crisp', -15 - (i % 3)])),
+        ...(p.spread ? [[at(c, p.spread.word) + .05, 'paper_flip_soft', -10]] : []), [tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+    } },
 };
+
+// a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,
+// a ruled border and a fine diamond lattice in one ink, a guilloché rosette at the centre, a little wear.
+// back: 'oxblood' (the deck) | 'slate' (another dealer's deck)
+const CARD_BACK = { oxblood: '134,36,38', slate: '44,86,94' };
+const GUIL_URI = {};
+function cardBack(w, back = 'oxblood', lit = 1) {
+  const ink = CARD_BACK[back] || CARD_BACK.oxblood, h = w * 1.43, pd = w * .08;
+  if (!GUIL_URI[back]) GUIL_URI[back] = `url('data:image/svg+xml;utf8,${encodeURIComponent(guilloche(100, 3, `rgba(${ink},.9)`, 4).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')).replace(/'/g, '%27')}')`;   // single quotes: it sits inside a style="" attribute
+  const lat = `repeating-linear-gradient(56deg,rgba(${ink},.55) 0 1.2px,transparent 1.2px ${(w * .085).toFixed(1)}px),repeating-linear-gradient(-56deg,rgba(${ink},.55) 0 1.2px,transparent 1.2px ${(w * .085).toFixed(1)}px)`;
+  return `<div style="position:relative;width:${w}px;height:${h.toFixed(1)}px;border-radius:${(w * .08).toFixed(1)}px;background:radial-gradient(ellipse at 30% 20%,#F6EEDD,#E8DCC4);box-shadow:inset 0 0 0 1px rgba(70,46,24,.35),inset 0 0 ${(w * .06).toFixed(1)}px rgba(120,90,50,.25);filter:brightness(${lit})">` +
+    `<div style="position:absolute;left:${pd}px;top:${pd}px;right:${pd}px;bottom:${pd}px;border-radius:${(w * .03).toFixed(1)}px;` +
+    `background:radial-gradient(circle at 50% 50%,#F2E8D5 ${(w * .2).toFixed(0)}px,transparent ${(w * .21).toFixed(0)}px),${GUIL_URI[back]} center/${(w * .4).toFixed(0)}px no-repeat,${lat};background-blend-mode:normal;` +
+    `box-shadow:inset 0 0 0 ${(w * .02).toFixed(1)}px rgb(${ink}),inset 0 0 0 ${(w * .045).toFixed(1)}px #F0E6D2,inset 0 0 0 ${(w * .055).toFixed(1)}px rgba(${ink},.8)"></div></div>`;
+}
 
 // SCENES from the plan
 function buildScenes(plan) {

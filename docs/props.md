@@ -31,3 +31,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | odometer | the time a loan keeps you (ep005) |
 | piggy bank | your own money held for someone else, at no interest (ep006 W-4 test run, not shipped; cut as "not aesthetic") |
 | umbrella | "coverage" you are billed for: overdraft protection (ep006; open in the fee, furled in the fix) |
+| deck of playing cards | small loans dealt one hand at a time: pay-in-four BNPL (ep007; each loan a hand of four face-down cards; tied and wax-sealed in the fix) |

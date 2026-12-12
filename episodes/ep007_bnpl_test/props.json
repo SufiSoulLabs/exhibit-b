@@ -1,12 +1,12 @@
 [
  {
-  "name": "ep007_scissors",
+  "name": "ep007t_scissors",
   "seed": 7,
   "prompt": "a pair of old brass tailor's shears lying open, long blades slightly tarnished, worn dark walnut handle grips, a short length of red twine tied to one handle with a small blank kraft tag",
   "note": "open shears, red twine round the blades (generated as the closed prompt, seed 31; kept as the open villain)"
  },
  {
-  "name": "ep007_scissors_closed",
+  "name": "ep007t_scissors_closed",
   "seed": 31,
   "prompt": "a pair of old brass tailor's shears seen from above, fully closed, both blades pressed together into one straight point, worn dark walnut handle grips tied shut with a few turns of red twine, a small blank kraft tag hanging from the twine, a dab of dark red sealing wax on the knot",
   "note": "blades together with a kraft tag (generated as the open prompt, seed 7; kept as the closed end state)"
