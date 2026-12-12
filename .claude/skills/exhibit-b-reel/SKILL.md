@@ -265,7 +265,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
   JSON, e.g. {"drip": "<url>"}), and the two burn links (all links read from the event file and masked). A full render
   also uploads the 1-fps sheet, the opening strip and a 15-fps strip per slash. From any tool:
-  `gh workflow run render-reel -f episode=episodes/epNNN -f until=8`, then `gh run download <id>`. The artifact is kept 1 day (licensed audio);
+  `gh workflow run render-reel -f episode=episodes/epNNN -f until=8`, then `gh run download <id>` (needs GitHub's artifact storage, `*.blob.core.windows.net`;
+  refused → stop at the pre-render gate and tell the owner, never deliver unseen). The artifact is kept 1 day (licensed audio);
   plan_check FAIL stops the run, QC FAIL fails it after upload. Download and view its stills; the hard gate still holds.
 
 ## 9. Deliver
