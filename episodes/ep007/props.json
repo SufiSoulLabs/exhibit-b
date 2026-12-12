@@ -6,7 +6,8 @@
  },
  {
   "name": "ep007_scissors_closed",
-  "seed": 7,
-  "prompt": "a pair of old brass tailor's shears lying closed, blades shut together, worn dark walnut handle grips bound shut with red twine and a small blank kraft tag, a dab of dark red sealing wax on the twine knot"
+  "seed": 31,
+  "prompt": "a pair of old brass tailor's shears seen from above, fully closed, both blades pressed together into one straight point, worn dark walnut handle grips tied shut with a few turns of red twine, a small blank kraft tag hanging from the twine, a dab of dark red sealing wax on the knot",
+  "force": true
  }
 ]

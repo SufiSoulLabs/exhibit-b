@@ -91,8 +91,9 @@ jobs:
           fi
       - name: Licensed burn
         if: inputs.match_url != '' && inputs.paper_url != ''
-        env: { MATCH: "${{ inputs.match_url }}", PAPER: "${{ inputs.paper_url }}" }
+        # Read the signed links from the event file so they never print (a step env block is echoed in the log).
         run: |
+          MATCH=$(jq -r '.inputs.match_url' "$GITHUB_EVENT_PATH"); PAPER=$(jq -r '.inputs.paper_url' "$GITHUB_EVENT_PATH")
           echo "::add-mask::$MATCH"; echo "::add-mask::$PAPER"
           mkdir -p "$EP/build/sfx_dl"
           curl -fsSL "$MATCH" -o "$EP/build/sfx_dl/match.mp3"
