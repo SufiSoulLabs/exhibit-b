@@ -6,7 +6,7 @@
   not readable from this session (ssa.gov was added to the allowlist; the site itself then refused the request, and a
   real-browser fetch was refused by the session's safety check). No source, so no "median" claim is made.
 - **Not every plan gives 15%.** The tax code caps the discount at 15% (price ≥ 85% of market); a plan may offer less,
-  or none. The reel says "the tax code lets your employer sell you its stock at 85%", which is the statute's floor, and
+  or none. The reel says "the tax code lets them sell you the parcel at 85% of the price" (the parcel = the employer's stock), which is the statute's floor, and
   the form is fictional. Plans also set their own contribution limits; 10% is the example.
 - **"17.6%, day one" assumes** the plan's full 15% discount and selling at the purchase-date price (no lookback, no
   price change). With a lookback, the discount can be larger; if the stock falls before you sell, smaller or a loss.

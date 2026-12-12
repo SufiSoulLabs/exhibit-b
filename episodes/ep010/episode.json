@@ -152,8 +152,8 @@
   {
    "id": 3,
    "act": 1,
-   "spoken": "The tax code lets your employer sell you its stock at eighty-five percent of the price.",
-   "caption": "The *tax code* lets your employer sell you its stock at *85%* of the price.",
+   "spoken": "The tax code lets them sell you the parcel at eighty-five percent of the price.",
+   "caption": "The *tax code* lets them sell you the parcel at *85%* of the price.",
    "seam": "left",
    "shot": {
     "key": {
@@ -333,8 +333,8 @@
    "line": 3,
    "device": "ledger_strips",
    "p": {
-    "y0": 700,
-    "gap": 150,
+    "y0": 620,
+    "gap": 130,
     "w": 560,
     "head": {
      "word": "85%",
@@ -351,7 +351,7 @@
       "color": "teal"
      },
      {
-      "word": "stock",
+      "word": "sell",
       "label": "OPTION PRICE",
       "status": "≥ 85% OF MARKET",
       "statusWord": "85%",
@@ -367,18 +367,25 @@
       120,
       360,
       960,
-      1060,
+      1250,
       0.9
      ],
      [
       120,
       360,
       960,
-      1060,
+      1250,
       0.94
      ]
     ],
-    "scale": 1.3
+    "scale": 1.3,
+    "meter": {
+     "name": "ep010_parcel",
+     "x": 350,
+     "y": 870,
+     "w": 380,
+     "word": "parcel"
+    }
    }
   },
   {
@@ -678,6 +685,10 @@
    4
   ],
   "carry": [
+   {
+    "prop": "ep010_parcel",
+    "into": 3
+   },
    {
     "prop": "desk.png",
     "into": 3
