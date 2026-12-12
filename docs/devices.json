@@ -85,6 +85,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers as dealt hands (ep007): the villain deck deals face-down hands of cards onto the desk, one per beat (a half hand is two cards); spread fans them open; a typeset counter beside the deck lands each figure (count.from carries the last line's figure). Noir: hands overlap in a lamp pool, more/rival deal on their words, the payoff counts up under them."
+  },
+  "envelope_stack": {
+   "family": "stack",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "numbers as a pile (ep008): copies of the villain prop drop onto one pile, one per beat (its height is the count); a typeset counter beside it lands each figure (count.from carries the last line's figure), an optional sub line types under it; enter:false carries the pile. Noir: the pile in a lamp pool, the payoff counts up under it, `assumes` prints the growth assumption in small mono."
   }
  },
  "seams": {
