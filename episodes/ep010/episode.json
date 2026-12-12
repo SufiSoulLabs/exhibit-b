@@ -1,0 +1,744 @@
+{
+ "id": "ep010",
+ "case": "010",
+ "topic": "ESPP discount left unclaimed",
+ "title": "The parcel on your stock plan form",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "premium": true,
+ "acts": [
+  {
+   "name": "THE FORM",
+   "tab": "01 FORM"
+  },
+  {
+   "name": "THE PRICE",
+   "tab": "02 PRICE"
+  },
+  {
+   "name": "THE YEARS",
+   "tab": "03 YEARS"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "0%.",
+  "until_word": "parcel,",
+  "kicker": "TEN YEARS // NEVER COLLECTED",
+  "value": "$10,588",
+  "sub": "10% OF $60,000 PAY · 15% OFF"
+ },
+ "kinetic": [
+  [
+   [
+    "Your stock plan form's",
+    "lead",
+    true
+   ],
+   [
+    "contribution",
+    "big",
+    true
+   ],
+   [
+    "line says",
+    "lead"
+   ],
+   [
+    "0%.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "That's a",
+    "lead",
+    true
+   ],
+   [
+    "parcel,",
+    "big",
+    true
+   ],
+   [
+    "uncollected.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "villain": "ep010_parcel",
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "0%"
+ },
+ "send": {
+  "to": "a coworker who skipped the stock plan sign-up",
+  "says": "the ESPP is 15% off. $85 buys $100 of stock. sign up next window"
+ },
+ "bank": {
+  "name": "ASHGROVE & VANE MANUFACTURING CO.",
+  "form": "BENEFITS"
+ },
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "hold": {
+    "after": "0%.",
+    "sec": 1.3
+   },
+   "spoken": "Your stock plan form's contribution line says zero percent. That's a parcel, uncollected.",
+   "caption": "Your stock plan form's *contribution line* says *0%.* That's a *parcel,* uncollected.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You think it's a perk for the finance team. The parcel can wait. Optional.",
+   "caption": "You think it's a *perk* for the finance team. The *parcel* can wait. *Optional.*",
+   "seam": "sheet",
+   "punch": [
+    "optional"
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "The tax code lets your employer sell you its stock at eighty-five percent of the price.",
+   "caption": "The *tax code* lets your employer sell you its stock at *85%* of the price.",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "The parcel: a hundred dollars of stock, for eighty-five. Seventeen point six percent, day one.",
+   "caption": "The *parcel:* *$100* of stock, for $85. *17.6%,* day one.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Ten percent of sixty thousand in pay: the parcel holds a thousand fifty-nine a year. Patient.",
+   "caption": "10% of *$60,000* in pay: the *parcel* holds *$1,059* a year. *Patient.*",
+   "seam": "slash",
+   "punch": [
+    "patient"
+   ],
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "light": {
+    "word": "holds",
+    "d": 1.4
+   },
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "spoken": "Ten years of the parcel nobody collected: ten thousand five hundred eighty-eight.",
+   "caption": "Ten *years* of the parcel nobody *collected:* *$10,588.*",
+   "seam": "up",
+   "noir": true,
+   "vacuum_after": 0.5,
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "spoken": "So it was never a perk. It's your pay, left at the front desk.",
+   "caption": "So it was never a *perk.* It's your *pay,* left at the front *desk.*",
+   "seam": "slash",
+   "noir": true,
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "spoken": "Read the contribution line. Enroll at the next window. Collect the parcel. Otherwise...",
+   "caption": "Read the *contribution line.* *Enroll* at the next window. Collect the *parcel.* *Otherwise…*",
+   "seam": "cut",
+   "coda": true,
+   "gap_after": 0.1,
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE FORM",
+    "tag": "CONTRIBUTION 0%",
+    "tagWord": "0%.",
+    "doc": {
+     "title": "ESPP ENROLLMENT #010",
+     "sub": "EMPLOYEE STOCK PURCHASE PLAN // QUALIFIED",
+     "rows": [
+      [
+       "PLAN TYPE",
+       "SECTION 423",
+       "dim"
+      ],
+      [
+       "PURCHASE PRICE",
+       "85% OF MARKET",
+       "dim"
+      ],
+      [
+       "DISCOUNT",
+       "15%",
+       "dim"
+      ],
+      [
+       "CONTRIBUTION",
+       "0% OF PAY"
+      ]
+     ],
+     "file": "010-A",
+     "seed": 101
+    },
+    "row": 3,
+    "punch": "parcel,",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 300,
+     "y": 640
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "perk",
+     "row": 3
+    },
+    "prop": {
+     "name": "ep010_parcel",
+     "word": "parcel",
+     "w": 440,
+     "x": 590,
+     "y": 860,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "ledger_strips",
+   "p": {
+    "y0": 700,
+    "gap": 150,
+    "w": 560,
+    "head": {
+     "word": "85%",
+     "text": "85%",
+     "kicker": "THE TAX CODE // THE FLOOR",
+     "size": 210,
+     "y": 400
+    },
+    "strips": [
+     {
+      "word": "code",
+      "label": "26 U.S.C. § 423(b)(6)",
+      "status": "THE LAW",
+      "color": "teal"
+     },
+     {
+      "word": "stock",
+      "label": "OPTION PRICE",
+      "status": "≥ 85% OF MARKET",
+      "statusWord": "85%",
+      "color": "teal"
+     }
+    ],
+    "fig": {
+     "word": "price.",
+     "text": "SOURCE · 26 U.S.C. § 423"
+    },
+    "cam": [
+     [
+      120,
+      360,
+      960,
+      1060,
+      0.9
+     ],
+     [
+      120,
+      360,
+      960,
+      1060,
+      0.94
+     ]
+    ],
+    "scale": 1.3
+   }
+  },
+  {
+   "line": 4,
+   "device": "price_tag",
+   "p": {
+    "parcel": {
+     "name": "ep010_parcel",
+     "word": "parcel:",
+     "x": 110,
+     "y": 560,
+     "w": 470
+    },
+    "tag": {
+     "fx": 0.75,
+     "fy": 0.48,
+     "len": 70,
+     "w": 330
+    },
+    "rows": [
+     {
+      "word": "$100",
+      "label": "STOCK",
+      "value": "$100",
+      "count": 100
+     },
+     {
+      "word": "$85.",
+      "label": "YOU PAY",
+      "value": "$85",
+      "count": 85
+     }
+    ],
+    "count": {
+     "word": "17.6%,",
+     "label": "DAY ONE",
+     "value": 17.6,
+     "fmt": "pct1"
+    },
+    "counterAt": {
+     "x": 480,
+     "y": 400
+    },
+    "job": "measure",
+    "frame": [
+     80,
+     380,
+     1020,
+     1180
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "device": "price_tag",
+   "p": {
+    "parcel": {
+     "name": "ep010_parcel",
+     "x": 110,
+     "y": 560,
+     "w": 470
+    },
+    "enter": false,
+    "tag": {
+     "fx": 0.75,
+     "fy": 0.48,
+     "len": 70,
+     "w": 330
+    },
+    "rows": [
+     {
+      "word": "holds",
+      "label": "STOCK",
+      "value": "$7,059",
+      "count": 7059
+     },
+     {
+      "word": "$60,000",
+      "label": "YOU PAY",
+      "value": "$6,000",
+      "count": 6000
+     }
+    ],
+    "count": {
+     "word": "$1,059",
+     "label": "A YEAR, UNCOLLECTED",
+     "value": 1059,
+     "from": 17.6,
+     "hot": true,
+     "size": 150
+    },
+    "sub": {
+     "word": "$1,059",
+     "text": "10% OF $60,000 PAY"
+    },
+    "counterAt": {
+     "x": 480,
+     "y": 400
+    },
+    "job": "measure",
+    "frame": [
+     80,
+     380,
+     1020,
+     1180
+    ],
+    "flipWord": "10%"
+   }
+  },
+  {
+   "line": 6,
+   "device": "box_reveal",
+   "p": {
+    "title": "ESPP ENROLLMENT #010",
+    "sub": "$60,000 PAY · 10% IN · 15% OFF",
+    "rows": [
+     {
+      "label": "DISCOUNT OFFERED",
+      "value": "15% · 10 YEARS",
+      "word": "years"
+     },
+     {
+      "label": "DISCOUNT COLLECTED",
+      "value": "$0",
+      "word": "nobody",
+      "hot": true
+     }
+    ],
+    "number": {
+     "word": "$10,588.",
+     "value": 10588,
+     "kicker": "TEN YEARS // NEVER COLLECTED",
+     "approx": false,
+     "size": 210
+    },
+    "lamp": {
+     "word": "parcel"
+    },
+    "paper": true
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE FORM",
+    "before": "A perk.",
+    "after": "Pay, at the front desk.",
+    "strikeWord": "perk.",
+    "afterWord": "pay,",
+    "plain": true,
+    "dy": -265,
+    "size": 100,
+    "strikeX": [
+     380,
+     700
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "ESPP ENROLLMENT #010",
+     "sub": "EMPLOYEE STOCK PURCHASE PLAN // QUALIFIED",
+     "rows": [
+      [
+       "PLAN TYPE",
+       "SECTION 423",
+       "dim"
+      ],
+      [
+       "PURCHASE PRICE",
+       "85% OF MARKET",
+       "dim"
+      ],
+      [
+       "DISCOUNT",
+       "15%",
+       "dim"
+      ]
+     ],
+     "file": "010-B",
+     "seed": 101
+    },
+    "newRow": {
+     "label": "CONTRIBUTION",
+     "before": "0% OF PAY",
+     "value": "10% OF PAY",
+     "word": "Enroll"
+    },
+    "prop": {
+     "name": "ep010_parcel",
+     "img": "ep010_parcel_open",
+     "word": "parcel.",
+     "x": 650,
+     "y": 790,
+     "w": 340,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2000,
+    -40
+   ],
+   "4": [
+    4000,
+    -60
+   ],
+   "5": [
+    4000,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": 2840,
+    "y": 1130,
+    "w": 300,
+    "rot": -4
+   },
+   {
+    "x": 4930,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "parcel,"
+    ],
+    [
+     2,
+     "parcel",
+     null
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 1450,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "desk.png",
+    "into": 3
+   }
+  ],
+  "egg": {
+   "x": 3300,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "Free money comes with a form.",
+    "That&rsquo;s the security system."
+   ]
+  }
+ },
+ "math": {
+  "discount": {
+   "expr": "100-85",
+   "expected": 15
+  },
+  "day_one_gain_pct": {
+   "expr": "round((100/85-1)*100, 1)",
+   "expected": 17.6
+  },
+  "contribution_year": {
+   "expr": "60000*10/100",
+   "expected": 6000
+  },
+  "stock_year": {
+   "expr": "round(60000*10/100/0.85)",
+   "expected": 7059
+  },
+  "discount_year": {
+   "expr": "round(60000*10/100/0.85 - 60000*10/100)",
+   "expected": 1059
+  },
+  "discount_ten_years": {
+   "expr": "round(10*(60000*10/100/0.85 - 60000*10/100))",
+   "expected": 10588
+  }
+ },
+ "sources": [
+  {
+   "claim": "A qualified ESPP may sell stock at no less than 85% of market value (so a discount of up to 15%), the lower of the grant-date or purchase-date price (26 U.S.C. § 423(b)(6), U.S. Code 2024 edition on govinfo)",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapD-partII-sec423.htm",
+   "quote": "§423. Employee stock purchase plans ... (6) under the terms of the plan, the option price is not less than the lesser of— (A) an amount equal to 85 percent of the fair market value of the stock at the time such option is granted, or (B) an amount which under the terms of the option may not be less than 85 percent of the fair market value of the stock at the time such option is exercised;"
+  },
+  {
+   "claim": "Annual cap: $25,000 of stock (market value at grant) per calendar year; the example ($7,059 a year) is under it",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapD-partII-sec423.htm",
+   "quote": "(8) under the terms of the plan, no employee may be granted an option which permits his rights to purchase stock under all such plans of his employer corporation and its parent and subsidiary corporations to accrue at a rate which exceeds $25,000 of fair market value of such stock (determined at the time such option is granted) for each calendar year"
+  },
+  {
+   "claim": "ESPP options are statutory; the gain is taxed when the stock is sold, as ordinary income if the holding period isn't met",
+   "url": "https://www.irs.gov/taxtopics/tc427",
+   "quote": "Options granted under an employee stock purchase plan or an incentive stock option (ISO) plan are statutory stock options ... You have taxable income or deductible loss when you sell the stock you bought by exercising the option. You generally treat this amount as a capital gain or loss. However, if you don't meet special holding period requirements, you'll have to treat income from the sale as ordinary income."
+  },
+  {
+   "claim": "Sold early, the discount (purchase-date value minus the price paid) is taxed as wages",
+   "url": "https://www.irs.gov/publications/p525",
+   "quote": "Holding period requirement not satisfied. If you don't satisfy the holding period requirement, your ordinary income is the amount by which the stock's FMV when you exercised the option exceeded the option price."
+  }
+ ]
+}

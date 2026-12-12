@@ -98,7 +98,7 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   return '';
 }
 // number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
-const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', int: v => Math.round(v).toLocaleString('en-US') };
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', int: v => Math.round(v).toLocaleString('en-US') };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -650,6 +650,60 @@ const DEVICES = {
       if (!p.drops) return out;
       const n = p.drops.n, td = at(c, p.drops.word), tu = at(c, p.drops.until, td + 1.2) + .1, gap = Math.max(.12, (tu - td) / n);
       return [...(p.glassWord && p.enter !== false ? [[at(c, p.glassWord) - .05, 'click', -12]] : []), ...Array.from({ length: n }, (_, i) => [td + i * gap + .32, 'drip', -12 - (i % 3)]), ...out];
+    } },
+  // PRICE TAG (ep010): numbers on a kraft tag hung from the villain prop on red twine. The prop drops on its word; the
+  // tag hangs from a pivot on it (fx, fy of the prop's width) and each figure is typed onto the tag on its word, the
+  // tag swinging on a damped pendulum as it lands (a physical beat per number, no slide). enter:false carries the prop
+  // and the last line's tag, which flips over (squeeze through its edge) to new figures on this line's first row word.
+  // A typeset counter beside lands the result (count.from carries), an optional sub line types under it.
+  // p: { parcel {name,word?,x,y,w}, tag {fx,fy,len,w}, rows [{word,label,value}], count {word,label,value,from,fmt,hot,size},
+  //      counterAt, sub {word,text}, enter, frame [x0,y0,x1,y1] }
+  price_tag: {
+    family: 'tag', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.parcel, G = p.tag || {}, enter = p.enter !== false;
+      const tp = enter ? at(c, B.word, c.start) - .05 : -9;
+      const rows = p.rows || [], tr = rows.map(r => at(c, r.word));
+      const old = !enter && prev.rows ? prev.rows : null, tf = p.flipWord ? at(c, p.flipWord) : rows.length ? tr[0] : 1e9;   // the flip: on flipWord, else the first figure
+      const px = B.x + B.w * (G.fx ?? .9), py = B.y + B.w * (G.fy ?? .55), len = G.len ?? 70, tw = G.w ?? 330, th = tw * .7;
+      // the swing: a damped pendulum kicked on each landing (and once as the tag drops in with the parcel)
+      const kicks = [...(enter ? [tp + .35] : []), ...(old && p.flipWord ? [tf + .16] : []), ...tr.map(x => x + .02)];
+      const ang = -3 + kicks.reduce((a, te, i) => { const u = t2 - te; return u < 0 ? a : a + (i % 2 ? -1 : 1) * 7 * Math.exp(-2.4 * u) * Math.sin(7 * u); }, 0);
+      const flipK = old ? P(t, tf - .16, .32, ease.inOut) : 1, sq = old ? Math.abs(Math.cos(Math.PI * flipK)) : 1;
+      const face = old && flipK < .5 ? old.map(r => ({ ...r, on: -9 })) : rows.map((r, i) => ({ ...r, on: old ? Math.max(tr[i], tf) : tr[i] }));
+      const ink = '#2A2621';
+      const rowH = face.map(r => `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;${t < r.on ? 'opacity:0;' : r.on > 0 ? rise(t, r.on, { dy: 8, d: .28 }) : ''}">` +   // a row not yet landed keeps its place (no jump)
+        `<span style="${mono(17, '#5B4A36', 'font-weight:600;letter-spacing:.16em;')}">${r.label}</span>` +
+        `<span style="${display(r.size || 62, ink)}line-height:1;white-space:nowrap">${r.count != null && r.on > 0 ? count(t, r.on, .5, 0, r.count) : r.value}</span></div>`).join('');   // r.count: the figure rolls up as it lands
+      // the tag: kraft card with clipped top corners, a reinforced eyelet, a ruled border, a little wear
+      const tag = `<div style="position:absolute;left:${(-tw / 2).toFixed(1)}px;top:${len}px;width:${tw}px;height:${th.toFixed(1)}px;transform:scaleX(${sq.toFixed(3)});` +
+        `clip-path:polygon(16% 0,84% 0,100% 18%,100% 100%,0 100%,0 18%);background:radial-gradient(ellipse at 30% 25%,#D9BF93,#C4A472 70%,#B8956A);` +
+        `box-shadow:inset 0 0 18px rgba(90,60,30,.35)">` +
+        `<div style="position:absolute;left:50%;top:14px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#EADBC0;box-shadow:inset 0 0 0 5px #C9AE82,inset 0 0 0 6px rgba(70,46,24,.5)"></div>` +
+        `<div style="position:absolute;left:14px;right:14px;top:50px;bottom:14px;border-top:1.5px solid rgba(70,46,24,.45);padding:2px 8px 0">${rowH}</div></div>`;
+      const twine = `<div style="position:absolute;left:-1.5px;top:0;width:3px;height:${len + 27}px;background:linear-gradient(#9E2B25,#7E1F1B);border-radius:2px"></div>`;
+      const tagOp = enter ? clamp((t2 - tp - .3) * 5) : 1;
+      const hang = tagOp <= 0 ? '' : `<div style="position:absolute;left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;width:0;height:0;opacity:${tagOp.toFixed(3)};transform-origin:0 0;transform:rotate(${ang.toFixed(2)}deg);` +
+        `filter:drop-shadow(${(LIGHT.x * 16).toFixed(1)}px 16px 14px rgba(72,46,24,.28))">${twine}${tag}</div>`;
+      const parcel = prop(B.name, t, { ...B, t0: tp, seed: 5, foot: .995 });
+      const CB = p.counterAt || { x: 500, y: 420 };
+      const pk = prev.count, oc = K.from != null && pk && t < tk;
+      const lab = oc ? pk.label : K.label, val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !oc && K.hot;
+      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 520, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+        `<div style="${mono(25, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const S = p.sub, ts = S ? at(c, S.word) : 1e9;
+      const sub = S && t >= ts ? box(CB.x, CB.y + 250, 520, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(25, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${S.text}</div>`) : '';
+      const F = p.frame || [60, 380, 1020, 1170];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .88 }), .03], [tk - .05, frame(...F, { fill: .92 }), .03]], c.end));
+      return L(cm, .97, parcel + hang) + L(cm, 1, counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.enter !== false && p.parcel.word) out.push([at(c, p.parcel.word) + .1, 'cardboard_tap', -10]);
+      if (p.enter === false && p.rows && p.rows.length) out.push([at(c, p.flipWord || p.rows[0].word) - .16, 'paper_flip_soft', -14]);
+      (p.rows || []).forEach((r, i) => { if (!(p.enter === false && i > 0 && r.word === p.rows[0].word)) out.push([at(c, r.word) + .02, 'paper_tick', -14]); });
+      return out;
     } },
 };
 

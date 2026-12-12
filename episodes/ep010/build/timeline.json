@@ -1,0 +1,1494 @@
+{
+ "fps": 30,
+ "duration": 50.017,
+ "lines": [
+  {
+   "hold": {
+    "at": 4.632,
+    "sec": 1.3
+   },
+   "id": 1,
+   "start": 1.0,
+   "end": 8.125,
+   "next": 8.425,
+   "words": [
+    {
+     "text": "Your",
+     "hl": false,
+     "start": 1.0,
+     "end": 1.299
+    },
+    {
+     "text": "stock",
+     "hl": false,
+     "start": 1.299,
+     "end": 1.673
+    },
+    {
+     "text": "plan",
+     "hl": false,
+     "start": 1.673,
+     "end": 1.972
+    },
+    {
+     "text": "form's",
+     "hl": false,
+     "start": 1.972,
+     "end": 2.346
+    },
+    {
+     "text": "contribution",
+     "hl": false,
+     "start": 2.346,
+     "end": 3.243
+    },
+    {
+     "text": "line",
+     "hl": false,
+     "start": 3.243,
+     "end": 3.542
+    },
+    {
+     "text": "says",
+     "hl": false,
+     "start": 3.542,
+     "end": 3.841
+    },
+    {
+     "text": "0%.",
+     "hl": true,
+     "start": 3.841,
+     "end": 4.455
+    },
+    {
+     "text": "That's",
+     "hl": false,
+     "start": 6.11,
+     "end": 6.484
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 6.484,
+     "end": 6.671
+    },
+    {
+     "text": "parcel,",
+     "hl": true,
+     "start": 6.671,
+     "end": 7.303
+    },
+    {
+     "text": "uncollected.",
+     "hl": false,
+     "start": 7.303,
+     "end": 8.125
+    }
+   ],
+   "chunks": [
+    {
+     "start": 1.0,
+     "words": [
+      {
+       "text": "Your",
+       "hl": false,
+       "start": 1.0,
+       "end": 1.299
+      },
+      {
+       "text": "stock",
+       "hl": false,
+       "start": 1.299,
+       "end": 1.673
+      },
+      {
+       "text": "plan",
+       "hl": false,
+       "start": 1.673,
+       "end": 1.972
+      }
+     ],
+     "end": 1.972
+    },
+    {
+     "start": 1.972,
+     "words": [
+      {
+       "text": "form's",
+       "hl": false,
+       "start": 1.972,
+       "end": 2.346
+      },
+      {
+       "text": "contribution",
+       "hl": false,
+       "start": 2.346,
+       "end": 3.243
+      },
+      {
+       "text": "line",
+       "hl": false,
+       "start": 3.243,
+       "end": 3.542
+      }
+     ],
+     "end": 3.542
+    },
+    {
+     "start": 3.542,
+     "words": [
+      {
+       "text": "says",
+       "hl": false,
+       "start": 3.542,
+       "end": 3.841
+      },
+      {
+       "text": "0%.",
+       "hl": true,
+       "start": 3.841,
+       "end": 4.455
+      }
+     ],
+     "end": 6.11
+    },
+    {
+     "start": 6.11,
+     "words": [
+      {
+       "text": "That's",
+       "hl": false,
+       "start": 6.11,
+       "end": 6.484
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 6.484,
+       "end": 6.671
+      },
+      {
+       "text": "parcel,",
+       "hl": true,
+       "start": 6.671,
+       "end": 7.303
+      },
+      {
+       "text": "uncollected.",
+       "hl": false,
+       "start": 7.303,
+       "end": 8.125
+      }
+     ],
+     "end": 8.425
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 2,
+   "start": 8.425,
+   "end": 13.231,
+   "next": 13.531,
+   "words": [
+    {
+     "text": "You",
+     "hl": false,
+     "start": 8.425,
+     "end": 8.637
+    },
+    {
+     "text": "think",
+     "hl": false,
+     "start": 8.637,
+     "end": 8.991
+    },
+    {
+     "text": "it's",
+     "hl": false,
+     "start": 8.991,
+     "end": 9.203
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 9.203,
+     "end": 9.38
+    },
+    {
+     "text": "perk",
+     "hl": true,
+     "start": 9.38,
+     "end": 9.663
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 9.663,
+     "end": 9.875
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 9.875,
+     "end": 10.087
+    },
+    {
+     "text": "finance",
+     "hl": false,
+     "start": 10.087,
+     "end": 10.582
+    },
+    {
+     "text": "team.",
+     "hl": false,
+     "start": 10.582,
+     "end": 11.048
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 11.048,
+     "end": 11.26
+    },
+    {
+     "text": "parcel",
+     "hl": true,
+     "start": 11.26,
+     "end": 11.685
+    },
+    {
+     "text": "can",
+     "hl": false,
+     "start": 11.685,
+     "end": 11.897
+    },
+    {
+     "text": "wait.",
+     "hl": false,
+     "start": 11.897,
+     "end": 12.665
+    },
+    {
+     "text": "Optional.",
+     "hl": true,
+     "start": 12.665,
+     "end": 13.231
+    }
+   ],
+   "chunks": [
+    {
+     "start": 8.425,
+     "words": [
+      {
+       "text": "You",
+       "hl": false,
+       "start": 8.425,
+       "end": 8.637
+      },
+      {
+       "text": "think",
+       "hl": false,
+       "start": 8.637,
+       "end": 8.991
+      },
+      {
+       "text": "it's",
+       "hl": false,
+       "start": 8.991,
+       "end": 9.203
+      }
+     ],
+     "end": 9.203
+    },
+    {
+     "start": 9.203,
+     "words": [
+      {
+       "text": "a",
+       "hl": false,
+       "start": 9.203,
+       "end": 9.38
+      },
+      {
+       "text": "perk",
+       "hl": true,
+       "start": 9.38,
+       "end": 9.663
+      },
+      {
+       "text": "for",
+       "hl": false,
+       "start": 9.663,
+       "end": 9.875
+      }
+     ],
+     "end": 9.875
+    },
+    {
+     "start": 9.875,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 9.875,
+       "end": 10.087
+      },
+      {
+       "text": "finance",
+       "hl": false,
+       "start": 10.087,
+       "end": 10.582
+      },
+      {
+       "text": "team.",
+       "hl": false,
+       "start": 10.582,
+       "end": 11.048
+      }
+     ],
+     "end": 11.048
+    },
+    {
+     "start": 11.048,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 11.048,
+       "end": 11.26
+      },
+      {
+       "text": "parcel",
+       "hl": true,
+       "start": 11.26,
+       "end": 11.685
+      },
+      {
+       "text": "can",
+       "hl": false,
+       "start": 11.685,
+       "end": 11.897
+      },
+      {
+       "text": "wait.",
+       "hl": false,
+       "start": 11.897,
+       "end": 12.665
+      }
+     ],
+     "end": 12.665
+    },
+    {
+     "start": 12.665,
+     "words": [
+      {
+       "text": "Optional.",
+       "hl": true,
+       "start": 12.665,
+       "end": 13.231
+      }
+     ],
+     "end": 13.531
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 3,
+   "start": 13.531,
+   "end": 18.756,
+   "next": 19.056,
+   "words": [
+    {
+     "text": "The",
+     "hl": false,
+     "start": 13.531,
+     "end": 13.771
+    },
+    {
+     "text": "tax",
+     "hl": false,
+     "start": 13.771,
+     "end": 14.011
+    },
+    {
+     "text": "code",
+     "hl": false,
+     "start": 14.011,
+     "end": 14.33
+    },
+    {
+     "text": "lets",
+     "hl": false,
+     "start": 14.33,
+     "end": 14.65
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 14.65,
+     "end": 14.969
+    },
+    {
+     "text": "employer",
+     "hl": false,
+     "start": 14.969,
+     "end": 15.608
+    },
+    {
+     "text": "sell",
+     "hl": false,
+     "start": 15.608,
+     "end": 15.928
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 15.928,
+     "end": 16.168
+    },
+    {
+     "text": "its",
+     "hl": false,
+     "start": 16.168,
+     "end": 16.407
+    },
+    {
+     "text": "stock",
+     "hl": false,
+     "start": 16.407,
+     "end": 16.807
+    },
+    {
+     "text": "at",
+     "hl": false,
+     "start": 16.807,
+     "end": 17.006
+    },
+    {
+     "text": "85%",
+     "hl": true,
+     "start": 17.006,
+     "end": 17.917
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 17.917,
+     "end": 18.117
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 18.117,
+     "end": 18.356
+    },
+    {
+     "text": "price.",
+     "hl": false,
+     "start": 18.356,
+     "end": 18.756
+    }
+   ],
+   "chunks": [
+    {
+     "start": 13.531,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 13.531,
+       "end": 13.771
+      },
+      {
+       "text": "tax",
+       "hl": false,
+       "start": 13.771,
+       "end": 14.011
+      },
+      {
+       "text": "code",
+       "hl": false,
+       "start": 14.011,
+       "end": 14.33
+      }
+     ],
+     "end": 14.33
+    },
+    {
+     "start": 14.33,
+     "words": [
+      {
+       "text": "lets",
+       "hl": false,
+       "start": 14.33,
+       "end": 14.65
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 14.65,
+       "end": 14.969
+      },
+      {
+       "text": "employer",
+       "hl": false,
+       "start": 14.969,
+       "end": 15.608
+      }
+     ],
+     "end": 15.608
+    },
+    {
+     "start": 15.608,
+     "words": [
+      {
+       "text": "sell",
+       "hl": false,
+       "start": 15.608,
+       "end": 15.928
+      },
+      {
+       "text": "you",
+       "hl": false,
+       "start": 15.928,
+       "end": 16.168
+      },
+      {
+       "text": "its",
+       "hl": false,
+       "start": 16.168,
+       "end": 16.407
+      }
+     ],
+     "end": 16.407
+    },
+    {
+     "start": 16.407,
+     "words": [
+      {
+       "text": "stock",
+       "hl": false,
+       "start": 16.407,
+       "end": 16.807
+      },
+      {
+       "text": "at",
+       "hl": false,
+       "start": 16.807,
+       "end": 17.006
+      },
+      {
+       "text": "85%",
+       "hl": true,
+       "start": 17.006,
+       "end": 17.917
+      }
+     ],
+     "end": 17.917
+    },
+    {
+     "start": 17.917,
+     "words": [
+      {
+       "text": "of",
+       "hl": false,
+       "start": 17.917,
+       "end": 18.117
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 18.117,
+       "end": 18.356
+      },
+      {
+       "text": "price.",
+       "hl": false,
+       "start": 18.356,
+       "end": 18.756
+      }
+     ],
+     "end": 19.056
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 4,
+   "start": 19.056,
+   "end": 25.142,
+   "next": 25.442,
+   "words": [
+    {
+     "text": "The",
+     "hl": false,
+     "start": 19.056,
+     "end": 19.291
+    },
+    {
+     "text": "parcel:",
+     "hl": true,
+     "start": 19.291,
+     "end": 20.208
+    },
+    {
+     "text": "$100",
+     "hl": true,
+     "start": 20.208,
+     "end": 21.276
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 21.276,
+     "end": 21.671
+    },
+    {
+     "text": "stock,",
+     "hl": false,
+     "start": 21.671,
+     "end": 22.064
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 22.064,
+     "end": 22.299
+    },
+    {
+     "text": "$85.",
+     "hl": false,
+     "start": 22.299,
+     "end": 23.338
+    },
+    {
+     "text": "17.6%,",
+     "hl": true,
+     "start": 23.338,
+     "end": 24.671
+    },
+    {
+     "text": "day",
+     "hl": false,
+     "start": 24.671,
+     "end": 24.907
+    },
+    {
+     "text": "one.",
+     "hl": false,
+     "start": 24.907,
+     "end": 25.142
+    }
+   ],
+   "chunks": [
+    {
+     "start": 19.056,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 19.056,
+       "end": 19.291
+      },
+      {
+       "text": "parcel:",
+       "hl": true,
+       "start": 19.291,
+       "end": 20.208
+      }
+     ],
+     "end": 20.208
+    },
+    {
+     "start": 20.208,
+     "words": [
+      {
+       "text": "$100",
+       "hl": true,
+       "start": 20.208,
+       "end": 21.276
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 21.276,
+       "end": 21.671
+      },
+      {
+       "text": "stock,",
+       "hl": false,
+       "start": 21.671,
+       "end": 22.064
+      }
+     ],
+     "end": 22.064
+    },
+    {
+     "start": 22.064,
+     "words": [
+      {
+       "text": "for",
+       "hl": false,
+       "start": 22.064,
+       "end": 22.299
+      },
+      {
+       "text": "$85.",
+       "hl": false,
+       "start": 22.299,
+       "end": 23.338
+      },
+      {
+       "text": "17.6%,",
+       "hl": true,
+       "start": 23.338,
+       "end": 24.671
+      }
+     ],
+     "end": 24.671
+    },
+    {
+     "start": 24.671,
+     "words": [
+      {
+       "text": "day",
+       "hl": false,
+       "start": 24.671,
+       "end": 24.907
+      },
+      {
+       "text": "one.",
+       "hl": false,
+       "start": 24.907,
+       "end": 25.142
+      }
+     ],
+     "end": 25.442
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 5,
+   "start": 25.442,
+   "end": 30.797,
+   "next": 31.357,
+   "words": [
+    {
+     "text": "10%",
+     "hl": false,
+     "start": 25.442,
+     "end": 26.059
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 26.059,
+     "end": 26.194
+    },
+    {
+     "text": "$60,000",
+     "hl": true,
+     "start": 26.194,
+     "end": 27.276
+    },
+    {
+     "text": "in",
+     "hl": false,
+     "start": 27.276,
+     "end": 27.915
+    },
+    {
+     "text": "pay:",
+     "hl": false,
+     "start": 27.915,
+     "end": 28.077
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 28.077,
+     "end": 28.239
+    },
+    {
+     "text": "parcel",
+     "hl": true,
+     "start": 28.239,
+     "end": 28.564
+    },
+    {
+     "text": "holds",
+     "hl": false,
+     "start": 28.564,
+     "end": 28.834
+    },
+    {
+     "text": "$1,059",
+     "hl": true,
+     "start": 28.834,
+     "end": 29.743
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 29.743,
+     "end": 29.878
+    },
+    {
+     "text": "year.",
+     "hl": false,
+     "start": 29.878,
+     "end": 30.419
+    },
+    {
+     "text": "Patient.",
+     "hl": true,
+     "start": 30.419,
+     "end": 30.797
+    }
+   ],
+   "chunks": [
+    {
+     "start": 25.442,
+     "words": [
+      {
+       "text": "10%",
+       "hl": false,
+       "start": 25.442,
+       "end": 26.059
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 26.059,
+       "end": 26.194
+      },
+      {
+       "text": "$60,000",
+       "hl": true,
+       "start": 26.194,
+       "end": 27.276
+      }
+     ],
+     "end": 27.276
+    },
+    {
+     "start": 27.276,
+     "words": [
+      {
+       "text": "in",
+       "hl": false,
+       "start": 27.276,
+       "end": 27.915
+      },
+      {
+       "text": "pay:",
+       "hl": false,
+       "start": 27.915,
+       "end": 28.077
+      }
+     ],
+     "end": 28.077
+    },
+    {
+     "start": 28.077,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 28.077,
+       "end": 28.239
+      },
+      {
+       "text": "parcel",
+       "hl": true,
+       "start": 28.239,
+       "end": 28.564
+      },
+      {
+       "text": "holds",
+       "hl": false,
+       "start": 28.564,
+       "end": 28.834
+      }
+     ],
+     "end": 28.834
+    },
+    {
+     "start": 28.834,
+     "words": [
+      {
+       "text": "$1,059",
+       "hl": true,
+       "start": 28.834,
+       "end": 29.743
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 29.743,
+       "end": 29.878
+      },
+      {
+       "text": "year.",
+       "hl": false,
+       "start": 29.878,
+       "end": 30.419
+      },
+      {
+       "text": "Patient.",
+       "hl": true,
+       "start": 30.419,
+       "end": 30.797
+      }
+     ],
+     "end": 31.357
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0.26
+  },
+  {
+   "id": 6,
+   "start": 31.357,
+   "end": 37.444,
+   "next": 37.744,
+   "words": [
+    {
+     "text": "Ten",
+     "hl": false,
+     "start": 31.357,
+     "end": 31.67
+    },
+    {
+     "text": "years",
+     "hl": true,
+     "start": 31.67,
+     "end": 32.192
+    },
+    {
+     "text": "of",
+     "hl": false,
+     "start": 32.192,
+     "end": 32.453
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 32.453,
+     "end": 32.766
+    },
+    {
+     "text": "parcel",
+     "hl": false,
+     "start": 32.766,
+     "end": 33.392
+    },
+    {
+     "text": "nobody",
+     "hl": false,
+     "start": 33.392,
+     "end": 34.018
+    },
+    {
+     "text": "collected:",
+     "hl": true,
+     "start": 34.018,
+     "end": 35.357
+    },
+    {
+     "text": "$10,588.",
+     "hl": true,
+     "start": 35.357,
+     "end": 37.444
+    }
+   ],
+   "chunks": [
+    {
+     "start": 31.357,
+     "words": [
+      {
+       "text": "Ten",
+       "hl": false,
+       "start": 31.357,
+       "end": 31.67
+      },
+      {
+       "text": "years",
+       "hl": true,
+       "start": 31.67,
+       "end": 32.192
+      },
+      {
+       "text": "of",
+       "hl": false,
+       "start": 32.192,
+       "end": 32.453
+      }
+     ],
+     "end": 32.453
+    },
+    {
+     "start": 32.453,
+     "words": [
+      {
+       "text": "the",
+       "hl": false,
+       "start": 32.453,
+       "end": 32.766
+      },
+      {
+       "text": "parcel",
+       "hl": false,
+       "start": 32.766,
+       "end": 33.392
+      },
+      {
+       "text": "nobody",
+       "hl": false,
+       "start": 33.392,
+       "end": 34.018
+      },
+      {
+       "text": "collected:",
+       "hl": true,
+       "start": 34.018,
+       "end": 35.357
+      }
+     ],
+     "end": 35.357
+    },
+    {
+     "start": 35.357,
+     "words": [
+      {
+       "text": "$10,588.",
+       "hl": true,
+       "start": 35.357,
+       "end": 37.444
+      }
+     ],
+     "end": 37.744
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0.5
+  },
+  {
+   "id": 7,
+   "start": 37.744,
+   "end": 41.662,
+   "next": 41.962,
+   "words": [
+    {
+     "text": "So",
+     "hl": false,
+     "start": 37.744,
+     "end": 37.932
+    },
+    {
+     "text": "it",
+     "hl": false,
+     "start": 37.932,
+     "end": 38.12
+    },
+    {
+     "text": "was",
+     "hl": false,
+     "start": 38.12,
+     "end": 38.346
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 38.346,
+     "end": 38.723
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 38.723,
+     "end": 38.911
+    },
+    {
+     "text": "perk.",
+     "hl": true,
+     "start": 38.911,
+     "end": 39.212
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 39.212,
+     "end": 39.742
+    },
+    {
+     "text": "your",
+     "hl": false,
+     "start": 39.742,
+     "end": 40.043
+    },
+    {
+     "text": "pay,",
+     "hl": true,
+     "start": 40.043,
+     "end": 40.269
+    },
+    {
+     "text": "left",
+     "hl": false,
+     "start": 40.269,
+     "end": 40.57
+    },
+    {
+     "text": "at",
+     "hl": false,
+     "start": 40.57,
+     "end": 40.759
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 40.759,
+     "end": 40.985
+    },
+    {
+     "text": "front",
+     "hl": false,
+     "start": 40.985,
+     "end": 41.361
+    },
+    {
+     "text": "desk.",
+     "hl": true,
+     "start": 41.361,
+     "end": 41.662
+    }
+   ],
+   "chunks": [
+    {
+     "start": 37.744,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 37.744,
+       "end": 37.932
+      },
+      {
+       "text": "it",
+       "hl": false,
+       "start": 37.932,
+       "end": 38.12
+      },
+      {
+       "text": "was",
+       "hl": false,
+       "start": 38.12,
+       "end": 38.346
+      }
+     ],
+     "end": 38.346
+    },
+    {
+     "start": 38.346,
+     "words": [
+      {
+       "text": "never",
+       "hl": false,
+       "start": 38.346,
+       "end": 38.723
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 38.723,
+       "end": 38.911
+      },
+      {
+       "text": "perk.",
+       "hl": true,
+       "start": 38.911,
+       "end": 39.212
+      }
+     ],
+     "end": 39.212
+    },
+    {
+     "start": 39.212,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 39.212,
+       "end": 39.742
+      },
+      {
+       "text": "your",
+       "hl": false,
+       "start": 39.742,
+       "end": 40.043
+      },
+      {
+       "text": "pay,",
+       "hl": true,
+       "start": 40.043,
+       "end": 40.269
+      }
+     ],
+     "end": 40.269
+    },
+    {
+     "start": 40.269,
+     "words": [
+      {
+       "text": "left",
+       "hl": false,
+       "start": 40.269,
+       "end": 40.57
+      },
+      {
+       "text": "at",
+       "hl": false,
+       "start": 40.57,
+       "end": 40.759
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 40.759,
+       "end": 40.985
+      }
+     ],
+     "end": 40.985
+    },
+    {
+     "start": 40.985,
+     "words": [
+      {
+       "text": "front",
+       "hl": false,
+       "start": 40.985,
+       "end": 41.361
+      },
+      {
+       "text": "desk.",
+       "hl": true,
+       "start": 41.361,
+       "end": 41.662
+      }
+     ],
+     "end": 41.962
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 8,
+   "start": 41.962,
+   "end": 47.317,
+   "next": 50.017,
+   "words": [
+    {
+     "text": "Read",
+     "hl": false,
+     "start": 41.962,
+     "end": 42.225
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 42.225,
+     "end": 42.422
+    },
+    {
+     "text": "contribution",
+     "hl": false,
+     "start": 42.422,
+     "end": 43.21
+    },
+    {
+     "text": "line.",
+     "hl": false,
+     "start": 43.21,
+     "end": 43.677
+    },
+    {
+     "text": "Enroll",
+     "hl": true,
+     "start": 43.677,
+     "end": 44.071
+    },
+    {
+     "text": "at",
+     "hl": false,
+     "start": 44.071,
+     "end": 44.236
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 44.236,
+     "end": 44.433
+    },
+    {
+     "text": "next",
+     "hl": false,
+     "start": 44.433,
+     "end": 44.696
+    },
+    {
+     "text": "window.",
+     "hl": false,
+     "start": 44.696,
+     "end": 45.265
+    },
+    {
+     "text": "Collect",
+     "hl": false,
+     "start": 45.265,
+     "end": 45.725
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 45.725,
+     "end": 46.332
+    },
+    {
+     "text": "parcel.",
+     "hl": true,
+     "start": 46.332,
+     "end": 46.726
+    },
+    {
+     "text": "Otherwise\u2026",
+     "hl": true,
+     "start": 46.726,
+     "end": 47.317
+    }
+   ],
+   "chunks": [
+    {
+     "start": 41.962,
+     "words": [
+      {
+       "text": "Read",
+       "hl": false,
+       "start": 41.962,
+       "end": 42.225
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 42.225,
+       "end": 42.422
+      },
+      {
+       "text": "contribution",
+       "hl": false,
+       "start": 42.422,
+       "end": 43.21
+      },
+      {
+       "text": "line.",
+       "hl": false,
+       "start": 43.21,
+       "end": 43.677
+      }
+     ],
+     "end": 43.677
+    },
+    {
+     "start": 43.677,
+     "words": [
+      {
+       "text": "Enroll",
+       "hl": true,
+       "start": 43.677,
+       "end": 44.071
+      },
+      {
+       "text": "at",
+       "hl": false,
+       "start": 44.071,
+       "end": 44.236
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 44.236,
+       "end": 44.433
+      }
+     ],
+     "end": 44.433
+    },
+    {
+     "start": 44.433,
+     "words": [
+      {
+       "text": "next",
+       "hl": false,
+       "start": 44.433,
+       "end": 44.696
+      },
+      {
+       "text": "window.",
+       "hl": false,
+       "start": 44.696,
+       "end": 45.265
+      }
+     ],
+     "end": 45.265
+    },
+    {
+     "start": 45.265,
+     "words": [
+      {
+       "text": "Collect",
+       "hl": false,
+       "start": 45.265,
+       "end": 45.725
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 45.725,
+       "end": 46.332
+      },
+      {
+       "text": "parcel.",
+       "hl": true,
+       "start": 46.332,
+       "end": 46.726
+      },
+      {
+       "text": "Otherwise\u2026",
+       "hl": true,
+       "start": 46.726,
+       "end": 47.317
+      }
+     ],
+     "end": 47.717
+    }
+   ],
+   "noir": false,
+   "coda": true,
+   "vacuum_after": 0
+  }
+ ]
+}

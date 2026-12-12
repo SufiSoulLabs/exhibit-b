@@ -35,3 +35,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | wax-sealed envelope | your own money sealed and lent to the IRS at no interest: over-withholding (ep008; one a month piles into the refund, opened and kept in the fix) |
 | brass tap | money that runs out unnoticed: subscription creep (ep009; left running in the hook, shut and tied with red twine in the fix) |
 | drinking glass | what the tap fills: a measure of money already gone (ep009; one glass a year in noir) |
+| brown-paper parcel | a benefit offered to you and never collected: the ESPP discount (ep010; tied with red twine, a kraft price tag hangs from it in act 2; unwrapped in the fix) |
