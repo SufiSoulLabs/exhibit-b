@@ -98,7 +98,7 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   return '';
 }
 // number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
-const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%' };
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', int: v => Math.round(v).toLocaleString('en-US') };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {

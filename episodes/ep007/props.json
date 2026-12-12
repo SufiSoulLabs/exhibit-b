@@ -1,0 +1,12 @@
+[
+ {
+  "name": "ep007_scissors",
+  "seed": 7,
+  "prompt": "a pair of old brass tailor's shears lying open, long blades slightly tarnished, worn dark walnut handle grips, a short length of red twine tied to one handle with a small blank kraft tag"
+ },
+ {
+  "name": "ep007_scissors_closed",
+  "seed": 7,
+  "prompt": "a pair of old brass tailor's shears lying closed, blades shut together, worn dark walnut handle grips bound shut with red twine and a small blank kraft tag, a dab of dark red sealing wax on the twine knot"
+ }
+]

@@ -1,0 +1,649 @@
+{
+ "id": "ep007",
+ "case": "007",
+ "topic": "Buy now, pay later",
+ "title": "The scissors on your receipt",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE RECEIPT",
+   "tab": "01 RECEIPT"
+  },
+  {
+   "name": "THE CUTS",
+   "tab": "02 CUTS"
+  },
+  {
+   "name": "THE LOAN",
+   "tab": "03 LOAN"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "interest",
+  "until_word": "scissors",
+  "kicker": "PAY IN 4 // ONE YEAR",
+  "value": "38",
+  "sub": "DUE DATES · 9.5 LOANS × 4"
+ },
+ "kinetic": [
+  [
+   [
+    "Your receipt says:",
+    "lead",
+    true
+   ],
+   [
+    "pay in 4,",
+    "big",
+    true
+   ],
+   [
+    "0% interest.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "Those are",
+    "lead",
+    true
+   ],
+   [
+    "scissors,",
+    "big",
+    true
+   ],
+   [
+    "and they work for the",
+    "lead"
+   ],
+   [
+    "store.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.1,
+ "villain": "ep007_scissors",
+ "lines": [
+  {
+   "id": 1,
+   "hold": {
+    "after": "interest.",
+    "sec": 0.8
+   },
+   "act": 0,
+   "spoken": "Your receipt says: pay in four, zero interest. Those are scissors, and they work for the store.",
+   "caption": "Your receipt says: *pay in 4,* *0% interest.* Those are *scissors,* and they work for the *store.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "Feels free. The price comes apart in four; the scissors close. Tidy.",
+   "caption": "Feels *free.* The price comes apart in *four;* the scissors close. *Tidy.*",
+   "seam": "sheet",
+   "punch": [
+    "tidy"
+   ],
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "The C.F.P.B. explains it: a quarter at checkout, then three more, two weeks apart.",
+   "caption": "The *CFPB* explains it: a *quarter* at checkout, then *3 more,* 2 weeks apart.",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "The average borrower used the scissors nine and a half times a year.",
+   "caption": "The average borrower used the scissors *9.5* times a *year.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Four cuts a receipt: thirty-eight due dates. Snug.",
+   "caption": "*4* cuts a receipt: *38* due dates. *Snug.*",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "seam": "slash",
+   "punch": [
+    "snug"
+   ],
+   "light": {
+    "word": "38",
+    "d": 1.4
+   },
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "That's thirty-eight due dates a year. Sixty-three percent ran several at once.",
+   "caption": "That's *38* due dates a year. *63%* ran several at once.",
+   "vacuum_after": 0.5,
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never free. It's a loan, cut to look small.",
+   "caption": "So it was never *free.* It's a *loan,* cut to look *small.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Can't pay it once? Then you can't pay it four times. Put the scissors away. Otherwise...",
+   "caption": "Can't pay it *once?* Then you can't pay it *4 times.* Put the scissors away. *Otherwise…*",
+   "gap_after": 0.1,
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE RECEIPT",
+    "tag": "PAY IN 4",
+    "tagWord": "4,",
+    "doc": {
+     "title": "RECEIPT #007",
+     "sub": "ONLINE ORDER // CHECKOUT",
+     "rows": [
+      [
+       "SUBTOTAL",
+       "$135.00",
+       "dim"
+      ],
+      [
+       "PAY IN 4 · 0% INTEREST",
+       "$33.75 × 4"
+      ],
+      [
+       "DUE TODAY",
+       "$33.75",
+       "dim"
+      ],
+      [
+       "NEXT 3 PAYMENTS",
+       "EVERY OTHER WEEK",
+       "dim"
+      ]
+     ],
+     "file": "007-A",
+     "seed": 135
+    },
+    "row": 1,
+    "punch": "scissors",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 320,
+     "y": 630
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "free.",
+     "row": 1
+    },
+    "prop": {
+     "name": "ep007_scissors",
+     "word": "scissors",
+     "w": 360,
+     "x": 610,
+     "y": 890,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "ledger_strips",
+   "p": {
+    "eyebrow": "PAY IN 4 // HOW IT'S CUT",
+    "strips": [
+     {
+      "word": "quarter",
+      "label": "01 · 25% AT CHECKOUT",
+      "status": "TODAY",
+      "statusWord": "checkout,"
+     },
+     {
+      "word": "3",
+      "label": "02 · 3 MORE PAYMENTS",
+      "status": "EVERY 2 WEEKS",
+      "statusWord": "apart.",
+      "color": "crimson"
+     }
+    ],
+    "fig": {
+     "word": "apart.",
+     "text": "FIG 1. CFPB, BNPL MARKET SPOTLIGHT, DEC. 2025"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "meter_run",
+   "p": {
+    "prop": "ep007_scissors",
+    "box": {
+     "x": 320,
+     "y": 370,
+     "w": 440
+    },
+    "rows": 1,
+    "drums": [
+     {
+      "word": "9.5",
+      "label": "LOANS A YEAR",
+      "value": 9.5,
+      "dec": 1,
+      "d": 0.7
+     }
+    ],
+    "job": "metaphor",
+    "paper": true
+   }
+  },
+  {
+   "line": 5,
+   "device": "receipt_tally",
+   "p": {
+    "header": "PAY IN 4 // ONE YEAR",
+    "sub": "AVERAGE BORROWER, 2022",
+    "items": [
+     {
+      "word": "4",
+      "label": "CUTS EACH",
+      "amount": "× 4"
+     },
+     {
+      "word": "receipt:",
+      "label": "LOANS A YEAR",
+      "amount": "× 9.5"
+     }
+    ],
+    "total": {
+     "word": "38",
+     "label": "DUE DATES",
+     "text": "38"
+    }
+   }
+  },
+  {
+   "line": 6,
+   "device": "box_reveal",
+   "p": {
+    "title": "RECEIPT #007",
+    "sub": "THE SAME LINE, READ AS A YEAR",
+    "rows": [
+     {
+      "label": "LOANS A YEAR",
+      "value": "9.5"
+     },
+     {
+      "label": "PAYMENTS EACH",
+      "value": "4"
+     },
+     {
+      "label": "RUNNING AT ONCE",
+      "value": "63% OF USERS",
+      "word": "63%"
+     },
+     {
+      "label": "DUE DATES",
+      "value": "NOT PRINTED",
+      "word": "38",
+      "hot": true
+     }
+    ],
+    "number": {
+     "word": "38",
+     "value": 38,
+     "kicker": "DUE DATES // ONE YEAR",
+     "approx": false,
+     "fmt": "int",
+     "size": 210
+    },
+    "lamp": {
+     "word": "38"
+    },
+    "paper": true
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // PAY IN 4",
+    "before": "Free.",
+    "after": "A loan.",
+    "strikeWord": "free.",
+    "afterWord": "loan,",
+    "plain": true,
+    "dy": -265,
+    "size": 124,
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "RECEIPT #007",
+     "sub": "ONLINE ORDER // CHECKOUT",
+     "rows": [
+      [
+       "SUBTOTAL",
+       "$135.00",
+       "dim"
+      ],
+      [
+       "INSTALLMENTS",
+       "NONE"
+      ]
+     ],
+     "file": "007-B",
+     "seed": 135
+    },
+    "newRow": {
+     "label": "PAY IN 4",
+     "before": "SELECTED",
+     "value": "DECLINED",
+     "word": "once?"
+    },
+    "prop": {
+     "name": "ep007_scissors",
+     "img": "ep007_scissors_closed",
+     "word": "scissors",
+     "x": 640,
+     "y": 820,
+     "w": 320,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "sources": [
+  {
+   "claim": "Pay-in-4 is a four-installment, no-interest loan: 25% down, then three installments every two weeks; the average loan was $135 in 2023 (inflation-adjusted)",
+   "url": "https://files.consumerfinance.gov/f/documents/cfpb_bnpl-market-report_2025-12.pdf",
+   "quote": "a four-installment, no-interest consumer loan, with a down payment of 25 percent ... the remaining three installments due in two-week intervals ... with an average loan size of $135 when adjusted for inflation"
+  },
+  {
+   "claim": "In 2022 the average BNPL borrower took 9.5 loans; about 63% held multiple simultaneous loans (CFPB, Jan 13, 2025)",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans",
+   "quote": "The average number of originations per borrower increased from 8.5 to 9.5. ... Approximately 63 percent of borrowers originated multiple simultaneous loans at some point during the year"
+  }
+ ],
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "PAY IN 4"
+ },
+ "premium": true,
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.6,
+  "desk": [
+   {
+    "x": -70,
+    "y": 1120,
+    "w": 300,
+    "rot": -5,
+    "lines": [
+     3
+    ],
+    "fade": true
+   },
+   {
+    "x": 4330,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "scissors,"
+    ],
+    [
+     2,
+     "scissors",
+     null
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 2990,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "ep007_scissors",
+    "into": 4
+   },
+   {
+    "prop": "desk.png",
+    "into": 4
+   }
+  ],
+  "egg": {
+   "x": 2080,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "They cut the price in four.",
+    "Nobody cut the price."
+   ]
+  }
+ },
+ "math": {
+  "per_payment": {
+   "expr": "135/4",
+   "expected": 33.75
+  },
+  "remaining": {
+   "expr": "4-1",
+   "expected": 3
+  },
+  "due_dates": {
+   "expr": "9.5*4",
+   "expected": 38
+  },
+  "pct": {
+   "expr": "63",
+   "expected": 63
+  },
+  "subtotal": {
+   "expr": "33.75*4",
+   "expected": 135
+  },
+  "quarter_pct": {
+   "expr": "100/4",
+   "expected": 25
+  }
+ }
+}
