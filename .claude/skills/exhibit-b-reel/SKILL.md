@@ -159,6 +159,7 @@ when arithmetic is being done. The desk still-life is set dressing.
 - `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
+- Labels and numbers stay on one line: a size bump that wraps one (ep008's counter at 28 s) is caught on the 2-s stills.
 - Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
   (drop the label or raise the prop). Check every label on the still.
 - Device notes: a fix prop that returns changed keeps its name and swaps the picture with `prop.img`; `box_reveal`
@@ -200,7 +201,7 @@ Craft (check every one on stills):
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
   number, back on the villain word; the lamp and crane happen behind it. Line 1 `"hold": {"after": "<last word of the
-  evidence phrase>", "sec": 0.8}` so the card holds ~2 s.
+  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (ep005 0.8, ep008 1.3: set it by the `--until 8` strip, not by the number).
 - `"kinetic"`: line 1 as type. Cards of `[text, "lead"|"big"|"hit", break?]` covering line 1's words in order. One
   `big` (the evidence) and one `hit` per card (gold in velvet, crimson on the desk: automatic), ≤ 3 rows a card, `big`
   and `hit` ≤ ~14 characters. Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
