@@ -87,6 +87,16 @@ def kit_checks(ep, epdir, js, fails, warns):
     if any(isinstance(x, dict) and x.get("device") not in (None,) and "doc" in json.dumps(x.get("p", {})) for x in ep.get("plan", [])) \
             and not ep.get("bank") and not any("bank" in json.dumps(x.get("p", {})) for x in ep["plan"]):
         warns.append("no 'bank': documents print VANE & HALLOWAY TRUST CO. (right for a bank, wrong for a shop or a bill)")
+    # summoned props: hero-sized but small enough that the camera can frame the document too (ep011: a 440 px cask
+    # zoomed the shot out and cost a render), and clear of the right edge once parallax moves them (ep011)
+    for x in ep.get("plan", []):
+        if x["device"] in ("summon_prop", "refile_document"):
+            pr = x["p"].get("prop") or {}
+            if isinstance(pr, dict) and "w" in pr:
+                if pr["w"] > 340:
+                    fails.append(f"line {x['line']}: summoned prop is {pr['w']} px wide (max ~330 with a document in shot)")
+                if pr.get("x", 0) + pr["w"] > 990:
+                    fails.append(f"line {x['line']}: prop reaches x {pr.get('x', 0) + pr['w']} (keep x + w ≤ 990; parallax adds ~30)")
     # sources (runbook step 3)
     for i, src in enumerate(ep.get("sources", [])):
         for k in ("claim", "url", "quote"):
@@ -173,6 +183,7 @@ def main():
         L1 = ep["lines"][0]["id"]
         cues = [(L1, (ep.get("hook") or {}).get(k), "hook." + k) for k in ("after_word", "until_word")]
         cues += [(l["id"], (l.get("hold") or {}).get("after"), f"line {l['id']} hold.after") for l in ep["lines"]]
+        cues += [(l["id"], (l.get("light") or {}).get("word"), f"line {l['id']} light.word") for l in ep["lines"]]
         le = ep.get("light_event") or {}
         cues.append((le.get("line"), le.get("word"), "light_event.word"))
         for ln, v, k in cues:

@@ -141,7 +141,8 @@ when arithmetic is being done. The desk still-life is set dressing.
 - Never ask the generator for anything a device draws (a tag, a label, a card): it paints its own, doubling the code one.
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
-  of it. Painted text on a dial or label, or a painted cast shadow under the object (the generator adds them despite the
+  of it. Warm wood or brass pushed orange by the grade: desaturate it in code (note it in props.json). Painted text on a dial
+  or label, or a painted cast shadow under the object (the generator adds them despite the
   house style): erase or repaint that area in code (ep005 odometer, ep009 glass) rather than re-rolling forever.
 - Each seed is kept in `props/raw/`: to go back to an earlier one, `python3 engine/studio.py prop episodes/epNNN <name>
   --use-seed 7` (no studio call). The PNG is cropped tight to the object, so edges look clipped: judge on a still.
@@ -167,7 +168,7 @@ when arithmetic is being done. The desk still-life is set dressing.
   build_timeline (the voice checks need the timeline); after editing a caption, re-run build_timeline first or
   plan_check reads the old highlight chunks. It enforces, so you needn't re-check by hand: the premium kit
   keys, `shot` on every line, complete sources, the kinetic cards (rows, `big`/`hit` length, card 1 ending on the hold
-  word), props recorded in props.json and present in assets/props, data-URI quotes, line length and words/s, cue and
+  word), summoned prop size and right edge, story-light words, props recorded in props.json and present in assets/props, data-URI quotes, line length and words/s, cue and
   summon words, highlights, slop words, cooldowns and similarity. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
@@ -196,7 +197,8 @@ Craft (check every one on stills):
 - Legibility: any figure the viewer must read is readable on a still scaled to 360 px wide; if not, punch in or make
   it an object. Punch-ins via `shots()` + `frame()`: frame the whole object, hide titles a punch-in pushes under the
   header.
-- The x-ray: a prop piece at hero size, an empty blueprint inside (no coins drawn). Already set when the slash lands; no laser
+- The x-ray: a prop piece at hero size, an empty blueprint inside (no coins drawn). A prop with extra parts (a sprig,
+  a cradle) reads as a blob: keep the object's own drawing faint inside the blueprint. Already set when the slash lands; no laser
   sound. When the number lands the box shrinks and fades clear of it, never overlaps it.
 - Finish (engine): props and ink on twos, one warm light, type lands with offset + clearing blur, the series LUTs.
 - Sound: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s, pencil −9 dB or quieter, music clears
@@ -217,11 +219,12 @@ Craft (check every one on stills):
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
   number, back on the villain word; the lamp and crane happen behind it. Line 1 `"hold": {"after": "<last word of the
-  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (ep005 0.8, ep008 1.3: set it by the `--until 8` strip, not by the number). Confirm the silence sits right after the hold word:
+  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (start at 0.8 for a long word like "months", 1.2 for a short number like "$10,000."; ep008
+  1.3: set it by the `--until 8` strip, not by the number). Confirm the silence sits right after the hold word:
   `ffmpeg -i episodes/epNNN/build/vo.wav -af silencedetect=n=-40dB:d=0.5 -f null -` (first silence ≈ the word's end in
   timeline.json). Kinetic card 1 ends ON the hold word: a segment after it never shows.
 - `"kinetic"`: line 1 as type. Cards of `[text, "lead"|"big"|"hit", break?]` covering line 1's words in order. One
-  `big` (the evidence) and one `hit` per card (gold in velvet, crimson on the desk: automatic), ≤ 3 rows a card, `big`
+  `big` (the evidence) and one `hit` per card (gold in velvet, crimson on the desk: automatic), ≤ 3 rows a card (a tall 3-row card touches the bust's hair: 2 rows is safe; check on the strip), `big`
   and `hit` ≤ ~14 characters, and check every ROW's width on the strip (the fit is per segment: "RECURRING LINE says"
   ran off both edges). Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
 
@@ -237,6 +240,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 - The full render blocks a foreground shell past its timeout: run it in the background (Claude Code:
   `run_in_background`; elsewhere `nohup … &`) and wait on the file / log, not by polling every few seconds.
 - **One full render, not three** (each costs ~15 min). Before it, all of:
+  0. Any change to line 1's hold shifts every timestamp after it: redo the stills after it, before critic pass 1.
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
      fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
   2. `--until 8` (1–4 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
@@ -259,7 +263,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   1-fps sheet; starts at REVISE, the reel must earn SHIP; an API rate limit: wait a minute and retry once; a fix after
   pass 2 that restages a scene gets a third look on stills of the changed lines only, no new render): a fresh agent that hasn't seen
   your reasoning or excuses (no agent tool: the owner pastes the same into a fresh chat). Give it only: the new reel's
-  1-fps contact sheet, an ep005 sheet of stills at the same story beats (one per line + the hook; label it "champion,
+  1-fps contact sheet, an ep005 sheet of stills at the same story beats (each line's midpoint, plus 0 s and 5.5 s for the hook; label it "champion,
   stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json (pass 2 only: it doesn't exist before the
   full render; pass 1 gets plan_check's output), docs/brand.md, the one-line topic, and these known facts: the voice is
   38–44 s, the reel ~48–50 s; counters show mid-roll numbers while they run; the noir slash, burn and punch card are
@@ -267,7 +271,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   Ask for SHIP or REVISE, the worst defect with its timestamp, and one upgrade, judged on: frame-0 scroll-stop, hero
   scale, clean seams, no dead holds over 1.8 s outside the twist and end card, nothing clipped or in UI zones, house
   fonts, clean cut-outs, loudness and cue sync, the send test. A "defect" ep005 does on purpose (the slash, the burn,
-  the punch card) isn't one. Fix a REVISE before delivering, or tell the owner why not.
+  the punch card) isn't one. Fix a REVISE before delivering, or tell the owner why not. A pass-2 fix that restages a scene ships in a second
+  render: never ship below ep005 to save one (but count it: an avoidable render is a runbook gap).
 - **GitHub fallback** (only when the session can't reach the studio or a browser): `.github/workflows/render-reel.yml`
   runs voice, props, stills or a full render on GitHub's runner. Inputs: `episode` ("episodes/epNNN"), voice, props,
   stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
