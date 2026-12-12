@@ -315,6 +315,60 @@
     "summon_prop:prop.x=630",
     "summon_prop:prop.y=950"
    ]
+  },
+  {
+   "id": "ep010",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "ledger_strips",
+    "price_tag",
+    "price_tag",
+    "box_reveal",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:box_reveal",
+    "device:hook_document",
+    "device:ledger_strips",
+    "device:price_tag",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:ESPP ENROLLMENT #010",
+    "doc:THE FORM",
+    "hook_document:at.x=300",
+    "hook_document:at.y=640",
+    "ledger_strips:head.y=400",
+    "ledger_strips:meter.w=380",
+    "ledger_strips:meter.x=350",
+    "ledger_strips:meter.y=870",
+    "ledger_strips:w=560",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:ledger_strips",
+    "line4:price_tag",
+    "line5:price_tag",
+    "line6:box_reveal",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "price_tag:counterAt.x=480",
+    "price_tag:counterAt.y=400",
+    "price_tag:parcel.w=470",
+    "price_tag:parcel.x=110",
+    "price_tag:parcel.y=560",
+    "price_tag:tag.w=330",
+    "prop:ep010_parcel",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=340",
+    "refile_document:prop.x=650",
+    "refile_document:prop.y=790",
+    "summon_prop:prop.w=440",
+    "summon_prop:prop.x=590",
+    "summon_prop:prop.y=860"
+   ]
   }
  ]
 }

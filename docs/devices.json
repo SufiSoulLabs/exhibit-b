@@ -97,6 +97,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers as a glass filling (ep009): the villain tap drips on its beats; each drop falls into a glass whose water (the glass cut-out's own silhouette, filled from below) rises to the level; a typeset counter beside lands each figure (count.from carries), an optional sub line; enter:false carries the scene. Noir: a row of filled glasses in a lamp pool, one per year topping up on its beat, the payoff counts up under them, `assumes` prints the assumption."
+  },
+  "price_tag": {
+   "family": "tag",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "numbers on a hanging tag (ep010): a kraft tag on red twine hangs from the villain prop; each figure is typed onto it on its word and the tag swings on a damped pendulum as it lands; enter:false carries the prop and flips the tag over to new figures; a typeset counter beside lands the result (count.from carries), an optional sub line. Daylight only so far."
   }
  },
  "seams": {

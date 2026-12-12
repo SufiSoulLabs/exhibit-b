@@ -8,7 +8,7 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [x] Your tax refund is an interest-free loan to the IRS (evidence: the W-4)
 - [x] Overdraft fees (evidence: the bank statement line)
 - [x] Subscription creep (evidence: the recurring charges on a card statement)
-- [ ] ESPP discount left unclaimed (evidence: the enrolment form)
+- [x] ESPP discount left unclaimed (evidence: the enrolment form)
 - [ ] Roth vs traditional (evidence: W-2 box 12)
 - [ ] Cash sitting at 0.01% APY (evidence: the account summary's APY line)
 - [ ] Active fund vs index fund fees (evidence: the prospectus fee table)

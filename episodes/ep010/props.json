@@ -1,0 +1,14 @@
+[
+ {
+  "name": "ep010_parcel",
+  "seed": 8,
+  "prompt": "a single small parcel wrapped in worn brown kraft paper, tied with thin red twine crossed over the top and knotted in a bow, one corner of the paper softened and creased, a dried violet tucked under the twine, no tag, no label, nothing written on it, standing alone with no shadow beneath it",
+  "note": "villain: the discount nobody collects. Seed 7 painted its own kraft tag (would double the code tag of price_tag); seed 8 kept. Both painted a hatched cast shadow; the cut-out removed it."
+ },
+ {
+  "name": "ep010_parcel_open",
+  "seed": 9,
+  "prompt": "a sheet of worn brown kraft wrapping paper lying open and flat, its creased flaps spread out like an unfolded parcel, a loose cut length of red twine curling on it, a dried violet, and in the middle a neat stack of blank cream certificates with ornate engraved borders and nothing written on them, seen from a high three-quarter angle, no box lid, no tag, no label, no shadow",
+  "note": "the fix (prop.img): the parcel collected and unwrapped. Seed 8 kept the box shut (a card under the twine)."
+ }
+]
