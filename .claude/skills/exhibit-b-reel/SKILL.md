@@ -22,6 +22,9 @@ like an ad.
 - `npm install` FIRST in every fresh session (`node_modules/` is not in git). It installs the house fonts; without
   them the reel renders in a default serif (ep006's test run did). render.js now refuses to run without them.
   Node, Python 3, ffmpeg and Playwright's Chromium are needed.
+- Never work around a session's limits: no deleting logs or run records, no workflows that print or move data past a
+  blocked host, no re-pushing what a safety check refused. Report the block to the owner and use the documented
+  fallback (ep007's first run tripped all three).
 - Outside Claude Code's cloud (Antigravity, Cursor, Codex, a laptop; full list in `docs/portability.md`):
   `pip install -r requirements.txt`; if `node -e "require('playwright')"` fails, `npm i --no-save playwright` then
   `npx playwright install chromium`; set `EXHIBIT_KEY` in the tool's secret store or your shell (never a file, never a
@@ -31,7 +34,9 @@ like an ad.
   The key is injected by the session's network proxy (elsewhere: the `EXHIBIT_KEY` env var); never ask for it, never print it. If a studio call
   returns 401/403 or the host is refused, stop and tell the owner (the environment's network secret is missing).
   A 502/504 is a cold start, not an error: wait 60 s and retry, up to 3 times, before telling the owner.
-- If the studio is unreachable from your session, or the browser can't be installed: render on GitHub with the
+- A 403 from the proxy on the studio host (or a browser that can't install) usually means the session is in the wrong
+  cloud environment: the owner should start it in the Exhibit B environment (the one holding the studio key). Only
+  if that's not possible: render on GitHub with the
   `render-reel` workflow (`.github/workflows/render-reel.yml`: voice, props, stills or a full render on GitHub's
   runner, which has the studio key and Chromium; output is a run artifact; `share-review` puts reels on a draft
   release the owner can open). Deliver by sending the owner the release link instead of the file.
@@ -80,7 +85,8 @@ for the owner at the top of the fact sheet.
   screen (doc rows, drum values, the big number, strips) is not in a caption, a source quote or this block.
   Show screen values as the viewer's real case (ep005: interest from the rounded monthly payment, $8,045, not $8,044).
 - (Claude cloud) The network allows only listed hosts. If a source host is refused (e.g. sec.gov, consumerfinance.gov; for any law, rule or repeal also congress.gov and govinfo.gov),
-  ask once to add that exact host; never cite from memory instead. For a rule's current status, check the enacting
+  ask once to add that exact host; never cite from memory instead. Reading the primary page through a web-reader
+  tool is fine: the rule is that you read it, not how it was fetched. For a rule's current status, check the enacting
   record (congress.gov / the Federal Register), not eCFR alone: eCFR lagged the 2025 overdraft-rule repeal.
 - Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
   self-only limit, state tax exceptions; growth figures: rate, years, before inflation). Put the growth
