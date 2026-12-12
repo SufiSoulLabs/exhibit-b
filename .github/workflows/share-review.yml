@@ -1,12 +1,12 @@
 # Put rendered reels on a DRAFT release, so the owner can play or download the MP4s straight from GitHub.
 # Draft releases are visible only to people with write access to the repo.
-#   runs: space-separated render-reel run ids
+#   runs: comma-separated render-reel run ids
 #   tag:  the release's tag name, e.g. review-2026-12-12
 name: share-review
 on:
   workflow_dispatch:
     inputs:
-      runs: { description: "render-reel run ids, space-separated", required: true }
+      runs: { description: "render-reel run ids, comma-separated", required: true }
       tag: { description: "release tag, e.g. review-2026-12-12", required: true }
 permissions:
   contents: write
@@ -19,7 +19,7 @@ jobs:
       - name: Collect the reels
         run: |
           mkdir -p out
-          for r in $RUNS; do
+          for r in $(echo "$RUNS" | tr "," " "); do
             case "$r" in *[!0-9]*) echo "bad run id"; exit 1;; esac
             gh run download "$r" -R "$GITHUB_REPOSITORY" -D "dl/$r"
             for d in dl/$r/*/; do
