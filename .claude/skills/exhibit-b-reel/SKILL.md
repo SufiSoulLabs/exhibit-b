@@ -37,7 +37,8 @@ Every episode is premium (ep005's kit). Run every command from the repo root.
   collide with them), remove it from `docs/device_ledger.json`, and mark it in `docs/log.md`.
 
 ## 1. Topic and evidence
-Top unchecked line of `docs/topics.md` unless the owner named one. Every episode is built on ONE physical piece of
+Top unchecked line of `docs/topics.md` unless the owner named one. If the topic had an earlier test run
+(`episodes/*_test/`, `docs/log.md`), read its log row and the owner's notes first and act on them. Every episode is built on ONE physical piece of
 evidence (a pay-stub line, a statement box, a contract clause). Its name is the hook.
 
 ## 2. Script (8 lines, 38–44 s of voice, ~150 wpm)
@@ -51,10 +52,11 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
   about"…). plan_check FAILS them.
 - The send test: `"send": {"to": "<who>", "says": "<the line they'd type>"}` (ep005: a friend car-shopping, "don't
   sign the 84"). No believable line → sharpen the villain or the proof before voicing.
-- **Story, not spreadsheet:** pick the villain object first (`"villain"`: set up in act 1, performs in the middle,
+- **Story, not spreadsheet:** pick the villain object first (check `docs/props.md`: an object already given a meaning,
+  e.g. strongbox = tax shelter, can't be the villain of a different idea) (`"villain"`: set up in act 1, performs in the middle,
   put away in the last line). At most one table per act; every other number is an object doing something. No hands.
-- **Mascot:** `"mascot": {"name": "mascot_bust", "trace": "<the evidence's key value>"}`; on the desk in every scene
-  and on the end card.
+- **Mascot:** `"mascot": {"name": "mascot_bust", "trace": "<the evidence's key value>"}`; on screen in his
+  `oneTake.bust.show` windows (ep005: lines 1, 2, 6, 7) and on the end card.
 - **Cast while you write** (`docs/props.md`): most lines name one concrete object; that noun is the prop. Each prop
   has a job (evidence / metaphor / measure / payoff), performs on its word; the hero prop returns changed by the fix.
   Documents ≤ half the scenes. The x-ray only when the story opens something up.
@@ -83,6 +85,11 @@ anything doubtful at the top of the fact sheet.
 - Rule status: check the enacting record (congress.gov, govinfo.gov, the Federal Register), not eCFR alone (it lagged
   the 2025 overdraft repeal). A refused source host: ask once to add that exact host; never cite from memory.
 - Fictional exhibit labels ("RECEIPT #007") are fine; say so in the fact sheet.
+- A rate already announced to change within ~6 weeks of posting: use the new one, label its start on screen ("FROM
+  JAN. 1, 2027"), and put the current one in the fact sheet.
+- A PDF the web reader can't read: download it and extract the text (`pdftotext` or pypdf); quote from that.
+- Latest data you can't find (an index 404s): use the newest dated release you did read, show its date, and list it
+  as a doubt.
 
 ## 4. Episode files
 Copy `episodes/ep005/episode.json` (always ep005, never the newest episode: a copy of the last fails similarity) into
@@ -90,8 +97,10 @@ Copy `episodes/ep005/episode.json` (always ep005, never the newest episode: a co
 device library.
 - Core: `id, case, topic, title, fps 30, lead_in 1.0, tail 2.7, premium true, tts_speaker "Ryan", tts_tempo,
   acts[4] {name, tab}, lines[8] {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?,
-  hold?}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
+  hold?, shot?}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
   villain, mascot, send, math, sources`.
+- Each line's `shot` (key light, bust placement and size, framing) is copied from ep005's matching line, then adjusted:
+  without it text lands on the header tabs and the bust stays small.
 - Seams: `carry` (same shot), `left` (default slide), `up` (reveal), `slash` (into/out of noir), `cut` (coda).
   `vacuum_after: .26` on the line before the slash into noir.
 - `bank: {name, form}`: the document's issuer, printed above every document's title. Unset, it prints the default
@@ -110,8 +119,10 @@ device library.
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json; prints slash times
 - No speech recognition here: check by numbers (and say so at delivery). Each line 4–6.5 s, voice 38–44 s, whole reel
   ~48–50 s (ep005 v17: 49.6 s).
-- Any line over 7 s or under 2.0 words/s (the champion runs 2.0–2.4) loops or drags: re-roll `--only N --seed 11`,
-  then 12… Whole read slow: `"tts_tempo": 1.06`, then `python3 engine/studio.py dsp episodes/epNNN` (no GPU call).
+- Any line over 7 s or under 2.0 words/s (spoken words over the line's duration in timeline.json; the champion runs
+  2.0–2.4) loops or drags: re-roll `--only N --seed 11`, then 12… A short line ending on a punch word can sit at
+  1.7–2.0 if it's a deliberate pause; if it still drags after 3 seeds, add words. Timings are the voice's own
+  estimates, not speech recognition. Whole read slow: `"tts_tempo": 1.06`, then `python3 engine/studio.py dsp episodes/epNNN` (no GPU call).
 - Read too long: cut words from the longest lines first, then raise `tts_tempo` (max 1.10); never faster than ep005.
 
 ## 6. Props
@@ -125,6 +136,9 @@ when arithmetic is being done. The desk still-life is set dressing.
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
   of it. Painted text on a dial or label: repaint that area in code (ep005 odometer).
+- Each seed is kept in `props/raw/`: to go back to an earlier one, `python3 engine/studio.py prop episodes/epNNN <name>
+  --use-seed 7` (no studio call). The PNG is cropped tight to the object, so edges look clipped: judge on a still.
+- Props in one episode share one finish (all gouache, none photographic): re-roll the odd one out.
 - After 3 seeds without the pose or state: change the plan to fit a good picture, and update its prompt in props.json.
 - Code-drawn objects (cards, stubs, paper, a stamp) are allowed and obey the same rules: summoned on a spoken word,
   perform, house style. plan_check can't see them: check them on stills. Data-URI images in device code use single
@@ -135,10 +149,9 @@ when arithmetic is being done. The desk still-life is set dressing.
 `episode.json` → `"plan": [{ "line": N, "device": "<name>", "p": { ... } }]`, one per line. Devices: `engine/devices.js`
 (catalogue, layers, cooldowns: `docs/devices.json`); ep002's plan is the worked example of every parameter.
 - **Before planning:** read the last two episodes in `docs/device_ledger.json`. Any rotating device used in both is
-  banned this episode (plan_check FAILS a 3rd in a row; 12.12.26 that's `doc_marks`, `meter_run`, `box_reveal` if
-  ep006 and ep007 both had them). The spine is exempt: `hook_document` open, `summon_prop`, `refile_document` fix,
+  banned this episode (plan_check FAILS a 3rd in a row; read the names from the ledger, never from an example). The spine is exempt: `hook_document` open, `summon_prop`, `refile_document` fix,
   `verdict_card` on line 7. Budget for at least one new or varied rotating device every episode: write it into
-  devices.js + devices.json (the library grows toward 200 episodes). Building blocks in `engine/lib.js`: `camAt` + `L`
+  devices.js + devices.json (the library grows toward 200 episodes); a new device's cooldown is 2. Building blocks in `engine/lib.js`: `camAt` + `L`
   (camera, depth layers, hand-held parallax), `prop`, `slip`/`docHead`/`ledgerRow`/`barcode`, `specimen`, `figLine`,
   `strip`, `thesisRule`, `display`/`mono`, ink (`circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in `inkLayer`), `xray`,
   `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`, `coinArc`/`coinTimes`); copy an existing device's shape.
@@ -146,6 +159,8 @@ when arithmetic is being done. The desk still-life is set dressing.
 - `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
+- Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
+  (drop the label or raise the prop). Check every label on the still.
 - Device notes: a fix prop that returns changed keeps its name and swaps the picture with `prop.img`; `box_reveal`
   takes `fmt` from `NUMFMT` (`pct` → 16,378%, `int` → 38; default dollars) and `size`; `meter_run`: a row carried from
   the previous line is repeated in this line's `drums` with a word from THIS line, `rows` = the final row count,
@@ -173,11 +188,11 @@ Craft (check every one on stills):
 - **The burn verdict's sound** (licensed, per delivered version): download fresh for THIS episode via Higgsfield
   `download_sound_effect` (quality high; host pdn.epidemicsound.com) the champion's takes: match
   `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13`.
-  Curl each returned URL unchanged to `build/sfx_dl/{match,paper}.mp3`, then
-  `python3 engine/make_burn.py episodes/epNNN build/sfx_dl/match.mp3 build/sfx_dl/paper.mp3` (writes burn.wav and
+  Curl each returned URL unchanged to `episodes/epNNN/build/sfx_dl/{match,paper}.mp3`, then
+  `python3 engine/make_burn.py episodes/epNNN episodes/epNNN/build/sfx_dl/match.mp3 episodes/epNNN/build/sfx_dl/paper.mp3` (writes burn.wav and
   flare.wav). A lower bitrate than asked is fine; log it. Never commit them or reuse them across episodes or delivered
   versions (internal re-renders before delivery may reuse). No Higgsfield: the owner downloads both under their own
-  licence into `build/sfx_dl/`. Neither: it renders with the house burn and warns: tell the owner it's below the bar.
+  licence into `episodes/epNNN/build/sfx_dl/`. Neither: it renders with the house burn and warns: tell the owner it's below the bar.
 
 ## 8. Render and QC
 **Opening** (the series ident, ep005 v17):
@@ -236,7 +251,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 - Suggest a Trial Reel, posted with Instagram's "Upload at highest quality" on; watch skip rate, average watch time, sends, saves.
 - Commit the episode sources (not MP4s, not build/ except timeline.json), update `docs/log.md`, tick the topic in
   `docs/topics.md`, `python3 engine/plan_check.py episodes/epNNN --record` (again after any redelivery that changes the
-  plan). Push to `main`; if the session may only push its own branch, push it and tell the owner its name.
+  plan). Push to `main`. If the session's own instructions say to push to its branch, they win: push that and tell the
+  owner the branch name (the owner's main session merges it).
 - A new champion named by the owner: update CLAUDE.md, brand.md ("Champion"), §8 Bar here and docs/portability.md.
 
 ## Ship checklist (all ticked, or not delivered)

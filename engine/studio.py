@@ -108,13 +108,18 @@ def design(dst: Path, seeds=(7, 8, 9), instruct=NARRATOR_DESIGN):
         print(p)
 
 
-def prop(ep: Path, name: str, desc: str, seed=7):
+def prop(ep: Path, name: str, desc: str, seed=7, reuse=False):
+    """every seed's raw + cut-out is kept in props/raw/; reuse=True rebuilds props/<name>.png from that seed, no studio call"""
     from PIL import Image
-    out = post("/props", {"prompt": f"{desc}. {PROP_STYLE}", "seed": seed})
     d = ep / "props"; (d / "raw").mkdir(parents=True, exist_ok=True)
-    (d / "raw" / f"{name}_{seed}.png").write_bytes(base64.b64decode(out["raw"]))
     cut = d / "raw" / f"{name}_{seed}_cut.png"
-    cut.write_bytes(base64.b64decode(out["cutout"]))
+    if reuse:
+        if not cut.exists():
+            sys.exit(f"no kept cut-out {cut}: that seed was never generated")
+    else:
+        out = post("/props", {"prompt": f"{desc}. {PROP_STYLE}", "seed": seed})
+        (d / "raw" / f"{name}_{seed}.png").write_bytes(base64.b64decode(out["raw"]))
+        cut.write_bytes(base64.b64decode(out["cutout"]))
     # same clean-up as the series props: drop near-transparent fringe, crop, pad square, bottom-aligned
     im = Image.open(cut).convert("RGBA")
     a = im.split()[3].point(lambda v: 0 if v < 12 else v); im.putalpha(a)
@@ -132,6 +137,7 @@ if __name__ == "__main__":
     ap.add_argument("desc", nargs="?")
     ap.add_argument("--only", type=lambda s: [int(x) for x in s.split(",")])
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--use-seed", type=int, help="prop: rebuild props/<name>.png from an earlier seed's kept cut-out")
     ap.add_argument("--seeds", type=lambda s: [int(x) for x in s.split(",")], default=[7, 8, 9])
     a = ap.parse_args()
     if a.cmd == "design":
@@ -145,6 +151,11 @@ if __name__ == "__main__":
             if not a.only or l["id"] in a.only:
                 process(a.ep, spec, l["id"])
     else:
-        if not (a.name and a.desc):
-            sys.exit("prop needs NAME and DESCRIPTION")
-        prop(a.ep, a.name, a.desc, a.seed)
+        if a.use_seed is not None:
+            if not a.name:
+                sys.exit("prop --use-seed needs NAME")
+            prop(a.ep, a.name, "", a.use_seed, reuse=True)
+        else:
+            if not (a.name and a.desc):
+                sys.exit("prop needs NAME and DESCRIPTION")
+            prop(a.ep, a.name, a.desc, a.seed)
