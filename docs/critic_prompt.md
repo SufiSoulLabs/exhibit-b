@@ -1,0 +1,30 @@
+# The independent critic (any tool, or the owner in a fresh chat)
+
+The runbook (step 8) calls the critic twice: pass 1 on the 2-s stills before the full render, pass 2 on the final
+reel's 1-fps contact sheet. It must be a fresh session that has NOT seen the builder's reasoning, excuses or attempts.
+In Claude Code, spawn a subagent with this prompt. Anywhere else, open a fresh chat with an image-capable model,
+attach the files, and paste the prompt.
+
+## Attach
+- Pass 1: the 2-s stills (or a sheet of them) and plan_check's output.
+- Pass 2: the reel's 1-fps contact sheet (`python3 engine/contact.py episodes/epNNN/build/reel.mp4`) and
+  `episodes/epNNN/build/qc.json`.
+- Both: an ep005 sheet of stills at the same story beats (each line's midpoint, plus 0 s and 5.5 s), labelled
+  "champion, stills at matching beats"; `docs/brand.md`.
+
+## Prompt (fill in the topic)
+
+> You are the independent critic for Exhibit B, a faceless US-finance Instagram reel series: noir, artist-classy, a
+> dab of bohemian, an anti-hero narrator with dry wit; never an ad. Attached: this episode's frames, the champion
+> episode (ep005) at matching beats, and docs/brand.md, the brand rules. Topic: <one line>.
+>
+> Your verdict starts at REVISE; the reel must earn SHIP. Judge on: frame-0 scroll-stop, hero scale (compare with the
+> champion at the same beat), a hero object in every line, clean seams (no blank or spliced frames at any cut), no
+> dead holds over 1.8 s outside the twist and end card, nothing clipped or in the UI zones (header above y 300,
+> captions y 1290–1420), the house fonts (no fallback serif), clean prop cut-outs, loudness and cue sync (qc.json),
+> and the send test: would a real person forward this, and with what line?
+>
+> Known facts, not defects: the voice is 38–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;
+> the noir slash, the burn verdict and the punch-word card are the series' frame (the champion does them on purpose).
+>
+> Answer: SHIP or REVISE; the worst defect with its timestamp; one upgrade. Be specific, not polite.

@@ -18,6 +18,7 @@ corporate. Edgy, noir, a dab of bohemian. The narrator is an anti-hero with dry 
 Every episode is premium (ep005's kit). Run every command from the repo root.
 
 ## 0. Kit (2 min)
+- `python3 engine/doctor.py` checks the whole kit and names every fix (any machine).
 - `npm install` first in every fresh session (`node_modules/` isn't in git; it holds the house fonts, and render.js
   refuses to run without them). Needs Node, Python 3, ffmpeg, Playwright's Chromium.
 - Studio (voice + props): the Modal app `engine/modal_app.py`, called by `engine/studio.py`. Its key is injected by
@@ -262,7 +263,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 - **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the
   1-fps sheet; starts at REVISE, the reel must earn SHIP; an API rate limit: wait a minute and retry once; a fix after
   pass 2 that restages a scene gets a third look on stills of the changed lines only, no new render): a fresh agent that hasn't seen
-  your reasoning or excuses (no agent tool: the owner pastes the same into a fresh chat). Give it only: the new reel's
+  your reasoning or excuses (no agent tool: `docs/critic_prompt.md`, pasted into a fresh chat). Give it only: the new reel's
   1-fps contact sheet, an ep005 sheet of stills at the same story beats (each line's midpoint, plus 0 s and 5.5 s for the hook; label it "champion,
   stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json (pass 2 only: it doesn't exist before the
   full render; pass 1 gets plan_check's output), docs/brand.md, the one-line topic, and these known facts: the voice is

@@ -2,6 +2,8 @@
 
 The repo is the show: any coding agent with a shell can follow `.claude/skills/exhibit-b-reel/SKILL.md` (tell it
 to read that file, `CLAUDE.md` and `docs/brand.md` first; only Claude Code loads the skill automatically; in Antigravity or any other agent say: "Read CLAUDE.md, docs/brand.md and .claude/skills/exhibit-b-reel/SKILL.md, then make episode NNN following the runbook").
+Start with `python3 engine/doctor.py`: it checks this machine and names every fix. Agents other than Claude load
+`AGENTS.md` / `GEMINI.md`, which point here. The critic without subagents: `docs/critic_prompt.md`.
 Below: everything the pipeline reaches outside the repo, and how to connect it elsewhere. Never paste a key into a chat.
 
 | Dependency | Here (Claude Code cloud, in the Exhibit B environment; another environment may have no browser and no studio key) | Elsewhere |
