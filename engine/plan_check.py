@@ -71,6 +71,81 @@ def features(ep):
     return f
 
 
+def kit_checks(ep, epdir, js, fails, warns):
+    """the runbook's mechanical rules as checks (12.12.26): a rule the agent must remember is a rule it can forget"""
+    lines = ep["lines"]
+    # premium kit (runbook step 4)
+    for k, want in (("premium", True), ("lead_in", 1.0), ("tail", 2.7)):
+        if ep.get(k) != want:
+            fails.append(f"{k} is {ep.get(k)!r}, the premium kit needs {want!r} (runbook step 4)")
+    for k in ("villain", "mascot", "hook", "kinetic", "opening", "oneTake", "math", "sources"):
+        if not ep.get(k):
+            fails.append(f"episode.json has no '{k}' (runbook step 4: copy ep005's and rewrite it)")
+    miss = [l["id"] for l in lines if "shot" not in l]
+    if miss:
+        fails.append(f"lines {miss} have no 'shot' (copy ep005's matching line; without it text sits on the header tabs)")
+    if any(isinstance(x, dict) and x.get("device") not in (None,) and "doc" in json.dumps(x.get("p", {})) for x in ep.get("plan", [])) \
+            and not ep.get("bank") and not any("bank" in json.dumps(x.get("p", {})) for x in ep["plan"]):
+        warns.append("no 'bank': documents print VANE & HALLOWAY TRUST CO. (right for a bank, wrong for a shop or a bill)")
+    # sources (runbook step 3)
+    for i, src in enumerate(ep.get("sources", [])):
+        for k in ("claim", "url", "quote"):
+            if not str(src.get(k, "")).strip():
+                fails.append(f"sources[{i}] has no '{k}' (read the page, quote the line)")
+    # the beat of silence before the slash into noir (runbook step 4)
+    for a, b in zip(lines, lines[1:]):
+        if a.get("seam") == "slash" and b.get("noir") and not a.get("vacuum_after"):
+            warns.append(f"line {a['id']}: slash into noir without vacuum_after (.26)")
+    # kinetic cards (runbook step 8, Opening)
+    kin = ep.get("kinetic") or []
+    for ci, card in enumerate(kin, 1):
+        rows = 1 + sum(1 for sg in card[:-1] if len(sg) > 2 and sg[2])
+        if rows > 3:
+            fails.append(f"kinetic card {ci}: {rows} rows (max 3: a 4th runs into the bust)")
+        for sg in card:
+            if sg[1] in ("big", "hit") and len(sg[0]) > 14:
+                (fails if len(sg[0]) > 16 else warns).append(f"kinetic card {ci}: '{sg[0]}' is {len(sg[0])} characters ({sg[1]} max ~14)")
+        if sum(sg[1] == "hit" for sg in card) != 1 or sum(sg[1] == "big" for sg in card) > 1:
+            warns.append(f"kinetic card {ci}: wants one 'hit' and at most one 'big'")
+    hold = (lines[0].get("hold") or {}).get("after") if lines else None
+    if kin and hold and not kin[0][-1][0].lower().rstrip(".,").endswith(hold.lower().rstrip(".,")):
+        fails.append(f"kinetic card 1 must end on the hold word '{hold}' (a segment after it never shows)")
+    # props: recorded, and where the renderer reads them (runbook step 6)
+    pj = epdir / "props.json"
+    names = {v for x in ep.get("plan", []) for k, v in walk(x.get("p", {}))
+             if isinstance(v, str) and re.match(r"^ep\d+_\w+$", v) and k.split(".")[-1].split("[")[0] in ("name", "prop", "ghost", "img")}
+    if names and not pj.exists():
+        fails.append("no props.json: record every prop {name, prompt, seed} (runbook step 6)")
+    elif names:
+        rec = {p["name"] for p in json.loads(pj.read_text())}
+        for n in sorted(names - rec):
+            warns.append(f"prop {n} is not in props.json")
+    for n in sorted(names):
+        if not (ROOT / "assets/props" / f"{n}.png").exists():
+            fails.append(f"prop {n}: assets/props/{n}.png is missing (copy it there; the renderer only reads there)")
+    # device code: data-URI images in double quotes break the style attribute (ep008: blank cards)
+    if re.search(r"url\(\s*\"data:", js):
+        fails.append("engine/devices.js has url(\"data:...\"): use single quotes inside url('...')")
+    # the voice, by numbers (runbook step 5), once build_timeline has run
+    tlp = epdir / "build/timeline.json"
+    if tlp.exists():
+        T = json.loads(tlp.read_text())["lines"]
+        held = sum((x.get("hold") or {}).get("sec", 0) for x in lines)
+        voice = sum(l["end"] - l["start"] for l in T) - held   # speech only: no gaps, vacuums or the line-1 hold
+        if not 38 <= voice <= 44.5:
+            warns.append(f"voice is {voice:.1f} s of speech (38–44)")
+        for l, spec in zip(T, lines):
+            d = l["end"] - l["start"] - ((spec.get("hold") or {}).get("sec", 0))
+            n = len(re.findall(r"[A-Za-z0-9']+", spec["spoken"]))
+            wps = n / max(d, .1)
+            if d > 7:
+                fails.append(f"line {l['id']}: {d:.1f} s (over 7: re-roll --only {l['id']} --seed 11)")
+            elif wps < 1.7 or (wps < 2.0 and n > 8):
+                fails.append(f"line {l['id']}: {wps:.2f} words/s (floor 2.0; a short punch line 1.7)")
+            elif wps < 2.0:
+                warns.append(f"line {l['id']}: {wps:.2f} words/s (short punch line: fine if deliberate)")
+
+
 def main():
     epdir = Path(sys.argv[1]).resolve()
     ep = json.loads((epdir / "episode.json").read_text())
@@ -212,6 +287,10 @@ def main():
         j = len(mine & other) / max(1, len(mine | other))
         (fails if j > CAT["similarity_max"] else warns if j > CAT["similarity_max"] * .8 else []).append(
             f"similarity to {x['id']}: {j:.2f} (max {CAT['similarity_max']})")
+    kf = []
+    kit_checks(ep, epdir, js, kf, warns)
+    legacy = any(x["id"] == ep["id"] for x in led["episodes"])
+    (warns if legacy else fails).extend(("(made before this check) " if legacy else "") + f for f in kf)
     for w in warns:
         print("WARN ", w)
     for f in fails:

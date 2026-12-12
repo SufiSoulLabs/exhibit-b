@@ -158,7 +158,11 @@ when arithmetic is being done. The desk still-life is set dressing.
   `strip`, `thesisRule`, `display`/`mono`, ink (`circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in `inkLayer`), `xray`,
   `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`, `coinArc`/`coinTimes`); copy an existing device's shape.
   ep004 is deliberately not in the ledger (recorded out of order it fails similarity against ep005): don't add it.
-- `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. A cooldown WARN never clears by nudging parameters:
+- `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. Run it after every edit and again after
+  build_timeline (the voice checks need the timeline). It enforces, so you needn't re-check by hand: the premium kit
+  keys, `shot` on every line, complete sources, the kinetic cards (rows, `big`/`hit` length, card 1 ending on the hold
+  word), props recorded in props.json and present in assets/props, data-URI quotes, line length and words/s, cue and
+  summon words, highlights, slop words, cooldowns and similarity. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
 - Labels and numbers stay on one line, on counters AND document rows: a wrapped label shifts the ruled box off its
@@ -278,8 +282,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 ## Ship checklist (all ticked, or not delivered)
 1. Every number sourced and quoted in `sources`, derived ones in `math`; plan_check OK (no FAIL).
 2. `send` written; no slop words; one highlight a chunk (comparisons flagged).
-3. Voice 38–44 s, every line 4–6.5 s and ≥ 2.0 words/s.
-4. Props judged on stills; all in `assets/props/`; recorded in props.json; no missing-image error.
+3. plan_check OK after build_timeline (voice and props checks included).
+4. Props judged on stills: one finish, no painted shadows or text.
 5. Stills seen for every line; egg hidden at its neighbouring stations; boxes centred; 360 px legibility.
 6. qc.py pass (loudness, peak, SSIM); burn tracks freshly downloaded for this version.
 7. Opening strip, full 1-fps scan and slash strips seen, all clean.
