@@ -258,6 +258,9 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     the lit desk.
   - Full reel: one frame per second (`contact.py reel.mp4`); look at every frame for caption-band collisions,
     overlapping text, cut-off sheets, odd glyphs, empty cards, broken images.
+  - Every scene change, not only the slashes (build_timeline prints them all): a 15-fps strip ±0.5 s, looking for
+    a blank or spliced frame, a prop shown twice (ep010's parcel left on one side while a copy entered the other),
+    text over text.
   - Slashes: a 15-fps strip ±0.5 s around each slash (build_timeline prints the times; the hook's in and out too): the
     page changes under the crimson band, the new page already set.
 - **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the

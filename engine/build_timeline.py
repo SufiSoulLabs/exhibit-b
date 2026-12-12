@@ -231,6 +231,10 @@ def main(ep):
     sl = [lines[i]["next"] for i in range(len(lines) - 1) if spec["lines"][i].get("seam") == "slash"]
     if sl:
         print("  slashes at: " + ", ".join(f"{t:.2f}s" for t in sl) + "  (plus the hook's in/out; strip each ±0.5 s)")
+    cuts = [(lines[i]["next"], spec["lines"][i].get("seam", "left")) for i in range(len(lines) - 1)
+            if spec["lines"][i].get("seam", "left") != "carry"]
+    if cuts:
+        print("  scene changes at: " + ", ".join(f"{t:.2f}s ({k})" for t, k in cuts) + "  (strip each ±0.5 s at 15 fps)")
 
 
 if __name__ == "__main__":
