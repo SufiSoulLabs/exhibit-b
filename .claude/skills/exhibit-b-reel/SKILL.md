@@ -120,7 +120,7 @@ summoning word → what the prop does on it ("never expires" → the padlock sna
 when arithmetic is being done. The desk still-life is set dressing.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
 - Write the object only; the house style is appended. Record each in `episodes/epNNN/props.json`
-  (`[{name, prompt, seed, note?}]`). Copy every picture into `assets/props/` (the renderer only reads there; a missing
+  (`[{name, prompt, seed, note?}]`: the GitHub workflow reads it, and it is how a later session regenerates or audits a prop). Copy every picture into `assets/props/` (the renderer only reads there; a missing
   picture now fails the render with its name).
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
@@ -138,7 +138,11 @@ when arithmetic is being done. The desk still-life is set dressing.
   banned this episode (plan_check FAILS a 3rd in a row; 12.12.26 that's `doc_marks`, `meter_run`, `box_reveal` if
   ep006 and ep007 both had them). The spine is exempt: `hook_document` open, `summon_prop`, `refile_document` fix,
   `verdict_card` on line 7. Budget for at least one new or varied rotating device every episode: write it into
-  devices.js + devices.json (the library grows toward 200 episodes).
+  devices.js + devices.json (the library grows toward 200 episodes). Building blocks in `engine/lib.js`: `camAt` + `L`
+  (camera, depth layers, hand-held parallax), `prop`, `slip`/`docHead`/`ledgerRow`/`barcode`, `specimen`, `figLine`,
+  `strip`, `thesisRule`, `display`/`mono`, ink (`circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in `inkLayer`), `xray`,
+  `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`, `coinArc`/`coinTimes`); copy an existing device's shape.
+  ep004 is deliberately not in the ledger (recorded out of order it fails similarity against ep005): don't add it.
 - `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
@@ -161,7 +165,7 @@ Craft (check every one on stills):
 - Legibility: any figure the viewer must read is readable on a still scaled to 360 px wide; if not, punch in or make
   it an object. Punch-ins via `shots()` + `frame()`: frame the whole object, hide titles a punch-in pushes under the
   header.
-- The x-ray: a prop piece, an empty blueprint inside (no coins drawn). Already set when the slash lands; no laser
+- The x-ray: a prop piece at hero size, an empty blueprint inside (no coins drawn). Already set when the slash lands; no laser
   sound. When the number lands the box shrinks and fades clear of it, never overlaps it.
 - Finish (engine): props and ink on twos, one warm light, type lands with offset + clearing blur, the series LUTs.
 - Sound: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s, pencil −9 dB or quieter, music clears
@@ -200,7 +204,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   can't view frames can't deliver: stop and tell the owner.
 - Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (−16 ±1 LUFS, true peak
   ≤ −1 dBTP, IG re-encode SSIM ≥ 0.90; writes build/qc.json); plan_check OK; captions match the voice; stamp lands before
-  the music clears; no static. qc.py's motion numbers are information only ("looks like slides" is composition).
+  the music clears; no static (no noise bed, no stacked whooshes). qc.py's motion numbers are information only ("looks like slides" is composition).
 - Scans:
   - Opening: a 10-fps strip of 0–8 s (`python3 engine/contact.py episodes/epNNN/build/reel.mp4 --fps 10 --from 0
     --to 8`): the flame flares and dies by the first word, type never touches the bust or the doc, the slash lands on
