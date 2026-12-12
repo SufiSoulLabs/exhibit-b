@@ -57,9 +57,12 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
   put away in the last line). At most one table per act; every other number is an object doing something. No hands.
 - **Mascot:** `"mascot": {"name": "mascot_bust", "trace": "<the evidence's key value>"}`; on screen in his
   `oneTake.bust.show` windows (ep005: lines 1, 2, 6, 7) and on the end card.
+- Write line 1's tail to fit the kinetic `hit` (≤ ~14 characters: "uncollected", not "never collected").
 - **Cast while you write** (`docs/props.md`): most lines name one concrete object; that noun is the prop. Each prop
   has a job (evidence / metaphor / measure / payoff), performs on its word; the hero prop returns changed by the fix.
   Documents ≤ half the scenes. The x-ray only when the story opens something up.
+- **A hero object in every line:** a line with no prop of its own (a formula, a law strip) carries the villain in with
+  `oneTake.carry`, or the critic finds an empty stretch after the render (ep010's extra render).
 - **Summon words** (check now, not after voicing): a prop is summoned by ONE caption word, and that word must be in
   every line the prop is on screen, including lines it reaches through `oneTake.carry` ("piggy bank" can't summon:
   name it `epNNN_piggy`, summon on "piggy"). Device words match CAPTION tokens ("7%", "$3,366", "W-4"), not the spoken
@@ -83,7 +86,8 @@ anything doubtful at the top of the fact sheet.
 - Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
   assumption also as a small mono line on screen.
 - Rule status: check the enacting record (congress.gov, govinfo.gov, the Federal Register), not eCFR alone (it lagged
-  the 2025 overdraft repeal). A refused source host: ask once to add that exact host (Claude cloud: propose it with the environment tools;
+  the 2025 overdraft repeal). A host the site itself refuses (allowlisted, still blocked): don't try other fetch tools; use another primary source
+  you can read, or show the figure on screen as a labelled example and list it as a doubt. A refused source host: ask once to add that exact host (Claude cloud: propose it with the environment tools;
   the approval prompt is the ask; elsewhere ask the owner); never cite from memory.
 - Fictional exhibit labels ("RECEIPT #007") are fine; say so in the fact sheet.
 - A rate already announced to change within ~6 weeks of posting: use the new one, label its start on screen ("FROM
@@ -134,6 +138,7 @@ when arithmetic is being done. The desk still-life is set dressing.
 - Write the object only; the house style is appended. Record each in `episodes/epNNN/props.json`
   (`[{name, prompt, seed, note?}]`: the GitHub workflow reads it, and it is how a later session regenerates or audits a prop). Copy every picture into `assets/props/` (the renderer only reads there; a missing
   picture now fails the render with its name).
+- Never ask the generator for anything a device draws (a tag, a label, a card): it paints its own, doubling the code one.
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
   of it. Painted text on a dial or label, or a painted cast shadow under the object (the generator adds them despite the
@@ -159,7 +164,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`, `coinArc`/`coinTimes`); copy an existing device's shape.
   ep004 is deliberately not in the ledger (recorded out of order it fails similarity against ep005): don't add it.
 - `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. Run it after every edit and again after
-  build_timeline (the voice checks need the timeline). It enforces, so you needn't re-check by hand: the premium kit
+  build_timeline (the voice checks need the timeline); after editing a caption, re-run build_timeline first or
+  plan_check reads the old highlight chunks. It enforces, so you needn't re-check by hand: the premium kit
   keys, `shot` on every line, complete sources, the kinetic cards (rows, `big`/`hit` length, card 1 ending on the hold
   word), props recorded in props.json and present in assets/props, data-URI quotes, line length and words/s, cue and
   summon words, highlights, slop words, cooldowns and similarity. A cooldown WARN never clears by nudging parameters:
@@ -227,12 +233,13 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     node engine/render.js episodes/epNNN --until <s>                        # partial render from 0
     node engine/render.js episodes/epNNN                                    # full reel, ~13–16 min -> build/reel.mp4
     node engine/render.js episodes/epNNN --audio-only                       # audio changes: then remux, no re-render
+- While the full render runs, write the fact sheet, caption and log entry.
 - The full render blocks a foreground shell past its timeout: run it in the background (Claude Code:
   `run_in_background`; elsewhere `nohup … &`) and wait on the file / log, not by polling every few seconds.
 - **One full render, not three** (each costs ~15 min). Before it, all of:
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
      fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
-  2. `--until 8` (~1 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
+  2. `--until 8` (1–4 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.
 - **HARD GATE: you must SEE the stills before the full render and the full-reel scan before delivery.** A session that
@@ -249,7 +256,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   - Slashes: a 15-fps strip ±0.5 s around each slash (build_timeline prints the times; the hook's in and out too): the
     page changes under the crimson band, the new page already set.
 - **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the
-  1-fps sheet; starts at REVISE, the reel must earn SHIP): a fresh agent that hasn't seen
+  1-fps sheet; starts at REVISE, the reel must earn SHIP; an API rate limit: wait a minute and retry once; a fix after
+  pass 2 that restages a scene gets a third look on stills of the changed lines only, no new render): a fresh agent that hasn't seen
   your reasoning or excuses (no agent tool: the owner pastes the same into a fresh chat). Give it only: the new reel's
   1-fps contact sheet, an ep005 sheet of stills at the same story beats (one per line + the hook; label it "champion,
   stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json (pass 2 only: it doesn't exist before the
