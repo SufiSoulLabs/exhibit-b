@@ -113,6 +113,19 @@ def main():
                     warns.append(f"line {l['id']}: chunk '{' '.join(w['text'] for w in c['words'])}' has {n} highlights (max 1)")
     else:
         warns.append("no build/timeline.json yet: cue words not checked")
+    # AI-giveaway words and engagement bait never ship (adapted from social-media-video-agent's ban list, 12.12.26)
+    SLOP = ["delve", "tapestry", "landscape", "testament", "paramount", "multifaceted", "intricate", "realm", "nuanced",
+            "game-changer", "unlock", "elevate", "here's the truth", "dark truth", "most people don't realize",
+            "nobody talks about", "let's break it down", "buckle up", "you won't believe", "wait until the end",
+            "in a world where", "what if i told you", "did you know", "follow for more", "like and subscribe",
+            "save this", "link in bio", "comment"]
+    for l in ep["lines"]:
+        txt = (l["spoken"] + " " + l["caption"]).lower()
+        for w in SLOP:
+            if re.search(r"\b" + re.escape(w) + r"\b", txt):
+                fails.append(f"line {l['id']}: banned phrase '{w}' (AI giveaway or bait; runbook step 2)")
+    if not ep.get("send"):
+        warns.append('no "send" in episode.json: who forwards this, and the one line they type (runbook step 2)')
     # a prop appears only on a line that names it (owner's ruling, 12.06.26): ep003_card needs "card" in that line
     spoken = {l["id"]: re.sub(r"[^a-z ]", " ", l["spoken"].lower()) for l in ep["lines"]}
     for e in ep["plan"]:

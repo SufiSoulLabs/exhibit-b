@@ -56,7 +56,11 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 6 the x-ray / compounding payoff (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending
 "Otherwise..." so the loop restarts on line 1.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
-- Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
+- Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know", or AI-giveaway
+  words (delve, tapestry, landscape, "nobody talks about", "let's break it down"…): plan_check FAILS them.
+- The send test: set `"send": {"to": "<who>", "says": "<the one line they'd type>"}` in episode.json (ep005:
+  to a friend car-shopping, "don't sign the 84"). If you can't write a line a real person would send, sharpen the
+  villain or the proof before voicing.
 - Line 1 names the evidence AND its number (ep005: "term line says eighty-four months"); the metaphor comes second.
   The payoff number should be spoken by ~15 s, not saved for the second half.
 - One highlight per chunk. If a chunk seems to need two (a comparison: ep005's "to 84: $11,500"), plan_check warns:
@@ -270,10 +274,14 @@ with the caption band, overlapping text, cut-off sheets, odd glyphs, empty cards
 elsewhere (ep005 v7: a taller sheet hit the captions on line 8).
 Then a 15-fps strip from 0.5 s before to 0.5 s after each slash: the page change must happen under the crimson
 band and the new page must already be set (1 fps steps over it; ep005 v8 showed the bare cut both ways).
-Independent critic (once per episode, before delivery): spawn a fresh agent that has NOT seen your reasoning (if your
+Independent critic (once per episode, before delivery; its verdict starts at REVISE and the reel must earn SHIP):
+spawn a fresh agent that has NOT seen your reasoning and never gets your excuses or what you tried (if your
 tool cannot, ask the owner to paste the same material and prompt into a fresh chat). Give
 it only the contact sheet of stills, build/qc.json, docs/brand.md and the one-line topic; ask for SHIP or REVISE,
-the worst defect with its timestamp, and one upgrade. Give it the ep005 contact sheet too, and triage its REVISE
+the worst defect with its timestamp, and one upgrade, judged on: frame-0 scroll-stop, hero scale, clean seams
+(no blank or spliced frames at any cut), no dead holds over 1.8 s outside the twist and end card, nothing clipped
+or in the UI zones, the house fonts (no fallback), clean prop cut-outs, loudness and cue sync (qc.json), and the
+send test. Give it the ep005 contact sheet too, and triage its REVISE
 against ep005: a "defect" that the champion does on purpose (the noir slash, the burn, the punch-word card) is not one. Fix a REVISE before delivering, or tell the owner why not.
 
 ## 9. Deliver
