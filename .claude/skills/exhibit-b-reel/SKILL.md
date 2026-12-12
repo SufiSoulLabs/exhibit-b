@@ -215,6 +215,11 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     node engine/render.js episodes/epNNN --audio-only                       # audio changes: then remux, no re-render
 - The full render blocks a foreground shell past its timeout: run it in the background (Claude Code:
   `run_in_background`; elsewhere `nohup … &`) and wait on the file / log, not by polling every few seconds.
+- **One full render, not three** (each costs ~15 min). Before it, all of:
+  1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
+     fell between per-line stills).
+  2. `--until 8` (~1 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s).
+  3. The critic's first pass on those stills (below); fix its REVISE before rendering.
 - **HARD GATE: you must SEE the stills before the full render and the full-reel scan before delivery.** A session that
   can't view frames can't deliver: stop and tell the owner.
 - Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (−16 ±1 LUFS, true peak
@@ -228,7 +233,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     overlapping text, cut-off sheets, odd glyphs, empty cards, broken images.
   - Slashes: a 15-fps strip ±0.5 s around each slash (build_timeline prints the times; the hook's in and out too): the
     page changes under the crimson band, the new page already set.
-- **Independent critic** (once per episode; starts at REVISE, the reel must earn SHIP): a fresh agent that hasn't seen
+- **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the
+  1-fps sheet; starts at REVISE, the reel must earn SHIP): a fresh agent that hasn't seen
   your reasoning or excuses (no agent tool: the owner pastes the same into a fresh chat). Give it only: the new reel's
   1-fps contact sheet, an ep005 sheet of stills at the same story beats (one per line + the hook; label it "champion,
   stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json, docs/brand.md and the one-line topic.
@@ -263,5 +269,5 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 5. Stills seen for every line; egg hidden at its neighbouring stations; boxes centred; 360 px legibility.
 6. qc.py pass (loudness, peak, SSIM); burn tracks freshly downloaded for this version.
 7. Opening strip, full 1-fps scan and slash strips seen, all clean.
-8. Critic SHIP (or REVISE answered to the owner); compared with ep005 at matching beats.
+8. Pre-render: 2-s stills, `--until 8` strip, critic pass 1. One full render. Critic SHIP (or REVISE answered to the owner); compared with ep005 at matching beats.
 9. Master + review copy + caption + fact sheet sent; log, topics, ledger `--record`, pushed.
