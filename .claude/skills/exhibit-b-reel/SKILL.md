@@ -244,6 +244,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   0. Any change to line 1's hold shifts every timestamp after it: redo the stills after it, before critic pass 1.
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
      fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
+  1b. `node engine/render.js episodes/epNNN --stills beats`: stills at frame 0, the cold open and every line's
+     midpoint, each with a layout report (broken images, text over text, text cut by the edge, a prop shown twice)
+     and a SCALE line wherever your hero is under 70% of ep005's at the same beat (`docs/champion_beats.json`).
+     Clear every flag and SCALE line, or say in the delivery why the smaller hero is deliberate.
   2. `--until 8` (1–4 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.

@@ -498,5 +498,18 @@ window.collectCues = function () {
   if (hw) out.push({ t: hw[0] - .04, sfx: 'slide2', gain: -3 }, { t: hw[0], sfx: 'boom', gain: 0 }, { t: hw[1] - .04, sfx: 'slide', gain: -5 });
   return out;
 };
+// Typography (12.12.26): display text gets typeset apostrophes and quotes (W-2’s, “OK”), never typewriter ones.
+// Text nodes only, after each frame is built, so style attributes and the caption data are untouched.
+function smartText(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    const v = n.nodeValue;
+    if (v.indexOf("'") < 0 && v.indexOf('"') < 0) continue;
+    n.nodeValue = v.replace(/(\w)'(\w)/g, '$1\u2019$2').replace(/'(\d\d)\b/g, '\u2019$1')
+      .replace(/(^|[\s(\[])'/g, '$1\u2018').replace(/'/g, '\u2019')
+      .replace(/(^|[\s(\[])"/g, '$1\u201C').replace(/"/g, '\u201D');
+  }
+}
+{ const raw = window.renderAt; window.renderAt = t => { raw(t); smartText(document.getElementById('stage')); }; }
 </script>
 </body></html>

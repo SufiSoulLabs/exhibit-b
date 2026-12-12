@@ -63,6 +63,45 @@ async function openPage(browser, port) {
   return page;
 }
 
+// Layout audit of the frame on screen (12.12.26, after the video-agent repo's DOM telemetry): reads where every
+// picture and piece of text actually sits. Stage coordinates (1080 x 1920). Flags what the stills check by eye.
+function audit() {
+  const st = document.getElementById('stage'), R = st.getBoundingClientRect(), k = 1080 / R.width;
+  const conv = r => ({ x: (r.left - R.left) * k, y: (r.top - R.top) * k, w: r.width * k, h: r.height * k });
+  const box = el => conv(el.getBoundingClientRect());
+  const shown = el => { for (let e = el; e && e !== st; e = e.parentElement) { const c = getComputedStyle(e);
+    if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity < .15) return false; } return true; };
+  const vis = b => Math.max(0, Math.min(1080, b.x + b.w) - Math.max(0, b.x)) * Math.max(0, Math.min(1920, b.y + b.h) - Math.max(0, b.y));
+  const frac = b => vis(b) / Math.max(1, b.w * b.h);
+  const flags = [], SET = /^(desk|desk_[a-z]+|mascot_bust|lamp|bg_[a-z_]+|stamper)$/;
+  const imgs = [...st.querySelectorAll('img')].filter(shown);
+  imgs.forEach(i => { if (i.complete && i.naturalWidth === 0) flags.push('broken image ' + i.src.split('/').pop()); });
+  const props = imgs.map(i => ({ name: decodeURIComponent(i.src.split('/').pop().replace(/\.png.*$/, '')), ...box(i) }))
+    .filter(p => frac(p) > .5 && p.w > 30 && !SET.test(p.name));
+  const by = {}; props.forEach(p => { (by[p.name] = by[p.name] || []).push(p); });
+  Object.entries(by).forEach(([n, ps]) => { const big = ps.filter(p => vis(p) > 1080 * 1920 * .01);
+    if (big.length === 2 && Math.abs(big[0].x - big[1].x) + Math.abs(big[0].y - big[1].y) > 40)
+      flags.push(`${n} shown twice (x ${big.map(p => Math.round(p.x)).join(' and ')})`); });
+  // the hero: the largest visible prop or document (documents are slip() sheets, marked data-doc)
+  const docs = [...st.querySelectorAll('[data-doc]')].filter(shown).map(e => ({ name: 'document', ...box(e) }));
+  const hero = [...props.filter(p => !/coin|chip/.test(p.name)), ...docs].sort((a, b) => vis(b) - vis(a))[0];
+  // text, measured by its letters (a Range), not its container
+  const texts = [], w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (n.nodeValue.trim().length < 2 || !shown(n.parentElement)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(n); const b = conv(rg.getBoundingClientRect());
+    if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: n.nodeValue.trim().slice(0, 24), ...b });
+  }
+  texts.forEach(b => { if (frac(b) > .6 && frac(b) < .999) flags.push(`text "${b.s}" cut by the frame edge`); });
+  for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+    const a = texts[i], b = texts[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    if (a.s !== b.s && Math.max(a.h, b.h) < 2.5 * Math.min(a.h, b.h) && ox > 4 && oy > .35 * Math.min(a.h, b.h) && ox * oy > .5 * Math.min(a.w * a.h, b.w * b.h) && frac(a) > .9 && frac(b) > .9)
+      flags.push(`text over text: "${a.s}" / "${b.s}"`); }
+  return { hero: hero ? { name: hero.name, w: Math.round(Math.min(hero.w, 1080)), h: Math.round(Math.min(hero.h, 1920)),
+           area_pct: +(100 * vis(hero) / (1080 * 1920)).toFixed(1) } : null,
+           props: props.length, texts: texts.length, flags: [...new Set(flags)].slice(0, 12) };
+}
+
 async function shot(page, t, file, type = 'jpeg') {
   await page.evaluate(t => renderAt(t), t);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {}))));
@@ -151,11 +190,32 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
   try {
     if (stillsArg) {
       const page = await openPage(browser, port);
-      for (const t of stillsArg.split(',').map(Number)) {
+      // "--stills beats": frame 0, the cold open's middle, and each line's midpoint: the champion-comparison beats
+      const hw = stillsArg === 'beats' ? await page.evaluate(() => (typeof hookWin === 'function' && hookWin()) || null) : null;
+      const times = stillsArg === 'beats'
+        ? [0, hw ? +((hw[0] + hw[1]) / 2).toFixed(2) : 5.5, ...TL.lines.map(l => +((l.start + l.end) / 2).toFixed(2))]
+        : stillsArg.split(',').map(Number);
+      const report = [];
+      for (const t of times) {
         const f = path.join(build, `still_${t.toFixed(2)}.png`);
         await shot(page, t, f, 'png');
-        console.log(f);
+        const a = await page.evaluate(audit);
+        a.t = t; a.line = (TL.lines.find(l => t >= l.start && t < l.next) || {}).id ?? null;
+        report.push(a);
+        console.log(f + (a.flags.length ? '\n   ' + a.flags.join('\n   ') : '') +
+          (a.hero ? `\n   hero ${a.hero.name} ${a.hero.w}x${a.hero.h}px, ${a.hero.area_pct}% of frame` : '\n   hero: none'));
       }
+      fs.writeFileSync(path.join(build, 'audit.json'), JSON.stringify(report, null, 1));
+      // hero scale against the champion at the same beat (docs/champion_beats.json: ep005's audit at "beats")
+      const champ = path.join(ROOT, 'docs/champion_beats.json');
+      if (stillsArg === 'beats' && fs.existsSync(champ) && EP.id !== 'ep005') {
+        const C = JSON.parse(fs.readFileSync(champ, 'utf8')), names = ['0 s', 'cold open', ...TL.lines.map(l => 'line ' + l.id)];
+        report.forEach((a, i) => { const c = C[i] && C[i].hero, m = a.hero;
+          if (c && (!m || m.area_pct < .7 * c.area_pct))
+            console.log(`SCALE  ${names[i]}: hero ${m ? m.area_pct + '%' : 'none'} of frame vs ep005 ${c.area_pct}% (bring it up to ~${Math.round(.85 * c.area_pct)}%+)`); });
+      }
+      const n = report.reduce((k, a) => k + a.flags.length, 0);
+      console.log(`layout audit: ${n} flag(s) in ${report.length} still(s) -> build/audit.json`);
       return;
     }
     const cuePage = await openPage(browser, port);

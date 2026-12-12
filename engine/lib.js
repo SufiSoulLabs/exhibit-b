@@ -430,7 +430,7 @@ function tag(text, bg, fg, size = 22) {
 }
 // paper slip / ledger card
 function slip(inner, { w = 640, rule = C.ink, noir = false, pad = 34 } = {}) {
-  return `<div style="width:${w}px;box-sizing:border-box;background:${noir ? C.noir2 : `${RELIEF} 0 0/1080px 1920px,#FBF8F1`};background-blend-mode:${noir ? 'normal' : 'overlay'};border-top:5px solid ${rule};padding:${pad}px;box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${inner}</div>`;
+  return `<div data-doc="1" style="width:${w}px;box-sizing:border-box;background:${noir ? C.noir2 : `${RELIEF} 0 0/1080px 1920px,#FBF8F1`};background-blend-mode:${noir ? 'normal' : 'overlay'};border-top:5px solid ${rule};padding:${pad}px;box-shadow:0 1px 0 rgba(22,31,48,.08),0 22px 30px -18px rgba(22,31,48,.28)">${inner}</div>`;
 }
 function ledgerRow(label, value, { color = C.ink, valColor = color, size = 27, line = C.hair, extra = '' } = {}) {
   return `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:2px dotted ${line};${mono(size, color)}${extra}"><span>${label}</span><span style="color:${valColor};position:relative">${value}</span></div>`;
