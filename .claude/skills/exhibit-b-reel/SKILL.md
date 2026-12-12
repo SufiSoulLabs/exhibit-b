@@ -38,8 +38,10 @@ like an ad.
   cloud environment: the owner should start it in the Exhibit B environment (the one holding the studio key). Only
   if that's not possible: render on GitHub with the
   `render-reel` workflow (`.github/workflows/render-reel.yml`: voice, props, stills or a full render on GitHub's
-  runner, which has the studio key and Chromium; output is a run artifact; `share-review` puts reels on a draft
-  release the owner can open). Deliver by sending the owner the release link instead of the file.
+  runner, which has the studio key and Chromium; inputs: `episode` as "episodes/epNNN", voice, props, stills,
+  and the two licensed links, which the workflow reads from the event file and masks, never from env). The output is
+  a run artifact kept 1 day (the repo is public); a failing plan_check stops the run, a failing QC fails it after
+  upload. Deliver by sending the owner the run link; they download the reel within the day.
 - Next case number: last row of `docs/log.md` + 1. Folder: `episodes/epNNN/`.
 
 ## 1. Topic and evidence
