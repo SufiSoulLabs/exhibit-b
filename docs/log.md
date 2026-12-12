@@ -13,4 +13,4 @@
 
 Runbook 12.12.26 (after test run 4, ep007 fresh build): its 12 gaps folded in, and the runbook consolidated (4,667 → ~3,300 words: non-premium and scenes.js paths cut, history moved out, steps in run order, a ship checklist at the end). Engine: render.js fails with the names of missing images; build_timeline prints the slash times. ep007 was built before the send test existed (no `send`).
 
-Owner on ep007 v1 (12.12.26): "pretty good" (read as below champion). Test run 4 had 4 serious gaps, so the stop rule's count (2 clean runs in a row + champion-level) starts at test run 5, the first on the consolidated runbook.
+Owner on ep007 v1 (12.12.26): "almost a champion" (not judged seriously until the test runs are done). Test run 4 had 4 serious gaps, so the stop rule's count (2 clean runs in a row + champion-level) starts at test run 5, the first on the consolidated runbook.
