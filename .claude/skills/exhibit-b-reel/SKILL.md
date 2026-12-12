@@ -31,6 +31,10 @@ like an ad.
   The key is injected by the session's network proxy (elsewhere: the `EXHIBIT_KEY` env var); never ask for it, never print it. If a studio call
   returns 401/403 or the host is refused, stop and tell the owner (the environment's network secret is missing).
   A 502/504 is a cold start, not an error: wait 60 s and retry, up to 3 times, before telling the owner.
+- If the studio is unreachable from your session, or the browser can't be installed: render on GitHub with the
+  `render-reel` workflow (`.github/workflows/render-reel.yml`: voice, props, stills or a full render on GitHub's
+  runner, which has the studio key and Chromium; output is a run artifact; `share-review` puts reels on a draft
+  release the owner can open). Deliver by sending the owner the release link instead of the file.
 - Next case number: last row of `docs/log.md` + 1. Folder: `episodes/epNNN/`.
 
 ## 1. Topic and evidence
@@ -45,7 +49,8 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
 - Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
 - One highlight per chunk. If a chunk seems to need two (a comparison: ep005's "to 84: $11,500"), plan_check warns:
-  don't decide it yourself, flag it to the owner at delivery (owner 12.08.26: "discuss it if it happens again").
+  if it's a comparison, don't decide it yourself, flag it to the owner at delivery; any other double is a
+  mistake: fix it (owner 12.08.26: "discuss it if it happens again").
 - One number, one value: if a figure is on screen anywhere (flash-forward, x-ray, doc), the voice and caption say that
   same figure, not a rounded one (ep006 showed $33,660 while the caption read $33,000).
 - Numbers are spoken in words in `spoken`, and written as digits in `caption` with `*word*` highlight marks
@@ -83,7 +88,8 @@ for the owner at the top of the fact sheet.
 - Fictional exhibit labels ("LINE 22", "PAY STUB #022") are fine; say so in the fact sheet.
 
 ## 4. Episode files
-Copy `episodes/ep005/episode.json` (the champion's kit: premium, one take, the opening) into `episodes/epNNN/` and rewrite it, including its `plan` (step 7). No scenes.js:
+Copy `episodes/ep005/episode.json` (the champion's kit: premium, one take, the opening) into `episodes/epNNN/` and rewrite it
+(always ep005, never the newest episode: a copy of the last one fails similarity), including its `plan` (step 7). No scenes.js:
 episodes are plans over the device library (ep001 is the one legacy scenes.js episode).
 `episode.json`: `id, case, topic, title, fps 30, lead_in .15 (premium: 1.0, see step 8), acts[4] {name, tab}, lines[8]
 {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?, hold?}, music "noir_B_piano_c.wav",
@@ -127,7 +133,8 @@ without a summoning word. The adding machine is not a default: use it only when 
 being done (a total being added up, a tape printing numbers). The desk still-life is set dressing, not a prop.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
 Write the object only; the house style is appended automatically. Then LOOK at `props/<name>.png`:
-reject and re-roll (`--seed 8, 9…`) if it is cute or childish (no piggy banks: brand.md "Props must be aesthetic"), if it has letters/numbers on it, is glossy, saturated orange, or the
+If after 3 seeds the model still won't draw the pose or state, change the plan to fit a good picture you have,
+and update that prop's prompt in `props.json` so prompt and picture match. Reject and re-roll (`--seed 8, 9…`) if it is cute or childish (no piggy banks: brand.md "Props must be aesthetic"), if it has letters/numbers on it, is glossy, saturated orange, or the
 cut-out ate part of the object. Shared props live in `assets/props/` (adding machine `adder.png`, `jar.png`,
 `jar_plain.png` for x-rays, `desk.png`); episode props are generated into `episodes/epNNN/props/` and MUST be copied into `assets/props/`
 (the renderer only reads there).
@@ -137,17 +144,21 @@ cut-out ate part of the object. Shared props live in `assets/props/` (adding mac
 `engine/devices.js` (catalogue, layers and cooldowns in `docs/devices.json`); ep002's plan is the worked example of
 every parameter. Words in `p` land on their word, and are matched against the line's CAPTION tokens (write "7%",
 "$3,366", "W-4" as the caption does, not the spoken "seven"); a word that isn't in the caption crashes the render.
-A prop is summoned by ONE caption word, and that word must appear in every line the prop performs on ("piggy bank"
+A prop is summoned by ONE caption word, and that word must appear in every line the prop is on screen, including
+lines it reaches through `oneTake.carry` ("piggy bank"
 can't summon; name it `ep006_piggy` and summon on "piggy"); check this before voicing, or you re-voice a line. Then:
     python3 engine/plan_check.py episodes/epNNN            # devices exist, cue words spoken, numbers sourced,
                                                             # cooldowns, similarity to the last 10 episodes
 Fix every FAIL. A cooldown WARN never clears by changing parameters (plan_check can't see them): vary the device or
-note in the log why it's reused. The premium spine (`hook_document` open, `summon_prop`, `refile_document` fix) is
-exempt: it is the series' frame. Every other device: never more than 2 episodes in a row. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
+note in the log why it's reused. The premium spine (`hook_document` open, `summon_prop`, `refile_document` fix, `verdict_card` on line 7) is
+exempt: it is the series' frame. Every other device: never more than 2 episodes in a row (plan_check FAILS a 3rd).
+Similarity reads device names, docs, props and SOME params (x, y, w): never lower it by nudging coordinates; change
+what the scene does. On a cooldown or similarity warning, vary the device (new params, a new variant) or write a new
 device into `engine/devices.js` + `docs/devices.json`: each episode should add or vary at least one rotating device,
 so the library grows toward 200 episodes. After delivery: `plan_check.py episodes/epNNN --record` (the ledger,
 `docs/device_ledger.json`), and again after every redelivery that changes the plan (ep005's entry was stale
-until 12.07.26). A test run that doesn't ship is removed from the ledger (and its folder renamed `epNNN_<topic>_test`), or it
+until 12.07.26). A test run that doesn't ship is removed from the ledger (and its folder renamed `epNNN_<topic>_test`) by the
+session that makes the replacement episode, as its first step, or it
 skews the next episode's cooldown and similarity checks. ep004 is not in the ledger (recorded out of order it would fail similarity against ep005). The craft rules below apply to every device.
 ### Legacy notes (scene craft)
 Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (camera and depth layers),
@@ -165,7 +176,8 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
   overlaps it (check the still at the number's word). In premium reels the x-rayed prop is already set when the slash
   lands (no fade-in after the slash) and there is no laser sound (cut for good, brand.md).
 - A prop that returns changed by the fix (ep006's umbrella opened → furled) keeps its summoning name and swaps the
-  picture with `prop.img` in the fix device. `box_reveal`'s payoff number takes `format: "pct"` and `size` (ep006).
+  picture with `prop.img` in the fix device. `box_reveal`'s payoff number takes `fmt` from `NUMFMT` in devices.js (`pct` → 16,378%, `int` → 38;
+  default dollars) and `size`.
 - `meter_run` (the counter card): a row carried over from the previous line must be repeated in this line's `drums`
   with a word from THIS line (else the render crashes); set `rows` to the card's final row count so it never jumps in
   height; `coins {word, n}` drops coins from the card into the villain's slot (ep006).
