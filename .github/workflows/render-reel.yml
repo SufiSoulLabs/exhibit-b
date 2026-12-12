@@ -1,0 +1,133 @@
+name: render-reel
+# Renders an episode on GitHub's runner, which can reach the Modal studio with the EXHIBIT_KEY secret
+# and has a real Chromium. Run it from the Actions tab or the API (workflow_dispatch).
+#   episode: episodes/epNNN
+#   voice:   none | all | 1,3 (lines to (re)voice through the studio; "all" voices every line)
+#   props:   true = generate every prop listed in <episode>/props.json that is not yet in assets/props
+#   commit:  true = commit new vo/ and props back to the branch (the repo stays the source of truth)
+#   stills:  comma list of times = stills only (no full render)
+#   match_url / paper_url: the episode's licensed Epidemic Sound takes (build/sfx_dl), for make_burn.py
+# Outputs one artifact: reel.mp4, the review copy, qc.json, contact sheets, stills, props.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "Episode folder, e.g. episodes/ep007", required: true }
+      voice: { description: "none | all | comma list of line ids", default: "none" }
+      seed: { description: "Voice / prop seed", default: "7" }
+      props: { description: "Generate missing props from props.json", type: boolean, default: false }
+      commit: { description: "Commit new voice and props back", type: boolean, default: true }
+      stills: { description: "Stills only, e.g. 0,1.5,6,12 (empty = full render)", default: "" }
+      match_url: { description: "Licensed match take URL (optional)", default: "" }
+      paper_url: { description: "Licensed paper take URL (optional)", default: "" }
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXHIBIT_KEY: ${{ secrets.EXHIBIT_KEY }}
+      EP: ${{ inputs.episode }}
+      WORKERS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm install --no-audit --no-fund
+          npm i --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+          pip install -q -r requirements.txt
+      - name: Check the episode path
+        run: |
+          case "$EP" in episodes/*) ;; *) echo "episode must be under episodes/"; exit 1;; esac
+          test -f "$EP/episode.json"
+      - name: Voice
+        if: inputs.voice != 'none'
+        env: { ONLY: "${{ inputs.voice }}", SEED: "${{ inputs.seed }}" }
+        run: |
+          if [ "$ONLY" = "all" ]; then python3 engine/studio.py voice "$EP" --seed "$SEED"
+          else python3 engine/studio.py voice "$EP" --only "$ONLY" --seed "$SEED"; fi
+      - name: Props
+        if: inputs.props
+        env: { SEED: "${{ inputs.seed }}" }
+        run: |
+          python3 - <<'PY'
+          import json, os, shutil, subprocess
+          from pathlib import Path
+          ep = Path(os.environ["EP"])
+          spec = ep / "props.json"
+          if not spec.exists():
+              raise SystemExit(f"{spec} not found")
+          for p in json.loads(spec.read_text()):
+              dst = Path("assets/props") / f"{p['name']}.png"
+              if dst.exists() and not p.get("force"):
+                  print("have", dst); continue
+              seed = str(p.get("seed", os.environ["SEED"]))
+              subprocess.run(["python3", "engine/studio.py", "prop", str(ep), p["name"], p["prompt"], "--seed", seed], check=True)
+              shutil.copy(ep / "props" / f"{p['name']}.png", dst)
+              print("made", dst)
+          PY
+      - name: Commit voice and props
+        if: inputs.commit && (inputs.voice != 'none' || inputs.props)
+        run: |
+          git config user.name "exhibit-b render"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$EP/vo" "$EP/props" assets/props 2>/dev/null || true
+          git reset -q "$EP/vo/raw" 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "$EP: voice/props from render-reel run ${{ github.run_id }}"
+            git push
+          fi
+      - name: Licensed burn
+        if: inputs.match_url != '' && inputs.paper_url != ''
+        env: { MATCH: "${{ inputs.match_url }}", PAPER: "${{ inputs.paper_url }}" }
+        run: |
+          echo "::add-mask::$MATCH"; echo "::add-mask::$PAPER"
+          mkdir -p "$EP/build/sfx_dl"
+          curl -fsSL "$MATCH" -o "$EP/build/sfx_dl/match.mp3"
+          curl -fsSL "$PAPER" -o "$EP/build/sfx_dl/paper.mp3"
+          python3 engine/make_burn.py "$EP" "$EP/build/sfx_dl/match.mp3" "$EP/build/sfx_dl/paper.mp3"
+      - name: Timeline and plan check
+        run: |
+          python3 engine/build_timeline.py "$EP"
+          if grep -q '"plan"' "$EP/episode.json"; then python3 engine/plan_check.py "$EP" || true; fi
+      - name: Stills
+        if: inputs.stills != ''
+        env: { STILLS: "${{ inputs.stills }}" }
+        run: node engine/render.js "$EP" --stills "$STILLS"
+      - name: Render, QC, review copy, contact sheet
+        if: inputs.stills == ''
+        run: |
+          node engine/render.js "$EP"
+          B="$EP/build"
+          python3 engine/qc.py "$B/reel.mp4" || echo "QC gate did not pass (see qc.json)"
+          python3 engine/contact.py "$B/reel.mp4"
+          ffmpeg -v error -y -i "$B/reel.mp4" -vf scale=720:-2 -c:v libx264 -crf 30 -preset slow -c:a aac -b:a 96k "$B/reel_review.mp4"
+          ls -la "$B"
+      - name: Name the artifact
+        id: name
+        run: echo "name=$(basename "$EP")-run${{ github.run_id }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            ${{ inputs.episode }}/build/reel.mp4
+            ${{ inputs.episode }}/build/reel_review.mp4
+            ${{ inputs.episode }}/build/qc.json
+            ${{ inputs.episode }}/build/contact_*.png
+            ${{ inputs.episode }}/build/still_*.png
+            ${{ inputs.episode }}/build/timeline.json
+            ${{ inputs.episode }}/props/*.png
