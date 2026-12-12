@@ -79,6 +79,12 @@
    "layer": "rotating",
    "cooldown": 1,
    "what": "the same document stays put; each spoken figure gets a ruled box on its row; a source line is typed under the sheet (numbers on the evidence, not on strips)"
+  },
+  "deal_hand": {
+   "family": "deal",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "numbers as dealt hands (ep007): the villain deck deals face-down hands of cards onto the desk, one per beat (a half hand is two cards); spread fans them open; a typeset counter beside the deck lands each figure (count.from carries the last line's figure). Noir: hands overlap in a lamp pool, more/rival deal on their words, the payoff counts up under them."
   }
  },
  "seams": {

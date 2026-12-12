@@ -2,7 +2,7 @@
  "id": "ep007",
  "case": "007",
  "topic": "Buy now, pay later",
- "title": "The scissors on your receipt",
+ "title": "The deck on your receipt",
  "fps": 30,
  "lead_in": 1.0,
  "tail": 2.7,
@@ -12,12 +12,12 @@
    "tab": "01 RECEIPT"
   },
   {
-   "name": "THE CUTS",
-   "tab": "02 CUTS"
+   "name": "THE HANDS",
+   "tab": "02 HANDS"
   },
   {
-   "name": "THE LOAN",
-   "tab": "03 LOAN"
+   "name": "THE TABLE",
+   "tab": "03 TABLE"
   },
   {
    "name": "THE FIX",
@@ -27,46 +27,46 @@
  "music": "noir_B_piano_c.wav",
  "music_noir": "noir_A_jazz_c.wav",
  "hook": {
-  "after_word": "interest",
-  "until_word": "scissors",
-  "kicker": "PAY IN 4 // ONE YEAR",
+  "after_word": "4.",
+  "until_word": "deck",
+  "kicker": "ONE BORROWER // ONE YEAR",
   "value": "38",
-  "sub": "DUE DATES · 9.5 LOANS × 4"
+  "sub": "PAYMENTS DUE · 9.5 LOANS × 4"
  },
  "kinetic": [
   [
    [
-    "Your receipt says:",
+    "Your receipt's",
     "lead",
     true
    ],
    [
-    "pay in 4,",
-    "big",
+    "last line",
+    "big"
+   ],
+   [
+    "says",
+    "lead",
     true
    ],
    [
-    "0% interest.",
+    "pay in 4.",
     "hit"
    ]
   ],
   [
    [
-    "Those are",
+    "That's a",
     "lead",
     true
    ],
    [
-    "scissors,",
+    "deck of cards,",
     "big",
     true
    ],
    [
-    "and they work for the",
-    "lead"
-   ],
-   [
-    "store.",
+    "dealing you in.",
     "hit"
    ]
   ]
@@ -80,19 +80,19 @@
   "at": "end"
  },
  "tts_speaker": "Ryan",
- "tts_tempo": 1.1,
- "villain": "ep007_scissors",
+ "tts_tempo": 1.06,
+ "villain": "ep007_deck",
  "lines": [
   {
    "id": 1,
+   "act": 0,
+   "spoken": "Your receipt's last line says pay in four. That's a deck of cards, dealing you in.",
+   "caption": "Your receipt's *last line* says *pay in 4.* That's a *deck* of cards, *dealing* you in.",
+   "seam": "carry",
    "hold": {
-    "after": "interest.",
+    "after": "4.",
     "sec": 0.8
    },
-   "act": 0,
-   "spoken": "Your receipt says: pay in four, zero interest. Those are scissors, and they work for the store.",
-   "caption": "Your receipt says: *pay in 4,* *0% interest.* Those are *scissors,* and they work for the *store.*",
-   "seam": "carry",
    "shot": {
     "key": {
      "x": 34,
@@ -113,11 +113,11 @@
   {
    "id": 2,
    "act": 0,
-   "spoken": "Feels free. The price comes apart in four; the scissors close. Tidy.",
-   "caption": "Feels *free.* The price comes apart in *four;* the scissors close. *Tidy.*",
-   "seam": "sheet",
+   "spoken": "Four small cards instead of one big price. The deck feels light. Painless.",
+   "caption": "Four small *cards* instead of one *big price.* The *deck* feels light. *Painless.*",
+   "seam": "left",
    "punch": [
-    "tidy"
+    "painless"
    ],
    "shot": {
     "key": {
@@ -139,8 +139,8 @@
   {
    "id": 3,
    "act": 1,
-   "spoken": "The C.F.P.B. explains it: a quarter at checkout, then three more, two weeks apart.",
-   "caption": "The *CFPB* explains it: a *quarter* at checkout, then *3 more,* 2 weeks apart.",
+   "spoken": "The average loan: a hundred thirty-five dollars. A quarter now, three more every two weeks.",
+   "caption": "The average loan: *$135.* A *quarter* now, three *more* every two *weeks.*",
    "seam": "left",
    "shot": {
     "key": {
@@ -154,8 +154,8 @@
   {
    "id": 4,
    "act": 1,
-   "spoken": "The average borrower used the scissors nine and a half times a year.",
-   "caption": "The average borrower used the scissors *9.5* times a year.",
+   "spoken": "The deck dealt the average borrower nine and a half hands a year.",
+   "caption": "The *deck* dealt the average *borrower* *9.5 hands* a year.",
    "seam": "carry",
    "shot": {
     "key": {
@@ -169,14 +169,14 @@
   {
    "id": 5,
    "act": 1,
-   "spoken": "Four cuts a receipt: thirty-eight due dates. Snug.",
-   "caption": "*4* cuts a receipt: *38* due dates. *Snug.*",
-   "vacuum_after": 0.26,
-   "gap_after": 0.56,
+   "spoken": "Four cards a hand. That deck is thirty-eight payments a year. Festive.",
+   "caption": "Four *cards* a hand. That deck is *38 payments* a year. *Festive.*",
    "seam": "slash",
    "punch": [
-    "snug"
+    "festive"
    ],
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
    "light": {
     "word": "38",
     "d": 1.4
@@ -193,11 +193,11 @@
   {
    "id": 6,
    "act": 2,
-   "noir": true,
-   "spoken": "That's thirty-eight due dates a year. Sixty-three percent ran several at once.",
-   "caption": "That's *38* due dates a year. *63%* ran several at once.",
-   "vacuum_after": 0.5,
+   "spoken": "Most held several hands at once. Sixty-three percent. A third played different dealers.",
+   "caption": "Most held *several* hands at once. *63%.* A *third* played different *dealers.*",
    "seam": "up",
+   "noir": true,
+   "vacuum_after": 0.5,
    "shot": {
     "key": {
      "x": 45,
@@ -210,10 +210,10 @@
   {
    "id": 7,
    "act": 3,
-   "noir": true,
-   "spoken": "So it was never free. It's a loan, cut to look small.",
-   "caption": "So it was never *free.* It's a *loan,* cut to look *small.*",
+   "spoken": "So it was never free money. It's a loan, dealt in fours.",
+   "caption": "So it was never *free money.* It's a *loan,* dealt in *fours.*",
    "seam": "slash",
+   "noir": true,
    "shot": {
     "key": {
      "x": 48,
@@ -230,11 +230,11 @@
   {
    "id": 8,
    "act": 3,
-   "coda": true,
-   "spoken": "Can't pay it once? Then you can't pay it four times. Put the scissors away. Otherwise...",
-   "caption": "Can't pay it *once?* Then you can't pay it *4 times.* Put the scissors away. *Otherwise…*",
-   "gap_after": 0.1,
+   "spoken": "Read the last line. Can't pay it whole? Fold. Put the deck away. Otherwise...",
+   "caption": "Read the *last line.* Can't pay it *whole?* *Fold.* Put the *deck* away. *Otherwise…*",
    "seam": "cut",
+   "coda": true,
+   "gap_after": 0.1,
    "shot": {
     "key": {
      "x": 36,
@@ -252,10 +252,10 @@
    "p": {
     "title": "THE RECEIPT",
     "tag": "PAY IN 4",
-    "tagWord": "4,",
+    "tagWord": "4.",
     "doc": {
      "title": "RECEIPT #007",
-     "sub": "ONLINE ORDER // CHECKOUT",
+     "sub": "SALE // SPLIT PAY AT CHECKOUT",
      "rows": [
       [
        "SUBTOTAL",
@@ -263,25 +263,28 @@
        "dim"
       ],
       [
-       "PAY IN 4 · 0% INTEREST",
-       "$33.75 × 4"
-      ],
-      [
        "DUE TODAY",
-       "$33.75",
+       "$33.75"
+      ],
+      [
+       "INTEREST",
+       "0%",
        "dim"
       ],
       [
-       "NEXT 3 PAYMENTS",
-       "EVERY OTHER WEEK",
-       "dim"
+       "PLAN",
+       "PAY IN 4"
       ]
      ],
      "file": "007-A",
-     "seed": 135
+     "seed": 71,
+     "bank": {
+      "name": "MERCER & VANE DRY GOODS",
+      "form": "TILL 2"
+     }
     },
-    "row": 1,
-    "punch": "scissors",
+    "row": 3,
+    "punch": "deck",
     "cam0": [
      1.14,
      540,
@@ -289,7 +292,7 @@
      0,
      0
     ],
-    "titleSize": 180,
+    "titleSize": 170,
     "titleY": 330,
     "tagY": 530,
     "at": {
@@ -303,15 +306,15 @@
    "device": "summon_prop",
    "p": {
     "box": {
-     "word": "free.",
+     "word": "cards",
      "row": 1
     },
     "prop": {
-     "name": "ep007_scissors",
-     "word": "scissors",
-     "w": 360,
-     "x": 610,
-     "y": 890,
+     "name": "ep007_deck",
+     "word": "deck",
+     "w": 330,
+     "x": 650,
+     "y": 860,
      "job": "metaphor"
     }
    }
@@ -320,130 +323,181 @@
    "line": 3,
    "device": "ledger_strips",
    "p": {
-    "eyebrow": "PAY IN 4 // HOW IT'S CUT",
+    "y0": 590,
+    "gap": 112,
     "strips": [
      {
       "word": "quarter",
-      "label": "01 · 25% AT CHECKOUT",
-      "status": "TODAY",
-      "statusWord": "checkout,"
+      "label": "PAYMENT 1 · TODAY",
+      "status": "$33.75",
+      "color": "crimson"
      },
      {
-      "word": "3",
-      "label": "02 · 3 MORE PAYMENTS",
-      "status": "EVERY 2 WEEKS",
-      "statusWord": "apart.",
+      "word": "three",
+      "label": "PAYMENT 2 · WEEK 2",
+      "status": "$33.75",
+      "color": "crimson"
+     },
+     {
+      "word": "more",
+      "label": "PAYMENT 3 · WEEK 4",
+      "status": "$33.75",
+      "color": "crimson"
+     },
+     {
+      "word": "weeks.",
+      "label": "PAYMENT 4 · WEEK 6",
+      "status": "$33.75",
       "color": "crimson"
      }
     ],
+    "footnote": {
+     "word": "weeks.",
+     "text": "4 × $33.75 = $135.00 · NO INTEREST"
+    },
     "fig": {
-     "word": "apart.",
-     "text": "FIG 1. CFPB, BNPL MARKET SPOTLIGHT, DEC. 2025"
+     "word": "average",
+     "text": "SOURCE · CFPB, DEC. 2025"
+    },
+    "w": 660,
+    "cam": [
+     [
+      150,
+      380,
+      930,
+      1110,
+      0.9
+     ],
+     [
+      150,
+      380,
+      930,
+      1110,
+      0.94
+     ]
+    ],
+    "head": {
+     "word": "$135.",
+     "text": "$135",
+     "kicker": "ONE LOAN // CUT IN FOUR"
     }
    }
   },
   {
    "line": 4,
-   "device": "meter_run",
+   "device": "deal_hand",
    "p": {
-    "prop": "ep007_scissors",
-    "box": {
-     "x": 320,
-     "y": 370,
-     "w": 440
+    "deck": {
+     "name": "ep007_deck",
+     "word": "deck",
+     "x": 70,
+     "y": 330,
+     "w": 430
     },
-    "rows": 1,
-    "drums": [
-     {
-      "word": "9.5",
-      "label": "LOANS A YEAR",
-      "value": 9.5,
-      "dec": 1,
-      "d": 0.7
-     }
+    "deal": "dealt",
+    "hands": 9.5,
+    "count": {
+     "word": "9.5",
+     "label": "HANDS // ONE YEAR",
+     "value": 9.5,
+     "dec": 1
+    },
+    "job": "measure",
+    "counterAt": {
+     "x": 500,
+     "y": 470
+    },
+    "cw": 128,
+    "pitch": 172,
+    "rowY": [
+     900,
+     1090
     ],
-    "job": "metaphor",
-    "paper": true
+    "fan": 0.7
    }
   },
   {
    "line": 5,
-   "device": "receipt_tally",
+   "device": "deal_hand",
    "p": {
-    "header": "PAY IN 4 // ONE YEAR",
-    "sub": "AVERAGE BORROWER, 2022",
-    "items": [
-     {
-      "word": "4",
-      "label": "CUTS EACH",
-      "amount": "× 4"
-     },
-     {
-      "word": "receipt:",
-      "label": "LOANS A YEAR",
-      "amount": "× 9.5"
-     }
-    ],
-    "total": {
+    "deck": {
+     "name": "ep007_deck",
+     "x": 70,
+     "y": 330,
+     "w": 430
+    },
+    "hands": 9.5,
+    "enter": false,
+    "spread": {
+     "word": "Four"
+    },
+    "count": {
      "word": "38",
-     "label": "DUE DATES",
-     "text": "38"
-    }
+     "label": "PAYMENTS // ONE YEAR",
+     "from": 9.5,
+     "value": 38,
+     "hot": true
+    },
+    "job": "measure",
+    "counterAt": {
+     "x": 500,
+     "y": 470
+    },
+    "cw": 128,
+    "pitch": 172,
+    "rowY": [
+     900,
+     1090
+    ],
+    "fan": 0.7
    }
   },
   {
    "line": 6,
-   "device": "box_reveal",
+   "device": "deal_hand",
    "p": {
-    "title": "RECEIPT #007",
-    "sub": "THE SAME LINE, READ AS A YEAR",
-    "rows": [
+    "noir": true,
+    "hands": 2,
+    "stack": true,
+    "more": [
      {
-      "label": "LOANS A YEAR",
-      "value": "9.5"
+      "word": "several"
      },
      {
-      "label": "PAYMENTS EACH",
-      "value": "4"
-     },
-     {
-      "label": "RUNNING AT ONCE",
-      "value": "63% OF USERS",
-      "word": "63%"
-     },
-     {
-      "label": "DUE DATES",
-      "value": "NOT PRINTED",
-      "word": "38",
-      "hot": true
+      "word": "hands"
      }
     ],
-    "number": {
-     "word": "38",
-     "value": 38,
-     "kicker": "DUE DATES // ONE YEAR",
-     "approx": false,
-     "fmt": "int",
-     "size": 210
+    "rival": {
+     "word": "dealers."
     },
-    "lamp": {
-     "word": "38"
+    "count": {
+     "word": "63%.",
+     "label": "HELD SEVERAL AT ONCE",
+     "value": 63,
+     "fmt": "pct"
     },
-    "paper": true
+    "sub": {
+     "word": "third",
+     "text": "33% · MORE THAN ONE LENDER"
+    }
    }
   },
   {
    "line": 7,
    "device": "verdict_card",
    "p": {
-    "kicker": "THE VERDICT // PAY IN 4",
-    "before": "Free.",
-    "after": "A loan.",
-    "strikeWord": "free.",
-    "afterWord": "loan,",
+    "kicker": "THE VERDICT // THE RECEIPT",
+    "before": "Free money.",
+    "after": "A loan, in fours.",
+    "strikeWord": "money.",
+    "afterWord": "fours.",
     "plain": true,
     "dy": -265,
-    "size": 124,
+    "size": 112,
+    "strikeX": [
+     300,
+     780
+    ],
     "strike": "burn"
    }
   },
@@ -453,7 +507,7 @@
    "p": {
     "doc": {
      "title": "RECEIPT #007",
-     "sub": "ONLINE ORDER // CHECKOUT",
+     "sub": "SALE // SPLIT PAY AT CHECKOUT",
      "rows": [
       [
        "SUBTOTAL",
@@ -461,26 +515,36 @@
        "dim"
       ],
       [
-       "INSTALLMENTS",
-       "NONE"
+       "DUE TODAY",
+       "$33.75",
+       "dim"
+      ],
+      [
+       "INTEREST",
+       "0%",
+       "dim"
       ]
      ],
      "file": "007-B",
-     "seed": 135
+     "seed": 71,
+     "bank": {
+      "name": "MERCER & VANE DRY GOODS",
+      "form": "TILL 2"
+     }
     },
     "newRow": {
-     "label": "PAY IN 4",
-     "before": "SELECTED",
-     "value": "DECLINED",
-     "word": "once?"
+     "label": "PLAN",
+     "before": "PAY IN 4",
+     "value": "PAY IN FULL",
+     "word": "whole?"
     },
     "prop": {
-     "name": "ep007_scissors",
-     "img": "ep007_scissors_closed",
-     "word": "scissors",
-     "x": 640,
+     "name": "ep007_deck",
+     "img": "ep007_deck_boxed",
+     "word": "deck",
+     "x": 668,
      "y": 820,
-     "w": 320,
+     "w": 296,
      "job": "payoff"
     },
     "clear": "otherwise",
@@ -494,14 +558,24 @@
  ],
  "sources": [
   {
-   "claim": "Pay-in-4 is a four-installment, no-interest loan: 25% down, then three installments every two weeks; the average loan was $135 in 2023 (inflation-adjusted)",
+   "claim": "BNPL (pay-in-four): typically four no-interest installments, 25% down, the other three due two weeks apart",
    "url": "https://files.consumerfinance.gov/f/documents/cfpb_bnpl-market-report_2025-12.pdf",
-   "quote": "a four-installment, no-interest consumer loan, with a down payment of 25 percent ... the remaining three installments due in two-week intervals ... with an average loan size of $135 when adjusted for inflation"
+   "quote": "typically, a four-installment, no-interest consumer loan, with a down payment of 25 percent and the remaining three installments due in two-week intervals"
   },
   {
-   "claim": "In 2022 the average BNPL borrower took 9.5 loans; about 63% held multiple simultaneous loans (CFPB, Jan 13, 2025)",
-   "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans",
-   "quote": "The average number of originations per borrower increased from 8.5 to 9.5. ... Approximately 63 percent of borrowers originated multiple simultaneous loans at some point during the year"
+   "claim": "Average BNPL loan size, 2023 (inflation-adjusted): $135",
+   "url": "https://files.consumerfinance.gov/f/documents/cfpb_bnpl-market-report_2025-12.pdf",
+   "quote": "In 2023, the lenders in our sample originated 335.8 million BNPL loans totaling $45.2 billion, with an average loan size of $135 when adjusted for inflation."
+  },
+  {
+   "claim": "Average BNPL originations per borrower, 2022: 9.5",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans/",
+   "quote": "The average number of originations per borrower increased from 8.5 to 9.5."
+  },
+  {
+   "claim": "63% held simultaneous loans; 33% borrowed from more than one lender (2022)",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-research-reveals-heavy-buy-now-pay-later-use-among-borrowers-with-high-credit-balances-and-multiple-pay-in-four-loans/",
+   "quote": "Approximately 63 percent of borrowers originated multiple simultaneous loans at some point during the year, and 33 percent took out loans from multiple BNPL lenders."
   }
  ],
  "mascot": {
@@ -520,15 +594,15 @@
     0
    ],
    "3": [
-    0,
-    0
+    2000,
+    -40
    ],
    "4": [
-    3400,
+    4000,
     -60
    ],
    "5": [
-    3400,
+    4000,
     -60
    ],
    "8": [
@@ -536,20 +610,16 @@
     0
    ]
   },
-  "pan": 0.6,
+  "pan": 0.55,
   "desk": [
    {
-    "x": -70,
-    "y": 1120,
+    "x": 2790,
+    "y": 1130,
     "w": 300,
-    "rot": -5,
-    "lines": [
-     3
-    ],
-    "fade": true
+    "rot": -4
    },
    {
-    "x": 4330,
+    "x": 4930,
     "y": 1130,
     "w": 300,
     "rot": -5
@@ -579,11 +649,11 @@
     [
      1,
      null,
-     "scissors,"
+     "deck"
     ],
     [
      2,
-     "scissors",
+     "deck",
      null
     ]
    ]
@@ -591,7 +661,7 @@
   "sheets": [
    {
     "line": 1,
-    "x": 2990,
+    "x": 1590,
     "y": 640,
     "rot": -7,
     "s": 0.85
@@ -602,21 +672,17 @@
   ],
   "carry": [
    {
-    "prop": "ep007_scissors",
-    "into": 4
-   },
-   {
     "prop": "desk.png",
-    "into": 4
+    "into": 3
    }
   ],
   "egg": {
-   "x": 2080,
+   "x": 3300,
    "y": 330,
    "rot": -4,
    "lines": [
-    "They cut the price in four.",
-    "Nobody cut the price."
+    "Nobody counts the cards.",
+    "That&rsquo;s the house&rsquo;s job."
    ]
   }
  },
@@ -625,25 +691,17 @@
    "expr": "135/4",
    "expected": 33.75
   },
-  "remaining": {
-   "expr": "4-1",
-   "expected": 3
-  },
-  "due_dates": {
-   "expr": "9.5*4",
-   "expected": 38
-  },
-  "pct": {
-   "expr": "63",
-   "expected": 63
-  },
-  "subtotal": {
+  "four_payments": {
    "expr": "33.75*4",
    "expected": 135
   },
-  "quarter_pct": {
+  "down_payment_pct": {
    "expr": "100/4",
    "expected": 25
+  },
+  "payments_a_year": {
+   "expr": "9.5*4",
+   "expected": 38
   }
  }
 }

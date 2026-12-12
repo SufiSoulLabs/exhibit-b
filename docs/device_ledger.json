@@ -163,6 +163,54 @@
     "summon_prop:prop.x=650",
     "summon_prop:prop.y=870"
    ]
+  },
+  {
+   "id": "ep007",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "ledger_strips",
+    "deal_hand",
+    "deal_hand",
+    "deal_hand",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "deal_hand:counterAt.x=500",
+    "deal_hand:counterAt.y=470",
+    "deal_hand:deck.w=430",
+    "deal_hand:deck.x=70",
+    "deal_hand:deck.y=330",
+    "device:deal_hand",
+    "device:hook_document",
+    "device:ledger_strips",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:RECEIPT #007",
+    "doc:THE RECEIPT",
+    "hook_document:at.x=320",
+    "hook_document:at.y=630",
+    "ledger_strips:w=660",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:ledger_strips",
+    "line4:deal_hand",
+    "line5:deal_hand",
+    "line6:deal_hand",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep007_deck",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=296",
+    "refile_document:prop.x=668",
+    "refile_document:prop.y=820",
+    "summon_prop:prop.w=330",
+    "summon_prop:prop.x=650",
+    "summon_prop:prop.y=860"
+   ]
   }
  ]
 }
