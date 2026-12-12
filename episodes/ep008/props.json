@@ -1,0 +1,14 @@
+[
+ {
+  "name": "ep008_envelope",
+  "seed": 7,
+  "prompt": "a single aged kraft-paper letter envelope lying flat, seen from slightly above, back side up with its pointed flap closed by a round oxblood wax seal, a length of thin red twine tied around it once with a small bow, softly worn corners, no writing, no stamps",
+  "note": "villain; seed 8 lost its twine in the cut-out"
+ },
+ {
+  "name": "ep008_envelope_open",
+  "seed": 8,
+  "prompt": "an opened aged kraft-paper letter envelope lying flat, its triangular back flap folded fully open and pointing upward so the empty dark inside of the envelope shows, the oxblood wax seal snapped in two halves on the flap's tip, thin red twine lying loose and untied, no letter inside, no writing, no stamps",
+  "note": "the fix (prop.img): the envelope comes back opened; seed 7 stayed closed"
+ }
+]

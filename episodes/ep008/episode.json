@@ -1,0 +1,670 @@
+{
+ "id": "ep008",
+ "case": "008",
+ "topic": "Your tax refund is an interest-free loan to the IRS",
+ "title": "The envelope on your W-4",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE FORM",
+   "tab": "01 FORM"
+  },
+  {
+   "name": "THE ENVELOPES",
+   "tab": "02 POST"
+  },
+  {
+   "name": "THE STACK",
+   "tab": "03 STACK"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "$280.50.",
+  "until_word": "envelope",
+  "kicker": "TEN YEARS // LENT AT 0%",
+  "value": "$33,660",
+  "sub": "INTEREST PAID TO YOU: $0"
+ },
+ "kinetic": [
+  [
+   [
+    "Your W-4's",
+    "lead",
+    true
+   ],
+   [
+    "line 4(c)",
+    "big"
+   ],
+   [
+    "says",
+    "lead",
+    true
+   ],
+   [
+    "$280.50.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "That's an",
+    "lead",
+    true
+   ],
+   [
+    "envelope,",
+    "big",
+    true
+   ],
+   [
+    "for the IRS.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.1,
+ "villain": "ep008_envelope",
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "$280.50"
+ },
+ "send": {
+  "to": "a coworker already spending their refund in March",
+  "says": "that's your own money, lent to the IRS at 0%. fix your W-4"
+ },
+ "premium": true,
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "hold": {
+    "after": "$280.50.",
+    "sec": 1.3
+   },
+   "spoken": "Your W-four's line four-c says two eighty fifty. That's an envelope, for the I.R.S.",
+   "caption": "Your *W-4's* line 4(c) says *$280.50.* That's an *envelope,* for the *IRS.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "punch": [
+    "generous"
+   ],
+   "spoken": "Every April, the envelope comes back to you. A bonus. Generous.",
+   "caption": "Every *April,* the *envelope* comes back to you. A *bonus.* *Generous.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "Per the I.R.S., this year's average envelope held three thousand three hundred sixty-six.",
+   "caption": "Per the *IRS,* this year's *average* envelope held *$3,366.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "Twelve sealed envelopes a year. Interest the I.R.S. pays you on them: zero.",
+   "caption": "*12* sealed envelopes a year. *Interest* the IRS pays you on them: *$0.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "punch": [
+    "fair"
+   ],
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "light": {
+    "word": "8%.",
+    "d": 1.4
+   },
+   "spoken": "Your envelope's a dollar late? They charge you eight percent. Fair.",
+   "caption": "Your *envelope's* a dollar *late?* They charge you *8%.* *Fair.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "vacuum_after": 0.5,
+   "spoken": "Ten years of envelopes: thirty-three thousand six hundred sixty, lent at zero.",
+   "caption": "Ten *years* of envelopes: *$33,660,* lent at *zero.*",
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 44,
+     "r": 82
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never a refund. It was a loan, at zero.",
+   "caption": "So it was never a *refund.* It was a *loan,* at *zero.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "gap_after": 0.1,
+   "spoken": "Run the I.R.S. estimator. File a new W-four. Keep your envelope. Otherwise...",
+   "caption": "Run the IRS *estimator.* File a *new W-4.* Keep your *envelope.* *Otherwise…*",
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE FORM",
+    "tag": "4(C) $280.50 / MO",
+    "tagWord": "$280.50.",
+    "doc": {
+     "title": "FORM W-4 · EXHIBIT 008",
+     "sub": "PAID MONTHLY // 4(C) PER PAY PERIOD",
+     "rows": [
+      [
+       "1(C) FILING STATUS",
+       "SINGLE",
+       "dim"
+      ],
+      [
+       "3 · DEPENDENTS",
+       "$0.00",
+       "dim"
+      ],
+      [
+       "4(B) DEDUCTIONS",
+       "$0.00",
+       "dim"
+      ],
+      [
+       "4(C) EXTRA WITHHELD",
+       "$280.50"
+      ]
+     ],
+     "file": "008-A",
+     "seed": 83,
+     "bank": {
+      "name": "EMPLOYEE'S WITHHOLDING CERTIFICATE",
+      "form": "W-4 · 2026"
+     }
+    },
+    "row": 3,
+    "punch": "envelope",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 310,
+     "y": 630
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "April,",
+     "row": 3
+    },
+    "prop": {
+     "name": "ep008_envelope",
+     "word": "envelope",
+     "w": 340,
+     "x": 640,
+     "y": 840,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "specimen_number",
+   "p": {
+    "prop": "ep008_envelope",
+    "box": {
+     "x": 290,
+     "y": 560,
+     "w": 500
+    },
+    "kicker": {
+     "word": "average",
+     "text": "AVERAGE REFUND // 2026 SEASON"
+    },
+    "number": {
+     "word": "$3,366.",
+     "text": "$3,366"
+    },
+    "fig": {
+     "text": "SOURCE · IRS, FILING SEASON TO OCT. 16, 2026"
+    },
+    "label": "",
+    "coins": 0,
+    "job": "measure"
+   }
+  },
+  {
+   "line": 4,
+   "device": "envelope_stack",
+   "p": {
+    "prop": "ep008_envelope",
+    "at": {
+     "x": 300,
+     "y": 1150
+    },
+    "ew": 400,
+    "n": 12,
+    "pre": 1,
+    "drop": {
+     "word": "12",
+     "until": "year."
+    },
+    "count": {
+     "word": "$0.",
+     "label": "INTEREST PAID TO YOU",
+     "value": 0
+    },
+    "counterAt": {
+     "x": 520,
+     "y": 560
+    },
+    "sub": {
+     "word": "year.",
+     "text": "12 × $280.50 = $3,366"
+    },
+    "job": "measure"
+   }
+  },
+  {
+   "line": 5,
+   "device": "envelope_stack",
+   "p": {
+    "prop": "ep008_envelope",
+    "at": {
+     "x": 300,
+     "y": 1150
+    },
+    "ew": 400,
+    "n": 12,
+    "enter": false,
+    "count": {
+     "word": "8%.",
+     "label": "THEIR RATE // FROM JAN. 1, 2027",
+     "value": 8,
+     "from": 0,
+     "fmt": "pct",
+     "hot": true
+    },
+    "counterAt": {
+     "x": 520,
+     "y": 560
+    },
+    "sub": {
+     "word": "late?",
+     "text": "ON TAX PAID LATE · COMPOUNDED DAILY"
+    },
+    "job": "measure"
+   }
+  },
+  {
+   "line": 6,
+   "device": "envelope_stack",
+   "p": {
+    "prop": "ep008_envelope",
+    "noir": true,
+    "at": {
+     "x": 540,
+     "y": 960
+    },
+    "ew": 460,
+    "n": 10,
+    "pre": 1,
+    "drop": {
+     "word": "envelopes:",
+     "until": "$33,660,"
+    },
+    "thick": 20,
+    "count": {
+     "word": "$33,660,",
+     "label": "TEN YEARS // LENT AT 0%",
+     "value": 33660,
+     "size": 160
+    },
+    "assumes": "ASSUMES $3,366 A YEAR · NO INTEREST PAID",
+    "job": "payoff",
+    "numDy": 70
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE REFUND",
+    "before": "A refund.",
+    "after": "A loan, at zero.",
+    "strikeWord": "refund.",
+    "afterWord": "loan,",
+    "plain": true,
+    "dy": -265,
+    "size": 112,
+    "strikeX": [
+     330,
+     750
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "FORM W-4 · EXHIBIT 008",
+     "sub": "PAID MONTHLY // 4(C) PER PAY PERIOD",
+     "rows": [
+      [
+       "1(C) FILING STATUS",
+       "SINGLE",
+       "dim"
+      ],
+      [
+       "3 · DEPENDENTS",
+       "$0.00",
+       "dim"
+      ],
+      [
+       "4(B) DEDUCTIONS",
+       "$0.00",
+       "dim"
+      ]
+     ],
+     "file": "008-B",
+     "seed": 83,
+     "bank": {
+      "name": "EMPLOYEE'S WITHHOLDING CERTIFICATE",
+      "form": "W-4 · 2026"
+     }
+    },
+    "newRow": {
+     "label": "4(C) EXTRA WITHHELD",
+     "before": "$280.50",
+     "value": "$0.00",
+     "word": "new"
+    },
+    "prop": {
+     "name": "ep008_envelope",
+     "img": "ep008_envelope_open",
+     "word": "envelope.",
+     "x": 668,
+     "y": 820,
+     "w": 296,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2000,
+    -40
+   ],
+   "4": [
+    4000,
+    -60
+   ],
+   "5": [
+    4000,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": 2790,
+    "y": 1130,
+    "w": 300,
+    "rot": -4,
+    "lines": [
+     3
+    ]
+   },
+   {
+    "x": 4930,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "envelope,"
+    ],
+    [
+     2,
+     "envelope",
+     null
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 1590,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "ep008_envelope",
+    "into": 3
+   },
+   {
+    "prop": "desk.png",
+    "into": 4
+   }
+  ],
+  "egg": {
+   "x": 3300,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "You lent them money.",
+    "No thank-you note."
+   ]
+  }
+ },
+ "math": {
+  "withheld_per_month": {
+   "expr": "3366/12",
+   "expected": 280.5
+  },
+  "one_year_of_4c": {
+   "expr": "280.50*12",
+   "expected": 3366
+  },
+  "ten_years_of_refunds": {
+   "expr": "3366*10",
+   "expected": 33660
+  }
+ },
+ "sources": [
+  {
+   "claim": "Average refund amount, 2026 filing season (cumulative through Oct. 16, 2026): $3,366",
+   "url": "https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026",
+   "quote": "Cumulative statistics comparing Oct. 17, 2025, and Oct. 16, 2026. ... Average refund amount $3,052 $3,366 10.3"
+  },
+  {
+   "claim": "IRS interest rate on individual underpayments, quarter beginning Jan. 1, 2027: 8% (Q4 2026: 7%)",
+   "url": "https://www.irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027",
+   "quote": "Interest rates increase for the first quarter of 2027 ... For individuals, the rate for overpayments and underpayments will be 8% per year, compounded daily."
+  },
+  {
+   "claim": "No interest on a refund issued within the IRS's administrative window; overpayment interest never starts before the filing due date",
+   "url": "https://www.irs.gov/payments/interest",
+   "quote": "In general, we pay interest on the amount you overpay starting from the later of the: Tax return filing due date ... Exception: We have administrative time (typically 45 days) to issue your refund without paying interest on it."
+  },
+  {
+   "claim": "Form W-4 (2026): Step 4(c) extra withholding per pay period; over-withholding generally means a refund; the estimator",
+   "url": "https://www.irs.gov/pub/irs-pdf/fw4.pdf",
+   "quote": "Form W-4 (2026) ... (c) Extra withholding. Enter any additional tax you want withheld each pay period ... If too much is withheld, you will generally be due a refund. ... Consider using the estimator at www.irs.gov/W4App to determine the most accurate withholding"
+  }
+ ]
+}

@@ -32,3 +32,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | piggy bank | your own money held for someone else, at no interest (ep006 W-4 test run, not shipped; cut as "not aesthetic") |
 | umbrella | "coverage" you are billed for: overdraft protection (ep006; open in the fee, furled in the fix) |
 | deck of playing cards | small loans dealt one hand at a time: pay-in-four BNPL (ep007; each loan a hand of four face-down cards; tied and wax-sealed in the fix) |
+| wax-sealed envelope | your own money sealed and lent to the IRS at no interest: over-withholding (ep008; one a month piles into the refund, opened and kept in the fix) |

@@ -510,6 +510,56 @@ const DEVICES = {
       return [...(p.enter === false ? [] : Array.from({ length: N }, (_, i) => [td + i * gap + .05, 'paper_flip_crisp', -15 - (i % 3)])),
         ...(p.spread ? [[at(c, p.spread.word) + .05, 'paper_flip_soft', -10]] : []), [tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
     } },
+
+  // STACK (ep008): the villain object piles up as the number (story, not spreadsheet; the stack's height IS the count).
+  // Copies of the villain prop drop onto one pile, one per beat between p.drop.word and p.drop.until (or a fixed pace),
+  // each a little askew; a typeset counter beside the pile lands each spoken figure (count.from carries the last line's
+  // figure until this line's word, like deal_hand); an optional sub line types under it. p.enter false: the pile is
+  // already there (carried from the line before). Noir (p.noir): the pile sits in a lamp pool on the dark desk, the
+  // payoff counts up under it and p.assumes prints the growth assumption in small mono (runbook: caveats on screen).
+  // p: { prop, at {x (pile centre), y (pile foot)}, ew?, n, pre?, drop {word, until?}, enter?, thick?,
+  //      count {word, label, value, from?, fmt?: 'pct'|'int' (default dollars), hot?, size?}, counterAt? {x,y}, sub? {word, text},
+  //      noir?, assumes? }
+  envelope_stack: {
+    family: 'stack', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const A = p.at || { x: 330, y: 1130 }, ew = p.ew ?? 300, n = p.n, th = p.thick ?? 15, pre = p.enter === false ? n : (p.pre || 0);
+      const td = p.enter === false ? -9 : at(c, p.drop.word), tu = p.enter === false ? -9 : at(c, p.drop.until, td + .9) + .1;
+      const gap = Math.max(.05, (tu - td) / Math.max(1, n - pre));
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      // the pile: each copy is the same cut-out, offset up by the paper's thickness, turned a few degrees, dropped on its beat
+      const pile = Array.from({ length: n }, (_, i) => {
+        const t0 = i < pre ? -9 : td + (i - pre) * gap, dx = (rand(i * 5 + 2) - .5) * 26, r = (rand(i * 3 + 7) - .5) * 7;
+        return prop(p.prop, t, { x: A.x - ew / 2 + dx, y: A.y - ew - i * th, w: ew, t0, seed: 4 + i, noir: !!p.noir, foot: .995, shadow: i === 0 || p.noir,
+          extra: `transform-origin:50% 88%;transform:rotate(${r.toFixed(2)}deg)` });
+      }).join('');
+      const top = A.y - ew * .8 - (n - 1) * th;                 // the pile's highest edge
+      if (p.noir) {
+        // one slow push across the whole line (the camera breathes; it does not cut on the number)
+        const cm = camAt(t, shots([[c.start, frame(A.x - ew / 2 - 60, top - 100, A.x + ew / 2 + 60, A.y + 310, { fill: .92 }), .07]], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 680px 720px at ${A.x}px ${A.y - 60}px, rgba(255,196,130,.24), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const num = t >= tk ? center(A.y + (p.numDy ?? 40), rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 170, C.cream)}margin-top:4px">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(20, '#9AA6BE')}margin-top:12px;opacity:${P(t, tk + .5, .4).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + pile) + L(cm, 1.04, num);
+      }
+      const CB = p.counterAt || { x: 500, y: 520 };
+      const cm = camAt(t, shots([[c.start, frame(60, 380, 1020, 1170, { fill: .88 }), .03], [tk - .05, frame(60, 380, 1020, 1170, { fill: .92 }), .03]], c.end));
+      const pk = prev.count, old = K.from != null && pk && t < tk;
+      const lab = old ? pk.label : K.label, val = old ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !old && K.hot;
+      const counter = !(old || t >= tk) ? '' : box(CB.x, CB.y, 520, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
+        `<div style="${mono(25, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px">${val}</div>`);
+      const S = p.sub, ts = S ? at(c, S.word) : 1e9;
+      const sub = S && t >= ts ? box(CB.x, CB.y + 250, 520, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(25, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${S.text}</div>`) : '';
+      return L(cm, .97, pile) + L(cm, 1, counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) out.unshift([c.start, 'boom', 2]);
+      if (p.enter === false) return out;
+      const pre = p.pre || 0, td = at(c, p.drop.word), tu = at(c, p.drop.until, td + .9) + .1, gap = Math.max(.05, (tu - td) / Math.max(1, p.n - pre));
+      return [...Array.from({ length: p.n - pre }, (_, i) => [td + i * gap + .05, i % 2 ? 'paper_flip_soft' : 'paper_flip_crisp', -16 - (i % 3)]), ...out];
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,
