@@ -120,7 +120,7 @@ def held(path, line, build):
          f"[0:a]atrim={cut:.3f},asetpts=N/SR/TB[y];[x][y]concat=n=2:v=0:a=1[o]",
          "-map", "[o]", "-ar", str(SR), str(out)])
     print(f"  hold: line{line['id']} +{h['sec']}s at {cut:.2f}s (after '{words[k]['text']}')")
-    return out
+    return out, cut, k
 
 
 def main(ep):
@@ -135,8 +135,10 @@ def main(ep):
     filter_in = []
     for i, line in enumerate(spec["lines"]):
         path = ep / "vo" / f"line{line['id']}.mp3"
+        hold = None
         if line.get("hold"):
-            path = held(path, line, build)
+            path, cut, hk = held(path, line, build)
+            hold = (cut, hk, float(line["hold"]["sec"]))
         segs, total = voiced_segments(path)
         a = max(segs[0][0] - KEEP_EDGE, 0)
         b = min(segs[-1][1] + KEEP_EDGE, total)
@@ -157,11 +159,34 @@ def main(ep):
                 acc += e - s
             return segs[-1][1]
 
-        acc = 0.0
-        for w, wt in zip(words, weights):
-            w["start"] = round(start + at(acc / total_w), 3)
-            acc += wt
-            w["end"] = round(start + at(acc / total_w), 3)
+        def spread(ws, wts, segs_, ):
+            vt = sum(e - s for s, e in segs_)
+            def at2(frac):
+                target, acc2 = frac * vt, 0.0
+                for s, e in segs_:
+                    if acc2 + (e - s) >= target - 1e-9:
+                        return s + (target - acc2)
+                    acc2 += e - s
+                return segs_[-1][1]
+            tw, acc = sum(wts), 0.0
+            for w, wt in zip(ws, wts):
+                w["start"] = round(start + at2(acc / tw), 3)
+                acc += wt
+                w["end"] = round(start + at2(acc / tw), 3)
+
+        if hold:
+            # a held line is timed in two parts (12.12.26, ep009): the words up to the hold word over the voice before
+            # the cut, the rest over the voice after the silence, so the hold word ends at the cut (the weight estimate
+            # alone smeared "$219." across the 1.1 s silence and the flash-forward fired late)
+            c0 = hold[0] - a
+            pre = [[s, min(e, c0)] for s, e in segs if s < c0]
+            post = [[max(s, c0 + hold[2]), e] for s, e in segs if e > c0 + hold[2]]
+            spread(words[:hold[1] + 1], weights[:hold[1] + 1], pre)
+            spread(words[hold[1] + 1:], weights[hold[1] + 1:], post)
+            line_hold = {"at": round(start + c0, 3), "sec": hold[2]}
+        else:
+            spread(words, weights, segs)
+            line_hold = None
 
         gap = line.get("gap_after", GAP)
         end = start + length
@@ -171,7 +196,7 @@ def main(ep):
         for j, c in enumerate(chs):
             c["end"] = chs[j + 1]["start"] if j + 1 < len(chs) else round(end + gap, 3)
 
-        lines.append({"id": line["id"], "start": round(start, 3), "end": round(end, 3),
+        lines.append({**({"hold": line_hold} if line_hold else {}), "id": line["id"], "start": round(start, 3), "end": round(end, 3),
                       "next": round(end + gap, 3), "words": words, "chunks": chs,
                       "noir": bool(line.get("noir")), "coda": bool(line.get("coda")),
                       "vacuum_after": line.get("vacuum_after", 0)})

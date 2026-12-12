@@ -52,7 +52,10 @@ function hookWin() {
   const a = w ? (w.end ?? w.start + .4) - .04 : (h.at ?? 1.5);
   // the hook word may also be line 1's hold word (ep008): its timeline end then includes the silent hold, so the
   // flash-forward starts under the silence, not after it
-  const hd = EP.lines[0].hold, a2 = w && hd && hd.after && w.text.toLowerCase().includes(hd.after.toLowerCase()) ? a - (hd.sec || 0) : a;
+  // build_timeline (12.12.26) times a held line in two parts and records the cut: the hold word ends AT the silence,
+  // so the flash-forward starts there (older timelines without lines[0].hold: the word's end included the silence)
+  const hd = EP.lines[0].hold, isHold = w && hd && hd.after && w.text.toLowerCase().includes(hd.after.toLowerCase());
+  const a2 = isHold ? (TL.lines[0].hold ? TL.lines[0].hold.at : a - (hd.sec || 0)) : a;
   // until_word: the slash back lands on that word (the return cuts in on the beat)
   const u = h.until_word && TL.lines[0].words.find(x => x.start > a && x.text.toLowerCase().includes(h.until_word.toLowerCase()));
   return [a2, u ? u.start - .05 : a + (h.dur ?? .72)];

@@ -560,6 +560,97 @@ const DEVICES = {
       const pre = p.pre || 0, td = at(c, p.drop.word), tu = at(c, p.drop.until, td + .9) + .1, gap = Math.max(.05, (tu - td) / Math.max(1, p.n - pre));
       return [...Array.from({ length: p.n - pre }, (_, i) => [td + i * gap + .05, i % 2 ? 'paper_flip_soft' : 'paper_flip_crisp', -16 - (i % 3)]), ...out];
     } },
+
+  // DRIP (ep009): numbers as a glass filling. The villain tap drips on its beats; each drop falls (gravity, on twos)
+  // from the spout into a glass whose water rises (the water is the glass cut-out's own silhouette, filled from
+  // below to the level: it can never spill outside the glass); a typeset counter beside lands each figure
+  // (count.from carries the last line's figure), an optional sub line types under it; enter:false carries the scene.
+  // Noir: no tap; a row of filled glasses in a lamp pool (one per year), each topping up on its beat, the payoff
+  // counts up under them, `assumes` prints the growth assumption in small mono.
+  // p: { tap {name,x,y,w,spout:[fx,fy]}, glass {name,x,y,w,base,rim}, drops {word, until, n}, level [from, to],
+  //      count {word,label,value,from,fmt,hot,size}, counterAt, sub {word,text}, enter, noir, n, gw, assumes, numDy }
+  drip_glass: {
+    family: 'fill', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const G = p.glass, gb = G.base ?? .1, gr = G.rim ?? .9;          // water band, as fractions of the glass's height from its foot
+      const ink = 'rgba(52,62,70,.75)';
+      // water in one glass at fill k (0..1 of the band), masked by the glass's own alpha
+      const water = (g, k, noir) => {
+        if (k <= 0) return '';
+        const lv = (gb + (gr - gb) * k) * 100, b0 = gb * 100;
+        const col = noir ? '128,176,192' : '92,128,138', top = noir ? 'rgba(242,197,107,.55)' : 'rgba(250,246,236,.85)';
+        return `<div style="position:absolute;left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.w}px;transform-origin:50% 90%;transform:${turn(t2, 1)};` +
+          `-webkit-mask-image:url('${PROPS}${G.name}.png');-webkit-mask-size:100% 100%;mask-image:url('${PROPS}${G.name}.png');mask-size:100% 100%;` +
+          `background:linear-gradient(to top, rgba(${col},0) 0%, rgba(${col},0) ${b0}%, rgba(${col},.62) ${b0}%, rgba(${col},.44) ${(lv - 1.2).toFixed(2)}%, ${top} ${(lv - 1.2).toFixed(2)}%, ${top} ${lv.toFixed(2)}%, rgba(0,0,0,0) ${lv.toFixed(2)}%);mix-blend-mode:multiply"></div>`;
+      };
+      if (p.noir) {
+        const n = p.n || 10, gw = p.gw ?? 170, A = p.at || { x: 540, y: 980 };
+        const td = at(c, p.drops.word), tu = at(c, p.drops.until, td + .9) + .1, gap = Math.max(.05, (tu - td) / n);
+        const cols = Math.ceil(n / 2), sp = gw * 1.02;
+        const cells = Array.from({ length: n }, (_, i) => {
+          const r = i < cols ? 0 : 1, j = r ? i - cols : i, s = r ? 1 : .9;
+          const w = gw * s, x = A.x - (cols * sp * s) / 2 + j * sp * s + (r ? 0 : sp * .5 * s * 0) , y = A.y - w - (r ? 0 : gw * .55);
+          return { x, y, w, i, r };
+        }).sort((a, b) => a.r - b.r);
+        const glasses = cells.map(g => {
+          const t0 = td + g.i * gap, k = c.afterSlash && t < c.start + .05 ? 0 : P(t2, t0, .35, ease.out);
+          return prop(G.name, t, { x: g.x, y: g.y, w: g.w, t0: -9, seed: 4 + g.i, noir: true, foot: .995 }) + water(g, .78 * k, true);
+        }).join('');
+        const top = A.y - gw * 1.6;
+        const cm = camAt(t, shots([[c.start, frame(A.x - cols * sp / 2 - 60, top - 90, A.x + cols * sp / 2 + 60, A.y + 330, { fill: .92 }), .07]], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 720px 640px at ${A.x}px ${A.y - 120}px, rgba(255,196,130,.24), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const num = t >= tk ? center(A.y + (p.numDy ?? 40), rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 170, C.cream)}margin-top:4px">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(20, '#9AA6BE')}margin-top:12px;opacity:${P(t, tk + .5, .4).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + glasses) + L(cm, 1.04, num);
+      }
+      const T = p.tap, sp = T.spout || [.2, .8], sx = T.x + T.w * sp[0], sy = T.y + T.w * sp[1];
+      const lv0 = (p.level || [0, 1])[0], lv1 = (p.level || [0, 1])[1];
+      const n = p.drops ? p.drops.n : 0, td = p.drops ? at(c, p.drops.word) : 1e9, tu = p.drops ? at(c, p.drops.until, td + 1.2) + .1 : 1e9;
+      const gap = n ? Math.max(.12, (tu - td) / n) : 1, FALL = .32;
+      const surf = k => G.y + G.w * (1 - (gb + (gr - gb) * k));            // the water's surface y at fill k
+      const landed = Array.from({ length: n }, (_, i) => td + i * gap + FALL);
+      const nl = landed.filter(x => t2 >= x).length, k = n ? lerp(lv0, lv1, nl / n) : lv1;
+      // the drops: teardrops in the tap's ink, falling with gravity, a ring where each one lands
+      const drops = Array.from({ length: n }, (_, i) => {
+        const t0 = td + i * gap, u = (t2 - t0) / FALL;
+        if (u < 0 || u > 1.6) return '';
+        if (u <= 1) {
+          const y = lerp(sy, surf(k), u * u), s = 1 + .35 * u;
+          return `<svg style="position:absolute;left:${(sx - 11).toFixed(1)}px;top:${(y - 30 * s).toFixed(1)}px" width="22" height="${(32 * s).toFixed(0)}" viewBox="0 0 22 32" preserveAspectRatio="none"><path d="M11 1 C11 1 20 15 20 21 A9 9 0 0 1 2 21 C2 15 11 1 11 1Z" fill="rgba(150,184,190,.9)" stroke="${ink}" stroke-width="1.6"/><path d="M7 21 A4 4 0 0 0 10 26" stroke="rgba(255,255,255,.8)" stroke-width="1.6" fill="none"/></svg>`;
+        }
+        const r = (u - 1) / .6, rw = 30 + 70 * r;
+        return `<div style="position:absolute;left:${(sx - rw / 2).toFixed(1)}px;top:${(surf(k) - rw * .12).toFixed(1)}px;width:${rw.toFixed(1)}px;height:${(rw * .24).toFixed(1)}px;border-radius:50%;border:2px solid rgba(250,246,236,${(.85 * (1 - r)).toFixed(3)})"></div>`;
+      }).join('');
+      // a bead swelling at the spout between drops (it reads as a running tap even between beats)
+      const bead = n && t2 >= td - .6 && t2 < tu + 1 ? (() => { const ph = ((t2 - td + 1) % gap) / gap, r = 4 + 6 * ph;
+        return `<div style="position:absolute;left:${(sx - r).toFixed(1)}px;top:${(sy - 2).toFixed(1)}px;width:${(2 * r).toFixed(1)}px;height:${(2.3 * r).toFixed(1)}px;border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;background:rgba(150,184,190,.9);border:1.5px solid ${ink}"></div>`; })() : '';
+      const enter = p.enter !== false;
+      const tapH = prop(T.name, t, { ...T, t0: enter ? -9 : -9, seed: 5, foot: .995 });
+      const glassH = prop(G.name, t, { ...G, t0: enter && p.glassWord ? at(c, p.glassWord) - .05 : -9, seed: 6, foot: .995 });
+      const showWater = !(enter && p.glassWord) || t2 >= at(c, p.glassWord) + .3;
+      const CB = p.counterAt || { x: 500, y: 520 };
+      const pk = prev.count, old = K.from != null && pk && t < tk;
+      const lab = old ? pk.label : K.label, val = old ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !old && K.hot;
+      const counter = !(old || t >= tk) ? '' : box(CB.x, CB.y, 520, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
+        `<div style="${mono(25, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 170, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const S = p.sub, ts = S ? at(c, S.word) : 1e9;
+      const sub = S && t >= ts ? box(CB.x, CB.y + 250, 520, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(25, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${S.text}</div>`) : '';
+      const F = p.frame || [60, 380, 1020, 1170];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .88 }), .03], [tk - .05, frame(...F, { fill: .92 }), .03]], c.end));
+      return L(cm, .97, glassH + (showWater ? water(G, k, false) : '') + drops + bead + tapH) + L(cm, 1, counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) {
+        const n = p.n || 10, td = at(c, p.drops.word), tu = at(c, p.drops.until, td + .9) + .1, gap = Math.max(.05, (tu - td) / n);
+        return [[c.start, 'boom', 2], ...Array.from({ length: n }, (_, i) => [td + i * gap, 'drip', -20 - (i % 3)]), ...out];
+      }
+      if (!p.drops) return out;
+      const n = p.drops.n, td = at(c, p.drops.word), tu = at(c, p.drops.until, td + 1.2) + .1, gap = Math.max(.12, (tu - td) / n);
+      return [...(p.glassWord && p.enter !== false ? [[at(c, p.glassWord) - .05, 'click', -12]] : []), ...Array.from({ length: n }, (_, i) => [td + i * gap + .32, 'drip', -12 - (i % 3)]), ...out];
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,

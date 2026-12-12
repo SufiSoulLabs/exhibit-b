@@ -262,6 +262,59 @@
     "summon_prop:prop.x=640",
     "summon_prop:prop.y=840"
    ]
+  },
+  {
+   "id": "ep009",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "doc_marks",
+    "drip_glass",
+    "drip_glass",
+    "drip_glass",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:doc_marks",
+    "device:drip_glass",
+    "device:hook_document",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:CARD STATEMENT #009",
+    "doc:THE LINE",
+    "drip_glass:at.x=540",
+    "drip_glass:at.y=930",
+    "drip_glass:counterAt.x=500",
+    "drip_glass:counterAt.y=560",
+    "drip_glass:glass.w=330",
+    "drip_glass:glass.x=220",
+    "drip_glass:glass.y=720",
+    "drip_glass:tap.w=380",
+    "drip_glass:tap.x=110",
+    "drip_glass:tap.y=330",
+    "hook_document:at.x=300",
+    "hook_document:at.y=640",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:doc_marks",
+    "line4:drip_glass",
+    "line5:drip_glass",
+    "line6:drip_glass",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep009_glass",
+    "prop:ep009_tap",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=296",
+    "refile_document:prop.x=668",
+    "refile_document:prop.y=820",
+    "summon_prop:prop.w=380",
+    "summon_prop:prop.x=630",
+    "summon_prop:prop.y=950"
+   ]
   }
  ]
 }

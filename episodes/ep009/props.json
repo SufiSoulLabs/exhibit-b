@@ -1,0 +1,20 @@
+[
+ {
+  "name": "ep009_tap",
+  "seed": 7,
+  "prompt": "a single old brass bib tap (a wall faucet) on a short stub of pipe, seen from the side with its curved spout pointing down, a white porcelain cross-shaped handle with a hairline crack, a thin red twine tied around the pipe with a small blank kraft tag hanging from it, worn patina and verdigris at the joints, no water",
+  "note": "villain: the subscription tap left running"
+ },
+ {
+  "name": "ep009_glass",
+  "seed": 8,
+  "prompt": "a single empty heavy old drinking tumbler of clear glass, straight sides, a thick base, seen from slightly above, faint slate-grey reflections and one small chip on the rim, nothing inside, standing alone with no shadow and no puddle beneath it",
+  "note": "measure: the glass the tap fills (water drawn in code, masked by the glass). Seeds 7 and 8 both painted a cast shadow at the foot; seed 8 kept, the shadow erased in code (alpha cut right of the glass's edge, from (548,75) to (470,640) in the 706-px cut-out, and the red smear under the foot)"
+ },
+ {
+  "name": "ep009_tap_shut",
+  "seed": 7,
+  "prompt": "a single old brass bib tap (a wall faucet) on a short stub of pipe, seen from the side with its curved spout pointing down, a white porcelain cross-shaped handle bound tight with many turns of thin red twine knotted in a bow so it cannot turn, a small blank kraft tag on the twine, worn patina, the spout dry",
+  "note": "the fix (prop.img): the tap returns shut, its handle tied"
+ }
+]

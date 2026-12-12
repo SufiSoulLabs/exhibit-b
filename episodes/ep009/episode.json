@@ -1,0 +1,689 @@
+{
+ "id": "ep009",
+ "case": "009",
+ "topic": "Subscription creep",
+ "title": "The tap on your card statement",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "THE LINE",
+   "tab": "01 LINE"
+  },
+  {
+   "name": "THE DRIP",
+   "tab": "02 DRIP"
+  },
+  {
+   "name": "THE GLASS",
+   "tab": "03 GLASS"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "$219.",
+  "until_word": "tap",
+  "kicker": "TEN YEARS // NEVER COUNTED",
+  "value": "$15,960",
+  "sub": "THE $133 A MONTH NOBODY GUESSED"
+ },
+ "kinetic": [
+  [
+   [
+    "Your card statement's",
+    "lead",
+    true
+   ],
+   [
+    "recurring line",
+    "big",
+    true
+   ],
+   [
+    "says",
+    "lead"
+   ],
+   [
+    "$219.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "That's a",
+    "lead",
+    true
+   ],
+   [
+    "tap,",
+    "big",
+    true
+   ],
+   [
+    "left running.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.1,
+ "villain": "ep009_tap",
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "$219"
+ },
+ "send": {
+  "to": "a roommate who swears they only pay for one streaming service",
+  "says": "pull your card statement. the average is $219 a month, people guess $86"
+ },
+ "premium": true,
+ "bank": {
+  "name": "VANE & HALLOWAY TRUST CO.",
+  "form": "CARD STATEMENT"
+ },
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "hold": {
+    "after": "$219.",
+    "sec": 1.1
+   },
+   "spoken": "Your card statement's recurring line says two nineteen. That's a tap, left running.",
+   "caption": "Your card statement's *recurring line* says *$219.* That's a *tap,* left *running.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "punch": [
+    "harmless"
+   ],
+   "spoken": "Ask people, and they guess eighty-six. The tap barely drips. Harmless.",
+   "caption": "Ask people, and they guess *$86.* The *tap* barely drips. *Harmless.*",
+   "seam": "sheet",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "A twenty twenty-two survey itemized the tap: two nineteen. A hundred thirty-three they never counted.",
+   "caption": "A *2022 survey* itemized the tap: *$219.* A *$133* they never *counted.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "Twelve months, the tap fills a glass: fifteen ninety-six you missed.",
+   "caption": "*12 months,* the tap fills a *glass:* *$1,596* you missed.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "punch": [
+    "loyal"
+   ],
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "light": {
+    "word": "still",
+    "d": 1.4
+   },
+   "spoken": "Forty-two percent quit a service. The tap still fills the glass. Loyal.",
+   "caption": "*42%* quit a service. The tap *still* fills the *glass.* *Loyal.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "vacuum_after": 0.5,
+   "spoken": "Ten years of the glass nobody counted: fifteen thousand nine hundred sixty.",
+   "caption": "Ten *years* of the glass nobody counted: *$15,960.*",
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never a few dollars. It's a leak, on autopay.",
+   "caption": "So it was never a *few dollars.* It's a *leak,* on *autopay.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "gap_after": 0.1,
+   "spoken": "Read the recurring line monthly. Cancel what you forgot. Turn off the tap. Otherwise...",
+   "caption": "Read the *recurring line* monthly. *Cancel* what you forgot. Turn off the *tap.* *Otherwise…*",
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE LINE",
+    "tag": "RECURRING $219 / MO",
+    "tagWord": "$219.",
+    "doc": {
+     "title": "CARD STATEMENT #009",
+     "sub": "RECURRING CHARGES // AVERAGE MONTH, 2022",
+     "rows": [
+      [
+       "STREAMING",
+       "AUTO-PAY",
+       "dim"
+      ],
+      [
+       "CLOUD STORAGE",
+       "AUTO-PAY",
+       "dim"
+      ],
+      [
+       "FITNESS APP",
+       "AUTO-PAY",
+       "dim"
+      ],
+      [
+       "RECURRING TOTAL",
+       "$219.00"
+      ]
+     ],
+     "file": "009-A",
+     "seed": 91
+    },
+    "row": 3,
+    "punch": "tap,",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 300,
+     "y": 640
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "people,",
+     "row": 3
+    },
+    "prop": {
+     "name": "ep009_tap",
+     "word": "tap",
+     "w": 380,
+     "x": 630,
+     "y": 950,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "doc_marks",
+   "p": {
+    "marks": [
+     {
+      "word": "$219.",
+      "row": 3
+     }
+    ],
+    "fig": {
+     "word": "survey",
+     "text": "SOURCE · C+R RESEARCH, 2022 SURVEY"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "drip_glass",
+   "p": {
+    "tap": {
+     "name": "ep009_tap",
+     "x": 110,
+     "y": 330,
+     "w": 380,
+     "spout": [
+      0.795,
+      0.755
+     ]
+    },
+    "glass": {
+     "name": "ep009_glass",
+     "x": 220,
+     "y": 720,
+     "w": 330,
+     "base": 0.12,
+     "rim": 0.86
+    },
+    "drops": {
+     "word": "months,",
+     "until": "missed.",
+     "n": 12
+    },
+    "level": [
+     0,
+     0.55
+    ],
+    "count": {
+     "word": "$1,596",
+     "label": "A YEAR YOU MISSED",
+     "value": 1596
+    },
+    "counterAt": {
+     "x": 500,
+     "y": 560
+    },
+    "sub": {
+     "word": "missed.",
+     "text": "12 × $133 = $1,596"
+    },
+    "job": "measure"
+   }
+  },
+  {
+   "line": 5,
+   "device": "drip_glass",
+   "p": {
+    "tap": {
+     "name": "ep009_tap",
+     "x": 110,
+     "y": 330,
+     "w": 380,
+     "spout": [
+      0.795,
+      0.755
+     ]
+    },
+    "glass": {
+     "name": "ep009_glass",
+     "x": 220,
+     "y": 720,
+     "w": 330,
+     "base": 0.12,
+     "rim": 0.86
+    },
+    "enter": false,
+    "drops": {
+     "word": "still",
+     "until": "glass.",
+     "n": 4
+    },
+    "level": [
+     0.55,
+     0.75
+    ],
+    "count": {
+     "word": "42%",
+     "label": "QUIT IT. STILL PAYING.",
+     "value": 42,
+     "from": 1596,
+     "fmt": "pct",
+     "hot": true
+    },
+    "counterAt": {
+     "x": 500,
+     "y": 560
+    },
+    "sub": {
+     "word": "service.",
+     "text": "C+R RESEARCH, 2022"
+    },
+    "job": "measure"
+   }
+  },
+  {
+   "line": 6,
+   "device": "drip_glass",
+   "p": {
+    "glass": {
+     "name": "ep009_glass",
+     "base": 0.1,
+     "rim": 0.88
+    },
+    "noir": true,
+    "n": 10,
+    "gw": 185,
+    "at": {
+     "x": 540,
+     "y": 930
+    },
+    "drops": {
+     "word": "years",
+     "until": "counted:"
+    },
+    "count": {
+     "word": "$15,960.",
+     "label": "TEN YEARS // NEVER COUNTED",
+     "value": 15960,
+     "size": 160
+    },
+    "assumes": "ASSUMES THE $133 GAP FOR 10 YEARS · NO PRICE RISES",
+    "job": "payoff",
+    "numDy": 60
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE LINE",
+    "before": "A few dollars.",
+    "after": "A leak, on autopay.",
+    "strikeWord": "dollars.",
+    "afterWord": "leak,",
+    "plain": true,
+    "dy": -265,
+    "size": 112,
+    "strikeX": [
+     270,
+     810
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "CARD STATEMENT #009",
+     "sub": "RECURRING CHARGES // AVERAGE MONTH, 2022",
+     "rows": [
+      [
+       "STREAMING",
+       "AUTO-PAY",
+       "dim"
+      ],
+      [
+       "CLOUD STORAGE",
+       "AUTO-PAY",
+       "dim"
+      ]
+     ],
+     "file": "009-B",
+     "seed": 91
+    },
+    "newRow": {
+     "label": "FITNESS APP",
+     "before": "AUTO-PAY",
+     "value": "CANCELLED",
+     "word": "Cancel"
+    },
+    "prop": {
+     "name": "ep009_tap",
+     "img": "ep009_tap_shut",
+     "word": "Turn",
+     "x": 668,
+     "y": 820,
+     "w": 296,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": -70,
+    "y": 1120,
+    "w": 300,
+    "rot": -5,
+    "lines": [
+     3
+    ],
+    "fade": true
+   },
+   {
+    "x": 4330,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "tap,"
+    ],
+    [
+     2,
+     "tap",
+     null
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 2990,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "ep009_tap",
+    "into": 4
+   },
+   {
+    "prop": "desk.png",
+    "into": 4
+   }
+  ],
+  "egg": {
+   "x": 2080,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "Signing up took a click.",
+    "Leaving takes a lawyer."
+   ]
+  }
+ },
+ "math": {
+  "gap_per_month": {
+   "expr": "219-86",
+   "expected": 133
+  },
+  "gap_per_year": {
+   "expr": "133*12",
+   "expected": 1596
+  },
+  "gap_ten_years": {
+   "expr": "133*12*10",
+   "expected": 15960
+  }
+ },
+ "sources": [
+  {
+   "claim": "Survey of 1,000 US consumers, April 22 to May 2, 2022: average itemized monthly subscription spend $219, $133 above their own estimate",
+   "url": "https://www.crresearch.com/blog/subscription-service-statistics-and-costs/",
+   "quote": "But upon closer look at their itemized expenses, the average monthly spend for consumers was more than 2.5 times the amount they thought at $219 – a whopping $133 higher than their original estimate."
+  },
+  {
+   "claim": "Their first guess: $86 a month (10 seconds to answer)",
+   "url": "https://www.crresearch.com/blog/subscription-service-statistics-and-costs/",
+   "quote": "On average, $86 per month was the initial amount consumers estimated they spent on subscription services."
+  },
+  {
+   "claim": "42% stopped using a subscription but kept paying",
+   "url": "https://www.crresearch.com/blog/subscription-service-statistics-and-costs/",
+   "quote": "Meanwhile, a significant minority (42%) admit that they’ve stopped using a subscription service(s) but forgot they were still paying for the service"
+  },
+  {
+   "claim": "Method: 1,000 self-reporting US consumers, April 22 to May 2, 2022",
+   "url": "https://www.crresearch.com/blog/subscription-service-statistics-and-costs/",
+   "quote": "From April 22 to May 2, 2022, we surveyed 1,000 self-reporting consumers across the country to ask about their relationship with subscription services."
+  }
+ ]
+}

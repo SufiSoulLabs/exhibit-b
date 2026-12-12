@@ -91,6 +91,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers as a pile (ep008): copies of the villain prop drop onto one pile, one per beat (its height is the count); a typeset counter beside it lands each figure (count.from carries the last line's figure), an optional sub line types under it; enter:false carries the pile. Noir: the pile in a lamp pool, the payoff counts up under it, `assumes` prints the growth assumption in small mono."
+  },
+  "drip_glass": {
+   "family": "fill",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "numbers as a glass filling (ep009): the villain tap drips on its beats; each drop falls into a glass whose water (the glass cut-out's own silhouette, filled from below) rises to the level; a typeset counter beside lands each figure (count.from carries), an optional sub line; enter:false carries the scene. Noir: a row of filled glasses in a lamp pool, one per year topping up on its beat, the payoff counts up under them, `assumes` prints the assumption."
   }
  },
  "seams": {
