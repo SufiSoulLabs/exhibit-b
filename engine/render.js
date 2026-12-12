@@ -93,6 +93,9 @@ function audit() {
     if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: n.nodeValue.trim().slice(0, 24), ...b });
   }
   texts.forEach(b => { if (frac(b) > .6 && frac(b) < .999) flags.push(`text "${b.s}" cut by the frame edge`); });
+  // Instagram draws its like / comment / share buttons over the right edge, about x 975+ and y 1000-1750
+  texts.forEach(b => { if (frac(b) > .9 && b.x + b.w > 975 && b.y + b.h > 1000 && b.y < 1750)
+    flags.push(`text "${b.s}" under Instagram's buttons (right edge x ${Math.round(b.x + b.w)})`); });
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], b = texts[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
     if (a.s !== b.s && Math.max(a.h, b.h) < 2.5 * Math.min(a.h, b.h) && ox > 4 && oy > .35 * Math.min(a.h, b.h) && ox * oy > .5 * Math.min(a.w * a.h, b.w * b.h) && frac(a) > .9 && frac(b) > .9)

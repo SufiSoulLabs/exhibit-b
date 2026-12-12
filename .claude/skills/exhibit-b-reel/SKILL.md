@@ -48,6 +48,8 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
 - Line 1 names the evidence AND its number (ep005: "term line says eighty-four months"); the metaphor comes second.
   The payoff number is spoken by ~15 s.
+- Lines connect by BUT, SO or EXCEPT, never "and then": each line turns the last one, or it's a list. Open a
+  second question before the slash into noir (line 4 or 5) so the payoff answers two things at once.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats (`"punch": ["word"]`).
 - Never: a CTA, slogans, hype, rhetorical "Did you know", AI-giveaway words (delve, tapestry, "nobody talks
   about"…). plan_check FAILS them.
@@ -246,7 +248,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
      fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
   1b. `node engine/render.js episodes/epNNN --stills beats`: stills at frame 0, the cold open and every line's
      midpoint, each with a layout report (broken images, text over text, text cut by the edge, a prop shown twice)
-     and a SCALE line wherever your hero is under 70% of ep005's at the same beat (`docs/champion_beats.json`).
+     text under Instagram's buttons (right edge past x 975, y 1000–1750), and a SCALE line wherever your hero is under 70% of ep005's at the same beat (`docs/champion_beats.json`).
      Clear every flag and SCALE line, or say in the delivery why the smaller hero is deliberate.
   2. `--until 8` (1–4 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
