@@ -390,9 +390,9 @@
     "deck": {
      "name": "ep007_deck",
      "word": "deck",
-     "x": 110,
-     "y": 390,
-     "w": 300
+     "x": 70,
+     "y": 330,
+     "w": 430
     },
     "deal": "dealt",
     "hands": 9.5,
@@ -402,7 +402,18 @@
      "value": 9.5,
      "dec": 1
     },
-    "job": "measure"
+    "job": "measure",
+    "counterAt": {
+     "x": 500,
+     "y": 470
+    },
+    "cw": 128,
+    "pitch": 172,
+    "rowY": [
+     900,
+     1090
+    ],
+    "fan": 0.7
    }
   },
   {
@@ -411,9 +422,9 @@
    "p": {
     "deck": {
      "name": "ep007_deck",
-     "x": 110,
-     "y": 390,
-     "w": 300
+     "x": 70,
+     "y": 330,
+     "w": 430
     },
     "hands": 9.5,
     "enter": false,
@@ -427,7 +438,18 @@
      "value": 38,
      "hot": true
     },
-    "job": "measure"
+    "job": "measure",
+    "counterAt": {
+     "x": 500,
+     "y": 470
+    },
+    "cw": 128,
+    "pitch": 172,
+    "rowY": [
+     900,
+     1090
+    ],
+    "fan": 0.7
    }
   },
   {

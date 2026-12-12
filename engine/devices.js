@@ -170,7 +170,8 @@ const DEVICES = {
       return (p.meter ? L(cm, .95, hero(t, p.meter.name, p.meter, { t0: -9 }, S.map(s => at(c, s.word) + .05))) : '') +
         L(cm, 1, (p.eyebrow ? center(420, rise(t, c.start, { d: .3 }), `<div style="${mono(22, C.label, 'font-weight:600;')}">${p.eyebrow}</div>`) : '') +
           // p.head {word, text, kicker?, y?} (ep007): the whole figure lands over the strips on its word, before they cut it up
-          (p.head && t >= at(c, p.head.word) ? center(p.head.y ?? 392, slam(t, at(c, p.head.word), 0), `<div style="text-align:center">${p.head.kicker ? `<div style="${mono(21, C.label, 'font-weight:600;letter-spacing:.18em;')}">${p.head.kicker}</div>` : ''}<div style="${display(p.head.size || 120, C.ink)}">${p.head.text}</div></div>`) : '') +
+          (p.head && p.head.kicker ? center(p.head.y ?? 392, rise(t, c.start + .2, { d: .35 }), `<div style="${mono(21, C.label, 'font-weight:600;letter-spacing:.18em;')}">${p.head.kicker}</div>`) : '') +
+          (p.head && t >= at(c, p.head.word) ? center((p.head.y ?? 392) + 44, slam(t, at(c, p.head.word), 0), `<div style="${display(p.head.size || 120, C.ink)}">${p.head.text}</div>`) : '') +
           S.map(st).join('') +
           (p.footnote && t >= at(c, p.footnote.word) ? center(y0 + gap * S.length - 10, `opacity:${P(t, at(c, p.footnote.word), .3)}`, `<div style="${mono(19, C.label)}">${p.footnote.text}</div>`) : '') +
           (p.fig ? figLine(p.fig.y ?? y0 + gap * S.length + 40, p.fig.text, t, at(c, p.fig.word) + .1) : ''));
@@ -459,10 +460,10 @@ const DEVICES = {
     family: 'deal', render: (t, c, p) => {
       const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
       const fmt = (v, k) => k.fmt ? NUMFMT[k.fmt](v) : k.dec ? v.toFixed(k.dec) : Math.round(v).toLocaleString('en-US');
-      const handHTML = (n, s, seed, back, w, lit = 1) => {
+      const handHTML = (n, s, seed, back, w, lit = 1, fan = 1) => {
         const h = w * 1.43; let out = '';
         for (let i = 0; i < n; i++) { const q = i - (n - 1) / 2, j = (rand(seed * 7 + i) - .5);
-          const a = lerp(j * 4, q * 9, s), x = lerp(j * 4, q * w * .19, s), y = lerp(-i * 1.4, Math.abs(q) * w * .05, s);
+          const a = lerp(j * 4, q * 9 * fan, s), x = lerp(j * 4, q * w * .19 * fan, s), y = lerp(-i * 1.4, Math.abs(q) * w * .05, s);
           out += `<div style="position:absolute;left:${(-w / 2 + x).toFixed(1)}px;top:${(-h / 2 + y).toFixed(1)}px;transform-origin:50% 88%;transform:rotate(${a.toFixed(2)}deg)">${cardBack(w, back, lit)}</div>`; }
         return out; };
       const place = (cx, cy, rot, k, html, noir) => k <= 0 ? '' :
@@ -487,17 +488,19 @@ const DEVICES = {
       const ts = p.spread ? at(c, p.spread.word) : 1e9;
       const cm = camAt(t, shots([[c.start, frame(60, 380, 1020, 1170, { fill: .86 }), .03], [tk - .05, frame(60, 380, 1020, 1170, { fill: .9 }), .03]], c.end));
       const times = Array.from({ length: N }, (_, i) => td + i * gap);
-      const hands = times.map((t0, i) => { const cx = 540 + (i % 5 - 2) * 184, cy = 840 + Math.floor(i / 5) * 236;
+      // p.cw: card width; the hands sit in two staggered rows that overlap a little, like a dealt table, not a grid of icons
+      const cw = p.cw ?? 100, cols = 5, pitch = p.pitch ?? 184, rowY = p.rowY ?? [840, 1076];
+      const hands = times.map((t0, i) => { const r = Math.floor(i / cols), cx = 540 + (i % cols - 2) * pitch + (r ? pitch * .15 : -pitch * .15), cy = rowY[r];
         const s = P(t2, ts + i * .03, .35, ease.inOut);
-        return place(cx, cy, (rand(i + 3) - .5) * 8, P(t2, t0, .26, ease.out), handHTML(half && i === N - 1 ? 2 : 4, s, 5 + i, 'oxblood', 100), false); }).join('');
+        return place(cx, cy, (rand(i + 3) - .5) * 10, P(t2, t0, .26, ease.out), handHTML(half && i === N - 1 ? 2 : 4, s, 5 + i, 'oxblood', cw, 1, p.fan ?? 1), false); }).join('');
       // the counter beside the deck: the previous line's figure holds until this line's word (count.from)
       const pk = prev.count, old = K.from != null && pk && t < tk;
       const lab = old ? pk.label : K.label, val = old ? fmt(K.from, pk) : fmt(K.value, K), hot = !old && K.hot;
       const shown = old || t >= tk;
-      const counter = !shown ? '' : box(450, 430, 540, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
+      const CB = p.counterAt || { x: 450, y: 430 }; const counter = !shown ? '' : box(CB.x, CB.y, 540, null, 'text-align:center;' + (old ? '' : slam(t, tk, 0)),
         `<div style="${mono(21, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(170, hot ? C.crimson : C.ink)}margin-top:2px">${val}</div>`);
       const tdeck = p.enter === false ? -9 : at(c, (p.deck || {}).word, td) - .12;
-      return L(cm, .97, hero(t, D.name, D, { t0: tdeck }, times.map(x => x + .02))) + L(cm, 1, hands + counter);
+            return L(cm, .97, hero(t, D.name, D, { t0: tdeck }, times.map(x => x + .02))) + L(cm, 1, hands + counter);
     },
     cues: (c, p) => {
       if (p.noir) return [[c.start, 'boom', 2], ...(p.more || []).map((m, i) => [at(c, m.word) + .05, 'paper_flip_crisp', -12 - i]),
