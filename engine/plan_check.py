@@ -59,7 +59,7 @@ def features(ep):
         f.add(f"device:{e['device']}")
         for k, v in walk(e["p"]):
             leaf = k.split(".")[-1].split("[")[0]
-            if leaf in ("name", "prop", "ghost") and isinstance(v, str):
+            if leaf in ("name", "prop", "ghost") and isinstance(v, str) and ".bank." not in f".{k}":
                 f.add(f"prop:{v}")
             elif leaf == "title" and isinstance(v, str):
                 f.add(f"doc:{v}")
@@ -116,6 +116,8 @@ def main():
     spoken = {l["id"]: re.sub(r"[^a-z ]", " ", l["spoken"].lower()) for l in ep["lines"]}
     for e in ep["plan"]:
         for k, v in walk(e["p"]):
+            if ".bank." in f".{k}" or k.startswith("bank."):
+                continue   # a document's issuer (doc.bank.name) is printed text, not a prop (ep007)
             if k.split(".")[-1].split("[")[0] in ("name", "prop", "ghost") and isinstance(v, str):
                 noun = re.sub(r"^ep\d+_", "", v).replace("_", " ").lower()
                 words = spoken.get(e["line"], "").split()
