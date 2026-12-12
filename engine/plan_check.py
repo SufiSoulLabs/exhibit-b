@@ -135,7 +135,8 @@ def main():
             if k.split(".")[-1].split("[")[0] in ("name", "prop", "ghost") and isinstance(v, str):
                 noun = re.sub(r"^ep\d+_", "", v).replace("_", " ").lower()
                 words = spoken.get(e["line"], "").split()
-                if not any(w == noun or w == noun + "s" or w + "s" == noun for w in words):
+                forms = {noun, noun + "s", noun + "es", noun[:-1] + "ies" if noun.endswith("y") else noun}   # glass -> glasses
+                if not any(w in forms or w + "s" == noun for w in words):
                     fails.append(f"line {e['line']}: prop '{v}' is on screen but the line never says '{noun}'")
     # story, not spreadsheet (owner, 12.06.26): at most one table device per act
     act = {l["id"]: l["act"] for l in ep["lines"]}

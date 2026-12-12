@@ -83,7 +83,8 @@ anything doubtful at the top of the fact sheet.
 - Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
   assumption also as a small mono line on screen.
 - Rule status: check the enacting record (congress.gov, govinfo.gov, the Federal Register), not eCFR alone (it lagged
-  the 2025 overdraft repeal). A refused source host: ask once to add that exact host; never cite from memory.
+  the 2025 overdraft repeal). A refused source host: ask once to add that exact host (Claude cloud: propose it with the environment tools;
+  the approval prompt is the ask; elsewhere ask the owner); never cite from memory.
 - Fictional exhibit labels ("RECEIPT #007") are fine; say so in the fact sheet.
 - A rate already announced to change within ~6 weeks of posting: use the new one, label its start on screen ("FROM
   JAN. 1, 2027"), and put the current one in the fact sheet.
@@ -135,7 +136,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   picture now fails the render with its name).
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
-  of it. Painted text on a dial or label: repaint that area in code (ep005 odometer).
+  of it. Painted text on a dial or label, or a painted cast shadow under the object (the generator adds them despite the
+  house style): erase or repaint that area in code (ep005 odometer, ep009 glass) rather than re-rolling forever.
 - Each seed is kept in `props/raw/`: to go back to an earlier one, `python3 engine/studio.py prop episodes/epNNN <name>
   --use-seed 7` (no studio call). The PNG is cropped tight to the object, so edges look clipped: judge on a still.
 - Props in one episode share one finish (all gouache, none photographic): re-roll the odd one out.
@@ -159,7 +161,10 @@ when arithmetic is being done. The desk still-life is set dressing.
 - `python3 engine/plan_check.py episodes/epNNN`: fix every FAIL. A cooldown WARN never clears by nudging parameters:
   vary the device or log why it's reused. Similarity reads device names, docs, props and x, y, w: change what the scene
   does, never the coordinates.
-- Labels and numbers stay on one line: a size bump that wraps one (ep008's counter at 28 s) is caught on the 2-s stills.
+- Labels and numbers stay on one line, on counters AND document rows: a wrapped label shifts the ruled box off its
+  figure (ep009 "CLOUD STORAGE · MONTHLY"). Shorten it. Caught on the 2-s stills.
+- `doc_marks` keeps the previous line's prop on screen: that line's script must still name it (plan_check fails
+  otherwise; plurals like "glasses" count).
 - Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
   (drop the label or raise the prop). Check every label on the still.
 - Device notes: a fix prop that returns changed keeps its name and swaps the picture with `prop.img`; `box_reveal`
@@ -185,7 +190,8 @@ Craft (check every one on stills):
   sound. When the number lands the box shrinks and fades clear of it, never overlaps it.
 - Finish (engine): props and ink on twos, one warm light, type lands with offset + clearing blur, the series LUTs.
 - Sound: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s, pencil −9 dB or quieter, music clears
-  before the stamp.
+  before the stamp. A new device that needs a sound the library lacks (ep009's drip): a licensed Epidemic take
+  downloaded for this episode into `episodes/epNNN/build/sfx/`, under the burn's licence rules below.
 - **The burn verdict's sound** (licensed, per delivered version): download fresh for THIS episode via Higgsfield
   `download_sound_effect` (quality high; host pdn.epidemicsound.com) the champion's takes: match
   `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13`.
@@ -201,10 +207,13 @@ Craft (check every one on stills):
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
   number, back on the villain word; the lamp and crane happen behind it. Line 1 `"hold": {"after": "<last word of the
-  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (ep005 0.8, ep008 1.3: set it by the `--until 8` strip, not by the number).
+  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (ep005 0.8, ep008 1.3: set it by the `--until 8` strip, not by the number). Confirm the silence sits right after the hold word:
+  `ffmpeg -i episodes/epNNN/build/vo.wav -af silencedetect=n=-40dB:d=0.5 -f null -` (first silence ≈ the word's end in
+  timeline.json). Kinetic card 1 ends ON the hold word: a segment after it never shows.
 - `"kinetic"`: line 1 as type. Cards of `[text, "lead"|"big"|"hit", break?]` covering line 1's words in order. One
   `big` (the evidence) and one `hit` per card (gold in velvet, crimson on the desk: automatic), ≤ 3 rows a card, `big`
-  and `hit` ≤ ~14 characters. Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
+  and `hit` ≤ ~14 characters, and check every ROW's width on the strip (the fit is per segment: "RECURRING LINE says"
+  ran off both edges). Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
 
 **Bar:** the reference reel and ep005 v17 (commit `ecc0176`). Watch the reference; render ep005 stills at the same
 story beats beside yours (`node engine/render.js episodes/ep005 --stills ...`, no licensed downloads needed); ask the
@@ -218,8 +227,9 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   `run_in_background`; elsewhere `nohup … &`) and wait on the file / log, not by polling every few seconds.
 - **One full render, not three** (each costs ~15 min). Before it, all of:
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
-     fell between per-line stills).
-  2. `--until 8` (~1 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s).
+     fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
+  2. `--until 8` (~1 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
+     every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.
 - **HARD GATE: you must SEE the stills before the full render and the full-reel scan before delivery.** A session that
   can't view frames can't deliver: stop and tell the owner.
@@ -238,7 +248,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   1-fps sheet; starts at REVISE, the reel must earn SHIP): a fresh agent that hasn't seen
   your reasoning or excuses (no agent tool: the owner pastes the same into a fresh chat). Give it only: the new reel's
   1-fps contact sheet, an ep005 sheet of stills at the same story beats (one per line + the hook; label it "champion,
-  stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json, docs/brand.md and the one-line topic.
+  stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json (pass 2 only: it doesn't exist before the
+  full render; pass 1 gets plan_check's output), docs/brand.md, the one-line topic, and these known facts: the voice is
+  38–44 s, the reel ~48–50 s; counters show mid-roll numbers while they run; the noir slash, burn and punch card are
+  the series' frame.
   Ask for SHIP or REVISE, the worst defect with its timestamp, and one upgrade, judged on: frame-0 scroll-stop, hero
   scale, clean seams, no dead holds over 1.8 s outside the twist and end card, nothing clipped or in UI zones, house
   fonts, clean cut-outs, loudness and cue sync, the send test. A "defect" ep005 does on purpose (the slash, the burn,
