@@ -22,6 +22,8 @@ like an ad.
 - `npm install` FIRST in every fresh session (`node_modules/` is not in git). It installs the house fonts; without
   them the reel renders in a default serif (ep006's test run did). render.js now refuses to run without them.
   Node, Python 3, ffmpeg and Playwright's Chromium are needed.
+- Infrastructure (new GitHub workflows, CI, deploy, anything outside engine/ and episodes/) needs the owner's OK
+  before it lands on main; propose it on a branch.
 - Never work around a session's limits: no deleting logs or run records, no workflows that print or move data past a
   blocked host, no re-pushing what a safety check refused. Report the block to the owner and use the documented
   fallback (ep007's first run tripped all three).
@@ -55,6 +57,8 @@ Shape (ep001's): 1 hook naming the evidence · 2 what people think, ending on a 
 "Otherwise..." so the loop restarts on line 1.
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats per episode (`"punch": ["word"]`).
 - Never: a CTA ("follow", "save this", "link in bio"), slogans, hype, rhetorical "Did you know".
+- Line 1 names the evidence AND its number (ep005: "term line says eighty-four months"); the metaphor comes second.
+  The payoff number should be spoken by ~15 s, not saved for the second half.
 - One highlight per chunk. If a chunk seems to need two (a comparison: ep005's "to 84: $11,500"), plan_check warns:
   if it's a comparison, don't decide it yourself, flag it to the owner at delivery; any other double is a
   mistake: fix it (owner 12.08.26: "discuss it if it happens again").
@@ -90,6 +94,10 @@ for the owner at the top of the fact sheet.
   ask once to add that exact host; never cite from memory instead. Reading the primary page through a web-reader
   tool is fine: the rule is that you read it, not how it was fetched. For a rule's current status, check the enacting
   record (congress.gov / the Federal Register), not eCFR alone: eCFR lagged the 2025 overdraft-rule repeal.
+- Mixed data years (ep007: $135 is 2023, 9.5 and 63% are 2022): say the year on screen (source line) and in the
+  caption. A derived figure's definition must match what the screen implies (38 "due dates" counted the checkout
+  payment: say so or count 28.5 after checkout). A page read through a summarizer is not read: open the passage and
+  quote it, and every source goes in episode.json `sources`, not only the fact sheet.
 - Write the eligibility and assumption caveats into the fact sheet and the caption (e.g. HSA: HDHP only,
   self-only limit, state tax exceptions; growth figures: rate, years, before inflation). Put the growth
   assumption on screen as a small mono line under the chart.
@@ -189,6 +197,8 @@ Build from the devices in `engine/lib.js` and ep001's patterns: `camAt` + `L` (c
 - `meter_run` (the counter card): a row carried over from the previous line must be repeated in this line's `drums`
   with a word from THIS line (else the render crashes); set `rows` to the card's final row count so it never jumps in
   height; `coins {word, n}` drops coins from the card into the villain's slot (ep006).
+- Legibility on a phone: any figure the viewer must read (a payment, a total, the boxed value) must be readable on
+  a still scaled to 360 px wide; if not, punch in on it or show it as an object. Tiny mono on a full-page receipt fails.
 - Ruled boxes on a document (`docValue` in devices.js, re-measured 12.07.26: rows 68 px apart) must sit centred on
   their figure: zoom a full-res still on every box (the owner caught one 12 px low). A marked figure is inked, never dim.
 - Punch-ins: build cameras with `shots()` + `frame()`; `frame()` keeps the framed box between the header and the
@@ -222,6 +232,9 @@ parallax layers ≥2× apart, ease by role, text inside y 269–1248, clear the 
 paints text or numerals on a dial or label, repaint that area in code rather than re-rolling forever (ep005 odometer).
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # look at every still
     node engine/render.js episodes/epNNN                                     # -> build/reel.mp4
+HARD GATE: you must SEE stills (one per line at least) before the full render, and the full-reel scan before
+delivery. If your session can't view the frames (e.g. a runner-only render), you can't deliver: stop and tell the
+owner. Skipping the visual gates is the failure that sank ep007's first run.
 Iterate on `--stills` (any times, ~4 s each) and `--until <s>` (a partial render from 0); do the full ~13 min render
 once the stills are right. Audio-only changes: `--audio-only`, then remux (no re-render).
 Opening (the series ident, champion ep005 v17; brand.md "The portrait" and "v16"). Every premium episode sets:
