@@ -12,6 +12,7 @@ Below: everything the pipeline reaches outside the repo, and how to connect it e
 | Music beds | `assets/music/*` in the repo | Unchanged. |
 | Render toolchain | Node + Playwright Chromium, Python 3, ffmpeg, preinstalled | `npm install`; `pip install -r requirements.txt`; ffmpeg on PATH; Playwright is not in package.json (the cloud has it globally): `npm i --no-save playwright && npx playwright install chromium`. Render ~15 min for 50 s. |
 | Repo | GitHub `SufiSoulLabs/exhibit-b`, push to main | Any git client with push access. |
+| Rendering without a local browser or studio key | GitHub Actions `render-reel.yml` (secret `EXHIBIT_KEY`) | `gh workflow run render-reel -f episode=episodes/epNNN [-f until=8 \| -f stills=0,2,4 \| -f voice=all -f props=true]`, then `gh run download <id>`; the tool needs GitHub access (`gh auth login`). Artifacts last 1 day. |
 | Champions to compare against | `docs/reference/ep002_v5_master.mp4`; ep005 v17 rebuilt from commit `ecc0176` | Same (rebuild needs the studio and fresh licensed Foley). |
 
 Taste does not travel by file alone: whoever builds must look at every still and the 0-8 s strip, and compare with

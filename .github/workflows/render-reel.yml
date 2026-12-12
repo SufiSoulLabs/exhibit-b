@@ -6,6 +6,8 @@ name: render-reel
 #   props:   true = generate every prop listed in <episode>/props.json that is not yet in assets/props
 #   commit:  true = commit new vo/ and props back to the branch (the repo stays the source of truth)
 #   stills:  comma list of times = stills only (no full render)
+#   until:   seconds = a partial render from 0 plus a 10-fps contact strip of it (the pre-render gate's `--until 8`)
+#   sfx_urls: JSON {"name": "url"} of extra licensed takes (e.g. {"drip": "..."}) -> build/sfx/<name>.wav, never committed
 #   match_url / paper_url: the episode's licensed Epidemic Sound takes (build/sfx_dl), for make_burn.py
 # Outputs one artifact: reel.mp4, the review copy, qc.json, contact sheets, stills, props.
 on:
@@ -17,6 +19,8 @@ on:
       props: { description: "Generate missing props from props.json", type: boolean, default: false }
       commit: { description: "Commit new voice and props back", type: boolean, default: true }
       stills: { description: "Stills only, e.g. 0,1.5,6,12 (empty = full render)", default: "" }
+      until: { description: "Partial render 0..N s + 10-fps strip, e.g. 8 (empty = off)", default: "" }
+      sfx_urls: { description: 'Extra licensed takes as JSON, e.g. {"drip": "https://..."} (optional)', default: "" }
       match_url: { description: "Licensed match take URL (optional)", default: "" }
       paper_url: { description: "Licensed paper take URL (optional)", default: "" }
 
@@ -99,6 +103,18 @@ jobs:
           curl -fsSL "$MATCH" -o "$EP/build/sfx_dl/match.mp3"
           curl -fsSL "$PAPER" -o "$EP/build/sfx_dl/paper.mp3"
           python3 engine/make_burn.py "$EP" "$EP/build/sfx_dl/match.mp3" "$EP/build/sfx_dl/paper.mp3"
+      - name: Extra licensed takes
+        if: inputs.sfx_urls != ''
+        # signed links: read from the event file and masked, like the burn's
+        run: |
+          mkdir -p "$EP/build/sfx" "$EP/build/sfx_dl"
+          jq -r '.inputs.sfx_urls | fromjson | to_entries[] | "\(.key)\t\(.value)"' "$GITHUB_EVENT_PATH" | while IFS=$'\t' read -r NAME URL; do
+            echo "::add-mask::$URL"
+            case "$NAME" in *[!a-z0-9_]*|"") echo "bad sound name"; exit 1;; esac
+            curl -fsSL "$URL" -o "$EP/build/sfx_dl/$NAME.mp3"
+            ffmpeg -v error -y -i "$EP/build/sfx_dl/$NAME.mp3" -ar 48000 -ac 2 "$EP/build/sfx/$NAME.wav"
+            echo "take: $NAME"
+          done
       - name: Timeline and plan check
         run: |
           python3 engine/build_timeline.py "$EP"
@@ -107,13 +123,27 @@ jobs:
         if: inputs.stills != ''
         env: { STILLS: "${{ inputs.stills }}" }
         run: node engine/render.js "$EP" --stills "$STILLS"
-      - name: Render, QC, review copy, contact sheet
-        if: inputs.stills == ''
+      - name: Partial render and opening strip
+        if: inputs.stills == '' && inputs.until != ''
+        env: { UNTIL: "${{ inputs.until }}" }
+        run: |
+          node engine/render.js "$EP" --until "$UNTIL"
+          python3 engine/contact.py "$EP/build/reel.mp4" --fps 10 --from 0 --to "$UNTIL"
+          mv "$EP/build/reel.mp4" "$EP/build/partial.mp4"
+      - name: Render, QC, review copy, contact sheets
+        if: inputs.stills == '' && inputs.until == ''
         run: |
           node engine/render.js "$EP"
           B="$EP/build"
           if ! python3 engine/qc.py "$B/reel.mp4"; then echo "QC_FAILED=1" >> "$GITHUB_ENV"; echo "QC gate did not pass (see qc.json)"; fi
           python3 engine/contact.py "$B/reel.mp4"
+          python3 engine/contact.py "$B/reel.mp4" --fps 10 --from 0 --to 8          # the opening strip
+          python3 - "$EP" <<'PY' | while read -r T; do python3 engine/contact.py "$B/reel.mp4" --fps 15 --from "$(awk "BEGIN{print $T-.5}")" --to "$(awk "BEGIN{print $T+.5}")"; done
+          import json, sys   # slash times: a slash seam cuts at the line's "next" (page.html slashTimes)
+          ep = json.load(open(sys.argv[1] + "/episode.json")); tl = json.load(open(sys.argv[1] + "/build/timeline.json"))["lines"]
+          for i in range(len(tl) - 1):
+              if ep["lines"][i].get("seam") == "slash": print(f'{tl[i]["next"]:.2f}')
+          PY
           ffmpeg -v error -y -i "$B/reel.mp4" -vf scale=720:-2 -c:v libx264 -crf 30 -preset slow -c:a aac -b:a 96k "$B/reel_review.mp4"
           ls -la "$B"
       - name: Name the artifact
@@ -122,10 +152,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.name.outputs.name }}
-          retention-days: 1   # the repo is public and the reel carries licensed audio: keep it a day, download it, done
+          retention-days: 1   # the reel carries licensed audio: keep it a day, download it, done
           if-no-files-found: warn
           path: |
             ${{ inputs.episode }}/build/reel.mp4
+            ${{ inputs.episode }}/build/partial.mp4
             ${{ inputs.episode }}/build/reel_review.mp4
             ${{ inputs.episode }}/build/qc.json
             ${{ inputs.episode }}/build/contact_*.png

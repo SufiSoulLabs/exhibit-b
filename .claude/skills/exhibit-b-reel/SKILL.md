@@ -262,7 +262,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   the punch card) isn't one. Fix a REVISE before delivering, or tell the owner why not.
 - **GitHub fallback** (only when the session can't reach the studio or a browser): `.github/workflows/render-reel.yml`
   runs voice, props, stills or a full render on GitHub's runner. Inputs: `episode` ("episodes/epNNN"), voice, props,
-  stills, and the two licensed links (read from the event file and masked). The artifact is kept 1 day (licensed audio);
+  stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
+  JSON, e.g. {"drip": "<url>"}), and the two burn links (all links read from the event file and masked). A full render
+  also uploads the 1-fps sheet, the opening strip and a 15-fps strip per slash. From any tool:
+  `gh workflow run render-reel -f episode=episodes/epNNN -f until=8`, then `gh run download <id>`. The artifact is kept 1 day (licensed audio);
   plan_check FAIL stops the run, QC FAIL fails it after upload. Download and view its stills; the hard gate still holds.
 
 ## 9. Deliver
