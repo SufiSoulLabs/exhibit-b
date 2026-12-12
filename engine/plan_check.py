@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAT = json.loads((ROOT / "docs/devices.json").read_text())
 LEDGER = ROOT / "docs/device_ledger.json"
+SPINE = {"hook_document", "summon_prop", "refile_document", "verdict_card"}   # the series frame (line 7 is always the verdict card)
 WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord", "until"}
 
 
@@ -180,6 +181,11 @@ def main():
     prev = [x for x in led["episodes"] if x["id"] != ep["id"]][-CAT["window"]:]
     for e in ep["plan"]:
         d = CAT["devices"].get(e["device"], {})
+        if e["device"] in SPINE:
+            continue   # the premium spine is the series' frame: exempt from cooldowns (runbook step 7)
+        if all(e["device"] in x["devices"] for x in prev[-2:]) and len(prev) >= 2:
+            fails.append(f"line {e['line']}: {e['device']} would be a 3rd episode in a row (runbook: max 2); swap it or write a new device")
+            continue
         if d.get("layer") == "rotating" and d.get("cooldown"):
             recent = prev[-d["cooldown"]:]
             if any(e["device"] in x["devices"] for x in recent):
