@@ -20,7 +20,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - Next (owner, 12.07.26): a couple more test runs of the runbook in fresh chats (gap lists folded back in) to finalize it;
   THEN the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
   10-15 candidates shown as stills (sources: reports/, brand.md audit, gaps in docs/devices.json). Not before.
-- To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice on the Modal studio (catches
-  misspoken numbers, gives exact word timings); (2) an A/B of the music dipping under the voice, for the owner's ears;
+- To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
+  misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
+  SufiSoulLabs/social-media-video-agent scripts/voice_align.py; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears;
   (3) decide the `review-frames` branch for apps that can't download GitHub artifacts; (4) rewrite docs/brand.md as one
   current version; (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).
