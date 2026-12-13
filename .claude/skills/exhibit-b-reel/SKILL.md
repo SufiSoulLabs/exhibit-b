@@ -166,7 +166,9 @@ when arithmetic is being done. The desk still-life is set dressing.
 - **Before planning:** read the last two episodes in `docs/device_ledger.json`. Any rotating device used in both is
   banned this episode (plan_check FAILS a 3rd in a row; read the names from the ledger, never from an example). The spine is exempt: `hook_document` open, `summon_prop`, `refile_document` fix,
   `verdict_card` on line 7. Budget for at least one new or varied rotating device every episode: write it into
-  devices.js + devices.json (the library grows toward 200 episodes); a new device's cooldown is 2. Building blocks in `engine/lib.js`: `camAt` + `L`
+  devices.js + devices.json (the library grows toward 200 episodes); a new device's cooldown is 2.
+  Write it in the catalogue's exact shape (`  name: {` on its own line, then `    family:` two spaces deeper):
+  plan_check finds devices by that layout and reports any other as "unknown device". Building blocks in `engine/lib.js`: `camAt` + `L`
   (camera, depth layers, hand-held parallax), `prop`, `slip`/`docHead`/`ledgerRow`/`barcode`, `specimen`, `figLine`,
   `strip`, `thesisRule`, `display`/`mono`, ink (`circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in `inkLayer`), `xray`,
   `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`, `coinArc`/`coinTimes`); copy an existing device's shape.
@@ -292,7 +294,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
   JSON, e.g. {"drip": "<url>"}), and the two burn links (all links read from the event file and masked). A full render
   also uploads the 1-fps sheet, the opening strip and a 15-fps strip per slash. From any tool:
-  `gh workflow run render-reel -f episode=episodes/epNNN -f until=8`, then `gh run download <id>` (needs GitHub's artifact storage, `*.blob.core.windows.net`;
+  `gh workflow run render-reel --ref <your-branch> -f episode=episodes/epNNN -f until=8` (no `stills` or `until` = a
+  full render, even on a voice/props run; see docs/portability.md for the hybrid route), then `gh run download <id>` (needs GitHub's artifact storage, `*.blob.core.windows.net`;
   refused → stop at the pre-render gate and tell the owner, never deliver unseen). The artifact is kept 1 day (licensed audio);
   plan_check FAIL stops the run, QC FAIL fails it after upload. Download and view its stills; the hard gate still holds.
 

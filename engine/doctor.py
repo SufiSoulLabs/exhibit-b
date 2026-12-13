@@ -51,19 +51,30 @@ ok("Playwright Chromium launches", bool(r and "ok" in r.stdout),
 
 print("studio (voice + props)")
 api = os.environ.get("EXHIBIT_API", "https://joestilllives--exhibit-b-api.us-east.modal.run").rstrip("/")
+key = os.environ.get("EXHIBIT_KEY", "proxy-injected")
+# an empty POST: a wrong key is refused (401) before anything runs; a right key fails on the empty body (no GPU used)
+req = urllib.request.Request(api + "/tts", data=b"{}", method="POST",
+                             headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
 try:
-    urllib.request.urlopen(urllib.request.Request(api + "/", method="GET"), timeout=30)
-    reach = True
-except urllib.error.HTTPError:
-    reach = True            # the host answered (404/405 on a bare GET is fine)
+    urllib.request.urlopen(req, timeout=60); code = 200
+except urllib.error.HTTPError as e:
+    code = e.code
 except Exception as e:
-    reach = False
-    why = str(e)[:120]
-ok("studio host reachable", reach, f"network refused or offline ({why if not reach else ''}); allow the host or use the GitHub route")
-has_key = bool(os.environ.get("EXHIBIT_KEY"))
-print("  info " + ("EXHIBIT_KEY is set (not shown)" if has_key else
-                   "EXHIBIT_KEY not set: fine only in a Claude environment whose proxy injects it; elsewhere set it "
-                   "in the tool's secret store or your shell, never in a file or a chat"))
+    code = None; why = str(e)[:120]
+ok("studio host reachable", code is not None, f"network refused or offline ({'' if code else why}); allow the host")
+if code is not None:
+    ok("studio key accepted", code not in (401, 403),
+       "EXHIBIT_KEY is missing or wrong: set it in this machine's environment or secret store (never a file or a chat); "
+       "in Claude, the environment's network secret. Lost it? docs/portability.md, 'rotate'")
+print("  info " + ("EXHIBIT_KEY is set (not shown)" if os.environ.get("EXHIBIT_KEY") else "EXHIBIT_KEY not in the environment (a Claude proxy may inject it)"))
+
+print("GitHub (pushing your branch; the render-reel fallback)")
+r = run(["git", "push", "--dry-run", "origin", "HEAD:refs/heads/doctor-push-check"])
+ok("can push a branch", bool(r and r.returncode == 0),
+   "this agent's GitHub token can't write to the repo: give it contents:write (and actions:write for render-reel), "
+   "or attach the repo with write access in the tool's settings")
+ok("PDF text extraction (pdftotext or pypdf)", bool(shutil.which("pdftotext")) or run([sys.executable, "-c", "import pypdf"]).returncode == 0,
+   "apt-get install poppler-utils, or pip install pypdf (runbook step 3: government PDFs)")
 
 print("connectors this machine may not have")
 print("  info licensed match/paper/extra sounds: without the Higgsfield connector, download them from Epidemic Sound\n"

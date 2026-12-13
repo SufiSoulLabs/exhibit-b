@@ -1,7 +1,15 @@
 # For any coding agent (Codex, Cursor, Antigravity, Aider…)
 
 Read `CLAUDE.md` first: it is this project's instructions for every agent, not only Claude. Then:
-1. `python3 engine/doctor.py`: is this machine ready? Fix what it lists.
-2. To make an episode, follow `.claude/skills/exhibit-b-reel/SKILL.md` (the runbook) step by step.
-3. Outside Claude Code: `docs/portability.md` (setup, the GitHub render route) and `docs/critic_prompt.md` (the critic).
-Never print, ask for or commit the studio key (`EXHIBIT_KEY`). Never commit MP4s or licensed audio.
+1. `python3 engine/doctor.py`: is this machine ready? Fix what it lists. It tests the studio key and GitHub write
+   access too: a NOT READY there means stop and tell the owner before writing an episode.
+2. Read `docs/brand.md` (the look and the owner's rulings), then follow `.claude/skills/exhibit-b-reel/SKILL.md`
+   (the runbook) step by step.
+3. Outside Claude Code: `docs/portability.md` (setup, the GitHub route) and `docs/critic_prompt.md` (the critic).
+
+Rules that bind every agent:
+- The studio key (`EXHIBIT_KEY`) is set by the owner in this machine's environment or secret store. Never print, ask
+  for or write it.
+- Push to your own new branch, never `main`; the owner's main session merges it.
+- Your GitHub token needs write access to the repo (contents:write; actions:write for the render-reel workflow).
+- Never commit MP4s or licensed audio.

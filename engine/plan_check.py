@@ -194,7 +194,7 @@ def main():
         punch = {p.lower() for l in ep["lines"] for p in (l.get("punch") or [])}
         for l in json.loads(tlp.read_text())["lines"]:
             for c in l["chunks"]:
-                n = sum(1 for w in c["words"] if w.get("hl") and re.sub(r"[^\w]", "", w["text"].lower()) not in punch | {"otherwise"})
+                n = len({w.get("span", id(w)) for w in c["words"] if w.get("hl") and re.sub(r"[^\w]", "", w["text"].lower()) not in punch | {"otherwise"}})
                 if n > 1:
                     warns.append(f"line {l['id']}: chunk '{' '.join(w['text'] for w in c['words'])}' has {n} highlights (max 1)")
     else:

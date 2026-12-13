@@ -6,11 +6,13 @@ In Claude Code, spawn a subagent with this prompt. Anywhere else, open a fresh c
 attach the files, and paste the prompt.
 
 ## Attach
-- Pass 1: the 2-s stills (or a sheet of them) and plan_check's output.
+- Pass 1: the `--stills beats` stills and the 2-s stills, as sheets (`python3 engine/contact.py episodes/epNNN/build/still_*.png`),
+  plus plan_check's output and build/audit.json.
 - Pass 2: the reel's 1-fps contact sheet (`python3 engine/contact.py episodes/epNNN/build/reel.mp4`) and
   `episodes/epNNN/build/qc.json`.
-- Both: an ep005 sheet of stills at the same story beats (each line's midpoint, plus 0 s and 5.5 s), labelled
-  "champion, stills at matching beats"; `docs/brand.md`.
+- Both: ep005 at the same beats: `node engine/render.js episodes/ep005 --stills beats`, then
+  `python3 engine/contact.py episodes/ep005/build/still_*.png` (frame 0, the cold open, each line's midpoint),
+  labelled "champion, stills at matching beats"; `docs/brand.md`.
 
 ## Prompt (fill in the topic)
 
@@ -21,7 +23,7 @@ attach the files, and paste the prompt.
 > Your verdict starts at REVISE; the reel must earn SHIP. Judge on: frame-0 scroll-stop, hero scale (compare with the
 > champion at the same beat), a hero object in every line, clean seams (no blank or spliced frames at any cut), no
 > dead holds over 1.8 s outside the twist and end card, nothing clipped or in the UI zones (header above y 300,
-> captions y 1290–1420), the house fonts (no fallback serif), clean prop cut-outs, loudness and cue sync (qc.json),
+> captions y 1290–1420), the house fonts (no fallback serif), clean prop cut-outs, loudness and cue sync (qc.json, pass 2 only),
 > and the send test: would a real person forward this, and with what line?
 >
 > Known facts, not defects: the voice is 38–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;

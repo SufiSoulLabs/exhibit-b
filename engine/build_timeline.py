@@ -65,11 +65,15 @@ def word_weight(tok):
 
 
 def tokens(caption):
-    out = []
+    """words with their highlight: *one* or *several words* (a span shares one "span" id, so it counts once)"""
+    out, span, k = [], None, 0
     for raw in caption.split():
-        hl = raw.startswith("*") and raw.rstrip(".,:;!?").endswith("*")
-        text = raw.replace("*", "")
-        out.append({"text": text, "hl": hl})
+        if raw.startswith("*") and span is None:
+            k += 1; span = k
+        hl = span is not None
+        out.append({"text": raw.replace("*", ""), "hl": hl, **({"span": span} if hl else {})})
+        if hl and raw.rstrip(".,:;!?…").endswith("*"):
+            span = None
     return out
 
 
