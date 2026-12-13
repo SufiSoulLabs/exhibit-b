@@ -233,6 +233,9 @@ def main():
             "nobody talks about", "let's break it down", "buckle up", "you won't believe", "wait until the end",
             "in a world where", "what if i told you", "did you know", "follow for more", "like and subscribe",
             "save this", "link in bio", "comment"]
+    hw = len(ep["lines"][0]["spoken"].split()) if ep.get("lines") else 0
+    if hw > 14:   # social-media-video-agent's hook-length lint, set at the champion's own length (ep005: 13 words)
+        warns.append(f"line 1: hook is {hw} words (ep005: 13; past 14 it runs ~6 s before the first turn: cut words)")
     for l in ep["lines"]:
         txt = (l["spoken"] + " " + l["caption"]).lower()
         for w in SLOP:

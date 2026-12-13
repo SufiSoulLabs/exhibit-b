@@ -379,7 +379,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   posting). In Claude, publish `build/review/` as a private artifact (publish_files: index.html and reel.mp4) and give
   the link with the delivery; elsewhere, send the folder or its path.
   Don't squeeze the master to fit Google Drive's ~7.5 MB cap; the owner saves it from the chat.
-- The caption: one line that works before "... more", two short lines of substance, no CTA, ≤ 5 hashtags. Strip AI tells
+- The caption: one line that works before "... more" and names the topic in the words people search ("mortgage interest"), two short lines of substance, no CTA, ≤ 5 hashtags. Strip AI tells
   from it and the fact sheet (Claude: the ig-human skill; elsewhere, blader/humanizer's 26 patterns): no em dashes, no "not just X, it's Y". The fact
   sheet with sources and arithmetic, doubts at the top, any highlight comparison flagged.
 - Suggest a Trial Reel, posted with Instagram's "Upload at highest quality" on; watch skip rate, average watch time, sends, saves.
