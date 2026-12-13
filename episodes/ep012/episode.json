@@ -158,8 +158,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "They take four hundred fifteen times your hourglass cut. Every single year. Generous.",
-      "caption": "They take *415 times* your *hourglass* cut. Every single *year.* *Generous.*",
+      "spoken": "Your hourglass pays them four hundred fifteen times more every year. Generous.",
+      "caption": "Your *hourglass* pays them *415 times* more every year. *Generous.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -175,7 +175,7 @@
         "mascot": false
       },
       "light": {
-        "word": "Every",
+        "word": "every",
         "d": 1.4
       }
     },
@@ -183,8 +183,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "Ten years on the hourglass, eight dollars. High-yield savings pays thirty-six forty-one more.",
-      "caption": "Ten *years* on the hourglass, *$8.* High-yield savings pays *$3,641* more.",
+      "spoken": "Ten years in that hourglass pays eight dollars. High yield savings adds thirty-six forty-one.",
+      "caption": "Ten *years* in that hourglass pays *$8.* High-yield savings adds *$3,641.*",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
