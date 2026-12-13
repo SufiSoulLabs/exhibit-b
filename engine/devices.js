@@ -98,7 +98,7 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   return '';
 }
 // number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
-const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', int: v => Math.round(v).toLocaleString('en-US'), x: v => Math.round(v).toLocaleString('en-US') + '×' };
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', pct2: v => v.toFixed(2) + '%', int: v => Math.round(v).toLocaleString('en-US'), x: v => Math.round(v).toLocaleString('en-US') + '×' };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -853,6 +853,90 @@ const DEVICES = {
       if (p.noir) return [[c.start, 'boom', 2], ...(p.bars || []).filter(b => b.word).map(b => [at(c, b.word), 'click', -14]), ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
       if (p.enter !== false) { (p.bars || []).filter(b => b.word).forEach(b => out.push([at(c, b.word), 'click', -14])); }
       if (p.bracket) out.push([at(c, p.bracket.word), 'pen_underline', -15]);
+      return out;
+    } },
+
+  // ODDS BOARD (ep013): a 10x10 Swiss archival specimen grid beside the villain prop, turning a statistical share into
+  // a physical field of 100 funds (story, not spreadsheet). Daylight mode 'miss': cells sweep to crimson on board.word
+  // (e.g. 93/100 trailed) while a Bodoni counter slams above and the hero prop takes a hit. Daylight enter:false mode
+  // 'vanish': 63 cells ghost out into faint dashed outlines (liquidated/merged) leaving only the survivors solid, so
+  // the second beat transforms visually with no static plateau. Noir (p.noir): warm lamp pool, hero prop x-rayed to an
+  // empty blueprint (with faint internal drawing kept), two ruled comparison rows beside it, giant payoff counter + assumes.
+  odds_board: {
+    family: 'odds', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false, noir = !!p.noir;
+      if (noir) {
+        const A = p.frame || [50, 350, 1000, 1200];
+        const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, A2 = (p.cut && p.cut.frame) || [70, 380, 980, 1185];
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .93 }), .06], ...(p.cut ? [[tc, frame(...A2, { fill: .96 }), .04]] : [])], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 640px at ${B.x + B.w * .6}px ${B.y + B.w * .55}px, rgba(255,196,130,.22), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const img = `${PROPS}${B.name}.png`;
+        const ghost = `<img src="${img}" style="position:absolute;left:${B.x}px;top:${B.y}px;width:${B.w}px;opacity:.32;mix-blend-mode:screen;filter:grayscale(1) contrast(1.55) brightness(1.05)">`;
+        const obj = prop(B.name, t, { ...B, t0: -9, seed: 4, noir: true, foot: .995 }) + xray(B.name, t, { ...B, t0: c.start - 3, d: .1, seed: 4 }) + ghost;
+        const rows = (p.rows || []).map((r, i) => {
+          const tr = r.word ? at(c, r.word) : (c.afterSlash ? c.start - 1 : c.start + .12 + i * .18);
+          const op = c.afterSlash && !r.word ? 1 : P(t, tr, .28);
+          const col = r.hot ? C.coral : C.cream, kcol = r.hot ? C.coral : C.gold;
+          return op <= 0 ? '' : `<div style="padding:14px 0;border-bottom:1.5px solid rgba(242,197,107,.24);opacity:${op.toFixed(3)}">` +
+            `<div style="${mono(24, kcol, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${r.label}</div>` +
+            `<div style="${display(62, col)}margin-top:4px;white-space:nowrap">${r.value}</div></div>`;
+        }).join('');
+        const RA = p.rowsAt || { x: 575, y: 430, w: 380 };
+        const panel = rows ? box(RA.x, RA.y, RA.w, null, '', rows) : '';
+        const ny = p.numY ?? 905;
+        const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.16em;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 168, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(24, '#9AA6BE', 'letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .45, .35).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + obj + panel) + L(cm, 1.04, num);
+      }
+      const GD = p.board || {}, tg = GD.word ? at(c, GD.word) : c.start + .15;
+      const GA = p.boardAt || { x: 545, y: 660, w: 404, h: 404 };
+      const mode = GD.mode || 'miss', countN = GD.n ?? 93;
+      const sweep = P(t2, tg, .75, ease.out);
+      const pad = 16, gap = 6, cell = (GA.w - pad * 2 - gap * 9) / 10;
+      const cells = Array.from({ length: 100 }, (_, i) => {
+        const r = Math.floor(i / 10), col = i % 10;
+        const cx = pad + col * (cell + gap), cy = pad + r * (cell + gap);
+        let st;
+        if (mode === 'vanish') {
+          // starts from previous board's crimson majority, then ghosts out (100 - countN) cells leaving only countN survivors
+          const goneIdx = 99 - i;
+          const gone = goneIdx < (100 - countN) && sweep > (goneIdx / Math.max(1, 100 - countN));
+          st = gone
+            ? `background:transparent;border:1.5px dashed rgba(22,31,48,.22);opacity:.45`
+            : `background:${C.ink};border:1.5px solid ${C.ink};box-shadow:inset 0 0 0 2px rgba(247,243,234,.18)`;
+        } else {
+          const hit = i < countN && sweep > (i / Math.max(1, countN));
+          st = hit
+            ? `background:${C.crimson};border:1.5px solid #961A1A`
+            : `background:#EFE8D8;border:1.5px solid rgba(22,31,48,.32)`;
+        }
+        return `<div style="position:absolute;left:${cx.toFixed(1)}px;top:${cy.toFixed(1)}px;width:${cell.toFixed(1)}px;height:${cell.toFixed(1)}px;border-radius:2px;${st}"></div>`;
+      }).join('');
+      const bHead = GD.title ? `<div style="position:absolute;left:${GA.x}px;top:${GA.y - 34}px;width:${GA.w}px;text-align:center;${mono(24, C.label, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${GD.title}</div>` : '';
+      const card = `<div style="position:absolute;left:${GA.x}px;top:${GA.y}px;width:${GA.w}px;height:${GA.h}px;background:#F7F2E7;border:2px solid rgba(22,31,48,.36);box-shadow:6px 10px 20px rgba(22,31,48,.14)">${cells}</div>`;
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      const obj = hero(t, B.name, B, { t0: tp }, [tg + .15, tk]);
+      const CB = p.counterAt || { x: 495, y: 380 };
+      const pk = prev.count, oc = K.from != null && pk && t < tk;
+      const lb = oc ? pk.label : K.label, hot = !oc && K.hot;
+      const val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : (K.roll ? count(t, tk, .65, K.from ?? 0, K.value, fmt) : fmt(K.value));
+      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 460, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+        `<div style="${mono(24, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.15em;')}white-space:nowrap">${lb}</div><div style="${display(K.size || 144, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const SB = p.sub, ts = SB ? at(c, SB.word) : 1e9;
+      const sub = SB && t >= ts ? box(GA.x - 20, GA.y + GA.h + 18, GA.w + 40, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.1em;')}white-space:nowrap">${SB.text}</div>`) : '';
+      const F = p.frame || [40, 360, 1005, 1175];
+      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || [55, 375, 990, 1160];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .90 }), .04], ...(p.cut ? [[tc, frame(...F2, { fill: .94 }), .04]] : []), [tk - .05, frame(...F, { fill: .94 }), .03]], c.end));
+      return L(cm, .97, obj) + L(cm, 1, bHead + card + counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.rows || []).filter(r => r.word).map(r => [at(c, r.word), 'click', -14]), ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
+      if (p.board && p.board.word) out.push([at(c, p.board.word), 'paper_tick', -12]);
+      if (p.cut) out.push([at(c, p.cut.word) - .05, 'click', -16]);
       return out;
     } },
 };

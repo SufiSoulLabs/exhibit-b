@@ -115,6 +115,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "two ruled Swiss-editorial vertical columns beside the villain prop (ep012): each column rises from an engraved baseline on its word with its label and figure, while a Bodoni counter above lands the active number (count.from carries); enter:false carries the columns and draws a crimson dimension bracket between them; noir: warm lamp pool with two gold/cream compounding columns, hero prop beside, payoff counts up beneath, `assumes` in mono."
+  },
+  "odds_board": {
+   "family": "odds",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "a 10x10 Swiss archival specimen grid beside the villain prop (ep013): daylight mode 'miss' sweeps failed funds to crimson across 100 cells while a Bodoni counter slams above; enter:false mode 'vanish' ghosts out liquidated cells into dashed outlines leaving only survivors solid; noir: hero prop x-rayed to an empty blueprint in a warm lamp pool with two ruled comparison rows beside it, giant payoff counter beneath, and `assumes` in mono."
   }
  },
  "seams": {

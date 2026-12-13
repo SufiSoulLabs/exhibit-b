@@ -127,8 +127,8 @@
     {
       "id": 3,
       "act": 1,
-      "spoken": "Except index stock funds average point zero five percent. Your trophy costs twelve point eight times more.",
-      "caption": "Except *index* stock funds average *0.05%.* Your *trophy* costs *12.8×* more.",
+      "spoken": "Except index funds charge point zero five percent. Your trophy is twelve point eight times higher.",
+      "caption": "Except *index* funds charge *0.05%.* Your *trophy* is *12.8×* higher.",
       "seam": "left",
       "shot": {
         "key": {
@@ -142,8 +142,8 @@
     {
       "id": 4,
       "act": 1,
-      "spoken": "Yet over twenty years, ninety-two point six one percent of large-cap funds trailed. No trophy.",
-      "caption": "Yet over 20 years, *92.61%* of large-cap funds *trailed.* No *trophy.*",
+      "spoken": "Yet over twenty years ninety-two point six one percent trailed the index. No trophy.",
+      "caption": "Yet over 20 years, *92.61%* trailed the *index.* No *trophy.*",
       "seam": "carry",
       "shot": {
         "key": {
@@ -157,8 +157,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "But only thirty-six point five two percent survived twenty years. The trophy billed anyway. Loyal.",
-      "caption": "But only *36.52%* survived 20 years. The *trophy* billed anyway. *Loyal.*",
+      "spoken": "But only thirty-six point five two percent survived. The trophy billed anyway. Loyal.",
+      "caption": "But only *36.52%* survived. The *trophy* billed anyway. *Loyal.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -182,8 +182,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "So on a hundred thousand at seven percent, that fee drains forty thousand one fifty-three. Empty trophy.",
-      "caption": "So on *$100,000* at *7%,* that fee drains *$40,153.* Empty *trophy.*",
+      "spoken": "So on a hundred thousand at seven percent fees drain forty thousand one fifty-three. Empty trophy.",
+      "caption": "So on *$100,000* at *7%,* fees drain *$40,153.* Empty *trophy.*",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
