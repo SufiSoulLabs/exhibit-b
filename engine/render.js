@@ -18,6 +18,9 @@ const args = process.argv.slice(3);
 const flag = f => args.includes(f);
 const stillsArg = flag('--stills') ? args[args.indexOf('--stills') + 1] : null;
 const until = flag('--until') ? Number(args[args.indexOf('--until') + 1]) : null;   // render only 0..until s (prototypes)
+// --redo 3,4 (line numbers) or --redo 12.5-18 (seconds): re-render only those frames (+0.5 s each side) over the frames
+// the last full render kept in build/frames, then re-grade and re-encode. A fix costs minutes, not a full render.
+const redoArg = flag('--redo') ? args[args.indexOf('--redo') + 1] : null;
 const WORKERS = Number(process.env.WORKERS || Math.max(1, Math.min(3, require('os').cpus().length)));   // 3 thrashed a 2-vCPU VM
 process.stdout.on('error', () => {}); process.stderr.on('error', () => {});   // a closed tool pipe (EPIPE) must not kill a render
 const build = path.join(ep, 'build');
@@ -134,6 +137,15 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
   // the music clears 0.3 s before the end stamp (a gap is how the ear finds the hit); else it fades at the end
   const endStamp = cues.find(c => c.dry && c.sfx === 'stamp');
   const musicEnd = endStamp ? endStamp.t - .3 : dur - .1;
+  // EP.music_backtime (a licensed track with a real ending): start the track so its own last note lands on musicEnd and
+  // play it once, unlooped, from frame 0; the reel opens mid-track (motion-video-kit audio.md, back-timing). The
+  // house beds are loops with no ending: leave this off for them.
+  let endFade = .25;
+  if (EP.music_backtime && !EP.score) {
+    const L = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', MUSIC]).toString());
+    if (L >= musicEnd) { inputs.splice(2, 2, '-ss', (L - musicEnd).toFixed(3)); endFade = .05; }
+    else console.warn(`WARNING: music_backtime: the track (${L.toFixed(1)} s) is shorter than the reel; looping instead`);
+  }
   let vol = `volume=${EP.score ? (EP.score.gain ?? .25) : .17}`;   // the score is matched to the beds' loudness in the mix
   const fx = [];
   TL.lines.forEach((l, i) => {
@@ -159,7 +171,7 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
     fl.push(`[mp][mn]amix=inputs=2:normalize=0,atrim=0:${dur.toFixed(3)}[mus]`);
     src = '[mus]';
   }
-  fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(musicEnd - .25).toFixed(3)}:d=0.25[m]`);
+  fl.push(`${src}atrim=0:${dur.toFixed(3)},asetpts=N/SR/TB,${vol}${fx.length ? ',' + fx.join(',') : ''}${codaHp},afade=t=in:d=0.6,afade=t=out:st=${(musicEnd - endFade).toFixed(3)}:d=${endFade}[m]`);
   // Foley bus: every cue placed in time, then one shared "room" so the recorded sounds sit
   // in the same space, high-passed so they never fight the score's low end.
   const fxIn = [], dryIn = [];   // dry cues (the end stamp's thump, the whisper) skip the bus high-pass and room
@@ -234,13 +246,20 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
 
     const fps = TL.fps, n = Math.ceil(Math.min(TL.duration, until || 1e9) * fps);
     const dir = path.join(build, 'frames');
-    fs.rmSync(dir, { recursive: true, force: true });
-    fs.mkdirSync(dir, { recursive: true });
+    let todo = [...Array(n).keys()];
+    if (redoArg) {
+      const have = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.jpg')).length : 0;
+      if (have !== n) { console.error(`ERROR: --redo needs the ${n} frames of a full render in build/frames (found ${have}; the timeline changed or none were kept). Render in full.`); process.exit(1); }
+      const spans = /^[\d.]+-[\d.]+$/.test(redoArg) ? [redoArg.split('-').map(Number)]
+        : redoArg.split(',').map(k => { const l = TL.lines[Number(k) - 1]; if (!l) throw new Error('--redo: no line ' + k); return [l.start, l.next]; });
+      todo = todo.filter(f => spans.some(([a, b]) => f / fps >= a - .5 && f / fps <= b + .5));
+      console.log(`redo: ${todo.length} of ${n} frames`);
+    } else { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
     const t0 = Date.now();
     let done = 0;
     await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
       const page = await openPage(browser, port);
-      for (let f = w; f < n; f += WORKERS) {
+      for (let k = w; k < todo.length; k += WORKERS) { const f = todo[k];
         await shot(page, f / fps, path.join(dir, String(f).padStart(5, '0') + '.jpg'));
         if (++done % 300 === 0) console.log(`${done}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
@@ -263,8 +282,8 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
       '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-c:a', 'aac', '-b:a', '192k', '-shortest', ...(until ? ['-t', String(until)] : []), '-movflags', '+faststart', out], { stdio: 'inherit' });
-    fs.rmSync(dir, { recursive: true, force: true });
-    console.log(`${out}  (${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+    // frames are kept for --redo (about 0.45 GB a reel); `rm -rf build/frames` frees them once the reel ships
+    console.log(`${out}  (${todo.length} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
   } finally {
     await browser.close();
     srv.close();

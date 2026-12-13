@@ -243,6 +243,10 @@ Craft (check every one on stills):
 - Sound: recorded Foley only (`assets/sfx`), never two whooshes within 0.5 s, pencil −9 dB or quieter, music clears
   before the stamp. A new device that needs a sound the library lacks (ep009's drip): a licensed Epidemic take
   downloaded for this episode into `episodes/epNNN/build/sfx/`, under the burn's licence rules below.
+- Licensed music in place of a house bed: choose a track with a real ending (a button or final hit; measure the last
+  seconds, don't trust the title) and set `"music_backtime": true`: the track plays once, unlooped, with its own last
+  note on the music's end before the stamp. The house beds are loops with no ending: leave it off for them.
+- Sound fixes: change one sound thing per round and name it by timestamp; never re-level everything at once.
 - **The burn verdict's sound** (licensed, per delivered version): download fresh for THIS episode via Higgsfield
   `download_sound_effect` (quality high; host pdn.epidemicsound.com) the champion's takes: match
   `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13`.
@@ -294,6 +298,11 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   2. `--until 8` (1–4 min here) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.
+- **A fix after the full render that changes no timing** (critic 2's REVISE, an owner note on a prop or a layout):
+  `node engine/render.js episodes/epNNN --redo 3,4` (line numbers, or `--redo 12.5-18` in seconds) re-renders only
+  those frames (±0.5 s) over the frames the full render kept, then re-grades and re-encodes. Minutes, not a second
+  full render; log it as a redo. Changed voice, holds or anything that moves time: full render (--redo refuses when
+  the frame count no longer matches). After delivery, `rm -rf build/frames` (~0.45 GB).
 - **HARD GATE: you must SEE the stills before the full render and the full-reel scan before delivery.** A session that
   can't view frames can't deliver: stop and tell the owner.
 - Gate (fix and re-render until all pass): `python3 engine/qc.py episodes/epNNN/build/reel.mp4` (−16 ±1 LUFS, true peak
@@ -340,8 +349,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 
 ## 9. Deliver
 - `exhibitb_NNN_vN.mp4` (copy of build/reel.mp4, repo root, never committed) via SendUserFile (elsewhere: its path),
-  plus a review copy under 10 MB (checking only, never posting):
-      ffmpeg -i exhibitb_NNN_vN.mp4 -vf scale=720:-2 -c:v libx264 -crf 30 -preset slow -c:a aac -b:a 96k exhibitb_NNN_vN_review.mp4
+  plus the review page: `python3 engine/review_page.py episodes/epNNN` -> `build/review/` (the reel at 720 px, ~5 MB,
+  with a timer and a "Note at this moment" button, so every owner note arrives pinned to a time; checking only, never
+  posting). In Claude, publish `build/review/` as a private artifact (publish_files: index.html and reel.mp4) and give
+  the link with the delivery; elsewhere, send the folder or its path.
   Don't squeeze the master to fit Google Drive's ~7.5 MB cap; the owner saves it from the chat.
 - The caption: one line that works before "... more", two short lines of substance, no CTA, ≤ 5 hashtags. The fact
   sheet with sources and arithmetic, doubts at the top, any highlight comparison flagged.
