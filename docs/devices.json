@@ -133,6 +133,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers weighed on the villain object (ep015): two kraft tags on red twine hang from two points on the prop (a balance's pans); each figure is typed on its word and the tag swings on a damped pendulum, the prop squashes on each landing, the heavy side's figure in crimson (tag.hot); a typeset counter beside lands a third figure (count.from carries, fmt from NUMFMT), optional sub line; enter:false carries the prop and the filled tags. Daylight only so far."
+  },
+  "shutter_frame": {
+   "family": "shutter",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "centered darkroom snapshot print beneath the villain camera (ep016, zero progress bars, inside x 64-888): daylight mode 'crop' fires a motivated shutter flash and tilts the camera (-12 deg) on proof.snap.word, dropping a cream-bordered archival snapshot print onto the desk, slides an outside-frame due-date slip beneath on proof.outside.word, and stamps a brass specimen seal (30% OF FICO) on count.word; enter:false mode 'drop' swings the camera (+12 deg) as an OVER 30% header locks on proof.thresh.word, slams giant crimson -45 PTS on count.word, and stamps PAID IN FULL · STILL SCORED at the foot on proof.stamp.word; noir: real gouache camera in a warm overhead lamp pool and soft haze shaft beside a tilted cream-to-umber evidence slip with cast shadow and crimson ruled box, giant cream payoff beneath."
   }
  },
  "seams": {

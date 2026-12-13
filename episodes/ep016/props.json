@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ep016_camera",
+    "prompt": "an antique 1930s folding bellows camera with worn dark walnut-and-charcoal leatherette body, matte tarnished brass lens barrel and bellows, and a small frayed crimson silk wrist cord tied to its side lug, three-quarter front view, completely blank metal surfaces with no letters, no numbers, no logos, no labels, no cast shadow",
+    "seed": 7,
+    "note": "villain: the bureau's snapshot taken at statement closing, 21 days before payment is due; desaturated, matte-flattened, and brass/inner bezel pseudo-lettering painted out in PIL"
+  },
+  {
+    "name": "ep016_camera_shut",
+    "prompt": "a closed folded-shut antique 1930s walnut leather folding camera case lying flat on its side, tarnished matte brass clasp and corners, tied shut with a frayed crimson silk cord wrapped around it, flat matte gouache illustration with charcoal ink outlines, muted palette, completely blank surfaces with no letters, no numbers, no logos, no cast shadow",
+    "seed": 7,
+    "note": "fix state: the folding camera closed and tied shut once the balance is paid down before closing"
+  }
+]

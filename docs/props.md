@@ -39,3 +39,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | oak whiskey cask | a tax partner taking a share (ep011) |
 | hourglass | idle cash earning 0.01% while the bank collects the Fed rate (ep012; upright in acts 1–2, tipped on its side and stopped in the fix) |
 | tarnished brass trophy | paying active-management fees upfront for market-beating skill that rarely arrives (ep013; upright in acts 1–3, tipped on its side in the fix) |
+| folding bellows camera | the bureau's balance snapshot taken at statement closing, 21 days before the due date (ep016; tilts and snaps in acts 1–2, lit in noir in act 3, turned away resting on its back in the fix) |
