@@ -28,6 +28,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   references/sound.md: sidechain duck ratio 3, a ~4 dB dip at 2.4 kHz in the music, the music stem near −30 LUFS under
   a −15 mix, "felt, not followed");
   (3) decide the `review-frames` branch for apps that can't download GitHub artifacts (13.12.26: `engine/review_page.py` now makes a phone review page; may settle it); (4) done 13.12.26: brand.md is one current version (owner-approved); (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).
+- Evaluated, not adopted (13.12.26): automatic aesthetic scorers. DOVER (video aesthetic score, CPU, 26 s a reel) rose
+  with ep004's versions (Spearman 0.77) and ranked the repo's text-slide render below ours, but missed ep005's
+  refinements (-0.11) and ranked the reference reel ep002 v5 last of its versions: coarse only. pyiqa/LAION weights sit
+  on Hugging Face (blocked here). Where the look lacks is measured by the critic's score card and the owner's eye.
 - Cleanup session: a taste pass (emilkowalski/skills learn-taste): read past session transcripts for every owner
   correction (explicit, repeated nudge, rejection), quote the exact words, propose rules with their why, write only
   the approved ones; a check in plan_check beats a sentence.
