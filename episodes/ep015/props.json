@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ep015_scale",
+    "prompt": "an antique brass balance scale standing on a dark walnut base, its beam tipped hard to one side: the left pan hangs low, the right pan raised high, two shallow round brass pans on fine chains, worn soft patina, a strand of faded red twine knotted round the central column",
+    "seed": 9,
+    "note": "seeds 7 (glossier, photographic brass) and 8 (a painted hatch shadow at the base) rejected; accepted PNG desaturated in code (PIL Color 0.72) so the grade doesn't push the brass orange"
+  },
+  {
+    "name": "ep015_scale_fix",
+    "prompt": "derived in code from ep015_scale.png (seed 9, desaturated): mirrored left-right (PIL ImageOps.mirror), so the scale tips the other way (your side heavy)",
+    "seed": 9,
+    "note": "fix prop: a pose of the hero (flip), not a second generation"
+  }
+]

@@ -438,9 +438,12 @@ function propPose(t, name) {
   const st = document.getElementById('stage').getBoundingClientRect();
   let best = null;
   for (const im of document.querySelectorAll(`#stage img[src*="${name}"]`)) {
-    const r = im.getBoundingClientRect(); if (r.width * r.height < 400) continue;
-    if (r.right < st.left || r.left > st.right || r.bottom < st.top || r.top > st.bottom) continue;   // only what is in frame
-    const p = imgPose(im, r); p.cx -= st.left; p.cy -= st.top; p.src = im.getAttribute('src');
+    // a freshly built <img> can report zero height for a frame while it decodes (ep015: the carry was measured as
+    // missing on every travel frame in the worker render and silently never drawn); size it from its width then
+    const r = im.getBoundingClientRect(); if (r.width < 20) continue;
+    if (r.right < st.left || r.left > st.right || (r.height >= 1 && r.bottom < st.top) || r.top > st.bottom) continue;   // only what is in frame
+    const p = imgPose(im, r); if (r.height < 1) p.cy = r.top + p.h / 2;
+    p.cx -= st.left; p.cy -= st.top; p.src = im.getAttribute('src');
     if (!best || p.w > best.w) best = p;
   }
   return best;

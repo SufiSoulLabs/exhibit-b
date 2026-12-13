@@ -1,0 +1,767 @@
+{
+ "id": "ep015",
+ "case": "015",
+ "topic": "Mortgage: row 1 of the amortization schedule",
+ "title": "The scale in your mortgage",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "acts": [
+  {
+   "name": "ROW ONE",
+   "tab": "01 ROW"
+  },
+  {
+   "name": "THE WEIGHT",
+   "tab": "02 WEIGHT"
+  },
+  {
+   "name": "THE RENT",
+   "tab": "03 RENT"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "hook": {
+  "after_word": "you.",
+  "until_word": "scale,",
+  "kicker": "30 YEARS // INTEREST PAID",
+  "value": "$454,206",
+  "sub": "ON A $391,300 HOUSE"
+ },
+ "kinetic": [
+  [
+   [
+    "Your mortgage's",
+    "lead",
+    true
+   ],
+   [
+    "row one",
+    "big"
+   ],
+   [
+    "says",
+    "lead",
+    true
+   ],
+   [
+    "$245 to you.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "That's a",
+    "lead",
+    true
+   ],
+   [
+    "scale,",
+    "big",
+    true
+   ],
+   [
+    "tipped to",
+    "lead"
+   ],
+   [
+    "the bank.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "villain": "ep015_scale",
+ "bank": {
+  "name": "HALLOWAY HOME LOANS",
+  "form": "SCHED"
+ },
+ "send": {
+  "to": "a friend who just closed on a house",
+  "says": "look at row one of your schedule. $245 of your $2,131 is yours. it doesn't tip your way until year 21"
+ },
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "ROW 1"
+ },
+ "premium": true,
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "hold": {
+    "after": "you.",
+    "sec": 1.35
+   },
+   "spoken": "Your mortgage's row one says two forty-five to you. That's a scale, tipped to the bank.",
+   "caption": "Your mortgage's row one says *$245 to you.* That's a *scale,* tipped to the *bank.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You see twenty-one thirty-one a month. Nobody reads the scale. Fair.",
+   "caption": "You see *$2,131* a month. Nobody reads the *scale.* *Fair.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "But the scale weighs it. Eighteen eighty-six to interest. Two forty-five to you.",
+   "caption": "But the *scale* weighs it. *$1,886* to interest. *$245* to you.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "So when does it tip your way? Month two forty-six. Year twenty-one.",
+   "caption": "So when does it *tip* your way? Month *246.* *Year 21.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "Except by then, interest has already taken three hundred eighty-six thousand. Patient.",
+   "caption": "Except by then, interest has already taken *$386,000.* *Patient.*",
+   "seam": "slash",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "punch": [
+    "patient"
+   ],
+   "light": {
+    "word": "interest",
+    "d": 1.4
+   },
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "Thirty years. Four hundred fifty-four thousand in interest. More than the house.",
+   "caption": "*30 years.* *$454,000* in interest. More than the *house.*",
+   "seam": "up",
+   "vacuum_after": 0.5,
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So for twenty years, you're not buying the house. You're renting money.",
+   "caption": "So for *20 years,* you're not buying the *house.* You're *renting money.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Add two hundred a month to principal. The scale tips seven years sooner. Otherwise...",
+   "caption": "Add *$200* a month to *principal.* The *scale* tips *7 years* sooner. *Otherwise…*",
+   "seam": "cut",
+   "gap_after": 0.1,
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "ROW ONE",
+    "tag": "PRINCIPAL $245",
+    "tagWord": "$245",
+    "doc": {
+     "title": "MORTGAGE SCHEDULE #015",
+     "sub": "30-YR FIXED // 7.23% // $313,040",
+     "rows": [
+      [
+       "ROW",
+       "1 OF 360",
+       "dim"
+      ],
+      [
+       "PAYMENT",
+       "$2,131.24"
+      ],
+      [
+       "TO INTEREST",
+       "$1,886.07"
+      ],
+      [
+       "TO PRINCIPAL",
+       "$245.17"
+      ]
+     ],
+     "file": "015-A",
+     "seed": 15
+    },
+    "row": 3,
+    "punch": "scale,",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 330,
+     "y": 620
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "$2,131",
+     "row": 1
+    },
+    "prop": {
+     "name": "ep015_scale",
+     "word": "scale.",
+     "w": 320,
+     "x": 630,
+     "y": 870,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "scale_tags",
+   "p": {
+    "prop": {
+     "name": "ep015_scale",
+     "x": 200,
+     "y": 270,
+     "w": 580,
+     "job": "metaphor"
+    },
+    "tags": [
+     {
+      "fx": 0.05,
+      "fy": 0.7,
+      "len": 50,
+      "w": 300,
+      "hot": true,
+      "rows": [
+       {
+        "label": "TO INTEREST",
+        "value": "$1,886",
+        "word": "$1,886",
+        "size": 78
+       }
+      ]
+     },
+     {
+      "fx": 0.94,
+      "fy": 0.63,
+      "len": 50,
+      "w": 300,
+      "rows": [
+       {
+        "label": "TO PRINCIPAL",
+        "value": "$245",
+        "word": "$245",
+        "size": 78
+       }
+      ]
+     }
+    ],
+    "hits": [
+     "weighs",
+     "interest."
+    ],
+    "frame": [
+     60,
+     260,
+     1020,
+     1110
+    ]
+   }
+  },
+  {
+   "line": 4,
+   "device": "scale_tags",
+   "p": {
+    "enter": false,
+    "prop": {
+     "name": "ep015_scale",
+     "x": 200,
+     "y": 270,
+     "w": 580,
+     "job": "metaphor"
+    },
+    "count": {
+     "word": "246.",
+     "label": "IT TIPS YOUR WAY · MONTH",
+     "value": 246,
+     "fmt": "int",
+     "size": 150
+    },
+    "counterAt": {
+     "x": 290,
+     "y": 930
+    },
+    "frame": [
+     60,
+     260,
+     1020,
+     1110
+    ],
+    "hits": [
+     "tip",
+     "21."
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "device": "scale_tags",
+   "p": {
+    "enter": false,
+    "prop": {
+     "name": "ep015_scale",
+     "x": 200,
+     "y": 270,
+     "w": 580,
+     "job": "metaphor"
+    },
+    "count": {
+     "word": "$386,000.",
+     "label": "INTEREST PAID BY THEN",
+     "value": 386000,
+     "from": 246,
+     "hot": true,
+     "approx": true,
+     "size": 150
+    },
+    "counterAt": {
+     "x": 290,
+     "y": 930
+    },
+    "frame": [
+     60,
+     260,
+     1020,
+     1110
+    ],
+    "hits": [
+     "interest",
+     "already"
+    ]
+   }
+  },
+  {
+   "line": 6,
+   "device": "box_reveal",
+   "p": {
+    "title": "MORTGAGE SCHEDULE #015",
+    "sub": "$313,040 · 7.23% · ROWS 1-360",
+    "rows": [
+     {
+      "label": "THE HOUSE",
+      "value": "$391,300",
+      "word": "More"
+     },
+     {
+      "label": "INTEREST, 360 ROWS",
+      "value": "$454,206",
+      "word": "$454,000",
+      "hot": true
+     }
+    ],
+    "number": {
+     "word": "$454,000",
+     "value": 454000,
+     "kicker": "30 YEARS OF INTEREST"
+    },
+    "lamp": {
+     "word": "interest."
+    },
+    "paper": true
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // ROW ONE",
+    "before": "Buying the house.",
+    "after": "Renting money.",
+    "strikeWord": "house.",
+    "afterWord": "money.",
+    "plain": true,
+    "dy": -265,
+    "size": 112,
+    "strikeX": [
+     290,
+     790
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "MORTGAGE SCHEDULE #015",
+     "sub": "30-YR FIXED // 7.23% // $313,040",
+     "rows": [
+      [
+       "ROW",
+       "1 OF 360",
+       "dim"
+      ],
+      [
+       "PAYMENT",
+       "$2,131.24",
+       "dim"
+      ],
+      [
+       "TO INTEREST",
+       "$1,886.07",
+       "dim"
+      ],
+      [
+       "TO PRINCIPAL",
+       "$245.17",
+       "dim"
+      ]
+     ],
+     "file": "015-B",
+     "seed": 15
+    },
+    "newRow": {
+     "label": "EXTRA PRINCIPAL",
+     "before": "$0.00",
+     "value": "$200.00",
+     "word": "$200"
+    },
+    "prop": {
+     "name": "ep015_scale",
+     "img": "ep015_scale_fix",
+     "word": "scale",
+     "x": 660,
+     "y": 820,
+     "w": 296,
+     "job": "payoff"
+    },
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3400,
+    -60
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": 4330,
+    "y": 1130,
+    "w": 300,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -20,
+   "y": 880,
+   "w": 300,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1,
+    2
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "scale,"
+    ],
+    [
+     2,
+     "scale.",
+     null
+    ]
+   ]
+  },
+  "sheets": [],
+  "rack": [
+   3
+  ],
+  "carry": [
+   {
+    "prop": "ep015_scale",
+    "into": 3
+   },
+   {
+    "prop": "desk.png",
+    "into": 3
+   }
+  ],
+  "egg": {
+   "x": 2080,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "Justice is blind.",
+    "The bank reads fine."
+   ]
+  }
+ },
+ "math": {
+  "loan": {
+   "expr": "391300*0.8",
+   "expected": 313040
+  },
+  "payment": {
+   "expr": "round(313040*(7.23/1200)/(1-(1+7.23/1200)**-360), 2)",
+   "expected": 2131.24
+  },
+  "row1_interest": {
+   "expr": "round(313040*7.23/1200, 2)",
+   "expected": 1886.07
+  },
+  "row1_principal": {
+   "expr": "round(2131.24 - round(313040*7.23/1200, 2), 2)",
+   "expected": 245.17
+  },
+  "half_payment": {
+   "expr": "2131.24/2",
+   "expected": 1065.62
+  },
+  "row245_principal": {
+   "expr": "round(245.17*(1+7.23/1200)**244, 2)",
+   "expected": 1061.73,
+   "tol": 0.02
+  },
+  "row246_principal": {
+   "expr": "round(245.17*(1+7.23/1200)**245, 2)",
+   "expected": 1068.11,
+   "tol": 0.02
+  },
+  "crossover_year": {
+   "expr": "round(246/12 + 0.5)",
+   "expected": 21
+  },
+  "interest_through_row245": {
+   "expr": "round(245*2131.24 - (313040 - (313040*(1+7.23/1200)**245 - 2131.24*((1+7.23/1200)**245-1)/(7.23/1200))))",
+   "expected": 385564,
+   "tol": 2
+  },
+  "total_interest": {
+   "expr": "round(360*2131.24 - 313040)",
+   "expected": 454206,
+   "tol": 1
+  },
+  "extra_balance_row275": {
+   "expr": "round(313040*(1+7.23/1200)**275 - 2331.24*((1+7.23/1200)**275-1)/(7.23/1200))",
+   "expected": 1462,
+   "tol": 2
+  },
+  "extra_balance_row276": {
+   "expr": "round(313040*(1+7.23/1200)**276 - 2331.24*((1+7.23/1200)**276-1)/(7.23/1200))",
+   "expected": -860,
+   "tol": 2
+  },
+  "extra_crossover_row161_principal": {
+   "expr": "round((2331.24-1886.07)*(1+7.23/1200)**160, 2)",
+   "expected": 1163.95,
+   "tol": 0.02
+  },
+  "extra_crossover_row162_principal": {
+   "expr": "round((2331.24-1886.07)*(1+7.23/1200)**161, 2)",
+   "expected": 1170.96,
+   "tol": 0.02
+  },
+  "years_sooner": {
+   "expr": "(246-162)/12",
+   "expected": 7
+  },
+  "years_sooner_payoff": {
+   "expr": "(360-276)/12",
+   "expected": 7
+  },
+  "twenty_years": {
+   "expr": "round(245/12)",
+   "expected": 20
+  },
+  "rows_total": {
+   "expr": "30*12",
+   "expected": 360
+  },
+  "no_extra": {
+   "expr": "0.00",
+   "expected": 0
+  },
+  "interest_through_row245_rounded": {
+   "expr": "round(385564/1000)*1000",
+   "expected": 386000
+  }
+ },
+ "sources": [
+  {
+   "claim": "30-year fixed mortgage rate, Freddie Mac PMMS, week of Dec. 10, 2026: 7.23%",
+   "url": "https://www.freddiemac.com/pmms",
+   "quote": "The 30-year fixed-rate mortgage averaged 7.23% as of December 10, 2026, up from last week when it averaged 7.21%."
+  },
+  {
+   "claim": "Median sales price of new houses sold, October 2026: $391,300",
+   "url": "https://www.census.gov/construction/nrs/current/index.html",
+   "quote": "The median sales price of new houses sold in October 2026 was $391,300."
+  },
+  {
+   "claim": "20% down payment (so the loan is 80% of the price, $313,040)",
+   "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/",
+   "quote": "You might consider saving up the money to make a 20 percent down payment. When you pay 20 percent down, PMI is not required with a conventional loan."
+  },
+  {
+   "claim": "Each payment splits into interest and principal; early rows are mostly interest, the principal share grows over time",
+   "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-could-it-affect-my-loan-en-1943/",
+   "quote": "Each month, part of your monthly payment goes toward paying off the principal and part pays interest on the loan. ... Over time, as you pay down the principal, you owe less interest each month, because your loan balance is lower. This means that over time, more of your monthly payment goes to paying down the principal."
+  }
+ ]
+}

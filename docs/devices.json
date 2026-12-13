@@ -127,6 +127,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "a vesting schedule as an object (ep014): a 4x12 month ledger card (one row a year) beside the villain prop. mode 'lock' sweeps months 1..lock to crimson-hatched held cells and rules a box round the cliff month; mode 'fill' (enter:false) fills the held months brass one by one, then on board.take empties them into dashed ghosts; a Bodoni counter lands the figure (count.from carries). mode 'clause': a plan's clause typed on a dropped slip, a ruled box on its key words, a typeset margin note, the villain snaps on clause.spring. Noir: villain in its own gouache under a lamp pool, ruled rows beside it, payoff counts up beneath."
+  },
+  "scale_tags": {
+   "family": "weigh",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "numbers weighed on the villain object (ep015): two kraft tags on red twine hang from two points on the prop (a balance's pans); each figure is typed on its word and the tag swings on a damped pendulum, the prop squashes on each landing, the heavy side's figure in crimson (tag.hot); a typeset counter beside lands a third figure (count.from carries, fmt from NUMFMT), optional sub line; enter:false carries the prop and the filled tags. Daylight only so far."
   }
  },
  "seams": {

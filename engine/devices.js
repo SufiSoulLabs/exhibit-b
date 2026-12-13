@@ -706,6 +706,62 @@ const DEVICES = {
       return out;
     } },
 
+  // SCALE TAGS (ep015): numbers weighed on the villain object. Two kraft tags on red twine hang from points on the prop
+  // (a balance's two pans, a ledger's two hooks): each tag's figure is typed on its word and the tag swings on a damped
+  // pendulum as it lands, the prop squashes on each landing; the heavy side's figure is crimson (tag.hot). A typeset
+  // counter beside lands a third figure (count.from carries the last line's; fmt from NUMFMT); an optional sub line.
+  // enter:false carries the prop and both tags already filled (a tag's rows may be replaced: tags[i].rows).
+  // p: { prop {name,x,y,w}, tags [{fx, fy, len?, w?, rows [{label, value, word, size?}], hot?}], count? {word,label,value,from,fmt,hot,size},
+  //      counterAt {x,y}, sub? {word,text}, enter, frame [x0,y0,x1,y1] }
+  scale_tags: {
+    family: 'weigh', render: (t, c, p) => {
+      const t2 = T2(t), prev = planOf(c.id - 1).p, enter = p.enter !== false;
+      const back = k => { for (let i = c.id - 1; i > 0; i--) { const q = planOf(i); if (q.device !== 'scale_tags') break; if (q.p[k]) return q.p[k]; } return null; };   // carried lines read the tags of the line that set them
+      const B = p.prop || back('prop'), TG = p.tags || back('tags') || [];
+      const ink = '#2A2621', K = p.count;
+      const hits = (p.hits || []).map(w => at(c, w) + .02), landings = [...hits];   // p.hits: words that knock the scale (the tags swing, the prop squashes)
+      const tags = TG.map((G, gi) => {
+        const rows = G.rows || [], carried = !enter && !(p.tags && p.tags[gi] && p.tags[gi].fresh);
+        const tr = rows.map(r => carried ? -9 : at(c, r.word));
+        tr.forEach(x => x > 0 && landings.push(x));
+        const px = B.x + B.w * G.fx, py = B.y + B.w * G.fy, len = G.len ?? 60, tw = G.w ?? 250, th = tw * .62;
+        const kicks = [...hits, ...tr.filter(x => x > 0).map(x => x + .02)].sort((x, y) => x - y);
+        const ang = (G.rest ?? 0) + kicks.reduce((a, te, i) => { const u = t2 - te; return u < 0 ? a : a + (i % 2 ? -1 : 1) * (G.swing ?? 6) * Math.exp(-2.4 * u) * Math.sin(7 * u); }, 0);
+        const rowH = rows.map((r, i) => `<div style="text-align:center;margin-top:6px;${t < tr[i] ? 'opacity:0;' : tr[i] > 0 ? rise(t, tr[i], { dy: 8, d: .28 }) : ''}">` +
+          `<div style="${mono(G.labelSize || 18, "#5B4A36", "font-weight:600;letter-spacing:.14em;")}">${r.label}</div>` +
+          `<div style="${display(r.size || 54, G.hot ? C.crimson : ink)}line-height:1;white-space:nowrap;margin-top:2px">${r.value}</div></div>`).join('');
+        const tag = `<div style="position:absolute;left:${(-tw / 2).toFixed(1)}px;top:${len}px;width:${tw}px;height:${th.toFixed(1)}px;` +
+          `clip-path:polygon(16% 0,84% 0,100% 20%,100% 100%,0 100%,0 20%);background:radial-gradient(ellipse at 30% 25%,#D9BF93,#C4A472 70%,#B8956A);box-shadow:inset 0 0 18px rgba(90,60,30,.35)">` +
+          `<div style="position:absolute;left:50%;top:10px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#EADBC0;box-shadow:inset 0 0 0 4px #C9AE82,inset 0 0 0 5px rgba(70,46,24,.5)"></div>` +
+          `<div style="position:absolute;left:12px;right:12px;top:40px;bottom:10px;border-top:1.5px solid rgba(70,46,24,.45)">${rowH}</div></div>`;
+        const twine = `<div style="position:absolute;left:-1.5px;top:0;width:3px;height:${len + 21}px;background:linear-gradient(#9E2B25,#7E1F1B);border-radius:2px"></div>`;
+        const tIn = carried ? -9 : Math.min(...tr) - .12, op = carried ? 1 : clamp((t2 - tIn) * 6);   // a tag drops in with its first figure (an empty tag reads as a blank card)
+        return op <= 0 ? '' : `<div style="position:absolute;left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;width:0;height:0;opacity:${op.toFixed(3)};transform-origin:0 0;transform:rotate(${ang.toFixed(2)}deg);` +
+          `filter:drop-shadow(${(LIGHT.x * 14).toFixed(1)}px 14px 12px rgba(72,46,24,.28))">${twine}${tag}</div>`;
+      }).join('');
+      const scale = hero(t, B.name, B, { t0: enter ? c.start + .05 : -9 }, landings.map(x => x + .02));
+      let counter = '', sub = '';
+      if (K) {
+        const tk = at(c, K.word), fmt = v => (NUMFMT[K.fmt] || money)(v), CB = p.counterAt || { x: 520, y: 380 };
+        const pk = prev.count, oc = K.from != null && pk && t < tk;
+        const lab = oc ? pk.label : K.label, val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !oc && K.hot;
+        counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 500, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+          `<div style="${mono(24, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.18em;')}">${lab}</div><div style="${display(K.size || 150, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${K.approx && !oc ? `<span style="color:${C.brass};font-style:italic">≈</span>` : ''}${val}</div>`);
+        const S = p.sub, ts = S ? at(c, S.word) : 1e9;
+        sub = S && t >= ts ? box(CB.x, CB.y + (K.size || 150) + 60, 500, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}">${S.text}</div>`) : '';
+      }
+      const F = p.frame || [60, 330, 1020, 1200];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .9 }), .03]], c.end));
+      return L(cm, .97, scale + tags) + L(cm, 1, counter + sub);
+    },
+    cues: (c, p) => {
+      const out = [], enter = p.enter !== false;
+      (p.tags || []).forEach(G => (G.rows || []).forEach(r => { if (enter || G.fresh) out.push([at(c, r.word) + .02, 'paper_tick', -14]); }));
+      (p.hits || []).forEach(w => out.push([at(c, w) + .02, 'click', -16]));
+      if (p.count) out.push([at(c, p.count.word), p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]);
+      return out;
+    } },
+
   // SHARE LINE (ep011): a number as a share OF the villain object. A ruled crimson line is drawn across the prop at the
   // share's height on its word (left to right, with end ticks); the part above it takes a fine crimson hatch masked by
   // the prop's own silhouette (it can never spill off the object), and two small typeset labels name the parts. A

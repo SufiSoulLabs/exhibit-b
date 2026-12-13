@@ -592,6 +592,55 @@
     "vest_grid:slipAt.x=90",
     "vest_grid:slipAt.y=380"
    ]
+  },
+  {
+   "id": "ep015",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "scale_tags",
+    "scale_tags",
+    "scale_tags",
+    "box_reveal",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:box_reveal",
+    "device:hook_document",
+    "device:refile_document",
+    "device:scale_tags",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:MORTGAGE SCHEDULE #015",
+    "doc:ROW ONE",
+    "hook_document:at.x=330",
+    "hook_document:at.y=620",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:scale_tags",
+    "line4:scale_tags",
+    "line5:scale_tags",
+    "line6:box_reveal",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep015_scale",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=296",
+    "refile_document:prop.x=660",
+    "refile_document:prop.y=820",
+    "scale_tags:counterAt.x=290",
+    "scale_tags:counterAt.y=930",
+    "scale_tags:prop.w=580",
+    "scale_tags:prop.x=200",
+    "scale_tags:prop.y=270",
+    "scale_tags:tags[0].w=300",
+    "scale_tags:tags[1].w=300",
+    "summon_prop:prop.w=320",
+    "summon_prop:prop.x=630",
+    "summon_prop:prop.y=870"
+   ]
   }
  ]
 }
