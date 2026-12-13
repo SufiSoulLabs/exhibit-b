@@ -98,7 +98,7 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   return '';
 }
 // number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
-const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', pct2: v => v.toFixed(2) + '%', int: v => Math.round(v).toLocaleString('en-US'), x: v => Math.round(v).toLocaleString('en-US') + '×' };
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', pct2: v => v.toFixed(2) + '%', int: v => Math.round(v).toLocaleString('en-US'), x: v => Math.round(v).toLocaleString('en-US') + '×', pts: v => '−' + Math.round(v).toLocaleString('en-US') + ' PTS' };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -1113,6 +1113,126 @@ const DEVICES = {
       if (GD.word) out.push([at(c, GD.word), 'paper_tick', -12]);
       if (GD.mark) out.push([at(c, GD.mark), 'click', -15]);
       if (GD.take) out.push([at(c, GD.take), 'stamp', -9]);
+      return out;
+    } },
+
+  // SHUTTER FRAME (ep016): a darkroom contact-proof viewfinder beside the villain camera (story, not spreadsheet).
+  // Daylight mode 'crop': camera sits on the left and tilts visibly (-12 deg) on proof.snapWord as crimson viewfinder
+  // corner brackets snap tight around Frame 1 (the closing-date snapshot) while Frame 2 (due date) dims outside the
+  // crop; a ruled brass FICO-weight bar fills on count.word while the Bodoni counter switches from reported share to
+  // FICO weight. Daylight enter:false mode 'drop': slashes a crimson threshold rule across the bar on proof.threshWord,
+  // swings the camera (+12 deg), slams the crimson score-drop counter on count.word, and stamps a ruled status line
+  // onto Frame 2 on proof.stampWord. Noir (p.noir): real gouache camera under a warm lamp pool (no gold-line redraw),
+  // two ruled comparison rows beside it, giant payoff counter beneath, and `assumes` in mono.
+  shutter_frame: {
+    family: 'shutter', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false;
+      if (p.noir) {
+        const A = p.frame || [50, 360, 1005, 1185];
+        const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, A2 = (p.cut && p.cut.frame) || [70, 390, 985, 1170];
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .93 }), .06], ...(p.cut ? [[tc, frame(...A2, { fill: .96 }), .04]] : [])], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 640px at ${B.x + B.w * .55}px ${B.y + B.w * .55}px, rgba(255,196,130,.28), rgba(255,170,100,.08) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const hits = [...(p.rows || []).filter(r => r.word).map(r => at(c, r.word)), tk];
+        const obj = hero(t, B.name, B, { t0: -9, noir: true }, hits);
+        const rows = (p.rows || []).map((r, i) => {
+          const tr = r.word ? at(c, r.word) : (c.afterSlash ? c.start - 1 : c.start + .12 + i * .18);
+          const op = c.afterSlash && !r.word ? 1 : P(t, tr, .28);
+          const col = r.hot ? C.coral : C.cream, kcol = r.hot ? C.coral : C.gold;
+          return op <= 0 ? '' : `<div style="padding:14px 0;border-bottom:1.5px solid rgba(242,197,107,.24);opacity:${op.toFixed(3)}">` +
+            `<div style="${mono(24, kcol, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${r.label}</div>` +
+            `<div style="${display(62, col)}margin-top:4px;white-space:nowrap">${r.value}</div></div>`;
+        }).join('');
+        const RA = p.rowsAt || { x: 565, y: 425, w: 395 };
+        const panel = rows ? box(RA.x, RA.y, RA.w, null, '', rows) : '';
+        const ny = p.numY ?? 895;
+        const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.14em;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 168, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(24, '#9AA6BE', 'letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .45, .35).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + obj + panel) + L(cm, 1.04, num);
+      }
+      const PR = p.proof || {}, mode = PR.mode || 'crop';
+      const PA = p.proofAt || { x: 515, y: 615, w: 455 };
+      const tSnap = PR.snap && PR.snap.word ? at(c, PR.snap.word) : c.start + .15;
+      const tThresh = PR.thresh && PR.thresh.word ? at(c, PR.thresh.word) : c.start + .15;
+      const tStamp = PR.stamp && PR.stamp.word ? at(c, PR.stamp.word) : 1e9;
+      // Camera visibly performs its verb (>= 12 deg tilt on its word, plus mechanical kick)
+      const kSnap = mode === 'crop' ? P(t2, tSnap, .28, ease.out) : 1;
+      const kSwing = mode === 'drop' ? P(t2, tThresh, .32, ease.out) : 0;
+      const deg = mode === 'crop' ? lerp(0, -12, kSnap) : lerp(-12, 12, kSwing);
+      const hits = mode === 'crop' ? [tSnap, tk] : [tThresh, tk, tStamp];
+      const kk = kick(t, hits.filter(x => x < 1e8), 14);
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      const obj = prop(B.name, t, { ...B, t0: tp, seed: 4, foot: .995,
+        extra: `transform-origin:50% 82%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .014).toFixed(4)},${(1 - kk * .028).toFixed(4)})` });
+      // Darkroom contact-proof card: two chronological frames (Closing Date inside crop, Due Date outside crop)
+      const cropK = mode === 'crop' ? P(t2, tSnap, .26, ease.out) : 1;
+      const barK = mode === 'crop' ? P(t2, tk, .55, ease.out) : 1;
+      const barPct = clamp(PR.barPct ?? .30);
+      const threshK = mode === 'drop' ? P(t2, tThresh, .32, ease.out) : 0;
+      const stampK = mode === 'drop' ? P(t, tStamp, .26) : 0;
+      const lockK = mode === 'drop' ? P(t2, tk, .24, ease.out) : 0;
+      // Corner viewfinder brackets (crimson) snapping around Frame 1
+      const brkPad = lerp(18, 0, cropK), bLen = 24, bCol = C.crimson;
+      const corner = (pos, b1, b2) => `<div style="position:absolute;${pos};width:${bLen}px;height:${bLen}px;${b1}:4px solid ${bCol};${b2}:4px solid ${bCol}"></div>`;
+      const brackets = cropK > .02 ? `<div style="position:absolute;inset:${(-brkPad).toFixed(1)}px;pointer-events:none;opacity:${cropK.toFixed(3)}">` +
+        corner('left:-2px;top:-2px', 'border-left', 'border-top') + corner('right:-2px;top:-2px', 'border-right', 'border-top') +
+        corner('left:-2px;bottom:-2px', 'border-left', 'border-bottom') + corner('right:-2px;bottom:-2px', 'border-right', 'border-bottom') + `</div>` : '';
+      // Ruled FICO-weight gauge bar inside Frame 1
+      const threshX = (PR.threshPct ?? .30) * 100;
+      const gauge = `<div style="position:relative;margin-top:16px;height:20px;background:#EAE2D1;border:1.5px solid rgba(22,31,48,.32)">` +
+        `<div style="position:absolute;left:0;top:0;bottom:0;width:${(barPct * 100 * barK).toFixed(1)}%;background:${mode === 'drop' && lockK > .1 ? C.crimson : C.brass}"></div>` +
+        (threshK > 0 ? `<div style="position:absolute;left:${threshX.toFixed(1)}%;top:-8px;bottom:-8px;width:4px;background:${C.crimson};transform:scaleY(${threshK.toFixed(3)});transform-origin:50% 50%"></div>` : '') +
+        `</div>` +
+        `<div style="display:flex;justify-content:space-between;margin-top:8px;${mono(24, mode === 'drop' && threshK > .3 ? C.crimson : C.label, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">` +
+        `<span>${PR.barLeft || '40% USED'}</span><span>${mode === 'drop' && threshK > .3 ? (PR.threshLabel || '30% LINE') : (PR.barRight || '30% WEIGHT')}</span></div>`;
+      const f1 = `<div style="position:relative;background:#FBF7EE;border:2px solid ${cropK > .5 ? 'rgba(198,40,40,.55)' : 'rgba(22,31,48,.34)'};padding:18px 20px;box-shadow:4px 8px 18px rgba(22,31,48,.13)">${brackets}` +
+        `<div style="display:flex;justify-content:space-between;align-items:baseline;${mono(24, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap"><span>${PR.f1Head || 'CLOSING DATE'}</span><span>${PR.f1Tag || 'SNAPPED'}</span></div>` +
+        `<div style="${display(54, C.ink)}margin-top:6px;white-space:nowrap">${PR.f1Val || '$4,000 / $10,000'}</div>${gauge}</div>`;
+      const f2Dim = lerp(1, .52, cropK);
+      const f2Status = mode === 'drop' && stampK > 0
+        ? `<div style="margin-top:10px;padding-top:8px;border-top:2px solid ${C.crimson};${mono(24, C.crimson, 'font-weight:600;letter-spacing:.08em;')}opacity:${stampK.toFixed(3)};white-space:nowrap">${(PR.stamp && PR.stamp.text) || 'STILL SCORED'}</div>`
+        : '';
+      const f2 = `<div style="margin-top:18px;background:rgba(247,242,231,.7);border:2px dashed rgba(22,31,48,.34);padding:16px 20px;opacity:${(mode === 'drop' && stampK > .1 ? lerp(.52, .94, stampK) : f2Dim).toFixed(3)}">` +
+        `<div style="display:flex;justify-content:space-between;align-items:baseline;${mono(24, C.label, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap"><span>${PR.f2Head || '+21D DUE DATE'}</span><span>${PR.f2Tag || 'OUTSIDE'}</span></div>` +
+        `<div style="${display(44, C.label)}margin-top:6px;white-space:nowrap">${PR.f2Val || '$0 PAID IN FULL'}</div>${f2Status}</div>`;
+      const proofCard = box(PA.x, PA.y, PA.w, null, '', f1 + f2);
+      // Counter above proof card: shows initial figure on initCount.word (no empty wait) then slams K on tk
+      const CB = p.counterAt || { x: 500, y: 390 };
+      const initK = p.initCount;
+      let counter = '';
+      if (mode === 'crop' && initK && t < tk) {
+        const ti = at(c, initK.word);
+        if (t >= ti) {
+          const iFmt = v => (NUMFMT[initK.fmt] || money)(v);
+          counter = box(CB.x, CB.y, 480, null, 'text-align:center;' + slam(t, ti, 0),
+            `<div style="${mono(24, C.label, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${initK.label}</div>` +
+            `<div style="${display(initK.size || 142, C.ink)}margin-top:2px;white-space:nowrap">${iFmt(initK.value)}</div>`);
+        }
+      } else {
+        const pk = prev.count, oc = K.from != null && pk && t < tk;
+        const lb = oc ? pk.label : K.label, hot = !oc && K.hot;
+        const val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : (K.roll ? count(t, tk, .55, K.from ?? 0, K.value, fmt) : fmt(K.value));
+        if (oc || t >= tk) {
+          counter = box(CB.x, CB.y, 480, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+            `<div style="${mono(24, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${lb}</div>` +
+            `<div style="${display(K.size || 142, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+        }
+      }
+      const F = p.frame || [45, 385, 1005, 1130];
+      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || [65, 395, 990, 1115];
+      const shotKeys = [[c.start, frame(...F, { fill: .90 }), .04], [tk - .05, frame(...F, { fill: .93 }), .03], ...(p.cut ? [[tc, frame(...F2, { fill: .95 }), .04]] : [])].sort((a, b) => a[0] - b[0]);
+      const cm = camAt(t, shots(shotKeys, c.end));
+      return L(cm, .97, obj) + L(cm, 1, proofCard + counter);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.rows || []).filter(r => r.word).map(r => [at(c, r.word), 'click', -14]), ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
+      const PR = p.proof || {};
+      if (PR.snap && PR.snap.word) out.push([at(c, PR.snap.word), 'click', -10]);
+      if (PR.thresh && PR.thresh.word) out.push([at(c, PR.thresh.word), 'pen_underline', -14]);
+      if (PR.stamp && PR.stamp.word) out.push([at(c, PR.stamp.word), 'click', -12]);
       return out;
     } },
 };

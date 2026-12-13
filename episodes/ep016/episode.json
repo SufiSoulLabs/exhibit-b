@@ -233,6 +233,286 @@
       }
     }
   ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE REPORT",
+        "tag": "UTILIZATION 40%",
+        "tagWord": "40%.",
+        "doc": {
+          "title": "CREDIT REPORT #016",
+          "sub": "REVOLVING ACCOUNT // EXAMPLE",
+          "rows": [
+            ["CREDIT LIMIT", "$10,000", "dim"],
+            ["REPORTED", "21 DAYS EARLY"],
+            ["UTILIZATION", "40%"],
+            ["BALANCE REPORTED", "$4,000"]
+          ],
+          "file": "016-A",
+          "seed": 16
+        },
+        "row": 2,
+        "punch": "camera,",
+        "cam0": [1.14, 540, 660, 0, 0],
+        "titleSize": 162,
+        "titleY": 335,
+        "tagY": 530,
+        "at": {
+          "x": 325,
+          "y": 625
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "$4,000",
+          "row": 3
+        },
+        "prop": {
+          "name": "ep016_camera",
+          "word": "camera",
+          "w": 320,
+          "x": 630,
+          "y": 870,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "doc_marks",
+      "p": {
+        "marks": [
+          {
+            "word": "21",
+            "row": 1
+          },
+          {
+            "word": "$10,000",
+            "row": 0
+          }
+        ],
+        "fig": {
+          "word": "Except",
+          "text": "SOURCE · EXPERIAN & MYFICO"
+        }
+      }
+    },
+    {
+      "line": 4,
+      "device": "shutter_frame",
+      "p": {
+        "prop": {
+          "name": "ep016_camera",
+          "x": 45,
+          "y": 510,
+          "w": 445,
+          "job": "metaphor"
+        },
+        "proofAt": {
+          "x": 515,
+          "y": 605,
+          "w": 455
+        },
+        "counterAt": {
+          "x": 500,
+          "y": 388
+        },
+        "frame": [45, 385, 1005, 1130],
+        "initCount": {
+          "word": "40%",
+          "label": "REPORTED SHARE",
+          "value": 40,
+          "fmt": "pct",
+          "size": 146
+        },
+        "count": {
+          "word": "30%",
+          "label": "FICO SCORE WEIGHT",
+          "value": 30,
+          "fmt": "pct",
+          "size": 146
+        },
+        "proof": {
+          "mode": "crop",
+          "snap": {
+            "word": "snaps"
+          },
+          "barPct": 0.4,
+          "threshPct": 0.3,
+          "barLeft": "40% USED",
+          "barRight": "30% WEIGHT",
+          "f1Head": "CLOSING DATE",
+          "f1Tag": "SNAPPED",
+          "f1Val": "$4,000 / $10,000",
+          "f2Head": "+21D DUE DATE",
+          "f2Tag": "OUTSIDE",
+          "f2Val": "$0 CARRIED"
+        }
+      }
+    },
+    {
+      "line": 5,
+      "device": "shutter_frame",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep016_camera",
+          "x": 45,
+          "y": 510,
+          "w": 445,
+          "job": "metaphor"
+        },
+        "proofAt": {
+          "x": 515,
+          "y": 605,
+          "w": 455
+        },
+        "counterAt": {
+          "x": 500,
+          "y": 388
+        },
+        "frame": [45, 385, 1005, 1130],
+        "cut": {
+          "word": "45",
+          "frame": [62, 392, 992, 1118]
+        },
+        "count": {
+          "word": "45",
+          "from": 30,
+          "label": "UP TO SCORE HIT",
+          "value": 45,
+          "fmt": "pts",
+          "hot": true,
+          "size": 122
+        },
+        "proof": {
+          "mode": "drop",
+          "thresh": {
+            "word": "30%"
+          },
+          "stamp": {
+            "word": "paid",
+            "text": "PAID IN FULL · STILL SCORED"
+          },
+          "barPct": 0.4,
+          "threshPct": 0.3,
+          "barLeft": "40% USED",
+          "threshLabel": "30% LINE",
+          "f1Head": "CLOSING DATE",
+          "f1Tag": "OVER 30%",
+          "f1Val": "$4,000 / $10,000",
+          "f2Head": "+21D DUE DATE",
+          "f2Tag": "OUTSIDE",
+          "f2Val": "$0 CARRIED"
+        }
+      }
+    },
+    {
+      "line": 6,
+      "device": "shutter_frame",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep016_camera",
+          "x": 65,
+          "y": 405,
+          "w": 465,
+          "job": "metaphor"
+        },
+        "rowsAt": {
+          "x": 560,
+          "y": 430,
+          "w": 400
+        },
+        "rows": [
+          {
+            "label": "760–850 · 6.924% APR",
+            "value": "$345,271"
+          },
+          {
+            "label": "700–759 · 7.227% APR",
+            "value": "$362,554",
+            "word": "$250,000",
+            "hot": true
+          }
+        ],
+        "numY": 895,
+        "count": {
+          "word": "$17,283",
+          "label": "EXTRA INTEREST // 30-YR MORTGAGE",
+          "value": 17283,
+          "size": 168
+        },
+        "cut": {
+          "word": "$17,283",
+          "frame": [70, 390, 985, 1170]
+        },
+        "assumes": "$250,000 FIXED · MYFICO AUG. 2025 AVG",
+        "frame": [50, 360, 1005, 1185]
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE REPORT",
+        "before": "A bad borrower.",
+        "after": "A bad snapshot.",
+        "strikeWord": "borrower.",
+        "afterWord": "snapshot.",
+        "plain": true,
+        "dy": -265,
+        "size": 112,
+        "strikeX": [290, 790],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "CREDIT REPORT #016",
+          "sub": "REVOLVING ACCOUNT // EXAMPLE",
+          "rows": [
+            ["CREDIT LIMIT", "$10,000", "dim"],
+            ["REPORTED", "21 DAYS EARLY", "dim"],
+            ["UTILIZATION", "40%", "dim"],
+            ["BALANCE REPORTED", "$400", "dim"]
+          ],
+          "file": "016-B",
+          "seed": 16
+        },
+        "newRow": {
+          "label": "NEW UTILIZATION",
+          "before": "40%",
+          "value": "4%",
+          "word": "4%."
+        },
+        "prop": {
+          "name": "ep016_camera",
+          "img": "ep016_camera_down",
+          "word": "camera",
+          "x": 655,
+          "y": 825,
+          "w": 295,
+          "job": "payoff"
+        },
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
   "sources": [
     {
       "claim": "Amounts owed determines 30% of a FICO Score; credit reports typically show the statement balance even when paid in full each month",
@@ -344,6 +624,10 @@
     "fix_utilization_pct": {
       "expr": "round(400 / 10000 * 100)",
       "expected": 4
+    },
+    "fix_balance": {
+      "expr": "round(10000 * 0.04)",
+      "expected": 400
     },
     "extra_interest": {
       "expr": "362554 - 345271",

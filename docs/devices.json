@@ -133,6 +133,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "numbers weighed on the villain object (ep015): two kraft tags on red twine hang from two points on the prop (a balance's pans); each figure is typed on its word and the tag swings on a damped pendulum, the prop squashes on each landing, the heavy side's figure in crimson (tag.hot); a typeset counter beside lands a third figure (count.from carries, fmt from NUMFMT), optional sub line; enter:false carries the prop and the filled tags. Daylight only so far."
+  },
+  "shutter_frame": {
+   "family": "shutter",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "a darkroom contact-proof viewfinder beside the villain camera (ep016): daylight mode 'crop' tilts the camera visibly (~13 deg) on snapWord and snaps crimson viewfinder corner brackets around the closing-date frame while dimming the due-date frame outside the crop, sweeping a brass FICO-weight gauge bar on count.word; enter:false mode 'drop' slashes a crimson threshold rule across the bar, tips the camera to its strike angle, slams a crimson score-drop counter, and stamps a ruled status line onto the outside frame; noir: villain camera in its real gouache look under a warm lamp pool with two ruled comparison rows beside it, giant payoff counter beneath, and assumes in mono."
   }
  },
  "seams": {
