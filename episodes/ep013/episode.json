@@ -1,0 +1,630 @@
+{
+  "id": "ep013",
+  "case": "013",
+  "topic": "Active fund vs index fund fees",
+  "title": "The trophy on your prospectus",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "bank": {
+    "name": "HAWTHORNE & VANE FUNDS",
+    "form": "N-1A"
+  },
+  "acts": [
+    {
+      "name": "THE FEE",
+      "tab": "01 FEE"
+    },
+    {
+      "name": "THE ODDS",
+      "tab": "02 ODDS"
+    },
+    {
+      "name": "THE TOLL",
+      "tab": "03 TOLL"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "0.64%.",
+    "until_word": "trophy,",
+    "kicker": "20 YEARS // FEE GAP",
+    "value": "$40,153",
+    "sub": "$100K AT 7% GROSS"
+  },
+  "kinetic": [
+    [
+      ["Your prospectus", "lead", true],
+      ["fee table", "big"],
+      ["says", "lead", true],
+      ["0.64%.", "hit"]
+    ],
+    [
+      ["That's a", "lead", true],
+      ["trophy,", "big", true],
+      ["paid first.", "hit"]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.1,
+  "villain": "ep013_trophy",
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "0.64%"
+  },
+  "send": {
+    "to": "a friend picking mutual funds in their IRA or brokerage account",
+    "says": "check your fund's prospectus fee table — 92.61% of active large-cap funds trailed the S&P 500 over 20 years and the fee alone costs $40k"
+  },
+  "premium": true,
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "0.64%.",
+        "sec": 1.2
+      },
+      "act": 0,
+      "spoken": "Your prospectus fee table says point six four percent. That's a trophy, paid first.",
+      "caption": "Your prospectus fee table says *0.64%.* That's a *trophy,* paid first.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You think a manager beats the market. The trophy looks earned. Flattering.",
+      "caption": "You think a *manager* beats the market. The *trophy* looks earned. *Flattering.*",
+      "seam": "sheet",
+      "punch": [
+        "flattering"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Except index funds charge point zero five percent. Your trophy is twelve point eight times higher.",
+      "caption": "Except *index* funds charge *0.05%.* Your *trophy* is *12.8×* higher.",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "Yet over twenty years ninety-two point six one percent trailed the index. No trophy.",
+      "caption": "Yet over 20 years, *92.61%* trailed the index. No *trophy.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "But only thirty-six point five two percent survived. The trophy billed anyway. Loyal.",
+      "caption": "But only *36.52%* survived. The *trophy* billed anyway. *Loyal.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "loyal"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "only",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "So a hundred thousand at seven percent loses forty thousand one fifty-three. Empty trophy.",
+      "caption": "So *$100,000* at 7% loses *$40,153.* Empty *trophy.*",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never a fee for winning. It's a trophy for losing.",
+      "caption": "So it was never a *fee for winning.* It's a *trophy for losing.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Read the fee table first. Swap active fees for an index fund. Shelf the trophy. Otherwise...",
+      "caption": "Read the *fee table* first. Swap *active* fees for an *index fund.* Shelf the trophy. *Otherwise…*",
+      "chunk": 2,
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE FEE TABLE",
+        "tag": "EXPENSE 0.64%",
+        "tagWord": "0.64%.",
+        "doc": {
+          "title": "PROSPECTUS FEE TABLE #013",
+          "sub": "ANNUAL FUND OPERATING EXPENSES",
+          "rows": [
+            ["SHAREHOLDER LOADS", "NONE", "dim"],
+            ["INDEX EQUITY AVG", "0.05%"],
+            ["EXPENSE RATIO", "0.64%"],
+            ["FEE MULTIPLE", "12.8×"]
+          ],
+          "file": "013-A",
+          "seed": 13
+        },
+        "row": 2,
+        "punch": "trophy,",
+        "cam0": [1.14, 540, 660, 0, 0],
+        "titleSize": 142,
+        "titleY": 335,
+        "tagY": 525,
+        "at": {
+          "x": 325,
+          "y": 625
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "manager",
+          "row": 2
+        },
+        "prop": {
+          "name": "ep013_trophy",
+          "word": "trophy",
+          "w": 325,
+          "x": 630,
+          "y": 865,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "doc_marks",
+      "p": {
+        "marks": [
+          {
+            "word": "0.05%.",
+            "row": 1
+          },
+          {
+            "word": "trophy",
+            "row": 2
+          },
+          {
+            "word": "12.8×",
+            "row": 3
+          }
+        ],
+        "fig": {
+          "word": "index",
+          "text": "SOURCE · ICI FUND FEES REPORT, 2025"
+        }
+      }
+    },
+    {
+      "line": 4,
+      "device": "odds_board",
+      "p": {
+        "prop": {
+          "name": "ep013_trophy",
+          "x": 50,
+          "y": 530,
+          "w": 465,
+          "job": "metaphor"
+        },
+        "board": {
+          "word": "92.61%",
+          "mode": "miss",
+          "n": 93,
+          "title": "LARGE-CAP VS S&P 500"
+        },
+        "boardAt": {
+          "x": 518,
+          "y": 660,
+          "w": 400,
+          "h": 400
+        },
+        "count": {
+          "word": "92.61%",
+          "label": "TRAILED OVER 20 YRS",
+          "value": 92.61,
+          "fmt": "pct2",
+          "hot": true,
+          "roll": true,
+          "size": 140
+        },
+        "counterAt": {
+          "x": 478,
+          "y": 385
+        },
+        "sub": {
+          "word": "trailed",
+          "text": "SPIVA MID-YEAR 2026"
+        },
+        "cut": {
+          "word": "No",
+          "frame": [45, 375, 965, 1155]
+        },
+        "frame": [35, 365, 975, 1175]
+      }
+    },
+    {
+      "line": 5,
+      "device": "odds_board",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep013_trophy",
+          "x": 50,
+          "y": 530,
+          "w": 465,
+          "job": "metaphor"
+        },
+        "board": {
+          "word": "36.52%",
+          "mode": "vanish",
+          "n": 37,
+          "title": "20-YEAR SURVIVORSHIP"
+        },
+        "boardAt": {
+          "x": 518,
+          "y": 660,
+          "w": 400,
+          "h": 400
+        },
+        "count": {
+          "word": "36.52%",
+          "from": 92.61,
+          "label": "SURVIVED 20 YEARS",
+          "value": 36.52,
+          "fmt": "pct2",
+          "hot": true,
+          "size": 140
+        },
+        "counterAt": {
+          "x": 478,
+          "y": 385
+        },
+        "sub": {
+          "word": "survived.",
+          "text": "OF 690 ACTIVE FUNDS"
+        },
+        "cut": {
+          "word": "trophy",
+          "frame": [45, 375, 965, 1155]
+        },
+        "frame": [35, 365, 975, 1175]
+      }
+    },
+    {
+      "line": 6,
+      "device": "odds_board",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep013_trophy",
+          "x": 75,
+          "y": 395,
+          "w": 480,
+          "job": "metaphor"
+        },
+        "rows": [
+          {
+            "label": "INDEX · 0.05%",
+            "value": "$383,368",
+            "word": "$100,000"
+          },
+          {
+            "label": "ACTIVE · 0.64%",
+            "value": "$343,215",
+            "word": "7%",
+            "hot": true
+          }
+        ],
+        "rowsAt": {
+          "x": 575,
+          "y": 445,
+          "w": 380
+        },
+        "count": {
+          "word": "$40,153.",
+          "label": "20-YEAR FEE GAP",
+          "value": 40153,
+          "size": 168
+        },
+        "numY": 895,
+        "assumes": "EXAMPLE · $100,000 AT 7% GROSS · BEFORE TAX",
+        "cut": {
+          "word": "Empty",
+          "frame": [65, 375, 985, 1190]
+        },
+        "frame": [45, 345, 1005, 1210]
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE FEE TABLE",
+        "before": "A fee for winning.",
+        "after": "A trophy for losing.",
+        "strikeWord": "winning.",
+        "afterWord": "losing.",
+        "plain": true,
+        "dy": -265,
+        "size": 110,
+        "strikeX": [250, 830],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "PROSPECTUS FEE TABLE #013",
+          "sub": "ANNUAL FUND OPERATING EXPENSES",
+          "rows": [
+            ["SHAREHOLDER LOADS", "NONE", "dim"],
+            ["INDEX EQUITY AVG", "0.05%", "dim"],
+            ["EXPENSE RATIO", "0.64%", "dim"],
+            ["FEE MULTIPLE", "12.8×", "dim"]
+          ],
+          "file": "013-B",
+          "seed": 13
+        },
+        "newRow": {
+          "label": "NEW RATIO",
+          "before": "0.64%",
+          "value": "0.05%",
+          "word": "Swap"
+        },
+        "prop": {
+          "name": "ep013_trophy",
+          "img": "ep013_trophy_down",
+          "word": "Shelf",
+          "x": 664,
+          "y": 830,
+          "w": 295,
+          "job": "payoff"
+        },
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Mutual funds and ETFs must provide a standardized prospectus fee table disclosing Total Annual Fund Operating Expenses (the expense ratio)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin",
+      "quote": "Mutual funds and ETFs are required to provide a standardized table of fees and expenses in their prospectuses. ... Total Annual Fund Operating Expenses (Expressed as a % of the fund's average net assets, called the expense ratio)"
+    },
+    {
+      "claim": "2025 asset-weighted average expense ratio: actively managed equity mutual funds 0.64%, index equity mutual funds 0.05%",
+      "url": "https://www.ici.org/files/2026/per32-01.pdf",
+      "quote": "FIGURE 6 Average Expense Ratios for Both Actively Managed and Index Mutual Funds Have Fallen (Percent, asset-weighted averages) ... Equity mutual funds: Actively managed mutual funds 1996 1.08, 2024 0.64, 2025 0.64; Index mutual funds 1996 0.27, 2024 0.05, 2025 0.05 ... In 2025, index equity mutual funds had an asset-weighted average expense ratio of 0.05% (Figure 6) ... higher than the industry average of 0.64% (Figure 3)."
+    },
+    {
+      "claim": "Over 20 years through June 30, 2026, 92.61% of active U.S. large-cap equity funds underperformed the S&P 500 (90.49% over 15 years)",
+      "url": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf",
+      "quote": "Report 1a: Percentage of U.S. Equity Funds Underperforming Their Benchmarks (Based on Absolute Return) ... All Large-Cap Funds | S&P 500 | YTD 67.18 | 1-Year 78.69 | 3-Year 76.63 | 5-Year 89.32 | 10-Year 83.33 | 15-Year 90.49 | 20-Year 92.61. Source: S&P Dow Jones Indices LLC, CRSP. Data as of June 30, 2026."
+    },
+    {
+      "claim": "Over 20 years through June 30, 2026, only 36.52% of the 690 active U.S. large-cap equity funds at start survived",
+      "url": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf",
+      "quote": "Report 2: Survivorship and Style Consistency of U.S. Equity Funds (cont.) ... 20-Year | All Large-Cap Funds | Number of Funds at Start: 690 | Survivorship (%): 36.52 | Style Consistency (%): 58.26. Data as of June 30, 2026."
+    }
+  ],
+  "math": {
+    "fee_multiple": {
+      "expr": "round(0.64 / 0.05, 1)",
+      "expected": 12.8
+    },
+    "fee_gap_pct": {
+      "expr": "round(0.64 - 0.05, 2)",
+      "expected": 0.59
+    },
+    "index_20y": {
+      "expr": "round(100000 * (1 + 0.07 - 0.0005) ** 20)",
+      "expected": 383368,
+      "tol": 1
+    },
+    "active_20y": {
+      "expr": "round(100000 * (1 + 0.07 - 0.0064) ** 20)",
+      "expected": 343215,
+      "tol": 1
+    },
+    "fee_gap_20y": {
+      "expr": "round(100000 * (1 + 0.07 - 0.0005) ** 20 - 100000 * (1 + 0.07 - 0.0064) ** 20)",
+      "expected": 40153,
+      "tol": 1
+    }
+  },
+  "oneTake": {
+    "at": {
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [3400, -60],
+      "5": [3400, -60],
+      "8": [0, 0]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1120,
+        "w": 300,
+        "rot": -5,
+        "lines": [3],
+        "fade": true
+      },
+      {
+        "x": 4380,
+        "y": 1300,
+        "w": 260,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [8]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -12,
+      "y": 966,
+      "w": 252,
+      "flip": true,
+      "blur": 0,
+      "lines": [1, 2],
+      "show": [
+        [1, null, "trophy,"],
+        [2, "trophy", null]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2935,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [4],
+    "carry": [
+      {
+        "prop": "ep013_trophy",
+        "into": 4
+      },
+      {
+        "prop": "desk.png",
+        "into": 4
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "Returns aren&rsquo;t promised.",
+        "The fee is."
+      ]
+    }
+  }
+}
