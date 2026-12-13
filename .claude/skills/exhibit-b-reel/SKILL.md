@@ -45,6 +45,8 @@ evidence (a pay-stub line, a statement box, a contract clause). Its name is the 
 ## 2. Script (8 lines, 38–44 s of voice, ~150 wpm)
 Budget ≤ ~110 spoken words, counting every word a number is spoken as ("ninety-two point six one percent" = 6);
 round decimals in `spoken` where the source allows (the caption keeps the exact figure). Over budget = lines past 7 s.
+Six or more spoken numbers: ≤ ~100 words (Ryan reads numbers at ~2.2 words/s). A line over 7 s: try seeds 11 and 12
+before cutting words (spread ±1.5 s). A number that takes > 1.8 s to say needs a second beat inside it or a shorter spoken form.
 Shape: 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict · 3–4 the formula and
 the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the noir payoff (compounding, the hidden cost)
 (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
@@ -96,6 +98,8 @@ anything doubtful at the top of the fact sheet.
   screen implies (say what was counted).
 - Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
   assumption also as a small mono line on screen.
+- Mortgage and housing topics need www.freddiemac.com (PMMS rate) and www.census.gov (new-home prices); both are on
+  the environment since 13.12.26. A missing host: ask once for all you need, before writing.
 - Rule status: check the enacting record (congress.gov, govinfo.gov, the Federal Register), not eCFR alone (it lagged
   the 2025 overdraft repeal). A host the site itself refuses (allowlisted, still blocked): don't try other fetch tools; use another primary source
   you can read, or show the figure on screen as a labelled example and list it as a doubt. A refused source host: ask once to add that exact host (Claude cloud: propose it with the environment tools;
@@ -125,6 +129,8 @@ device library.
   hold?, shot?, chunk? (caption words per chunk, default 3; chunks break at sentence ends first, so 2 only helps when the sentence
   before "Otherwise…" has ≤ 2 words; otherwise accept the pairing; never change punctuation for it)}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
   villain, mascot, send, math, sources`.
+- A line's `seam` is the cut AFTER it: where `oneTake.at` changes station between N and N+1, line N's seam is `left`
+  (ep005's first `oneTake.desk` entry is tied to its line 3: move or drop it when your pan moves).
 - Each line's `shot` (key light, bust placement and size, framing) is copied from ep005's matching line, then adjusted:
   without it text lands on the header tabs and the bust stays small.
 - Seams: `carry` (same shot), `left` (default slide), `up` (reveal), `slash` (into/out of noir), `cut` (coda).
@@ -208,6 +214,10 @@ when arithmetic is being done. The desk still-life is set dressing.
   does, never the coordinates.
 - Labels and numbers stay on one line, on counters AND document rows: a wrapped label shifts the ruled box off its
   figure (ep009 "CLOUD STORAGE · MONTHLY"). Shorten it. Caught on the 2-s stills.
+- Keep a scene's framed content ≤ ~750 px tall: `frame()` fits by height first, so taller shrinks the hero (ep015).
+  A counter's `sub` sits at counterAt.y + size + 60: keep that + 40 ≤ 1100 (caption band), or drop the sub.
+  `box_reveal`: the hot row's word comes at or before `number.word` (plan_check fails it).
+- A tag, card or label never appears empty: it enters with its first figure.
 - `doc_marks` keeps the previous line's prop on screen: that line's script must still name it (plan_check fails
   otherwise; plurals like "glasses" count).
 - Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
@@ -285,7 +295,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # ~4 s each; iterate here
     node engine/render.js episodes/epNNN --until <s>                        # partial render from 0
     node engine/render.js episodes/epNNN                                    # full reel, ~13–16 min -> build/reel.mp4
-    node engine/render.js episodes/epNNN --audio-only                       # audio changes: then remux, no re-render
+    node engine/render.js episodes/epNNN --audio-only                       # audio changes, no re-render; then remux:
+    ffmpeg -y -i build/reel.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest build/reel_remux.mp4 && mv build/reel_remux.mp4 build/reel.mp4
 - While the full render runs, write the fact sheet, caption and log entry.
 - The full render blocks a foreground shell past its timeout: run it in the background (Claude Code:
   `run_in_background`; elsewhere `node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`)
@@ -303,6 +314,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   2. `--until 8` (1–4 min here) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.
+  4. `build/sfx/burn.wav` and `flare.wav` exist (§7 burn: download + make_burn.py); the mix skips missing cues silently.
+  `--stills beats` overwrites `build/audit.json`: run it last, or copy the audit between runs.
+- Every `oneTake` travel: strip it at 15 fps from the RENDER (or a `--redo` of it), not from stills; they can differ (ep015).
+- `--redo` costs ~5 min minimum (the whole reel is re-graded and re-encoded) plus ~1 s a frame; it also re-mixes the audio.
 - **A fix after the full render that changes no timing** (critic 2's REVISE, an owner note on a prop or a layout):
   `node engine/render.js episodes/epNNN --redo 3,4` (line numbers, or `--redo 12.5-18` in seconds) re-renders only
   those frames (±0.5 s) over the frames the full render kept, then re-grades and re-encodes. Minutes, not a second
@@ -327,7 +342,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 - **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the
   1-fps sheet; starts at REVISE, the reel must earn SHIP; an API rate limit: wait a minute and retry once; a fix after
   pass 2 that restages a scene gets a third look on stills of the changed lines only, no new render): a fresh agent that hasn't seen
-  your reasoning or excuses (no agent tool: `docs/critic_prompt.md`, pasted into a fresh chat). Give it only: the new reel's
+  your reasoning or excuses (no agent tool: `docs/critic_prompt.md`, pasted into a fresh chat; running as a subagent with
+  neither: stop at the gate and hand the sheets to the caller or the owner. Never self-critique and call it a pass). Give it only: the new reel's
   1-fps contact sheet, an ep005 sheet of stills at the same story beats (each line's midpoint, plus 0 s and 5.5 s for the hook; label it "champion,
   stills at matching beats", since ep005 has no MP4 to sheet), build/qc.json (pass 2 only: it doesn't exist before the
   full render; pass 1 gets plan_check's output), docs/brand.md, the one-line topic, and these known facts: the voice is

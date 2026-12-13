@@ -130,6 +130,11 @@ def kit_checks(ep, epdir, js, fails, warns):
         rec = {p["name"] for p in json.loads(pj.read_text())}
         for n in sorted(names - rec):
             warns.append(f"prop {n} is not in props.json")
+    AT = (ep.get("oneTake") or {}).get("at") or {}
+    for l in ep.get("lines", []):   # ep015: a carry/whip after a punch card reads a bust-only frame and the prop vanishes
+        n = l["id"]; here, nxt = AT.get(str(n)), AT.get(str(n + 1))
+        if l.get("punch") and here is not None and nxt is not None and here != nxt:
+            fails.append(f"line {n}: ends on a punch card but oneTake travels to line {n + 1} (the carry fails silently: drop the punch or move the pan)")
     for n in sorted(names):
         if not (ROOT / "assets/props" / f"{n}.png").exists():
             fails.append(f"prop {n}: assets/props/{n}.png is missing (copy it there; the renderer only reads there)")
@@ -202,6 +207,16 @@ def main():
                 fails.append(f"line {e['line']}: refile prop word '{p['prop']['word']}' comes before newRow word '{p['newRow']['word']}' (the camera is still tight on the document: the prop lands off frame)")
             if tp is not None and tc is not None and tc - tp < .4:
                 warns.append(f"line {e['line']}: refile prop gets {tc - tp:.1f} s before '{p['clear']}' clears it (ep005: 0.4 s; less reads as a flash)")
+        for e in ep["plan"]:   # ep015: a hot row after the number word runs box_reveal's camera keys backwards
+            if e["device"] != "box_reveal":
+                continue
+            ws, p = TLW.get(e["line"], []), e["p"]
+            at = lambda v: next((w["start"] for w in ws if v and v.lower() in w["text"].lower()), None)
+            tn = at((p.get("number") or {}).get("word"))
+            for r in p.get("rows") or []:
+                th = at(r.get("word")) if r.get("hot") else None
+                if tn is not None and th is not None and th > tn + .01:
+                    fails.append(f"line {e['line']}: box_reveal hot row '{r['word']}' comes after the number word (the camera runs backwards: put it at or before)")
         # one highlight per caption chunk (runbook step 2)
         # (the punch word and the closing "Otherwise…" are signature beats, exempt; a breach warns: ep005 has one)
         punch = {p.lower() for l in ep["lines"] for p in (l.get("punch") or [])}

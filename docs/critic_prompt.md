@@ -10,7 +10,7 @@ attach the files, and paste the prompt.
   plus plan_check's output and build/audit.json.
 - Pass 2: the reel's 1-fps contact sheet (`python3 engine/contact.py episodes/epNNN/build/reel.mp4`) and
   `episodes/epNNN/build/qc.json`.
-- Both: ep005 at the same beats: `node engine/render.js episodes/ep005 --stills beats`, then
+- Both: ep005 at the same beats: `rm -f episodes/ep005/build/still_*.png`, then `node engine/render.js episodes/ep005 --stills beats`, then
   `python3 engine/contact.py episodes/ep005/build/still_*.png` (frame 0, the cold open, each line's midpoint),
   labelled "champion, stills at matching beats"; `docs/brand.md`.
 
