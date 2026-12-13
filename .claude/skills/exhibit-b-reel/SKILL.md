@@ -84,7 +84,9 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
   a chunk. A comparison that seems to need two (ep005 "to 84: $11,500") makes plan_check warn: flag it to the owner at
   delivery, don't decide; any other double is a mistake: fix it. Line 1 still needs its `caption` (it times the words)
   though it shows as kinetic type.
-- One number, one value: a figure on screen anywhere is the same figure in the voice and caption, never rounded.
+- One number, one value (owner, 13.12.26: rounding is fine): the voice and caption may round a long figure ("$454,000"
+  for $454,206); a counter shows the rounded figure (≈) or the exact one (ep005: "$14,000" over $14,112); documents
+  keep the exact figure; the fact sheet gives both. Never a different number, only a rounded one.
 
 ## 3. Fact check (hard gate)
 Every number and claim gets a primary source (IRS, SEC, Fed, CFPB, the provider's own research, a statute) in
