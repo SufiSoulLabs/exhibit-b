@@ -39,6 +39,6 @@ with tempfile.TemporaryDirectory() as d:
         x, y = (i % cols) * W, (i // cols) * (H + 22)
         sheet.paste(Image.open(f), (x, y + 22))
         ImageDraw.Draw(sheet).text((x + 6, y + 5), f"{a.t0 + i / a.fps:.2f}s", fill="black")
-    out = reel.parent / f"contact_{a.t0:g}-{t1:.0f}@{a.fps:g}fps.png"
+    out = Path(a.out) if a.out else reel.parent / f"contact_{a.t0:g}-{t1:.0f}@{a.fps:g}fps.png"
     sheet.save(out)
 print(out)

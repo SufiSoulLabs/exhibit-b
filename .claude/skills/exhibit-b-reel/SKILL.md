@@ -45,6 +45,8 @@ Top unchecked line of `docs/topics.md` unless the owner named one. If the topic 
 evidence (a pay-stub line, a statement box, a contract clause). Its name is the hook.
 
 ## 2. Script (8 lines, 38–44 s of voice, ~150 wpm)
+Budget ≤ ~110 spoken words, counting every word a number is spoken as ("ninety-two point six one percent" = 6);
+round decimals in `spoken` where the source allows (the caption keeps the exact figure). Over budget = lines past 7 s.
 Shape: 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict · 3–4 the formula and
 the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the x-ray / compounding payoff
 (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
@@ -111,7 +113,8 @@ Copy `episodes/ep005/episode.json` (always ep005, never the newest episode: a co
 device library.
 - Core: `id, case, topic, title, fps 30, lead_in 1.0, tail 2.7, premium true, tts_speaker "Ryan", tts_tempo,
   acts[4] {name, tab}, lines[8] {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?,
-  hold?, shot?}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
+  hold?, shot?, chunk? (caption words per chunk, default 3; e.g. 2 keeps a closing "Otherwise…" off a 3-word
+  sentence instead of changing punctuation)}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
   villain, mascot, send, math, sources`.
 - Each line's `shot` (key light, bust placement and size, framing) is copied from ep005's matching line, then adjusted:
   without it text lands on the header tabs and the bust stays small.
@@ -159,6 +162,8 @@ when arithmetic is being done. The desk still-life is set dressing.
 - Each seed is kept in `props/raw/`: to go back to an earlier one, `python3 engine/studio.py prop episodes/epNNN <name>
   --use-seed 7` (no studio call). The PNG is cropped tight to the object, so edges look clipped: judge on a still.
 - Props in one episode share one finish (all gouache, none photographic): re-roll the odd one out.
+- A fix prop that is the hero in a new pose (tipped, laid flat): derive it from the accepted hero PNG in code
+  (rotate/flip with PIL) and note it in props.json; a second generation drifts in shape.
 - After 3 seeds without the pose or state: change the plan to fit a good picture, and update its prompt in props.json.
 - Code-drawn objects (cards, stubs, paper, a stamp) are allowed and obey the same rules: summoned on a spoken word,
   perform, house style. plan_check can't see them: check them on stills. Data-URI images in device code use single
@@ -202,7 +207,8 @@ when arithmetic is being done. The desk still-life is set dressing.
 Craft (check every one on stills):
 - Frame 0 is the finished portrait ident. Nothing leaves the frame (content within x 60–1020). No collisions with
   each other, the header (y < 300) or the caption band (y 1290–1420); text inside y 269–1248.
-- One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s; a cut every ~2.5–3 s on key words;
+- One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s, and inside a line plan beats
+  (marks, rows, counters, cuts) ≤ 1.8 s apart: the critic fails longer holds; a cut every ~2.5–3 s on key words;
   titles dead still once landed; parallax layers ≥ 2× apart; ease by role. Nothing appears before its word.
 - Every daylight frame shows the desk at an edge (oneTake.sheets / desk / fg): never a lone object on blank paper;
   keep the centre calm. Props perform; the camera moves only when the story moves.
@@ -213,6 +219,8 @@ Craft (check every one on stills):
 - Legibility: any figure the viewer must read is readable on a still scaled to 360 px wide; if not, punch in or make
   it an object. Punch-ins via `shots()` + `frame()`: frame the whole object, hide titles a punch-in pushes under the
   header.
+- Never x-ray the villain object: it keeps its own gouache look in noir, under the lamp (brand.md, owner 12.07.26:
+  no gold-line re-draws). The x-ray is only for a container the story opens (jar_plain-style).
 - The x-ray: a prop piece at hero size, an empty blueprint inside (no coins drawn). A prop with extra parts (a sprig,
   a cradle) reads as a blob: keep the object's own drawing faint inside the blueprint. Already set when the slash lands; no laser
   sound. When the number lands the box shrinks and fades clear of it, never overlaps it.
@@ -232,7 +240,10 @@ Craft (check every one on stills):
   and fails silently (the prop doubles or vanishes).
 - Outside Claude's cloud: launch the full render detached with its log redirected
   (`node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`). WORKERS defaults to the
-  CPU count, max 3. A 2-vCPU VM takes ~9 min for `--until 8` and ~33 min for the full render.
+  CPU count, max 3. A 2-vCPU VM takes ~7–9 min for `--until 8` and ~30–33 min for the full render. With a ~10-min
+  command timeout, check `render.log` every ~8 min instead of one long `wait`.
+  Copying ep005's `oneTake`: check `sheets[0].x` (left-edge clipping) and the desk still-life against the caption
+  band on lines 4–5 stills. A "text over text" audit flag on a rotated pause-egg tag mid-pan can be false: look.
   Two stills sheets: name the second with `contact.py ... --out build/contact_beats.png`.
 
 ## 8. Render and QC

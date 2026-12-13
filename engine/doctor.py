@@ -46,7 +46,7 @@ print("browser")
 probe = "const {chromium}=require('playwright');chromium.launch().then(b=>b.close()).then(()=>console.log('ok'))"
 r = run(["node", "-e", probe])
 ok("Playwright Chromium launches", bool(r and "ok" in r.stdout),
-   "npm i --no-save playwright && npx playwright install chromium   (a cloud session that blocks the download "
+   "npm i --no-save playwright && npx playwright install --with-deps chromium   (a cloud session that blocks the download "
    "can't render: use the GitHub route, docs/portability.md)")
 
 print("studio (voice + props)")
