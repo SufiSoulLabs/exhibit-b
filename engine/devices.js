@@ -98,7 +98,7 @@ function strikeStyle(t, t0, kind, x1, y, x2, text, ty, size) {
   return '';
 }
 // number formats for a payoff that is not dollars (box_reveal number.fmt): 'pct' -> 16,378%
-const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', int: v => Math.round(v).toLocaleString('en-US') };
+const NUMFMT = { pct: v => Math.round(v).toLocaleString('en-US') + '%', pct1: v => v.toFixed(1) + '%', int: v => Math.round(v).toLocaleString('en-US'), x: v => Math.round(v).toLocaleString('en-US') + '×' };
 // ---------- the devices ----------
 const rollD = (c, r) => r.until ? Math.max(.3, at(c, r.until) + .05 - (at(c, r.word) + .05)) : (r.d ?? 1.1);
 const DEVICES = {
@@ -767,6 +767,90 @@ const DEVICES = {
       const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
       if (p.noir) return [[c.start, 'boom', 2], ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
       if (p.enter !== false) { if (p.prop.word) out.push([at(c, p.prop.word) - .05, 'click', -12]); if (p.split) out.push([at(c, p.split.word) + .05, 'pen_underline', -16]); }
+      return out;
+    } },
+
+  // SPREAD BARS (ep012): two ruled Swiss-editorial vertical columns beside the villain prop, comparing two rates or
+  // ten-year outcomes (story, not spreadsheet). Daylight: villain prop at hero scale on the left (takes a hit as each
+  // bar lands); a Bodoni counter above (count.from carries); two architectural columns rise from an engraved baseline
+  // on their words (a crimson sliver vs an ink/brass column). enter:false carries the prop and columns and draws a
+  // crimson dimension bracket between them (p.bracket {word, text}). Noir (p.noir): warm lamp pool on dark desk,
+  // hero prop on the left, two gold/cream columns on the right, payoff counts up beneath in giant Bodoni + `assumes`.
+  spread_bars: {
+    family: 'spread', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word), prev = planOf(c.id - 1).p;
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false, noir = !!p.noir;
+      const bars = p.bars || [];
+      const BA = p.barsAt || (noir ? { x: 540, y: 420, w: 380, h: 350 } : { x: 530, y: 690, w: 380, h: 350 });
+      const baseY = BA.y + BA.h, maxH = BA.h - 72, colW = 108;
+      const xs = [BA.x + BA.w * .24 - colW / 2, BA.x + BA.w * .76 - colW / 2];
+      const bTimes = bars.map((b, i) => !enter ? -9 : b.word ? at(c, b.word) : (noir && c.afterSlash ? c.start - 1 : c.start + .15 + i * .2));
+      const bH = bars.map((b, i) => {
+        const k = !enter ? 1 : (noir && c.afterSlash && !b.word ? 1 : P(t2, bTimes[i], .55, ease.out));
+        const target = Math.max(b.minH ?? 8, maxH * clamp(b.frac ?? .5));
+        return Math.max(0, target * k);
+      });
+      const baseCol = noir ? C.gold : C.ink, labCol = noir ? '#9AA6BE' : C.label, valCol = noir ? C.cream : C.ink;
+      const baseLine = `<div style="position:absolute;left:${BA.x}px;top:${baseY}px;width:${BA.w}px;height:3px;background:${baseCol}"></div>`;
+      const colsHTML = bars.map((b, i) => {
+        const h = bH[i], x = xs[i], topY = baseY - h, tb = bTimes[i];
+        const op = !enter || (noir && c.afterSlash && !b.word) ? 1 : clamp((t - tb + .05) * 6);
+        const fill = b.hot
+          ? (noir ? `background:${C.coral};box-shadow:0 0 12px rgba(255,107,87,.55)` : `background:${C.crimson}`)
+          : (noir ? `background:repeating-linear-gradient(-45deg,rgba(20,31,51,.18) 0 2px,transparent 2px 9px),linear-gradient(to top,#9E7428,#F2C56B);box-shadow:0 0 18px rgba(242,197,107,.24);border-top:4px solid #FFF4D4`
+                  : `background:repeating-linear-gradient(-45deg,rgba(247,243,234,.09) 0 2px,transparent 2px 9px),${C.ink};border-top:5px solid ${C.brass};box-shadow:4px 8px 16px rgba(22,31,48,.2)`);
+        const tv = b.valWord ? at(c, b.valWord) : tb;
+        const vOp = !enter || (noir && c.afterSlash && !b.valWord && !b.word) ? 1 : P(t, tv, .25);
+        const val = `<div style="position:absolute;left:${x - 24}px;top:${(topY - 46).toFixed(1)}px;width:${colW + 48}px;text-align:center;opacity:${vOp.toFixed(3)};white-space:nowrap;${mono(28, b.hot ? (noir ? C.coral : C.crimson) : valCol, 'font-weight:600;')}">${b.val}</div>`;
+        const lbl = `<div style="position:absolute;left:${x - 26}px;top:${baseY + 14}px;width:${colW + 52}px;text-align:center;white-space:nowrap;${mono(21, b.hot ? (noir ? C.coral : C.crimson) : labCol, 'font-weight:600;letter-spacing:.12em;')}">${b.label}</div>` +
+          (b.rate ? `<div style="position:absolute;left:${x - 26}px;top:${baseY + 42}px;width:${colW + 52}px;text-align:center;white-space:nowrap;${mono(18, labCol, 'letter-spacing:.1em;')}">${b.rate}</div>` : '');
+        const rect = h > .5 ? `<div style="position:absolute;left:${x}px;top:${topY.toFixed(1)}px;width:${colW}px;height:${h.toFixed(1)}px;opacity:${op.toFixed(3)};${fill}"></div>` : '';
+        return rect + val + lbl;
+      }).join('');
+      let brk = '';
+      if (p.bracket && bars.length >= 2) {
+        const tbr = at(c, p.bracket.word), kb = P(t2, tbr, .42, ease.inOut);
+        if (kb > 0) {
+          const y0 = baseY - bH[0], y1 = baseY - bH[1], yc = lerp(y0, y1, kb), xm = BA.x + BA.w * .5;
+          brk = `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;pointer-events:none">` +
+            `<line x1="${(xs[0] + colW + 4).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${xm.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="${C.crimson}" stroke-width="2.5" stroke-dasharray="5 5"/>` +
+            `<line x1="${xm.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${xm.toFixed(1)}" y2="${yc.toFixed(1)}" stroke="${C.crimson}" stroke-width="3"/>` +
+            (kb > .92 ? `<line x1="${xm.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(xs[1] - 4).toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${C.crimson}" stroke-width="2.5" stroke-dasharray="5 5"/>` +
+              `<circle cx="${xm.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="${C.crimson}"/>` : '') + `</svg>`;
+        }
+      }
+      if (noir) {
+        const A = p.frame || [60, 360, 1000, 1180];
+        const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, A2 = (p.cut && p.cut.frame) || [80, 390, 980, 1170];
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .93 }), .06], ...(p.cut ? [[tc, frame(...A2, { fill: .96 }), .04]] : [])], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 640px at 460px 640px, rgba(255,196,130,.22), rgba(255,170,100,.06) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const obj = hero(t, B.name, B, { t0: c.afterSlash ? -9 : c.start + .02, noir: true }, bTimes.filter(x => x > 0));
+        const ny = baseY + (p.numDy ?? 96);
+        const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(23, C.gold, 'font-weight:600;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 175, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(19, '#9AA6BE')}margin-top:12px;opacity:${P(t, tk + .45, .35).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + obj + baseLine + colsHTML) + L(cm, 1.04, num);
+      }
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      const hits = [...bTimes.filter(x => x > 0), ...(p.bracket ? [at(c, p.bracket.word)] : [])];
+      const obj = hero(t, B.name, B, { t0: tp }, hits);
+      const CB = p.counterAt || { x: 470, y: 390 };
+      const pk = prev.count, oc = K.from != null && pk && t < tk;
+      const lb = oc ? pk.label : K.label, val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !oc && K.hot;
+      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 490, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+        `<div style="${mono(23, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.16em;')}">${lb}</div><div style="${display(K.size || 152, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const SB = p.sub, ts = SB ? at(c, SB.word) : 1e9;
+      const sub = SB && t >= ts ? box(CB.x, baseY + 76, 490, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(21, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}">${SB.text}</div>`) : '';
+      const F = p.frame || [60, 380, 1000, 1170];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .89 }), .03], [tk - .05, frame(...F, { fill: .93 }), .03]], c.end));
+      return L(cm, .97, obj) + L(cm, 1, baseLine + colsHTML + brk + counter + sub);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.bars || []).filter(b => b.word).map(b => [at(c, b.word), 'click', -14]), ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
+      if (p.enter !== false) { (p.bars || []).filter(b => b.word).forEach(b => out.push([at(c, b.word), 'click', -14])); }
+      if (p.bracket) out.push([at(c, p.bracket.word), 'pen_underline', -15]);
       return out;
     } },
 };

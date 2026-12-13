@@ -80,7 +80,7 @@
       },
       "act": 0,
       "spoken": "Your savings rate line says point zero one percent. That's an hourglass, paying the bank.",
-      "caption": "Your savings *rate line* says *0.01%.* That's an *hourglass,* paying *the bank.*",
+      "caption": "Your savings rate line says *0.01%.* That's an *hourglass,* paying the bank.",
       "seam": "carry",
       "shot": {
         "key": {
@@ -158,8 +158,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "Your hourglass pays them four hundred fifteen times more every year. Generous.",
-      "caption": "Your *hourglass* pays them *415 times* more every year. *Generous.*",
+      "spoken": "Your hourglass pays them four hundred fifteen times your cut every year. Generous.",
+      "caption": "Your *hourglass* pays them *415 times* your cut every year. *Generous.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -231,6 +231,342 @@
           "r": 70
         },
         "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE RATE",
+        "tag": "APY 0.01%",
+        "tagWord": "0.01%.",
+        "doc": {
+          "title": "SAVINGS SUMMARY #012",
+          "sub": "STATEMENT // STANDARD TIER",
+          "rows": [
+            [
+              "ACCOUNT TYPE",
+              "SAVINGS",
+              "dim"
+            ],
+            [
+              "BALANCE · 2025",
+              "$8,200.00",
+              "dim"
+            ],
+            [
+              "APY",
+              "0.01%"
+            ],
+            [
+              "ANNUAL INTEREST",
+              "$0.82",
+              "dim"
+            ]
+          ],
+          "file": "012-A",
+          "seed": 121
+        },
+        "row": 2,
+        "punch": "hourglass,",
+        "cam0": [
+          1.14,
+          540,
+          660,
+          0,
+          0
+        ],
+        "titleSize": 180,
+        "titleY": 330,
+        "tagY": 530,
+        "at": {
+          "x": 310,
+          "y": 630
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "interest.",
+          "row": 3
+        },
+        "prop": {
+          "name": "ep012_hourglass",
+          "word": "hourglass",
+          "w": 325,
+          "x": 635,
+          "y": 865,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "specimen_number",
+      "p": {
+        "prop": "ep012_hourglass",
+        "box": {
+          "x": 290,
+          "y": 650,
+          "w": 480
+        },
+        "kicker": {
+          "word": "median",
+          "text": "2025 FED MEDIAN CASH"
+        },
+        "number": {
+          "word": "$8,200.",
+          "text": "$8,200"
+        },
+        "fig": {
+          "text": "SOURCE · FEDERAL RESERVE, 2025 SCF"
+        },
+        "close": "$0.82",
+        "label": "",
+        "coins": 0,
+        "job": "measure"
+      }
+    },
+    {
+      "line": 4,
+      "device": "spread_bars",
+      "p": {
+        "prop": {
+          "name": "ep012_hourglass",
+          "x": 65,
+          "y": 585,
+          "w": 430
+        },
+        "barsAt": {
+          "x": 525,
+          "y": 690,
+          "w": 395,
+          "h": 350
+        },
+        "bars": [
+          {
+            "label": "YOURS",
+            "rate": "0.01%",
+            "val": "$0.82",
+            "frac": 0.015,
+            "hot": true
+          },
+          {
+            "label": "FED IORB",
+            "rate": "4.15%",
+            "val": "$340",
+            "frac": 1.0,
+            "word": "4.15%.",
+            "valWord": "$340."
+          }
+        ],
+        "count": {
+          "word": "$340.",
+          "label": "FED PAYS BANKS // PER YR",
+          "value": 340
+        },
+        "counterAt": {
+          "x": 465,
+          "y": 390
+        },
+        "sub": {
+          "word": "Fed",
+          "text": "ON $8,200 · DEC. 10, 2026 RATE"
+        },
+        "frame": [
+          60,
+          380,
+          1000,
+          1170
+        ],
+        "job": "measure"
+      }
+    },
+    {
+      "line": 5,
+      "device": "spread_bars",
+      "p": {
+        "prop": {
+          "name": "ep012_hourglass",
+          "x": 65,
+          "y": 585,
+          "w": 430
+        },
+        "enter": false,
+        "barsAt": {
+          "x": 525,
+          "y": 690,
+          "w": 395,
+          "h": 350
+        },
+        "bars": [
+          {
+            "label": "YOURS",
+            "rate": "0.01%",
+            "val": "$0.82",
+            "frac": 0.015,
+            "hot": true
+          },
+          {
+            "label": "FED IORB",
+            "rate": "4.15%",
+            "val": "$340",
+            "frac": 1.0
+          }
+        ],
+        "bracket": {
+          "word": "415"
+        },
+        "count": {
+          "word": "415",
+          "label": "BANK RATE OVER YOURS",
+          "value": 415,
+          "from": 340,
+          "fmt": "x",
+          "hot": true
+        },
+        "counterAt": {
+          "x": 465,
+          "y": 390
+        },
+        "sub": {
+          "word": "every",
+          "text": "4.15% VS 0.01% · SAME CASH"
+        },
+        "frame": [
+          60,
+          380,
+          1000,
+          1170
+        ],
+        "job": "measure"
+      }
+    },
+    {
+      "line": 6,
+      "device": "spread_bars",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep012_hourglass",
+          "x": 85,
+          "y": 395,
+          "w": 415
+        },
+        "barsAt": {
+          "x": 530,
+          "y": 415,
+          "w": 395,
+          "h": 355
+        },
+        "bars": [
+          {
+            "label": "0.01% APY",
+            "val": "$8",
+            "frac": 0.02,
+            "hot": true
+          },
+          {
+            "label": "3.75% HYSA",
+            "val": "$3,649",
+            "frac": 1.0,
+            "word": "savings"
+          }
+        ],
+        "count": {
+          "word": "$3,641.",
+          "label": "10-YEAR GAP // ON $8,200",
+          "value": 3641,
+          "size": 176
+        },
+        "assumes": "$8,200 · 3.75% VS 0.01% · 10 YRS · BEFORE TAX",
+        "numDy": 92,
+        "frame": [
+          60,
+          360,
+          1000,
+          1180
+        ],
+        "job": "payoff"
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE RATE",
+        "before": "Safe storage.",
+        "after": "A free loan.",
+        "strikeWord": "storage.",
+        "afterWord": "loan.",
+        "plain": true,
+        "dy": -265,
+        "size": 112,
+        "strikeX": [
+          290,
+          790
+        ],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "SAVINGS SUMMARY #012",
+          "sub": "STATEMENT // STANDARD TIER",
+          "rows": [
+            [
+              "ACCOUNT TYPE",
+              "SAVINGS",
+              "dim"
+            ],
+            [
+              "BALANCE · 2025",
+              "$8,200.00",
+              "dim"
+            ],
+            [
+              "APY",
+              "0.01%",
+              "dim"
+            ],
+            [
+              "ANNUAL INTEREST",
+              "$0.82",
+              "dim"
+            ]
+          ],
+          "file": "012-B",
+          "seed": 121
+        },
+        "newRow": {
+          "label": "NEW APY",
+          "before": "0.01%",
+          "value": "3.75%",
+          "word": "3.75%."
+        },
+        "prop": {
+          "name": "ep012_hourglass",
+          "img": "ep012_hourglass_side",
+          "word": "hourglass.",
+          "x": 655,
+          "y": 820,
+          "w": 300,
+          "job": "payoff"
+        },
+        "clear": "Otherwise…",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
       }
     }
   ],
