@@ -348,6 +348,9 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   `docs/topics.md`, `python3 engine/plan_check.py episodes/epNNN --record` (again after any redelivery that changes the
   plan). Push to `main`. If the session's own instructions say to push to its branch, they win: push that and tell the
   owner the branch name (the owner's main session merges it).
+- **Owner notes on a delivered reel:** when the owner describes a feeling ("the match doesn't get its due"), first
+  measure how the reference reel or ep005 achieves it and say the mechanism, then change that; never add the effect
+  literally. Judge each note (and each critic defect) on evidence, and look for one common cause behind several.
 - A new champion named by the owner: update CLAUDE.md, brand.md ("The bar"), §8 Bar here and docs/portability.md.
 
 ## Ship checklist (all ticked, or not delivered)

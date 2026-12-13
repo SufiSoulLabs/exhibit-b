@@ -19,7 +19,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   first at ep005's odometer reveal as stills for the owner to judge.
 - Next (owner, 12.07.26): a couple more test runs of the runbook in fresh chats (gap lists folded back in) to finalize it;
   THEN the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
-  10-15 candidates shown as stills (sources: reports/, brand.md audit, gaps in docs/devices.json, social-media-video-agent: the declassify reveal
+  10-15 candidates shown as stills on a rating page; sum up the owner's taste from the ratings before
+  building (method: zahT3/china general-workflow.md, step 2) (sources: reports/, brand.md audit, gaps in docs/devices.json, social-media-video-agent: the declassify reveal
   (a black bar wipes OFF the hidden figure) and the video-shotcraft shot cards). Not before.
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
