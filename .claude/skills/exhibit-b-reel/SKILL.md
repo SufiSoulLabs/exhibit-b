@@ -74,7 +74,8 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **A hero object in every line:** a line with no prop of its own (a formula, a law strip) carries the villain in with
   `oneTake.carry`, or the critic finds an empty stretch after the render (ep010's extra render).
 - **Summon words** (check now, not after voicing): a prop is summoned by ONE caption word, and that word must be in
-  every line the prop is on screen, including lines it reaches through `oneTake.carry` ("piggy bank" can't summon:
+  every line the prop is on screen, including lines it reaches through `oneTake.carry`. Exception (owner, 13.12.26):
+  the villain, once named, rides into later lines unnamed; name it only where it performs (ep014 said "trap" 9 times) ("piggy bank" can't summon:
   name it `epNNN_piggy`, summon on "piggy"). Device words match CAPTION tokens ("7%", "$3,366", "W-4"), not the spoken
   words; a missing word crashes the render.
 - Captions: numbers in words in `spoken`, digits in `caption`, `*word*` highlights, 3–4 words a chunk, one highlight

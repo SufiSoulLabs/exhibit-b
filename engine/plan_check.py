@@ -227,7 +227,11 @@ def main():
         warns.append('no "send" in episode.json: who forwards this, and the one line they type (runbook step 2)')
     # a prop appears only on a line that names it (owner's ruling, 12.06.26): ep003_card needs "card" in that line
     spoken = {l["id"]: re.sub(r"[^a-z ]", " ", l["spoken"].lower()) for l in ep["lines"]}
-    for e in ep["plan"]:
+    # the villain, once named, may ride into later lines unnamed (owner, 13.12.26: "trap" 9 times read as a tic);
+    # it is still named wherever it performs, because a device's summon/cue word must be spoken (checked above)
+    vil, vil_named = ep.get("villain"), None
+    for e in sorted(ep["plan"], key=lambda e: e["line"]):
+
         for k, v in walk(e["p"]):
             if ".bank." in f".{k}" or k.startswith("bank."):
                 continue   # a document's issuer (doc.bank.name) is printed text, not a prop (ep007)
@@ -235,7 +239,13 @@ def main():
                 noun = re.sub(r"^ep\d+_", "", v).replace("_", " ").lower()
                 words = spoken.get(e["line"], "").split()
                 forms = {noun, noun + "s", noun + "es", noun[:-1] + "ies" if noun.endswith("y") else noun}   # glass -> glasses
-                if not any(w in forms or w + "s" == noun for w in words):
+                named = any(w in forms or w + "s" == noun for w in words)
+                if v == vil:
+                    if named and vil_named is None:
+                        vil_named = e["line"]
+                    if vil_named is not None and e["line"] > vil_named:
+                        continue
+                if not named:
                     fails.append(f"line {e['line']}: prop '{v}' is on screen but the line never says '{noun}'")
     # story, not spreadsheet (owner, 12.06.26): at most one table device per act
     act = {l["id"]: l["act"] for l in ep["lines"]}
