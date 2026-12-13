@@ -3,7 +3,7 @@
 Daily faceless US-finance Instagram reels rendered from code. To make an episode, use the
 `exhibit-b-reel` skill (`.claude/skills/exhibit-b-reel/SKILL.md`); it is the runbook.
 
-- Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (Approved evolutions win), then `episodes/ep005/` (the champion's kit).
+- Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (one current version), then `episodes/ep005/` (the champion's kit).
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.
 - Stay inside that universe. Artist-classy, noir, a dab of bohemian, an anti-hero's dry wit. Never an ad.
@@ -23,5 +23,4 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
   SufiSoulLabs/social-media-video-agent scripts/voice_align.py; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears;
-  (3) decide the `review-frames` branch for apps that can't download GitHub artifacts; (4) rewrite docs/brand.md as one
-  current version; (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).
+  (3) decide the `review-frames` branch for apps that can't download GitHub artifacts; (4) brand.md rewritten as one current version (13.12.26, on branch brand-rewrite for the owner's review); (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).

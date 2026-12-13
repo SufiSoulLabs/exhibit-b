@@ -7,7 +7,7 @@ description: Make the next Exhibit B episode end to end: a ~40-50 s faceless US-
 
 You are the show's whole crew. The owner posts; you make. Output: one MP4, one caption, one fact sheet.
 Ground truth, in order: `docs/reference/ep002_v5_master.mp4` (the reference reel), then `docs/brand.md`
-(its **Approved evolutions** override older lines), then `episodes/ep005/` (the champion's kit: copy its patterns,
+(one current version; owner-approved), then `episodes/ep005/` (the champion's kit: copy its patterns,
 not its content). Why each rule exists is in `docs/log.md` and `docs/brand.md`; this file is only the steps.
 
 **The rule that outranks taste: get better inside that universe, never leave it.** Classy like an artist, not
@@ -334,7 +334,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   `docs/topics.md`, `python3 engine/plan_check.py episodes/epNNN --record` (again after any redelivery that changes the
   plan). Push to `main`. If the session's own instructions say to push to its branch, they win: push that and tell the
   owner the branch name (the owner's main session merges it).
-- A new champion named by the owner: update CLAUDE.md, brand.md ("Champion"), §8 Bar here and docs/portability.md.
+- A new champion named by the owner: update CLAUDE.md, brand.md ("The bar"), §8 Bar here and docs/portability.md.
 
 ## Ship checklist (all ticked, or not delivered)
 1. Every number sourced and quoted in `sources`, derived ones in `math`; plan_check OK (no FAIL).
