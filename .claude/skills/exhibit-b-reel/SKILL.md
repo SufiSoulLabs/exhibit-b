@@ -103,6 +103,8 @@ anything doubtful at the top of the fact sheet.
 - Fictional exhibit labels ("RECEIPT #007") are fine; say so in the fact sheet.
 - The quote must state the claim itself ("shall be forfeited", not "may exercise only vested shares"): a clause about
   the next step over is not a source.
+- A real clause on a code-drawn document is quoted verbatim (cut with "…", never paraphrased); a document drawn in code
+  quotes only words that were really written, and the fact sheet says it is a recreation.
 - A real company's document on screen: show the form ("FORM OF RSU AWARD AGREEMENT §2.4"), not the company, unless the
   story is about that company; name the company in sources and the fact sheet.
 - Hosts that refuse automated reads even when allowed: www.bls.gov. Don't build a line on them.

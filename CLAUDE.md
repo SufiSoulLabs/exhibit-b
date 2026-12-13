@@ -24,5 +24,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   (a black bar wipes OFF the hidden figure) and the video-shotcraft shot cards). Not before.
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
-  SufiSoulLabs/social-media-video-agent scripts/voice_align.py; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears;
+  SufiSoulLabs/social-media-video-agent scripts/voice_align.py; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears (starting recipe, Moh4696/cinematic-skill
+  references/sound.md: sidechain duck ratio 3, a ~4 dB dip at 2.4 kHz in the music, the music stem near −30 LUFS under
+  a −15 mix, "felt, not followed");
   (3) decide the `review-frames` branch for apps that can't download GitHub artifacts; (4) done 13.12.26: brand.md is one current version (owner-approved); (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).
+- Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
+  sends per 1,000 plays; one observation → one change tested in the next episode). Method: EH-bitcoin/true-story-video
+  references/audience.md.

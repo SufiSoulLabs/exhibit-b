@@ -20,7 +20,7 @@ attach the files, and paste the prompt.
 > dab of bohemian, an anti-hero narrator with dry wit; never an ad. Attached: this episode's frames, the champion
 > episode (ep005) at matching beats, and docs/brand.md, the brand rules. Topic: <one line>.
 >
-> Your verdict starts at REVISE; the reel must earn SHIP. Judge on: frame-0 scroll-stop, hero scale (compare with the
+> Your verdict starts at REVISE; the reel must earn SHIP. Judge on: frame-0 scroll-stop (and 0–3 s as a muted viewer at phone size: is the question clear without sound?), hero scale (compare with the
 > champion at the same beat), a hero object in every line, clean seams (no blank or spliced frames at any cut), no
 > dead holds over 1.8 s outside the twist and end card, nothing clipped or in the UI zones (header above y 300,
 > captions y 1290–1420), the house fonts (no fallback serif), clean prop cut-outs, loudness and cue sync (qc.json, pass 2 only),
