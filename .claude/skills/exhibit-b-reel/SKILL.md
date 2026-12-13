@@ -343,7 +343,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     text over text.
   - Slashes: a 15-fps strip ±0.5 s around each slash (build_timeline prints the times; the hook's in and out too): the
     page changes under the crimson band, the new page already set.
-- **Independent critic** (two passes: first on the 2-s stills before the full render, then the final check on the
+- **Independent critic** (its pass-2 score card goes to `docs/aesthetic_scores.jsonl`: the lowest dimension over recent episodes is the next craft work; two passes: first on the 2-s stills before the full render, then the final check on the
   1-fps sheet; starts at REVISE, the reel must earn SHIP; an API rate limit: wait a minute and retry once; a fix after
   pass 2 that restages a scene gets a third look on stills of the changed lines only, no new render): a fresh agent that hasn't seen
   your reasoning or excuses (no agent tool: `docs/critic_prompt.md`, pasted into a fresh chat; running as a subagent with

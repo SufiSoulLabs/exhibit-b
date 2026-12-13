@@ -31,4 +31,21 @@ attach the files, and paste the prompt.
 > so are refile_document clearing on "Otherwise…", the 1-frame caption handoff on a punch seam, the `up` seam's
 > blur-dissolve, the line 1→2 document pullback and summoned props capped at ~330 px.
 >
-> Answer: SHIP or REVISE; the worst defect with its timestamp; one upgrade. Be specific, not polite.
+> Seams, frame by frame on the sheet: a cross-fade whose two layers together dip dark or flash bright; a layer that
+> lingers after the move around it has settled; a top item that swaps when the transition ends; a shadow that switches
+> on or off at a cut's first or last frame.
+>
+> Score card (from pbakaus/impeccable's critique: score every dimension, name the fix that earns its next point).
+> Score each 0–4 against the champion at the same beats (4 = at or above ep005, 2 = clearly below, 0 = broken):
+> composition (hero scale, calm space, one idea), light (key, depth, the noir act), type (hierarchy, the house fonts),
+> texture (paper, gouache, grain), motion (choreography, seams, nothing static over 1.8 s), prop performance (the
+> villain does what the line says), sound (pass 2 only; else n/a). For every dimension under 4, name the one fix
+> that earns its next point, with a timestamp.
+>
+> Answer: SHIP or REVISE; the worst defect with its timestamp; one upgrade; then the score card as one JSON line:
+> `{"ep": "epNNN", "pass": 1|2, "composition": n, "light": n, "type": n, "texture": n, "motion": n, "props": n, "sound": n|null, "next": {"<dimension>": "<fix @ time>"}}`.
+> On a re-check after fixes, score each earlier fix resolved, partial or unresolved, citing the new frames; do not start
+> a new hunt. Be specific, not polite.
+
+The builder appends the JSON line to `docs/aesthetic_scores.jsonl`. The lowest average dimension across recent episodes is
+where the look lacks: that is the next craft work.
