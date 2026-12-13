@@ -34,6 +34,11 @@ compression (detail that compresses away is not lift). Signature rituals count a
   Ink #161F30, label #434E63, crimson #C62828 (loss, alert, the highlight), brass #8C5E08, teal #0B7A6E (gain: the fix's new value
   typed on the document, as ep005; never as a "success" bar or tick). Noir: #141F33 / #1E2A42,
   cream #F8F5EE, gold #F2C56B.
+- **Colour lives in the light and the room, not the type (owner 12.13.26: "lacks a little on color").** Daylight is a
+  warm amber lamp pool (the documents and captions sit in it, on cream) falling off into the episode's shade colour at
+  the edges: banker's-lamp green #2F5947 by default; an episode may set `"shade"` in episode.json to a deep, muted
+  colour taken from its hero prop (never oxblood: that is the opening's velvet; never a bright or neon hue). The day
+  grade runs at saturation 1.06. Type, highlights and accents keep their colours above.
 - **Light:** one warm key from up-left, warm two-layer shadows (never black). Daylight: a sunlit centre with a little
   violet-grey dusk at the edges. Noir: paper sits in a lamp pool (falloff to umber at the far corner, a slight tilt, a
   real cast shadow, a warm spill), never an evenly lit card on black ("does it look like slides?"). Haze in every noir

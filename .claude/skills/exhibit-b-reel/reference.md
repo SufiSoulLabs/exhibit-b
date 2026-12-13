@@ -53,6 +53,7 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   stills at both. Copied from ep005: check `sheets[0].x` (left-edge clipping) and the desk still life against the
   caption band on the lines 4–5 stills. ep005's first `oneTake.desk` entry is tied to its line 3: move or drop it when
   your pan moves.
+- `shade` (optional): the day room's edge colour, a deep muted hex from the hero prop; default #2F5947 (brand.md, Look).
 
 ## R5. Voice tuning
 - Re-roll a line: `python3 engine/studio.py voice episodes/epNNN --only N --seed 11`, then 12… (spread ±1.5 s). A

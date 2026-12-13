@@ -2,7 +2,7 @@
 """Write the series grade as two 33^3 .cube LUTs (assets/lut/day.cube, noir.cube). Applied by render.js with lut3d,
 so every episode is graded identically by construction. Re-run after changing a number; commit the .cube files.
 
-day:  the old eq (contrast 1.06, gamma .97, saturation .95) + ink lifted to ~3% + a highlight shoulder (paper never
+day:  the old eq (contrast 1.06, gamma .97, saturation 1.06: owner 12.13.26, more colour) + ink lifted to ~3% + a highlight shoulder (paper never
       clips) + warm highlights / cool shadows, all small.
 noir: same base, shadows pushed toward navy, warm gold mids.
 """
@@ -15,7 +15,7 @@ N = 33
 def base(rgb):
     x = np.clip((rgb - .5) * 1.06 + .5, 0, 1) ** (1 / .97)
     l = (x * [.2126, .7152, .0722]).sum(-1, keepdims=True)
-    return l + (x - l) * .95, l
+    return l + (x - l) * 1.06, l
 
 
 def shoulder(x, k=.86, top=.975):           # soft roll-off above k: 1.0 -> top, slope 1 at k
