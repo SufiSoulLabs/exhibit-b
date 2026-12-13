@@ -233,6 +233,17 @@ def main():
             "nobody talks about", "let's break it down", "buckle up", "you won't believe", "wait until the end",
             "in a world where", "what if i told you", "did you know", "follow for more", "like and subscribe",
             "save this", "link in bio", "comment"]
+    # runbook sentences made checks (cleanup 13.12.26)
+    for l in ep.get("lines", []):
+        if ":" in l["spoken"]:
+            warns.append(f"line {l['id']}: a colon in 'spoken' (Ryan stalls on colons: use a full stop or a comma)")
+    form = str((ep.get("bank") or {}).get("form", ""))
+    if len(form) > 6:
+        warns.append(f"bank.form '{form}' is {len(form)} characters (≤ 6, or it wraps the exhibit code)")
+    LS = ep.get("lines", [])
+    for i in range(len(LS) - 1):
+        if LS[i + 1].get("noir") and not LS[i].get("noir") and not LS[i].get("vacuum_after"):
+            warns.append(f"line {LS[i]['id']}: no vacuum_after before the slash into noir (ep005: .26, a beat of silence)")
     hw = len(ep["lines"][0]["spoken"].split()) if ep.get("lines") else 0
     if hw > 14:   # social-media-video-agent's hook-length lint, set at the champion's own length (ep005: 13 words)
         warns.append(f"line 1: hook is {hw} words (ep005: 13; past 14 it runs ~6 s before the first turn: cut words)")

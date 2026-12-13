@@ -32,9 +32,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   with ep004's versions (Spearman 0.77) and ranked the repo's text-slide render below ours, but missed ep005's
   refinements (-0.11) and ranked the reference reel ep002 v5 last of its versions: coarse only. pyiqa/LAION weights sit
   on Hugging Face (blocked here). Where the look lacks is measured by the critic's score card and the owner's eye.
-- Cleanup session: a taste pass (emilkowalski/skills learn-taste): read past session transcripts for every owner
-  correction (explicit, repeated nudge, rejection), quote the exact words, propose rules with their why, write only
-  the approved ones; a check in plan_check beats a sentence.
+- Cleanup session done 13.12.26: the runbook is SKILL.md (steps, 207 lines) + reference.md beside it (look-up detail);
+  three sentences became plan_check warnings; ep004p/s/t moved to episodes/_archive/. Taste pass: the owner's
+  corrections across all sessions were checked against brand.md and the runbook; all but four were already written.
+  Test runs from here count toward the stop rule (2 clean runs on this runbook).
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
