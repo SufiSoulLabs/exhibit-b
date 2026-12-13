@@ -27,7 +27,8 @@ Every episode is premium (ep005's kit). Run every command from the repo root.
   - 401/403, or the host refused: stop and tell the owner. A proxy 403 usually means the wrong cloud environment:
     the owner restarts the session in the Exhibit B environment. Only if that's impossible: the GitHub fallback (§8).
 - Outside Claude Code's cloud (full list `docs/portability.md`): `pip install -r requirements.txt`; if
-  `node -e "require('playwright')"` fails, `npm i --no-save playwright && npx playwright install chromium`; set
+  `node -e "require('playwright')"` fails, `npm i --no-save playwright && npx playwright install --with-deps chromium` (Linux: `--with-deps`
+  installs the browser's system libraries; needs sudo); install ffmpeg and poppler-utils; set
   `EXHIBIT_KEY` in the tool's secret store (never a file or chat); on Windows use WSL or Git Bash.
 - Never work around a session's limits: no deleting logs or run records, no workflows that move data past a blocked
   host, no re-pushing what a safety check refused. Report the block and use the documented fallback.
@@ -144,7 +145,8 @@ when arithmetic is being done. The desk still-life is set dressing.
     python3 engine/studio.py prop episodes/epNNN <name> "<one object, concrete, worn, with one bohemian detail>" --seed 7
 - Write the object only; the house style is appended. Record each in `episodes/epNNN/props.json`
   (`[{name, prompt, seed, note?}]`: the GitHub workflow reads it, and it is how a later session regenerates or audits a prop). Copy every picture into `assets/props/` (the renderer only reads there; a missing
-  picture now fails the render with its name).
+  picture now fails the render with its name). Re-rolling a prop on GitHub: set `"force": true` on its entry (the
+  workflow skips names already in `assets/props/`), and remove it once the picture is accepted.
 - Never ask the generator for anything a device draws (a tag, a label, a card): it paints its own, doubling the code one.
 - Judge a prop on a desk still, not the raw PNG (the cut-out sits on black). Re-roll (`--seed 8, 9…`) if it is cute
   or childish (no piggy banks), has letters or numbers on it, is glossy or saturated orange, or the cut-out ate part
@@ -289,7 +291,10 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   fonts, clean cut-outs, loudness and cue sync, the send test. A "defect" ep005 does on purpose (the slash, the burn,
   the punch card) isn't one. Fix a REVISE before delivering, or tell the owner why not. A pass-2 fix that restages a scene ships in a second
   render: never ship below ep005 to save one (but count it: an avoidable render is a runbook gap).
-- **GitHub fallback** (only when the session can't reach the studio or a browser): `.github/workflows/render-reel.yml`
+- **GitHub fallback** (only when the session can't reach the studio or a browser). Before a voice/props-only run, keep
+  `"plan"` out of episode.json or make it plan_check-clean: the workflow runs plan_check whenever a plan exists, and a
+  FAIL turns the run red (voice and props are already committed). The token needs contents:write AND actions:write;
+  doctor.py tests the push only, so check `gh workflow run` works before you rely on it. `.github/workflows/render-reel.yml`
   runs voice, props, stills or a full render on GitHub's runner. Inputs: `episode` ("episodes/epNNN"), voice, props,
   stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
   JSON, e.g. {"drip": "<url>"}), and the two burn links (all links read from the event file and masked). A full render
