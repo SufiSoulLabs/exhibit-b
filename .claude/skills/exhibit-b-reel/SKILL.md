@@ -298,7 +298,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 
     node engine/render.js episodes/epNNN --stills 0,1.5,<one per line>     # ~4 s each; iterate here
     node engine/render.js episodes/epNNN --until <s>                        # partial render from 0
-    node engine/render.js episodes/epNNN                                    # full reel, ~13–16 min -> build/reel.mp4
+    node engine/render.js episodes/epNNN                                    # full reel, ~7–8 min (begin-frame capture; CAPTURE=screenshot = old path, ~2x slower) -> build/reel.mp4
     node engine/render.js episodes/epNNN --audio-only                       # audio changes, no re-render; then remux:
     ffmpeg -y -i build/reel.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest build/reel_remux.mp4 && mv build/reel_remux.mp4 build/reel.mp4
 - While the full render runs, write the fact sheet, caption and log entry.

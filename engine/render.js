@@ -118,6 +118,36 @@ async function shot(page, t, file, type = 'jpeg') {
   fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
 }
 
+// Begin-frame capture (13.12.26, from givemotion via social-media-video-agent): Chrome's headless shell draws one frame
+// on request and hands it back, instead of a screenshot of a page that draws on its own. ~2x faster on ep015, and
+// byte-identical to shot() on the hook, the pan and the noir act. CAPTURE=screenshot keeps the old path.
+async function bfPage(port) {
+  const { FramePage, findChrome } = await import(require('url').pathToFileURL(path.join(ROOT, 'node_modules/givemotion/src/browser.js')).href);
+  if (!process.env.PLAYWRIGHT_BROWSERS_PATH && fs.existsSync('/opt/pw-browsers')) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
+  const chrome = findChrome(process.env.BF_CHROME || undefined);
+  if (!chrome || chrome.kind !== 'shell') throw new Error('no chrome-headless-shell');
+  const fp = new FramePage({ chrome, width: 1080, height: 1920, capture: 'beginframe', timeoutMs: 120000 });
+  await fp.start();
+  if (fp.mode !== 'beginframe') { await fp.close(); throw new Error('begin-frame capture refused'); }
+  const loaded = fp.browser.once('Page.loadEventFired', fp.sessionId, 60000);
+  await fp.s('Page.navigate', { url: `http://127.0.0.1:${port}/engine/page.html` });
+  let ok = false; loaded.then(() => ok = true);
+  while (!ok) { await fp._beginFrame(false); await new Promise(r => setTimeout(r, 5)); }
+  await fp.evaluate(`window.EP=${JSON.stringify(EP)};window.TL=${JSON.stringify(TL)};1`);
+  await fp.evaluate(fs.readFileSync(EP.plan ? path.join(ROOT, 'engine/devices.js') : path.join(ep, 'scenes.js'), 'utf8') + '\n;1');
+  await fp.evaluate(`(async()=>{await document.fonts.ready;for(let t=0;t<${TL.duration};t+=.5)renderAt(t);await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));return 1})()`);
+  const st = JSON.parse(await fp.evaluate(`JSON.stringify((r=>({x:r.x,y:r.y,w:r.width,h:r.height}))(document.getElementById('stage').getBoundingClientRect()))`));
+  if (Math.round(st.x) || Math.round(st.y) || Math.round(st.w) !== 1080 || Math.round(st.h) !== 1920) { await fp.close(); throw new Error('stage is not the full 1080x1920 window'); }
+  if (fp.errors.length) { await fp.close(); throw new Error(fp.errors.map(e => e.message).join('; ')); }
+  return {
+    shot: async (t, file) => {
+      await fp.evaluate(`renderAt(${t});Promise.all([...document.images].map(i=>i.complete?0:i.decode().catch(()=>{}))).then(()=>1)`);
+      fs.writeFileSync(file, await fp.capture('jpeg', 98));
+    },
+    close: () => fp.close(),
+  };
+}
+
 // ---------- audio: narration + music bed + Foley ----------
 function mixAudio(cues) {
   const dur = TL.duration, out = path.join(build, 'mix.wav');
@@ -257,12 +287,17 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
     } else { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
     const t0 = Date.now();
     let done = 0;
+    let bfNote = null;
     await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
-      const page = await openPage(browser, port);
-      for (let k = w; k < todo.length; k += WORKERS) { const f = todo[k];
-        await shot(page, f / fps, path.join(dir, String(f).padStart(5, '0') + '.jpg'));
+      let bf = null;
+      if (process.env.CAPTURE !== 'screenshot') bf = await bfPage(port).catch(e => { bfNote = e.message; return null; });
+      const page = bf ? null : await openPage(browser, port);
+      if (w === 0) console.log(bf ? 'capture: begin-frame' : `capture: screenshot${bfNote ? ' (begin-frame unavailable: ' + bfNote + ')' : ''}`);
+      for (let k = w; k < todo.length; k += WORKERS) { const f = todo[k], file = path.join(dir, String(f).padStart(5, '0') + '.jpg');
+        if (bf) await bf.shot(f / fps, file); else await shot(page, f / fps, file);
         if (++done % 300 === 0) console.log(`${done}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
+      if (bf) await bf.close();
     }));
     const out = path.join(build, 'reel.mp4');
     // the series grade (engine/make_luts.py): day LUT everywhere, the noir LUT over the noir act, then grain last
