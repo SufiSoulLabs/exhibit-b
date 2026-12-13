@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ep013_trophy",
+    "prompt": "An antique tarnished brass and aged pewter two-handled loving cup trophy standing upright on a dark walnut wooden plinth, blank smooth weathered metal bowl with zero engraving and no plaque, a frayed faded burgundy ribbon tied loosely around one handle",
+    "seed": 7,
+    "note": "Villain object: active-management trophy paid upfront"
+  },
+  {
+    "name": "ep013_trophy_down",
+    "prompt": "An antique tarnished brass and aged pewter two-handled loving cup trophy tipped over lying horizontally on its side beside its dark walnut plinth, empty, bound across its mouth with red twine, blank smooth weathered metal with zero engraving and no plaque",
+    "seed": 7,
+    "note": "Fix payoff state: trophy shelved and put away"
+  }
+]
