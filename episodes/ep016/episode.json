@@ -309,50 +309,37 @@
       "p": {
         "prop": {
           "name": "ep016_camera",
-          "x": 68,
-          "y": 518,
-          "w": 418,
+          "x": 345,
+          "y": 315,
+          "w": 390,
           "job": "metaphor"
         },
         "proofAt": {
-          "x": 518,
-          "y": 605,
-          "w": 452
+          "x": 185,
+          "y": 715,
+          "w": 660
         },
-        "counterAt": {
-          "x": 500,
-          "y": 388
-        },
-        "frame": [45, 385, 1005, 1130],
-        "initCount": {
-          "word": "40%",
-          "label": "REPORTED SHARE",
-          "value": 40,
-          "fmt": "pct",
-          "size": 146
-        },
+        "frame": [125, 315, 905, 1065],
         "count": {
           "word": "30%",
-          "label": "FICO SCORE WEIGHT",
+          "label": "30% OF FICO",
           "value": 30,
-          "fmt": "pct",
-          "size": 146
+          "fmt": "pct"
         },
         "proof": {
           "mode": "crop",
           "snap": {
             "word": "snaps"
           },
-          "barPct": 0.4,
-          "threshPct": 0.3,
-          "barLeft": "40% USED",
-          "barRight": "30% WEIGHT",
-          "f1Head": "CLOSING DATE",
-          "f1Tag": "SNAPPED",
-          "f1Val": "$4,000 / $10,000",
-          "f2Head": "+21D DUE DATE",
-          "f2Tag": "OUTSIDE",
-          "f2Val": "$0 CARRIED"
+          "outside": {
+            "word": "utilization."
+          },
+          "f1Head": "CLOSING DATE · SNAPSHOT",
+          "bigVal": "40%",
+          "f1Sub": "$4,000 OF $10,000 LIMIT",
+          "f2Head": "+21D DUE DATE · $0",
+          "f2Tag": "OUTSIDE FRAME",
+          "tagText": "30% OF FICO"
         }
       }
     },
@@ -363,33 +350,26 @@
         "enter": false,
         "prop": {
           "name": "ep016_camera",
-          "x": 68,
-          "y": 518,
-          "w": 418,
+          "x": 345,
+          "y": 315,
+          "w": 390,
           "job": "metaphor"
         },
         "proofAt": {
-          "x": 518,
-          "y": 605,
-          "w": 452
+          "x": 185,
+          "y": 715,
+          "w": 660
         },
-        "counterAt": {
-          "x": 500,
-          "y": 388
-        },
-        "frame": [45, 385, 1005, 1130],
+        "frame": [125, 315, 905, 1065],
         "cut": {
           "word": "45",
-          "frame": [62, 392, 992, 1118]
+          "frame": [145, 330, 885, 1050]
         },
         "count": {
           "word": "45",
-          "from": 30,
-          "label": "UP TO SCORE HIT",
           "value": 45,
           "fmt": "pts",
-          "hot": true,
-          "size": 122
+          "hot": true
         },
         "proof": {
           "mode": "drop",
@@ -397,19 +377,16 @@
             "word": "30%"
           },
           "stamp": {
-            "word": "paid",
+            "word": "even",
             "text": "PAID IN FULL · STILL SCORED"
           },
-          "barPct": 0.4,
-          "threshPct": 0.3,
-          "barLeft": "40% USED",
-          "threshLabel": "30% LINE",
-          "f1Head": "CLOSING DATE",
-          "f1Tag": "OVER 30%",
-          "f1Val": "$4,000 / $10,000",
-          "f2Head": "+21D DUE DATE",
-          "f2Tag": "OUTSIDE",
-          "f2Val": "$0 CARRIED"
+          "f1Head": "CLOSING DATE · SNAPSHOT",
+          "threshHead": "OVER 30% LIMIT",
+          "bigVal": "40%",
+          "f1Sub": "$4,000 OF $10,000 LIMIT",
+          "f2Head": "+21D DUE DATE · $0",
+          "f2Tag": "OUTSIDE FRAME",
+          "tagText": "30% OF FICO"
         }
       }
     },
@@ -420,15 +397,16 @@
         "noir": true,
         "prop": {
           "name": "ep016_camera",
-          "x": 65,
-          "y": 405,
-          "w": 465,
+          "x": 95,
+          "y": 315,
+          "w": 270,
           "job": "metaphor"
         },
-        "rowsAt": {
-          "x": 560,
-          "y": 430,
-          "w": 400
+        "slipHead": "30-YR FIXED MORTGAGE · $250,000",
+        "slipAt": {
+          "x": 120,
+          "y": 560,
+          "w": 735
         },
         "rows": [
           {
@@ -438,23 +416,26 @@
           {
             "label": "700–759 · 7.227% APR",
             "value": "$362,554",
-            "word": "$250,000",
+            "word": "tier",
             "hot": true
           }
         ],
-        "numY": 895,
+        "box": {
+          "word": "$250,000"
+        },
+        "numY": 885,
         "count": {
           "word": "$17,283",
-          "label": "EXTRA INTEREST // 30-YR MORTGAGE",
+          "label": "EXTRA INTEREST // ONE TIER DOWN",
           "value": 17283,
-          "size": 168
+          "size": 174
         },
         "cut": {
           "word": "$17,283",
-          "frame": [70, 390, 985, 1170]
+          "frame": [95, 365, 880, 1145]
         },
-        "assumes": "$250,000 FIXED · MYFICO AUG. 2025 AVG",
-        "frame": [50, 360, 1005, 1185]
+        "assumes": "MYFICO AUG. 2025 NATIONAL AVG",
+        "frame": [75, 335, 900, 1165]
       }
     },
     {
@@ -497,7 +478,7 @@
         },
         "prop": {
           "name": "ep016_camera",
-          "img": "ep016_camera_down",
+          "img": "ep016_camera_shut",
           "word": "camera",
           "x": 655,
           "y": 825,
@@ -575,9 +556,9 @@
     ],
     "fg": [],
     "bust": {
-      "x": -20,
-      "y": 880,
-      "w": 300,
+      "x": -25,
+      "y": 985,
+      "w": 265,
       "flip": true,
       "blur": 0,
       "lines": [1, 2],
