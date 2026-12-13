@@ -306,7 +306,7 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   `run_in_background`; elsewhere `node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`)
   and wait on the log, not by polling every few seconds; with a ~10-min command timeout, check it every ~8 min.
   WORKERS defaults to the CPU count, max 3; a 2-vCPU VM takes ~7–9 min for `--until 8`, ~30–33 min for the full reel.
-- **One full render, not three** (each costs ~15 min). Before it, all of:
+- **One full render, not three** (each costs ~7–8 min; ~15 with CAPTURE=screenshot). Before it, all of:
   0. Any change to line 1's hold shifts every timestamp after it: redo the stills after it, before critic pass 1.
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
      fell between per-line stills), plus one on every prop's summon word (sub-second beats fall between them).
