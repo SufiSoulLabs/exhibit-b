@@ -60,7 +60,7 @@
     "at": "end"
   },
   "tts_speaker": "Ryan",
-  "tts_tempo": 1.08,
+  "tts_tempo": 1.10,
   "villain": "ep012_hourglass",
   "mascot": {
     "name": "mascot_bust",
@@ -102,8 +102,8 @@
     {
       "id": 2,
       "act": 0,
-      "spoken": "You think the cash is safe, earning a little interest. The hourglass barely moves. Cozy.",
-      "caption": "You think the *cash* is safe, earning a little *interest.* The *hourglass* barely moves. *Cozy.*",
+      "spoken": "You think the cash is earning interest. The hourglass barely moves. Cozy.",
+      "caption": "You think the cash is earning *interest.* The *hourglass* barely moves. *Cozy.*",
       "seam": "sheet",
       "punch": [
         "cozy"
@@ -158,8 +158,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "That hourglass pays them four hundred fifteen times your cut. Leave it ten years, and watch. Generous.",
-      "caption": "That *hourglass* pays them *415 times* your cut. Leave it *10 years,* and watch. *Generous.*",
+      "spoken": "That hourglass pays them four hundred fifteen times more. Leave it ten years. Generous.",
+      "caption": "That *hourglass* pays them *415 times* more. Leave it *10 years.* *Generous.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -183,8 +183,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "Ten years in that hourglass pays eight dollars. High-yield savings pays three thousand six hundred forty-one more.",
-      "caption": "Ten *years* in that hourglass pays *$8.* High-yield *savings* pays *$3,641* more.",
+      "spoken": "Ten years in that hourglass: eight dollars. High-yield savings: three thousand six hundred forty-one more.",
+      "caption": "Ten *years* in that hourglass: *$8.* High-yield *savings:* *$3,641* more.",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
@@ -220,8 +220,8 @@
       "id": 8,
       "act": 3,
       "coda": true,
-      "spoken": "Read your rate line. Move idle cash to three point seven five percent. Tip the hourglass. Otherwise...",
-      "caption": "Read your *rate line.* Move idle cash to *3.75%.* Tip the *hourglass.* *Otherwise…*",
+      "spoken": "Read your rate line. Move cash to three point seven five percent. Tip the hourglass. Otherwise...",
+      "caption": "Read your *rate line.* Move cash to *3.75%.* Tip the *hourglass.* *Otherwise…*",
       "gap_after": 0.1,
       "seam": "cut",
       "shot": {
