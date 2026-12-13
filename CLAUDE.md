@@ -21,13 +21,18 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   THEN the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
   10-15 candidates shown as stills on a rating page; sum up the owner's taste from the ratings before
   building (method: zahT3/china general-workflow.md, step 2) (sources: reports/, brand.md audit, gaps in docs/devices.json, social-media-video-agent: the declassify reveal
-  (a black bar wipes OFF the hidden figure) and the video-shotcraft shot cards). Not before.
+  (a black bar wipes OFF the hidden figure) and the video-shotcraft shot cards; a stronger ease-out, cubic-bezier(.23,1,.32,1) in place of lib.js's cubic, shown as a motion clip, from emilkowalski/skills). Not before.
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
   SufiSoulLabs/social-media-video-agent scripts/voice_align.py; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears (starting recipe, Moh4696/cinematic-skill
   references/sound.md: sidechain duck ratio 3, a ~4 dB dip at 2.4 kHz in the music, the music stem near −30 LUFS under
   a −15 mix, "felt, not followed");
   (3) decide the `review-frames` branch for apps that can't download GitHub artifacts (13.12.26: `engine/review_page.py` now makes a phone review page; may settle it); (4) done 13.12.26: brand.md is one current version (owner-approved); (5) rotate EXHIBIT_KEY when needed (docs/portability.md has the steps).
+- Cleanup session: a taste pass (emilkowalski/skills learn-taste): read past session transcripts for every owner
+  correction (explicit, repeated nudge, rejection), quote the exact words, propose rules with their why, write only
+  the approved ones; a check in plan_check beats a sentence.
+- Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
+  30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
   sends per 1,000 plays; one observation → one change tested in the next episode). Method: EH-bitcoin/true-story-video
   references/audience.md.

@@ -225,6 +225,11 @@ Craft (check every one on stills):
 - One idea per scene; ≥ 45% calm space; a visible change at least every 4.5 s, and inside a line plan beats
   (marks, rows, counters, cuts) ≤ 1.8 s apart: the critic fails longer holds; a cut every ~2.5–3 s on key words;
   titles dead still once landed; parallax layers ≥ 2× apart; ease by role. Nothing appears before its word.
+- Choreography (Emil Kowalski's rules): cast each scene's movers before timing them: one lead (moves first, travels
+  most, holds longest), support (shorter, smaller), decoration (fades only, never travels), everything else still.
+  Two leads is a staging problem, not a timing one. One entrance per container: if the slip arrives, its rows are
+  already on it. Sequence only when order means something (reading order, cause and effect); otherwise together. No
+  metronome staggers: vary the gaps (a row on its spoken word already does this).
 - Every daylight frame shows the desk at an edge (oneTake.sheets / desk / fg): never a lone object on blank paper;
   keep the centre calm. Props perform; the camera moves only when the story moves.
 - No handwriting and no hand-drawn marks: `scrawl()` is a typeset margin note, `circleAt` a ruled box, strikes and
@@ -354,7 +359,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   posting). In Claude, publish `build/review/` as a private artifact (publish_files: index.html and reel.mp4) and give
   the link with the delivery; elsewhere, send the folder or its path.
   Don't squeeze the master to fit Google Drive's ~7.5 MB cap; the owner saves it from the chat.
-- The caption: one line that works before "... more", two short lines of substance, no CTA, ≤ 5 hashtags. The fact
+- The caption: one line that works before "... more", two short lines of substance, no CTA, ≤ 5 hashtags. Strip AI tells
+  from it and the fact sheet (Claude: the ig-human skill; elsewhere, blader/humanizer's 26 patterns): no em dashes, no "not just X, it's Y". The fact
   sheet with sources and arithmetic, doubts at the top, any highlight comparison flagged.
 - Suggest a Trial Reel, posted with Instagram's "Upload at highest quality" on; watch skip rate, average watch time, sends, saves.
 - Commit the episode sources (not MP4s, not build/ except timeline.json), update `docs/log.md`, tick the topic in
