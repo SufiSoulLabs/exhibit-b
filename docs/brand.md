@@ -31,7 +31,8 @@ compression (detail that compresses away is not lift). Signature rituals count a
 
 ## Look
 - **Colour (80/20 daylight/noir; no pure black, no neon).** Paper #F3F1E8 centre → #DCD8CE edge (floor #E5E1D8).
-  Ink #161F30, label #434E63, crimson #C62828 (loss, alert, the highlight), brass #8C5E08. Noir: #141F33 / #1E2A42,
+  Ink #161F30, label #434E63, crimson #C62828 (loss, alert, the highlight), brass #8C5E08, teal #0B7A6E (gain: the fix's new value
+  typed on the document, as ep005; never as a "success" bar or tick). Noir: #141F33 / #1E2A42,
   cream #F8F5EE, gold #F2C56B.
 - **Light:** one warm key from up-left, warm two-layer shadows (never black). Daylight: a sunlit centre with a little
   violet-grey dusk at the edges. Noir: paper sits in a lamp pool (falloff to umber at the far corner, a slight tilt, a
