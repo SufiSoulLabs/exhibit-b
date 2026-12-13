@@ -23,7 +23,8 @@ Run every command from the repo root. **plan_check enforces most rules below: ru
 - Never work around a session's limits (no deleting logs, no workflows past a blocked host, no re-pushing what a safety
   check refused): report the block, use the documented fallback. Infrastructure (workflows, CI, anything outside
   engine/, episodes/, docs/) needs the owner's OK: propose it on a branch.
-- Case number: last row of `docs/log.md` + 1; folder `episodes/epNNN/`. Replacing a test run: R0 first.
+- Case number: the highest case in `docs/log.md`'s table, `episodes/ep*/` and `docs/device_ledger.json`, + 1 (add the
+  table row at delivery); folder `episodes/epNNN/`. Replacing a test run: R0 first.
 
 ## 1. Topic and evidence
 Top unchecked line of `docs/topics.md` unless the owner named one. An earlier test run of the topic
@@ -73,7 +74,8 @@ Every number and claim gets a primary source (IRS, SEC, Fed, CFPB, the provider'
 forfeited", not a clause about the next step over). No source you read → rewrite or drop the line; anything doubtful
 goes at the top of the fact sheet. Hosts, PDFs, filings, documents on screen: R3.
 - Every derived number is a formula in `"math": {"key": {"expr", "expected", "tol"?}}`; plan_check FAILS an on-screen
-  number not in a caption, a source quote or this block. Show the viewer's real case (ep005: interest from the rounded
+  number not in a caption, a source quote or this block: anywhere in `plan[].p`, refilled document rows and
+  timeline labels included. Show the viewer's real case (ep005: interest from the rounded
   payment, $8,045).
 - Mixed data years: say the year on screen and in the caption. A derived figure's definition matches what the screen
   implies. Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
@@ -157,7 +159,8 @@ Commands, background running, redo and scans: R8. While the full render runs, wr
   2. `--stills beats` last: clear every audit flag and SCALE line, or say in the delivery why the smaller hero is deliberate.
   3. `--until 8` and a 10-fps strip of it; look at every frame (ep009's opening bug was visible there and missed).
   4. Critic pass 1 on those stills; fix its REVISE.
-  5. `build/sfx/burn.wav` and `flare.wav` exist (R7c); the mix skips missing cues silently.
+  5. `build/sfx/burn.wav` and `flare.wav` exist (R7c); the mix skips missing cues silently. Outside Claude (no
+     Higgsfield connector) flag them missing here so the owner supplies the licensed takes before the full render.
 - **After the full render:** a fix that changes no timing (critic 2's REVISE, an owner note on a prop or layout) is a
   `--redo` of those lines, not a second full render; changed voice, holds or anything that moves time is a full render.
   After delivery, `rm -rf build/frames` (~0.45 GB).
