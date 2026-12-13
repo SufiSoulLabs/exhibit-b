@@ -1,0 +1,357 @@
+{
+  "id": "ep016",
+  "case": "016",
+  "topic": "Credit utilization",
+  "title": "The camera on your credit report",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "bank": {
+    "name": "ALDER & VANE CREDIT BUREAU",
+    "form": "CR-16"
+  },
+  "acts": [
+    {
+      "name": "THE REPORT",
+      "tab": "01 FILE"
+    },
+    {
+      "name": "THE FRAME",
+      "tab": "02 FRAME"
+    },
+    {
+      "name": "THE TIER",
+      "tab": "03 TIER"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "40%.",
+    "until_word": "camera,",
+    "kicker": "ONE TIER DOWN // 30 YR",
+    "value": "$17,283",
+    "sub": "EXTRA MORTGAGE INTEREST"
+  },
+  "kinetic": [
+    [
+      ["Your credit report's", "lead", true],
+      ["balance", "big"],
+      ["says", "lead", true],
+      ["40%.", "hit"]
+    ],
+    [
+      ["That's a", "lead", true],
+      ["camera,", "big", true],
+      ["framing you.", "hit"]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.08,
+  "villain": "ep016_camera",
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "40%"
+  },
+  "send": {
+    "to": "a friend who pays their credit card in full on autopay",
+    "says": "wait they report your balance 21 days before the due date even if you pay in full?"
+  },
+  "premium": true,
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "40%.",
+        "sec": 1.2
+      },
+      "act": 0,
+      "spoken": "Your credit report's balance says forty percent. That's a camera, framing you.",
+      "caption": "Your credit report's balance says *40%.* That's a *camera,* framing you.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You pay four thousand in full. Zero interest. The camera sleeps. Spotless.",
+      "caption": "You pay *$4,000* in full. Zero interest. The *camera* sleeps. *Spotless.*",
+      "seam": "sheet",
+      "punch": [
+        "spotless"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Except banks report at closing, twenty-one days early, on your ten thousand limit.",
+      "caption": "Except banks report at *closing,* *21* days early, on your *$10,000* limit.",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "So the camera snaps forty percent utilization. That's thirty percent of FICO.",
+      "caption": "So the *camera* snaps *40%* utilization. That's *30%* of FICO.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "But above thirty percent costs forty-five points, even paid off. Candid.",
+      "caption": "But above *30%* costs *45 points,* even paid off. *Candid.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "candid"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "costs",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "So one tier down on a quarter-million mortgage adds seventeen thousand two eighty-three in interest.",
+      "caption": "So one tier down on a *$250,000* mortgage adds *$17,283* in interest.",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So you were never a bad borrower. Just a bad snapshot.",
+      "caption": "So you were never a *bad borrower.* Just a *bad snapshot.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Pay before closing, down to four percent. Turn the camera away. Otherwise...",
+      "caption": "Pay before *closing,* down to *4%.* Turn the *camera* away. *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "Amounts owed determines 30% of a FICO Score; credit reports typically show the statement balance even when paid in full each month",
+      "url": "https://www.myfico.com/credit-education/credit-scores/amount-of-debt",
+      "quote": "Amounts owed on accounts determines 30% of a FICO® Score ... Note that even if you pay off your credit cards in full each month, your credit report may show a balance on those cards. The total balance on your last statement is generally the amount that will show in your credit report."
+    },
+    {
+      "claim": "Card issuers report balances at the end of the billing cycle, typically 21 days before payment is due; paying before closing lowers reported utilization",
+      "url": "https://www.experian.com/blogs/ask-experian/can-i-pay-my-balance-before-i-get-the-bill/",
+      "quote": "Before the statement closing date: Credit card companies report your account balance to credit reporting agencies at the end of the billing cycle, typically 21 days before your payment is due. Making a payment before the billing cycle ends could reduce the balance that gets reported to credit bureaus, effectively lowering your utilization for the month."
+    },
+    {
+      "claim": "High credit utilization over 30% can negatively affect a FICO Score by as much as 45 points",
+      "url": "https://www.myfico.com/credit-education/blog/identity-theft-affects-fico-scores",
+      "quote": "Since Amounts Owed accounts for 30% of your FICO® Scores, a high credit utilization (over 30%) can negatively affect your score by as much as 45 points."
+    },
+    {
+      "claim": "30-year fixed $250,000 mortgage national rate averages (as of 8/19/2025): 760-850 tier 6.924% APR ($1,654/mo, $345,271 total interest) vs 700-759 tier 7.227% APR ($1,702/mo, $362,554 total interest)",
+      "url": "https://www.myfico.com/credit-education/blog/credit-score-mortgage-rates",
+      "quote": "(based on national rate averages for a 30-year fixed loan of $250,000 as of 8/19/2025). FICO score 760-850: APR 6.924%, Monthly payment $1,654, Total interest paid $345,271. FICO score 700-759: APR 7.227%, Monthly payment $1,702, Total interest paid $362,554."
+    },
+    {
+      "claim": "People with 850 FICO Scores average around 4.1% overall utilization; paying early avoids high reported utilization",
+      "url": "https://www.myfico.com/credit-education/blog/accounts-credit-utilization-ratio",
+      "quote": "If you regularly use a large portion of your available credit and pay your bill in full, you may want to make early payments to avoid having a high utilization rate. ... people with 850 FICO Scores have an average overall utilization rate around 4.1%."
+    }
+  ],
+  "oneTake": {
+    "at": {
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [3400, -60],
+      "5": [3400, -60],
+      "8": [0, 0]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1120,
+        "w": 300,
+        "rot": -5,
+        "lines": [3],
+        "fade": true
+      },
+      {
+        "x": 4330,
+        "y": 1130,
+        "w": 300,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [8]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -20,
+      "y": 880,
+      "w": 300,
+      "flip": true,
+      "blur": 0,
+      "lines": [1, 2],
+      "show": [
+        [1, null, "camera,"],
+        [2, "camera", null]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2990,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [4],
+    "carry": [
+      {
+        "prop": "ep016_camera",
+        "into": 4
+      },
+      {
+        "prop": "desk.png",
+        "into": 4
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "They take the photo",
+        "before you clean the room."
+      ]
+    }
+  },
+  "math": {
+    "utilization_pct": {
+      "expr": "round(4000 / 10000 * 100)",
+      "expected": 40
+    },
+    "fix_utilization_pct": {
+      "expr": "round(400 / 10000 * 100)",
+      "expected": 4
+    },
+    "extra_interest": {
+      "expr": "362554 - 345271",
+      "expected": 17283
+    },
+    "extra_monthly": {
+      "expr": "1702 - 1654",
+      "expected": 48
+    }
+  }
+}
