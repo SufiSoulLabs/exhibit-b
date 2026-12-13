@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ep012_hourglass",
+    "prompt": "An upright antique oxidised brass and hand-blown clear glass hourglass with muted pale sand trickling into the lower bulb, darkened walnut end caps, a thin red linen thread tied around one brass pillar",
+    "seed": 7,
+    "note": "villain: cash sitting at 0.01% APY while the bank collects 4.15% overnight"
+  },
+  {
+    "name": "ep012_hourglass_side",
+    "prompt": "An antique oxidised brass and hand-blown clear glass hourglass laid flat on its side horizontally, stopped, muted pale sand resting level along the lower side of the glass bulbs, darkened walnut end caps, a thin red linen thread tied around one brass pillar",
+    "seed": 7,
+    "note": "fix state: hourglass tipped on its side, stopped"
+  }
+]

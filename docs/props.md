@@ -37,3 +37,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | drinking glass | what the tap fills: a measure of money already gone (ep009; one glass a year in noir) |
 | brown-paper parcel | a benefit offered to you and never collected: the ESPP discount (ep010; tied with red twine, a kraft price tag hangs from it in act 2; unwrapped in the fix) |
 | oak whiskey cask | a tax partner taking a share (ep011) |
+| hourglass | idle cash earning 0.01% while the bank collects the Fed rate (ep012; upright in acts 1–2, tipped on its side and stopped in the fix) |

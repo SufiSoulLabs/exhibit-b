@@ -1,0 +1,709 @@
+{
+  "id": "ep012",
+  "case": "012",
+  "topic": "Cash sitting at 0.01% APY",
+  "title": "The hourglass on your savings",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "bank": {
+    "name": "ALDER & VANE NATIONAL BANK",
+    "form": "ACCT"
+  },
+  "acts": [
+    {
+      "name": "THE RATE",
+      "tab": "01 RATE"
+    },
+    {
+      "name": "THE SPREAD",
+      "tab": "02 SPREAD"
+    },
+    {
+      "name": "THE DECADE",
+      "tab": "03 DECADE"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "0.01%.",
+    "until_word": "hourglass,",
+    "kicker": "10 YEARS // LEFT BEHIND",
+    "value": "$3,641",
+    "sub": "AT 0.01% VS 3.75%"
+  },
+  "kinetic": [
+    [
+      ["Your savings", "lead", true],
+      ["rate line", "big"],
+      ["says", "lead", true],
+      ["0.01%.", "hit"]
+    ],
+    [
+      ["That's an", "lead", true],
+      ["hourglass,", "big", true],
+      ["paying", "lead"],
+      ["the bank.", "hit"]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.10,
+  "villain": "ep012_hourglass",
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "0.01%"
+  },
+  "send": {
+    "to": "a friend keeping their emergency fund in a big-bank savings account",
+    "says": "check your savings APY — the bank gets 4.15% on your cash and pays you 82 cents"
+  },
+  "premium": true,
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "0.01%.",
+        "sec": 1.2
+      },
+      "act": 0,
+      "spoken": "Your savings rate line says point zero one percent. That's an hourglass, paying the bank.",
+      "caption": "Your savings rate line says *0.01%.* That's an *hourglass,* paying the bank.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You think the cash is earning interest. The hourglass barely moves. Cozy.",
+      "caption": "You think the cash is earning *interest.* The *hourglass* barely moves. *Cozy.*",
+      "seam": "sheet",
+      "punch": [
+        "cozy"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Except median household cash is eight thousand two hundred. Your hourglass pays eighty-two cents a year.",
+      "caption": "Except *median* household cash is *$8,200.* Your *hourglass* pays *$0.82* a year.",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "But the Fed pays banks four point one five percent. Your hourglass earns them three hundred forty dollars.",
+      "caption": "But the *Fed* pays banks *4.15%.* Your *hourglass* earns them *$340.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Your hourglass pays them four hundred fifteen times your cut every year. Generous.",
+      "caption": "Your *hourglass* pays them *415 times* your cut every year. *Generous.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "generous"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "every",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "chunk": 2,
+      "spoken": "Ten years in that hourglass pays eight dollars. High yield savings adds thirty-six forty-one.",
+      "caption": "Ten *years* in that hourglass pays *$8.* High-yield savings adds *$3,641.*",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never safe storage. It's a free loan.",
+      "caption": "So it was never *safe storage.* It's a *free loan.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Read your rate line. Move cash to three point seven five percent. Tip the hourglass. Otherwise...",
+      "caption": "Read your *rate line.* Move cash to *3.75%.* Tip the *hourglass.* *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE RATE",
+        "tag": "APY 0.01%",
+        "tagWord": "0.01%.",
+        "doc": {
+          "title": "SAVINGS SUMMARY #012",
+          "sub": "STATEMENT // STANDARD TIER",
+          "rows": [
+            [
+              "ACCOUNT TYPE",
+              "SAVINGS",
+              "dim"
+            ],
+            [
+              "BALANCE · 2025",
+              "$8,200.00",
+              "dim"
+            ],
+            [
+              "APY",
+              "0.01%"
+            ],
+            [
+              "ANNUAL INTEREST",
+              "$0.82"
+            ]
+          ],
+          "file": "012-A",
+          "seed": 121
+        },
+        "row": 2,
+        "punch": "hourglass,",
+        "cam0": [
+          1.14,
+          540,
+          660,
+          0,
+          0
+        ],
+        "titleSize": 180,
+        "titleY": 330,
+        "tagY": 530,
+        "at": {
+          "x": 330,
+          "y": 620
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "interest.",
+          "row": 3
+        },
+        "prop": {
+          "name": "ep012_hourglass",
+          "word": "hourglass",
+          "w": 325,
+          "x": 635,
+          "y": 865,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "specimen_number",
+      "p": {
+        "prop": "ep012_hourglass",
+        "box": {
+          "x": 320,
+          "y": 635,
+          "w": 440
+        },
+        "kicker": {
+          "word": "median",
+          "text": "2025 FED MEDIAN CASH"
+        },
+        "number": {
+          "word": "$8,200.",
+          "text": "$8,200"
+        },
+        "fig": {
+          "text": "SOURCE · FEDERAL RESERVE, 2025 SCF"
+        },
+        "close": "$0.82",
+        "label": "",
+        "coins": 0,
+        "job": "measure"
+      }
+    },
+    {
+      "line": 4,
+      "device": "spread_bars",
+      "p": {
+        "prop": {
+          "name": "ep012_hourglass",
+          "x": 50,
+          "y": 545,
+          "w": 475
+        },
+        "barsAt": {
+          "x": 545,
+          "y": 690,
+          "w": 365,
+          "h": 350
+        },
+        "bars": [
+          {
+            "label": "YOURS",
+            "rate": "0.01%",
+            "val": "$0.82",
+            "frac": 0.015,
+            "hot": true
+          },
+          {
+            "label": "FED IORB",
+            "rate": "4.15%",
+            "val": "$340",
+            "frac": 1.0,
+            "word": "4.15%.",
+            "valWord": "earns"
+          }
+        ],
+        "cut": {
+          "word": "hourglass",
+          "frame": [
+            55,
+            390,
+            970,
+            1165
+          ]
+        },
+        "count": {
+          "word": "earns",
+          "label": "FED PAYS BANKS // PER YR",
+          "value": 340,
+          "roll": true
+        },
+        "counterAt": {
+          "x": 490,
+          "y": 390
+        },
+        "sub": {
+          "word": "Fed",
+          "text": "ON $8,200 · DEC. 2026"
+        },
+        "frame": [
+          50,
+          380,
+          980,
+          1170
+        ],
+        "job": "measure"
+      }
+    },
+    {
+      "line": 5,
+      "device": "spread_bars",
+      "p": {
+        "prop": {
+          "name": "ep012_hourglass",
+          "x": 50,
+          "y": 545,
+          "w": 475
+        },
+        "enter": false,
+        "barsAt": {
+          "x": 545,
+          "y": 690,
+          "w": 365,
+          "h": 350
+        },
+        "bars": [
+          {
+            "label": "YOURS",
+            "rate": "0.01%",
+            "val": "$0.82",
+            "frac": 0.015,
+            "hot": true
+          },
+          {
+            "label": "FED IORB",
+            "rate": "4.15%",
+            "val": "$340",
+            "frac": 1.0
+          }
+        ],
+        "bracket": {
+          "word": "pays"
+        },
+        "cut": {
+          "word": "cut",
+          "frame": [
+            55,
+            395,
+            970,
+            1165
+          ]
+        },
+        "count": {
+          "word": "415",
+          "label": "BANK RATE OVER YOURS",
+          "value": 415,
+          "from": 340,
+          "fmt": "x",
+          "hot": true
+        },
+        "counterAt": {
+          "x": 490,
+          "y": 390
+        },
+        "sub": {
+          "word": "cut",
+          "text": "4.15% VS 0.01% · SAME CASH"
+        },
+        "frame": [
+          50,
+          380,
+          980,
+          1170
+        ],
+        "job": "measure"
+      }
+    },
+    {
+      "line": 6,
+      "device": "box_reveal",
+      "p": {
+        "title": "SAVINGS SUMMARY #012",
+        "sub": "$8,200 · 10 YRS · FLAT RATES · BEFORE TAX",
+        "rows": [
+          {
+            "label": "0.01% BIG BANK",
+            "value": "$8 EARNED",
+            "word": "Ten"
+          },
+          {
+            "label": "3.75% HIGH-YIELD",
+            "value": "$3,649 EARNED",
+            "word": "High-yield",
+            "hot": true
+          }
+        ],
+        "number": {
+          "word": "$3,641.",
+          "value": 3641,
+          "kicker": "10-YEAR GAP // LEFT BEHIND",
+          "approx": false,
+          "size": 170
+        },
+        "lamp": {
+          "word": "High-yield"
+        },
+        "paper": true
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE RATE",
+        "before": "Safe storage.",
+        "after": "A free loan.",
+        "strikeWord": "storage.",
+        "afterWord": "loan.",
+        "plain": true,
+        "dy": -265,
+        "size": 112,
+        "strikeX": [
+          290,
+          790
+        ],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "SAVINGS SUMMARY #012",
+          "sub": "STATEMENT // STANDARD TIER",
+          "rows": [
+            [
+              "ACCOUNT TYPE",
+              "SAVINGS",
+              "dim"
+            ],
+            [
+              "BALANCE · 2025",
+              "$8,200.00",
+              "dim"
+            ],
+            [
+              "APY",
+              "0.01%",
+              "dim"
+            ],
+            [
+              "ANNUAL INTEREST",
+              "$0.82",
+              "dim"
+            ]
+          ],
+          "file": "012-B",
+          "seed": 121
+        },
+        "newRow": {
+          "label": "NEW APY",
+          "before": "0.01%",
+          "value": "3.75%",
+          "word": "3.75%."
+        },
+        "prop": {
+          "name": "ep012_hourglass",
+          "img": "ep012_hourglass_side",
+          "word": "hourglass.",
+          "x": 635,
+          "y": 825,
+          "w": 270,
+          "job": "payoff"
+        },
+        "clear": "Otherwise…",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "oneTake": {
+    "at": {
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [3400, -60],
+      "5": [3400, -60],
+      "8": [0, 0]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1120,
+        "w": 300,
+        "rot": -5,
+        "lines": [3],
+        "fade": true
+      },
+      {
+        "x": 4330,
+        "y": 1130,
+        "w": 300,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [8]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -10,
+      "y": 955,
+      "w": 265,
+      "flip": true,
+      "blur": 0,
+      "lines": [1, 2],
+      "show": [
+        [1, null, "hourglass,"],
+        [2, "hourglass", null]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2940,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [4],
+    "carry": [
+      {
+        "prop": "ep012_hourglass",
+        "into": 4
+      },
+      {
+        "prop": "desk.png",
+        "into": 4
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 315,
+      "rot": -4,
+      "lines": [
+        "Your bank calls it savings.",
+        "They mean for them."
+      ]
+    }
+  },
+  "math": {
+    "yr1_bigbank": {
+      "expr": "round(8200 * 0.0001, 2)",
+      "expected": 0.82
+    },
+    "yr1_iorb": {
+      "expr": "round(8200 * 0.0415)",
+      "expected": 340,
+      "tol": 1
+    },
+    "rate_ratio": {
+      "expr": "round(4.15 / 0.01)",
+      "expected": 415
+    },
+    "yr10_bigbank": {
+      "expr": "round(8200 * (1.0001**10 - 1))",
+      "expected": 8,
+      "tol": 1
+    },
+    "yr10_hysa": {
+      "expr": "round(8200 * (1.0375**10 - 1))",
+      "expected": 3649,
+      "tol": 1
+    },
+    "yr10_gap": {
+      "expr": "round(8200 * ((1.0375**10 - 1) - (1.0001**10 - 1)))",
+      "expected": 3641,
+      "tol": 1
+    }
+  },
+  "sources": [
+    {
+      "claim": "Chase Savings APY is 0.01% for all balances in all states (effective 9/18/2026)",
+      "url": "https://www.chase.com/personal/offers/chase-savings-account-offer",
+      "quote": "The Annual Percentage Yield (APY) for Chase Savings℠, effective as of 9/18/2026, is 0.01% for all balances in all states."
+    },
+    {
+      "claim": "2025 conditional median U.S. household transaction accounts balance (checking, savings, money market, call accounts, prepaid cards): $8,200 (Federal Reserve Survey of Consumer Finances, published Oct. 2026)",
+      "url": "https://www.federalreserve.gov/publications/files/scf26.pdf",
+      "quote": "Transaction accounts—which include checking accounts, savings accounts, money market accounts, call accounts, and prepaid debit cards—remained the most commonly held category of financial asset in 2025 ... The conditional median value of transaction accounts fell 6 percent between 2022 and 2025 to $8,200."
+    },
+    {
+      "claim": "Federal Reserve Interest on Reserve Balances (IORB) rate paid to banks: 4.15%, effective December 10, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+      "quote": "The Board of Governors of the Federal Reserve System voted unanimously to raise the interest rate paid on reserve balances to 4.15 percent, effective December 10, 2026."
+    },
+    {
+      "claim": "Marcus by Goldman Sachs Online Savings Account (FDIC-insured, no fees, no minimum deposit): 3.75% APY as of December 12, 2026",
+      "url": "https://www.marcus.com/us/en/savings/high-yield-savings",
+      "quote": "Online Savings Account 3.75% Annual Percentage Yield. No fees. No minimum deposit. ... Annual percentage yield as of December 12, 2026."
+    },
+    {
+      "claim": "FDIC national deposit rate for savings accounts as of November 16, 2026: 0.39% (context for fact sheet)",
+      "url": "https://www.fdic.gov/national-rates-and-rate-caps",
+      "quote": "Monthly Rate Cap Information as of November 16, 2026 ... Savings | National Deposit Rates: 0.39"
+    }
+  ]
+}

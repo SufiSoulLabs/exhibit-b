@@ -109,6 +109,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "a number as a share OF the villain object (ep011): a ruled crimson line is drawn across the prop at the share's height on its word, the part above it hatched inside the prop's own silhouette, two small labels name the parts; a typeset counter beside lands the figure (count.from carries), an optional sub line; enter:false carries the prop and the line. Noir: the object x-rayed to an empty blueprint in a lamp pool, the line in gold, the payoff counts up under it, `assumes` in mono."
+  },
+  "spread_bars": {
+   "family": "spread",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "two ruled Swiss-editorial vertical columns beside the villain prop (ep012): each column rises from an engraved baseline on its word with its label and figure, while a Bodoni counter above lands the active number (count.from carries); enter:false carries the columns and draws a crimson dimension bracket between them; noir: warm lamp pool with two gold/cream compounding columns, hero prop beside, payoff counts up beneath, `assumes` in mono."
   }
  },
  "seams": {
