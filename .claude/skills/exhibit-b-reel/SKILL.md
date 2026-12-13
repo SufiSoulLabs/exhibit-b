@@ -19,7 +19,7 @@ Every episode is premium (ep005's kit). Run every command from the repo root.
 
 ## 0. Kit (2 min)
 - `python3 engine/doctor.py` checks the whole kit and names every fix (any machine).
-- `npm install` first in every fresh session (`node_modules/` isn't in git; it holds the house fonts, and render.js
+- `npm install` and `pip install -r requirements.txt` first in every fresh session (`node_modules/` isn't in git; it holds the house fonts, and render.js
   refuses to run without them). Needs Node, Python 3, ffmpeg, Playwright's Chromium.
 - Studio (voice + props): the Modal app `engine/modal_app.py`, called by `engine/studio.py`. Its key is injected by
   the network proxy (elsewhere: the `EXHIBIT_KEY` env var). Never ask for it, print it or commit it.
@@ -63,7 +63,8 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
   sign the 84"). No believable line → sharpen the villain or the proof before voicing.
 - **Story, not spreadsheet:** pick the villain object first (check `docs/props.md`: an object already given a meaning,
   e.g. strongbox = tax shelter, can't be the villain of a different idea) (`"villain"`: set up in act 1, performs in the middle,
-  put away in the last line). At most one table per act; every other number is an object doing something. No hands.
+  put away in the last line). Cast one whose fix state is a pose (rotate/flip in code) or an added object (twine, a
+  seal), never a mechanical change (open → sprung): the generator can't hold the shape across states (ep014). At most one table per act; every other number is an object doing something. No hands.
 - **Mascot:** `"mascot": {"name": "mascot_bust", "trace": "<the evidence's key value>"}`; on screen in his
   `oneTake.bust.show` windows (ep005: lines 1, 2, 6, 7) and on the end card.
 - Write line 1's tail to fit the kinetic `hit` (≤ ~14 characters: "uncollected", not "never collected").
@@ -99,6 +100,13 @@ anything doubtful at the top of the fact sheet.
   you can read, or show the figure on screen as a labelled example and list it as a doubt. A refused source host: ask once to add that exact host (Claude cloud: propose it with the environment tools;
   the approval prompt is the ask; elsewhere ask the owner); never cite from memory.
 - Fictional exhibit labels ("RECEIPT #007") are fine; say so in the fact sheet.
+- The quote must state the claim itself ("shall be forfeited", not "may exercise only vested shares"): a clause about
+  the next step over is not a source.
+- A real company's document on screen: show the form ("FORM OF RSU AWARD AGREEMENT §2.4"), not the company, unless the
+  story is about that company; name the company in sources and the fact sheet.
+- Hosts that refuse automated reads even when allowed: www.bls.gov. Don't build a line on them.
+- SEC filings: curl www.sec.gov with a User-Agent header; a filing's exhibits are listed in its folder
+  `/Archives/edgar/data/<CIK>/<accession>/` (full-text search, efts.sec.gov, isn't reachable).
 - A rate already announced to change within ~6 weeks of posting: use the new one, label its start on screen ("FROM
   JAN. 1, 2027"), and put the current one in the fact sheet.
 - A PDF the web reader can't read: download it and extract the text (`pdftotext` or pypdf); quote from that.
@@ -111,8 +119,8 @@ Copy `episodes/ep005/episode.json` (always ep005, never the newest episode: a co
 device library.
 - Core: `id, case, topic, title, fps 30, lead_in 1.0, tail 2.7, premium true, tts_speaker "Ryan", tts_tempo,
   acts[4] {name, tab}, lines[8] {id, act, spoken, caption, seam, noir?, punch?, gap_after?, vacuum_after?, coda?,
-  hold?, shot?, chunk? (caption words per chunk, default 3; e.g. 2 keeps a closing "Otherwise…" off a 3-word
-  sentence instead of changing punctuation)}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
+  hold?, shot?, chunk? (caption words per chunk, default 3; chunks break at sentence ends first, so 2 only helps when the sentence
+  before "Otherwise…" has ≤ 2 words; otherwise accept the pairing; never change punctuation for it)}, music "noir_B_piano_c.wav", music_noir "noir_A_jazz_c.wav", open {stamp "EXHIBIT B", at "end"},
   villain, mascot, send, math, sources`.
 - Each line's `shot` (key light, bust placement and size, framing) is copied from ep005's matching line, then adjusted:
   without it text lands on the header tabs and the bust stays small.
@@ -160,6 +168,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   house style): erase or repaint that area in code (ep005 odometer, ep009 glass) rather than re-rolling forever.
 - Each seed is kept in `props/raw/`: to go back to an earlier one, `python3 engine/studio.py prop episodes/epNNN <name>
   --use-seed 7` (no studio call). The PNG is cropped tight to the object, so edges look clipped: judge on a still.
+- Wide objects come back in a square PNG with empty space above: read the object's box (PIL `getbbox()` on alpha) and
+  size and place by it, not by the PNG (keep the PNG square: the floor shadow assumes it).
 - Props in one episode share one finish (all gouache, none photographic): re-roll the odd one out.
 - A fix prop that is the hero in a new pose (tipped, laid flat): derive it from the accepted hero PNG in code
   (rotate/flip with PIL) and note it in props.json; a second generation drifts in shape.
@@ -178,7 +188,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   banned this episode (plan_check FAILS a 3rd in a row; read the names from the ledger, never from an example). The spine is exempt: `hook_document` open, `summon_prop`, `refile_document` fix,
   `verdict_card` on line 7. Budget for at least one new or varied rotating device every episode: write it into
   devices.js + devices.json (the library grows toward 200 episodes); a new device's cooldown is 2.
-  Write it in the catalogue's exact shape (`  name: {` on its own line, then `    family:` two spaces deeper):
+  Write it in the catalogue's exact shape (`  name: {` on its own line, then `    family:` on the very next line, two
+  spaces deeper; comments go above `  name: {`):
   plan_check finds devices by that layout and reports any other as "unknown device". Building blocks in `engine/lib.js`: `camAt` + `L`
   (camera, depth layers, hand-held parallax), `prop`, `slip`/`docHead`/`ledgerRow`/`barcode`, `specimen`, `figLine`,
   `strip`, `thesisRule`, `display`/`mono`, ink (`circleAt`/`strikeAt`/`underlineAt`/`arrowAt` in `inkLayer`), `xray`,
@@ -198,7 +209,9 @@ when arithmetic is being done. The desk still-life is set dressing.
   otherwise; plurals like "glasses" count).
 - Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
   (drop the label or raise the prop). Check every label on the still.
-- Device notes: a fix prop that returns changed keeps its name and swaps the picture with `prop.img`; `box_reveal`
+- Device notes: a fix prop that returns changed keeps its name and swaps the picture with `prop.img`; in
+  `refile_document` the prop's word comes after `newRow.word` (the camera stays tight on the document until then;
+  plan_check fails it) and not right before `clear` (ep005 gives it 0.4 s); `box_reveal`
   takes `fmt` from `NUMFMT` (`pct` → 16,378%, `int` → 38; default dollars) and `size`; `meter_run`: a row carried from
   the previous line is repeated in this line's `drums` with a word from THIS line, `rows` = the final row count,
   `coins {word, n}` drops coins into the villain's slot.
@@ -244,7 +257,7 @@ Craft (check every one on stills):
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
   number, back on the villain word; the lamp and crane happen behind it. Line 1 `"hold": {"after": "<last word of the
-  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (start at 0.8 for a long word like "months", 1.2 for a short number like "$10,000."; ep008
+  evidence phrase>", "sec": 0.8}` so the card holds ~2 s (start at 0.8 for a long word like "months", 1.2 for a short number like "$10,000.", 1.35 for one syllable like "cliff."; ep008
   1.3: set it by the `--until 8` strip, not by the number). Confirm the silence sits right after the hold word:
   `ffmpeg -i episodes/epNNN/build/vo.wav -af silencedetect=n=-40dB:d=0.5 -f null -` (first silence ≈ the word's end in
   timeline.json). Kinetic card 1 ends ON the hold word: a segment after it never shows.

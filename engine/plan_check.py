@@ -189,6 +189,19 @@ def main():
         for ln, v, k in cues:
             if v and not any(v.lower() in w for w in tl.get(ln, [])):
                 fails.append(f"{k} '{v}' is not spoken in line {ln}")
+        # refile_document (ep014): the camera holds tight on the document until newRow.word, so the prop must be summoned
+        # after it (or it lands off frame: cost a render); and not so close to 'clear' that it only flashes (ep005: 0.4 s)
+        TLW = {l["id"]: l["words"] for l in json.loads(tlp.read_text())["lines"]}
+        for e in ep["plan"]:
+            if e["device"] != "refile_document":
+                continue
+            ws, p = TLW.get(e["line"], []), e["p"]
+            at = lambda v: next((w["start"] for w in ws if v and v.lower() in w["text"].lower()), None)
+            tr, tp, tc = at((p.get("newRow") or {}).get("word")), at((p.get("prop") or {}).get("word")), at(p.get("clear"))
+            if tr is not None and tp is not None and tp < tr:
+                fails.append(f"line {e['line']}: refile prop word '{p['prop']['word']}' comes before newRow word '{p['newRow']['word']}' (the camera is still tight on the document: the prop lands off frame)")
+            if tp is not None and tc is not None and tc - tp < .4:
+                warns.append(f"line {e['line']}: refile prop gets {tc - tp:.1f} s before '{p['clear']}' clears it (ep005: 0.4 s; less reads as a flash)")
         # one highlight per caption chunk (runbook step 2)
         # (the punch word and the closing "Otherwise…" are signature beats, exempt; a breach warns: ep005 has one)
         punch = {p.lower() for l in ep["lines"] for p in (l.get("punch") or [])}
