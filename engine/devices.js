@@ -837,13 +837,15 @@ const DEVICES = {
       const obj = hero(t, B.name, B, { t0: tp }, hits);
       const CB = p.counterAt || { x: 470, y: 390 };
       const pk = prev.count, oc = K.from != null && pk && t < tk;
-      const lb = oc ? pk.label : K.label, val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : fmt(K.value), hot = !oc && K.hot;
-      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 490, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+      const lb = oc ? pk.label : K.label, hot = !oc && K.hot;
+      const val = oc ? (NUMFMT[pk.fmt] || money)(K.from) : (K.roll ? count(t, tk, .65, 0, K.value, fmt) : fmt(K.value));
+      const counter = !(oc || t >= tk) ? '' : box(CB.x, CB.y, 460, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
         `<div style="${mono(23, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.16em;')}">${lb}</div><div style="${display(K.size || 152, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
       const SB = p.sub, ts = SB ? at(c, SB.word) : 1e9;
-      const sub = SB && t >= ts ? box(CB.x, baseY + 76, 490, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(21, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}">${SB.text}</div>`) : '';
+      const sub = SB && t >= ts ? box(CB.x, baseY + 76, 460, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(21, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}">${SB.text}</div>`) : '';
       const F = p.frame || [60, 380, 1000, 1170];
-      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .89 }), .03], [tk - .05, frame(...F, { fill: .93 }), .03]], c.end));
+      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || F;
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .89 }), .04], ...(p.cut ? [[tc, frame(...F2, { fill: .93 }), .04]] : []), [tk - .05, frame(...F, { fill: .94 }), .03]], c.end));
       return L(cm, .97, obj) + L(cm, 1, baseLine + colsHTML + brk + counter + sub);
     },
     cues: (c, p) => {

@@ -8,7 +8,7 @@
   "tail": 2.7,
   "bank": {
     "name": "ALDER & VANE NATIONAL BANK",
-    "form": "ACCT SUMMARY"
+    "form": "ACCT"
   },
   "acts": [
     {
@@ -39,13 +39,13 @@
   },
   "kinetic": [
     [
-      ["Your savings", "lead"],
-      ["rate line", "big", true],
-      ["says", "lead"],
+      ["Your savings", "lead", true],
+      ["rate line", "big"],
+      ["says", "lead", true],
       ["0.01%.", "hit"]
     ],
     [
-      ["That's an", "lead"],
+      ["That's an", "lead", true],
       ["hourglass,", "big", true],
       ["paying", "lead"],
       ["the bank.", "hit"]
@@ -183,6 +183,7 @@
       "id": 6,
       "act": 2,
       "noir": true,
+      "chunk": 2,
       "spoken": "Ten years in that hourglass pays eight dollars. High yield savings adds thirty-six forty-one.",
       "caption": "Ten *years* in that hourglass pays *$8.* High-yield savings adds *$3,641.*",
       "vacuum_after": 0.5,
@@ -262,8 +263,7 @@
             ],
             [
               "ANNUAL INTEREST",
-              "$0.82",
-              "dim"
+              "$0.82"
             ]
           ],
           "file": "012-A",
@@ -282,8 +282,8 @@
         "titleY": 330,
         "tagY": 530,
         "at": {
-          "x": 310,
-          "y": 630
+          "x": 330,
+          "y": 620
         }
       }
     },
@@ -311,9 +311,9 @@
       "p": {
         "prop": "ep012_hourglass",
         "box": {
-          "x": 290,
-          "y": 650,
-          "w": 480
+          "x": 320,
+          "y": 635,
+          "w": 440
         },
         "kicker": {
           "word": "median",
@@ -338,14 +338,14 @@
       "p": {
         "prop": {
           "name": "ep012_hourglass",
-          "x": 65,
-          "y": 585,
-          "w": 430
+          "x": 50,
+          "y": 545,
+          "w": 475
         },
         "barsAt": {
-          "x": 525,
+          "x": 545,
           "y": 690,
-          "w": 395,
+          "w": 365,
           "h": 350
         },
         "bars": [
@@ -362,26 +362,36 @@
             "val": "$340",
             "frac": 1.0,
             "word": "4.15%.",
-            "valWord": "$340."
+            "valWord": "earns"
           }
         ],
+        "cut": {
+          "word": "hourglass",
+          "frame": [
+            55,
+            390,
+            970,
+            1165
+          ]
+        },
         "count": {
-          "word": "$340.",
+          "word": "earns",
           "label": "FED PAYS BANKS // PER YR",
-          "value": 340
+          "value": 340,
+          "roll": true
         },
         "counterAt": {
-          "x": 465,
+          "x": 490,
           "y": 390
         },
         "sub": {
           "word": "Fed",
-          "text": "ON $8,200 · DEC. 10, 2026 RATE"
+          "text": "ON $8,200 · DEC. 2026"
         },
         "frame": [
-          60,
+          50,
           380,
-          1000,
+          980,
           1170
         ],
         "job": "measure"
@@ -393,15 +403,15 @@
       "p": {
         "prop": {
           "name": "ep012_hourglass",
-          "x": 65,
-          "y": 585,
-          "w": 430
+          "x": 50,
+          "y": 545,
+          "w": 475
         },
         "enter": false,
         "barsAt": {
-          "x": 525,
+          "x": 545,
           "y": 690,
-          "w": 395,
+          "w": 365,
           "h": 350
         },
         "bars": [
@@ -420,7 +430,16 @@
           }
         ],
         "bracket": {
-          "word": "415"
+          "word": "pays"
+        },
+        "cut": {
+          "word": "cut",
+          "frame": [
+            55,
+            395,
+            970,
+            1165
+          ]
         },
         "count": {
           "word": "415",
@@ -431,17 +450,17 @@
           "hot": true
         },
         "counterAt": {
-          "x": 465,
+          "x": 490,
           "y": 390
         },
         "sub": {
-          "word": "every",
+          "word": "cut",
           "text": "4.15% VS 0.01% · SAME CASH"
         },
         "frame": [
-          60,
+          50,
           380,
-          1000,
+          980,
           1170
         ],
         "job": "measure"
@@ -449,50 +468,34 @@
     },
     {
       "line": 6,
-      "device": "spread_bars",
+      "device": "box_reveal",
       "p": {
-        "noir": true,
-        "prop": {
-          "name": "ep012_hourglass",
-          "x": 85,
-          "y": 395,
-          "w": 415
-        },
-        "barsAt": {
-          "x": 530,
-          "y": 415,
-          "w": 395,
-          "h": 355
-        },
-        "bars": [
+        "title": "SAVINGS SUMMARY #012",
+        "sub": "$8,200 · 10 YRS · FLAT RATES · BEFORE TAX",
+        "rows": [
           {
-            "label": "0.01% APY",
-            "val": "$8",
-            "frac": 0.02,
-            "hot": true
+            "label": "0.01% BIG BANK",
+            "value": "$8 EARNED",
+            "word": "Ten"
           },
           {
-            "label": "3.75% HYSA",
-            "val": "$3,649",
-            "frac": 1.0,
-            "word": "savings"
+            "label": "3.75% HIGH-YIELD",
+            "value": "$3,649 EARNED",
+            "word": "High-yield",
+            "hot": true
           }
         ],
-        "count": {
+        "number": {
           "word": "$3,641.",
-          "label": "10-YEAR GAP // ON $8,200",
           "value": 3641,
-          "size": 176
+          "kicker": "10-YEAR GAP // LEFT BEHIND",
+          "approx": false,
+          "size": 170
         },
-        "assumes": "$8,200 · 3.75% VS 0.01% · 10 YRS · BEFORE TAX",
-        "numDy": 92,
-        "frame": [
-          60,
-          360,
-          1000,
-          1180
-        ],
-        "job": "payoff"
+        "lamp": {
+          "word": "High-yield"
+        },
+        "paper": true
       }
     },
     {
@@ -556,9 +559,9 @@
           "name": "ep012_hourglass",
           "img": "ep012_hourglass_side",
           "word": "hourglass.",
-          "x": 655,
-          "y": 820,
-          "w": 300,
+          "x": 635,
+          "y": 825,
+          "w": 270,
           "job": "payoff"
         },
         "clear": "Otherwise…",
@@ -605,9 +608,9 @@
     ],
     "fg": [],
     "bust": {
-      "x": -20,
-      "y": 880,
-      "w": 300,
+      "x": -10,
+      "y": 955,
+      "w": 265,
       "flip": true,
       "blur": 0,
       "lines": [1, 2],
@@ -619,7 +622,7 @@
     "sheets": [
       {
         "line": 1,
-        "x": 2990,
+        "x": 2940,
         "y": 640,
         "rot": -7,
         "s": 0.85
@@ -638,7 +641,7 @@
     ],
     "egg": {
       "x": 2080,
-      "y": 330,
+      "y": 315,
       "rot": -4,
       "lines": [
         "Your bank calls it savings.",

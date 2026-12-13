@@ -419,6 +419,60 @@
     "summon_prop:prop.x=620",
     "summon_prop:prop.y=875"
    ]
+  },
+  {
+   "id": "ep012",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "specimen_number",
+    "spread_bars",
+    "spread_bars",
+    "box_reveal",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:box_reveal",
+    "device:hook_document",
+    "device:refile_document",
+    "device:specimen_number",
+    "device:spread_bars",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:SAVINGS SUMMARY #012",
+    "doc:THE RATE",
+    "hook_document:at.x=330",
+    "hook_document:at.y=620",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:specimen_number",
+    "line4:spread_bars",
+    "line5:spread_bars",
+    "line6:box_reveal",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep012_hourglass",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=270",
+    "refile_document:prop.x=635",
+    "refile_document:prop.y=825",
+    "specimen_number:box.w=440",
+    "specimen_number:box.x=320",
+    "specimen_number:box.y=635",
+    "spread_bars:barsAt.w=365",
+    "spread_bars:barsAt.x=545",
+    "spread_bars:barsAt.y=690",
+    "spread_bars:counterAt.x=490",
+    "spread_bars:counterAt.y=390",
+    "spread_bars:prop.w=475",
+    "spread_bars:prop.x=50",
+    "spread_bars:prop.y=545",
+    "summon_prop:prop.w=325",
+    "summon_prop:prop.x=635",
+    "summon_prop:prop.y=865"
+   ]
   }
  ]
 }
