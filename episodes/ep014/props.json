@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ep014_trap",
+    "prompt": "an antique iron bear trap, set open, seen from above at three-quarter view: two big curved jaws lined with blunt teeth lying open flat, a small round pan in the middle, a long curved spring at each end, a short chain with a ring, blackened hand-forged iron with soft brown rust, a strand of faded red twine knotted to the ring",
+    "seed": 9,
+    "note": "seeds 7 (photographic) and 8 (read as a dish) rejected; accepted PNG desaturated in code (PIL Color 0.72) so the grade doesn't push the board orange"
+  },
+  {
+    "name": "ep014_trap_tied",
+    "prompt": "derived in code from ep014_trap.png (seed 9): red twine wrapped four times round the coil spring and tied to the toothed jaw (PIL, see docs/log.md ep014)",
+    "seed": 9,
+    "note": "fix prop: three seeds (9, 10, 11) of a sprung-shut trap drifted in shape, so the fix is the same trap tied off, drawn in code"
+  }
+]

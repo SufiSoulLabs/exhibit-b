@@ -121,6 +121,12 @@
    "layer": "rotating",
    "cooldown": 2,
    "what": "a 10x10 Swiss archival specimen grid beside the villain prop (ep013): daylight mode 'miss' sweeps failed funds to crimson across 100 cells while a Bodoni counter slams above; enter:false mode 'vanish' holds the prior board until its word then ghosts out liquidated cells into dashed outlines leaving only survivors solid; noir: villain prop in its real gouache look under a warm lamp pool with two ruled comparison rows beside it, giant payoff counter beneath, and `assumes` in mono."
+  },
+  "vest_grid": {
+   "family": "schedule",
+   "layer": "rotating",
+   "cooldown": 2,
+   "what": "a vesting schedule as an object (ep014): a 4x12 month ledger card (one row a year) beside the villain prop. mode 'lock' sweeps months 1..lock to crimson-hatched held cells and rules a box round the cliff month; mode 'fill' (enter:false) fills the held months brass one by one, then on board.take empties them into dashed ghosts; a Bodoni counter lands the figure (count.from carries). mode 'clause': a plan's clause typed on a dropped slip, a ruled box on its key words, a typeset margin note, the villain snaps on clause.spring. Noir: villain in its own gouache under a lamp pool, ruled rows beside it, payoff counts up beneath."
   }
  },
  "seams": {

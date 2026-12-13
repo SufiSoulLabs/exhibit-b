@@ -945,6 +945,120 @@ const DEVICES = {
       if (p.cut) out.push([at(c, p.cut.word) - .05, 'click', -16]);
       return out;
     } },
+  // a vesting schedule as an object (ep014): a 4x12 month ledger card (one row a year) beside the villain prop.
+  // mode 'lock': on board.word months 1..lock sweep to crimson-hatched "held" cells and the cliff month gets a ruled
+  // box; mode 'fill' (enter:false): the held months fill brass one by one (vesting without a cliff), then on
+  // board.take they empty into dashed ghosts (taken back). A Bodoni counter lands the figure (count.from carries).
+  // mode 'clause': a plan's clause typed on a slip above the prop, a ruled box on its key words, a margin note.
+  // noir: the villain in its own gouache under the lamp pool, ruled rows beside it, the payoff counts up beneath.
+  vest_grid: {
+    family: 'schedule', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = K ? at(c, K.word) : 1e9, prev = planOf(c.id - 1).p;
+      const fmt = v => (K && NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false;
+      if (p.noir) {
+        const A = p.frame || [50, 350, 1000, 1200];
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .93 }), .06]], c.end));
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 760px 640px at ${B.x + B.w * .55}px ${B.y + B.w * .55}px, rgba(255,196,130,.28), rgba(255,170,100,.08) 55%, rgba(0,0,0,0) 80%)"></div>`;
+        const hits = [...(p.rows || []).filter(r => r.word).map(r => at(c, r.word)), tk];
+        const obj = hero(t, B.name, B, { t0: -9, noir: true }, hits);
+        const rows = (p.rows || []).map((r, i) => {
+          const tr = r.word ? at(c, r.word) : (c.afterSlash ? c.start - 1 : c.start + .12 + i * .18);
+          const op = c.afterSlash && !r.word ? 1 : P(t, tr, .28);
+          const col = r.hot ? C.coral : C.cream, kcol = r.hot ? C.coral : C.gold;
+          return op <= 0 ? '' : `<div style="padding:14px 0;border-bottom:1.5px solid rgba(242,197,107,.24);opacity:${op.toFixed(3)}">` +
+            `<div style="${mono(24, kcol, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${r.label}</div>` +
+            `<div style="${display(56, col)}margin-top:4px;white-space:nowrap">${r.value}</div></div>`;
+        }).join('');
+        const RA = p.rowsAt || { x: 575, y: 430, w: 380 };
+        const panel = rows ? box(RA.x, RA.y, RA.w, null, '', rows) : '';
+        const ny = p.numY ?? 905;
+        const num = K && t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.16em;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 168, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, K.from ?? 0, K.value, fmt)}</div>` +
+          (p.assumes ? `<div style="${mono(24, '#9AA6BE', 'letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .45, .35).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, pool + obj + panel) + L(cm, 1.04, num);
+      }
+      const GD = p.board || {}, mode = GD.mode || 'lock', lockN = GD.lock ?? 11, cliff = GD.cliff ?? 12;
+      const F = p.frame || [40, 360, 1005, 1210];
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      if (mode === 'clause') {
+        const CL = p.clause, tcl = at(c, CL.word), tbx = at(c, CL.box), tn = CL.note ? at(c, CL.note.word) : 1e9;
+        const SA = p.slipAt || { x: 110, y: 400, w: 860 };
+        const drop = P(t2, tcl, .5, ease.out), dz = 1 + .06 * (1 - drop);
+        const slipHtml = t < tcl ? '' : box(SA.x, SA.y, SA.w, null, `transform:scale(${dz.toFixed(3)}) rotate(-1.2deg);transform-origin:50% 50%;opacity:${Math.min(1, drop * 1.6).toFixed(3)};filter:drop-shadow(${(4 + 8 * (1 - drop)).toFixed(1)}px ${(8 + 14 * (1 - drop)).toFixed(1)}px ${(10 + 12 * (1 - drop)).toFixed(1)}px rgba(22,31,48,.18))`,
+          `<div style="background:#F7F2E7;border:2px solid rgba(22,31,48,.3);padding:26px 34px 24px">` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap">${CL.head}</div>` +
+          `<div style="border-top:1.5px solid rgba(22,31,48,.3);margin:14px 0 16px"></div>` +
+          `<div style="${display(CL.size || 64, C.ink, 'font-style:italic;')}white-space:nowrap;line-height:1.22">${CL.pre}<span style="position:relative;display:inline-block">${CL.key}` +
+          (t >= tbx ? `<span style="position:absolute;left:-10px;right:-6px;top:2px;bottom:-10px;border:3px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * P(t, tbx, .3, ease.inOut)).toFixed(1)}% 0 0)"></span>` : '') +
+          `</span>${CL.post || ''}</div>` +
+          (CL.small ? `<div style="${mono(24, '#8A8273', 'letter-spacing:.04em;')}margin-top:22px;white-space:nowrap">${CL.small}</div>` : '') + '</div>');
+        const note = CL.note && t >= tn ? box(CL.note.x ?? 560, CL.note.y ?? 700, 420, null, `opacity:${P(t, tn, .3).toFixed(3)};transform:translateY(${(8 * (1 - P(t, tn, .3))).toFixed(1)}px)`,
+          `<div style="display:flex;align-items:center;gap:14px"><div style="width:44px;height:3px;background:${C.crimson}"></div><div style="${display(48, C.crimson, 'font-style:italic;')}white-space:nowrap">${CL.note.text}</div></div>`) : '';
+        const tsp = CL.spring ? at(c, CL.spring) : 1e9;
+        const obj = hero(t, B.name, B, { t0: tp }, [tsp]);
+        const cm = camAt(t, shots([[c.start, frame(...F, { fill: .9 }), .04], ...(CL.spring ? [[tsp - .05, frame(...F, { fill: .94 }), .03]] : [])], c.end));
+        return L(cm, .97, obj) + L(cm, 1, slipHtml + note);
+      }
+      const tg = GD.word ? at(c, GD.word) : c.start + .15, tm = GD.mark ? at(c, GD.mark) : 1e9, tt = GD.take ? at(c, GD.take) : 1e9;
+      const GA = p.boardAt || { x: 80, y: 880, w: 920 };
+      const pad = 16, gap = 8, lab = 78, cell = (GA.w - pad * 2 - lab - gap * 11) / 12, GH = pad * 2 + cell * 4 + gap * 3;
+      const sweep = P(t2, tg, mode === 'fill' ? 1.1 : .7, ease.out), drain = P(t2, tt, .6, ease.inOut);
+      const prevLocked = mode === 'fill';
+      const HELD = `background:repeating-linear-gradient(45deg,rgba(198,40,40,.55) 0 3px,rgba(198,40,40,0) 3px 9px),#F3E9DC;border:1.5px solid rgba(150,26,26,.75)`;
+      const EMPTY = `background:#EFE8D8;border:1.5px solid rgba(22,31,48,.30)`;
+      const VEST = `background:${C.brass};border:1.5px solid #6E4906;box-shadow:inset 0 0 0 2px rgba(255,236,190,.25)`;
+      const GHOST = `background:rgba(22,31,48,.03);border:1.5px dashed rgba(150,26,26,.65)`;
+      const cells = Array.from({ length: 48 }, (_, i) => {
+        const r = Math.floor(i / 12), col = i % 12;
+        const cx = pad + lab + col * (cell + gap), cy = pad + r * (cell + gap);
+        let st = EMPTY;
+        if (i < lockN) {
+          if (mode === 'lock') st = sweep > i / lockN ? HELD : EMPTY;
+          else if (mode === 'fill') st = tt < 1e9 && drain > (lockN - 1 - i) / lockN ? GHOST : sweep > i / lockN ? VEST : HELD;
+          else if (mode === 'ghost') st = GHOST;
+        }
+        return `<div style="position:absolute;left:${cx.toFixed(1)}px;top:${cy.toFixed(1)}px;width:${cell.toFixed(1)}px;height:${cell.toFixed(1)}px;border-radius:2px;${st}"></div>`;
+      }).join('');
+      const yl = [0, 1, 2, 3].map(r => `<div style="position:absolute;left:${pad}px;top:${(pad + r * (cell + gap) + cell / 2 - 14).toFixed(1)}px;${mono(24, C.label, 'font-weight:600;letter-spacing:.08em;')}">YR ${r + 1}</div>`).join('');
+      // the cliff month: a ruled crimson box, drawn on the sweep's end (lock) or already there (carried)
+      const ci = cliff - 1, ccx = pad + lab + (ci % 12) * (cell + gap), ccy = pad + Math.floor(ci / 12) * (cell + gap);
+      const kb = mode === 'lock' ? P(t, tg + .55, .3, ease.inOut) : 1;
+      const cbox = kb <= 0 ? '' : `<div style="position:absolute;left:${(ccx - 7).toFixed(1)}px;top:${(ccy - 7).toFixed(1)}px;width:${(cell + 14).toFixed(1)}px;height:${(cell + 14).toFixed(1)}px;border:3px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * kb).toFixed(1)}% 0 0)"></div>`;
+      // a month marker: a ruled underline under one held month on GD.mark
+      const mi = (GD.markMonth ?? lockN) - 1, mcx = pad + lab + (mi % 12) * (cell + gap), mcy = pad + Math.floor(mi / 12) * (cell + gap) + cell + 5;
+      const mk = P(t, tm, .25, ease.inOut), mline = tm < 1e9 && mk > 0 ? `<div style="position:absolute;left:${mcx.toFixed(1)}px;top:${mcy.toFixed(1)}px;width:${(cell * mk).toFixed(1)}px;height:3px;background:${C.crimson}"></div>` : '';
+      const head = `<div style="position:absolute;left:${GA.x}px;top:${GA.y - 40}px;width:${GA.w}px;display:flex;justify-content:space-between;${mono(24, C.label, 'font-weight:600;letter-spacing:.14em;')}white-space:nowrap"><span>${GD.title || 'VESTING · 48 MONTHS'}</span>` +
+        `<span style="color:${C.crimson};opacity:${kb.toFixed(3)}">${GD.cliffLabel || 'CLIFF'}</span></div>`;
+      const card = `<div style="position:absolute;left:${GA.x}px;top:${GA.y}px;width:${GA.w}px;height:${GH.toFixed(1)}px;background:#F7F2E7;border:2px solid rgba(22,31,48,.36);box-shadow:6px 10px 20px rgba(22,31,48,.14)">${yl}${cells}${cbox}${mline}</div>`;
+      const obj = hero(t, B.name, B, { t0: tp }, [tg + .15, tk, tt]);
+      const CB = p.counterAt || { x: 520, y: 470 };
+      const pk = prev.count, oc = K && K.from != null && pk && t < tk;
+      const lb = oc ? pk.label : K && K.label, hot = !oc && K && K.hot;
+      const val = !K ? '' : oc ? (NUMFMT[pk.fmt] || money)(K.from) : (K.roll ? count(t, tk, .65, K.from ?? 0, K.value, fmt) : fmt(K.value));
+      const counter = !K || !(oc || t >= tk) ? '' : box(CB.x, CB.y, 460, null, 'text-align:center;' + (oc ? '' : slam(t, tk, 0)),
+        `<div style="${mono(24, hot ? C.crimson : C.label, 'font-weight:600;letter-spacing:.15em;')}white-space:nowrap">${lb}</div><div style="${display(K.size || 144, hot ? C.crimson : C.ink)}margin-top:2px;white-space:nowrap">${val}</div>`);
+      const SB = p.sub, ts = SB ? at(c, SB.word) : 1e9;
+      const sub = SB && t >= ts ? box(GA.x, GA.y + GH + 16, GA.w, null, `text-align:center;opacity:${P(t, ts, .3).toFixed(3)}`, `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.05em;')}white-space:nowrap">${SB.text}</div>`) : '';
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .90 }), .04], ...(tk < 1e9 ? [[tk - .05, frame(...F, { fill: .93 }), .03]] : [])], c.end));
+      return L(cm, .97, obj) + L(cm, 1, head + card + counter + sub);
+    },
+    cues: (c, p) => {
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.rows || []).filter(r => r.word).map(r => [at(c, r.word), 'click', -14]), ...(p.count ? [[at(c, p.count.word), 'click', -12]] : [])];
+      const out = [];
+      if (p.count) out.push([at(c, p.count.word), p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]);
+      const GD = p.board || {};
+      if (GD.mode === 'clause' && p.clause) {
+        out.push([at(c, p.clause.word), 'paper', -9], [at(c, p.clause.box), 'click', -14]);
+        if (p.clause.spring) out.push([at(c, p.clause.spring), 'stamp', -6]);
+        if (p.clause.note) out.push([at(c, p.clause.note.word), 'click', -15]);
+        return out;
+      }
+      if (GD.word) out.push([at(c, GD.word), 'paper_tick', -12]);
+      if (GD.mark) out.push([at(c, GD.mark), 'click', -15]);
+      if (GD.take) out.push([at(c, GD.take), 'stamp', -9]);
+      return out;
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,

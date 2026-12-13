@@ -1,0 +1,715 @@
+{
+  "id": "ep014",
+  "case": "014",
+  "topic": "The vesting cliff",
+  "title": "The trap in your offer letter",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "acts": [
+    {
+      "name": "THE CLIFF",
+      "tab": "01 CLIFF"
+    },
+    {
+      "name": "THE MATH",
+      "tab": "02 MATH"
+    },
+    {
+      "name": "THE POOL",
+      "tab": "03 POOL"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "cliff.",
+    "until_word": "trap,",
+    "kicker": "QUIT AT MONTH 11 // LOST",
+    "value": "$22,917",
+    "sub": "VS MONTHLY VESTING · $100,000 GRANT"
+  },
+  "kinetic": [
+    [
+      [
+        "Your offer letter's",
+        "lead",
+        true
+      ],
+      [
+        "vesting line",
+        "big"
+      ],
+      [
+        "says",
+        "lead",
+        true
+      ],
+      [
+        "1-year cliff.",
+        "hit"
+      ]
+    ],
+    [
+      [
+        "That's a",
+        "lead",
+        true
+      ],
+      [
+        "trap,",
+        "big",
+        true
+      ],
+      [
+        "set for",
+        "lead"
+      ],
+      [
+        "month 11.",
+        "hit"
+      ]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.06,
+  "villain": "ep014_trap",
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "cliff.",
+        "sec": 1.35
+      },
+      "act": 0,
+      "spoken": "Your offer letter's vesting line says one-year cliff. That's a trap, set for month eleven.",
+      "caption": "Your offer letter's *vesting line* says *1-year cliff.* That's a *trap,* set for *month 11.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You see the grant. A hundred thousand, four years. The trap sits still. Generous.",
+      "caption": "You see the grant. *$100,000,* 4 years. The *trap* sits still. *Generous.*",
+      "seam": "sheet",
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      },
+      "punch": [
+        "generous"
+      ]
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "But the trap holds every share for twelve months. Month eleven, you keep zero.",
+      "caption": "But the *trap* holds every share for *12 months.* Month 11, you keep *$0.*",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "Without the trap, eleven months earns twenty-two thousand nine seventeen. So who keeps it?",
+      "caption": "Without the *trap,* 11 months earns *$22,917.* So who *keeps* it?",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Except the plan says any reason springs the trap. Layoffs included. Efficient.",
+      "caption": "Except the *plan* says *any reason* springs the *trap.* Layoffs included. *Efficient.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "Layoffs",
+        "d": 1.4
+      },
+      "punch": [
+        "efficient"
+      ]
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "It goes back into their pool. To bait the trap for the next hire.",
+      "caption": "It goes back into their *pool.* To *bait* the *trap* for the *next hire.*",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never a gift. It's a trap with a date.",
+      "caption": "So it was never a *gift.* It's a *trap* with a *date.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Read the vesting line first. Tie the trap shut. Quit after the cliff, not before. Otherwise...",
+      "caption": "Read the *vesting* line first. Tie the *trap* shut. Quit *after* the cliff, not before. *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "1-YR CLIFF"
+  },
+  "premium": true,
+  "bank": {
+    "name": "HALLORAN & PIKE, INC.",
+    "form": "OFFER"
+  },
+  "send": {
+    "to": "a friend about to quit a startup job in month 11",
+    "says": "wait. check the vesting line, your cliff is month 12, you'd walk away from $22,917"
+  },
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE CLIFF",
+        "tag": "CLIFF 12 MO",
+        "tagWord": "cliff.",
+        "doc": {
+          "title": "OFFER LETTER #014",
+          "sub": "EQUITY // RESTRICTED STOCK UNITS",
+          "rows": [
+            [
+              "POSITION",
+              "STAFF ENGINEER",
+              "dim"
+            ],
+            [
+              "EQUITY GRANT",
+              "$100,000 RSU"
+            ],
+            [
+              "VESTING",
+              "48 MONTHS"
+            ],
+            [
+              "CLIFF",
+              "12 MONTHS"
+            ]
+          ],
+          "file": "014-A",
+          "seed": 14
+        },
+        "row": 3,
+        "punch": "trap,",
+        "cam0": [
+          1.14,
+          540,
+          660,
+          0,
+          0
+        ],
+        "titleSize": 170,
+        "titleY": 330,
+        "tagY": 530,
+        "at": {
+          "x": 330,
+          "y": 620
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "$100,000,",
+          "row": 1
+        },
+        "prop": {
+          "name": "ep014_trap",
+          "word": "trap",
+          "w": 325,
+          "x": 630,
+          "y": 865,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "vest_grid",
+      "p": {
+        "prop": {
+          "name": "ep014_trap",
+          "x": 20,
+          "y": 190,
+          "w": 580,
+          "job": "metaphor"
+        },
+        "board": {
+          "word": "12",
+          "mode": "lock",
+          "lock": 11,
+          "cliff": 12,
+          "mark": "Month",
+          "markMonth": 11,
+          "title": "VESTING · 48 MONTHS",
+          "cliffLabel": "CLIFF · MONTH 12"
+        },
+        "boardAt": {
+          "x": 100,
+          "y": 820,
+          "w": 880
+        },
+        "count": {
+          "word": "$0.",
+          "label": "VESTED AT MONTH 11",
+          "value": 0,
+          "hot": true,
+          "size": 128
+        },
+        "counterAt": {
+          "x": 555,
+          "y": 430
+        },
+        "frame": [
+          30,
+          330,
+          1050,
+          1180
+        ]
+      }
+    },
+    {
+      "line": 4,
+      "device": "vest_grid",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep014_trap",
+          "x": 20,
+          "y": 190,
+          "w": 580,
+          "job": "metaphor"
+        },
+        "board": {
+          "word": "11",
+          "mode": "fill",
+          "lock": 11,
+          "cliff": 12,
+          "take": "keeps",
+          "title": "VESTING · 48 MONTHS",
+          "cliffLabel": "CLIFF · MONTH 12"
+        },
+        "boardAt": {
+          "x": 100,
+          "y": 820,
+          "w": 880
+        },
+        "count": {
+          "word": "$22,917.",
+          "from": 0,
+          "label": "NO CLIFF · MONTH 11",
+          "value": 22917,
+          "roll": true,
+          "size": 128
+        },
+        "counterAt": {
+          "x": 555,
+          "y": 430
+        },
+        "sub": {
+          "word": "Without",
+          "text": "EXAMPLE · $100,000 VESTING MONTHLY"
+        },
+        "frame": [
+          30,
+          330,
+          1050,
+          1180
+        ]
+      }
+    },
+    {
+      "line": 5,
+      "device": "vest_grid",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep014_trap",
+          "x": 250,
+          "y": 640,
+          "w": 580,
+          "job": "metaphor"
+        },
+        "board": {
+          "mode": "clause"
+        },
+        "slipAt": {
+          "x": 90,
+          "y": 380,
+          "w": 900
+        },
+        "clause": {
+          "word": "plan",
+          "head": "FORM OF RSU AWARD AGREEMENT · §2.4",
+          "pre": "&ldquo;Termination of Service<br>for ",
+          "key": "any or no reason",
+          "post": "&rdquo;",
+          "size": 60,
+          "small": "UNVESTED RSUs: FORFEITED, TERMINATED AND CANCELLED",
+          "box": "any",
+          "spring": "trap."
+        }
+      }
+    },
+    {
+      "line": 6,
+      "device": "vest_grid",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep014_trap",
+          "x": 75,
+          "y": 395,
+          "w": 480,
+          "job": "metaphor"
+        },
+        "rows": [
+          {
+            "label": "YOUR 11 MONTHS",
+            "value": "FORFEITED",
+            "word": "back"
+          },
+          {
+            "label": "RETURNED TO",
+            "value": "THE POOL",
+            "word": "pool.",
+            "hot": true
+          }
+        ],
+        "rowsAt": {
+          "x": 575,
+          "y": 445,
+          "w": 380
+        },
+        "count": {
+          "word": "bait",
+          "label": "BAIT // THE NEXT HIRE",
+          "value": 22917,
+          "size": 168
+        },
+        "numY": 895,
+        "assumes": "EXAMPLE · $100,000 GRANT · MONTH 11"
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE CLIFF",
+        "before": "A gift.",
+        "after": "A trap with a date.",
+        "strikeWord": "gift.",
+        "afterWord": "date.",
+        "plain": true,
+        "dy": -265,
+        "size": 110,
+        "strikeX": [
+          380,
+          700
+        ],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "OFFER LETTER #014",
+          "sub": "EQUITY // RESTRICTED STOCK UNITS",
+          "rows": [
+            [
+              "POSITION",
+              "STAFF ENGINEER",
+              "dim"
+            ],
+            [
+              "EQUITY GRANT",
+              "$100,000 RSU",
+              "dim"
+            ],
+            [
+              "VESTING",
+              "48 MONTHS",
+              "dim"
+            ],
+            [
+              "CLIFF",
+              "12 MONTHS",
+              "dim"
+            ]
+          ],
+          "file": "014-B",
+          "seed": 14
+        },
+        "newRow": {
+          "label": "LAST DAY",
+          "before": "MONTH 11",
+          "value": "MONTH 13",
+          "word": "first."
+        },
+        "prop": {
+          "name": "ep014_trap",
+          "img": "ep014_trap_tied",
+          "word": "trap",
+          "x": 630,
+          "y": 885,
+          "w": 320,
+          "job": "payoff"
+        },
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "oneTake": {
+    "at": {
+      "1": [
+        0,
+        0
+      ],
+      "2": [
+        0,
+        0
+      ],
+      "3": [
+        0,
+        0
+      ],
+      "4": [
+        0,
+        0
+      ],
+      "5": [
+        3400,
+        -60
+      ],
+      "8": [
+        0,
+        0
+      ]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1120,
+        "w": 300,
+        "rot": -5,
+        "lines": [
+          3,
+          4
+        ],
+        "fade": true
+      },
+      {
+        "x": 4380,
+        "y": 1300,
+        "w": 260,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [
+          8
+        ]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -12,
+      "y": 966,
+      "w": 252,
+      "flip": true,
+      "blur": 0,
+      "lines": [
+        1,
+        2
+      ],
+      "show": [
+        [
+          1,
+          null,
+          "trap,"
+        ],
+        [
+          2,
+          "trap",
+          null
+        ]
+      ]
+    },
+    "sheets": [],
+    "rack": [
+      5
+    ],
+    "carry": [
+      {
+        "prop": "ep014_trap",
+        "into": 5
+      },
+      {
+        "prop": "desk.png",
+        "into": 5
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "Patience is a benefit.",
+        "Theirs, mostly."
+      ]
+    }
+  },
+  "math": {
+    "vested_m11_no_cliff": {
+      "expr": "round(100000*11/48)",
+      "expected": 22917
+    },
+    "months_total": {
+      "expr": "4*12",
+      "expected": 48
+    },
+    "cliff_months": {
+      "expr": "1*12",
+      "expected": 12
+    },
+    "last_month_before_cliff": {
+      "expr": "12-1",
+      "expected": 11
+    },
+    "first_month_after_cliff": {
+      "expr": "12+1",
+      "expected": 13
+    }
+  },
+  "sources": [
+    {
+      "claim": "Form RSU award agreement: on termination of service for any or no reason, unvested RSUs are forfeited (shown on screen as FORM OF RSU AWARD AGREEMENT §2.4, no company named)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312520294801/d81668dex1014c.htm",
+      "quote": "Exhibit 10.14(c) AIRBNB, INC. 2020 INCENTIVE AWARD PLAN GLOBAL RESTRICTED STOCK UNIT AWARD GRANT NOTICE ... 2.4 Forfeiture, Termination and Cancellation upon Termination of Service . Notwithstanding any contrary provision of this Agreement or the Plan, upon the Participant’s Termination of Service for any or no reason, all Restricted Stock Units which have not vested prior to or in connection with such Termination of Service shall thereupon automatically be forfeited, terminated and cancelled as of the applicable Termination Date"
+    },
+    {
+      "claim": "Forfeited award shares go back into the plan's pool for new awards",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000119312520294801/d81668dex1014a.htm",
+      "quote": "AIRBNB, INC. 2020 INCENTIVE AWARD PLAN ... 5.2 Share Recycling . (a) If all or any part of an Award or Prior Plan Award expires, lapses or is terminated, ... canceled without having been fully exercised or forfeited, ... the unused Shares covered by the Award or Prior Plan Award will, as applicable, become or again be available for Awards under the Plan."
+    }
+  ]
+}
