@@ -218,6 +218,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   A counter's `sub` sits at counterAt.y + size + 60: keep that + 40 ≤ 1100 (caption band), or drop the sub.
   `box_reveal`: the hot row's word comes at or before `number.word` (plan_check fails it).
 - A tag, card or label never appears empty: it enters with its first figure.
+- When the script gives the villain a verb (tips, rolls, cracks, prints), the prop does it on that word, visibly
+  (≥ ~12° or a clear change on a phone); a fixed lean reads as level (ep015's scale: the critic's one failure).
 - `doc_marks` keeps the previous line's prop on screen: that line's script must still name it (plan_check fails
   otherwise; plurals like "glasses" count).
 - Device labels move with their prop: `specimen_number`'s label drops into the caption band when the prop sits low
