@@ -26,11 +26,9 @@ Every episode is premium (ep005's kit). Run every command from the repo root.
   - 502/504 = cold start: wait 60 s, retry up to 3 times. First call of the day: ~80 s voice, up to 8 min props.
   - 401/403, or the host refused: stop and tell the owner. A proxy 403 usually means the wrong cloud environment:
     the owner restarts the session in the Exhibit B environment. Only if that's impossible: the GitHub fallback (§8).
-- Outside Claude Code's cloud (full list `docs/portability.md`): `pip install -r requirements.txt`; if
-  `node -e "require('playwright')"` fails, `npm i --no-save playwright && npx playwright install --with-deps chromium` (Linux: `--with-deps`
-  installs the browser's system libraries; needs sudo); install ffmpeg and poppler-utils; set
-  `EXHIBIT_KEY` in the tool's secret store (never a file or chat); give the agent's GitHub token write access to the repo
-  (Antigravity: run inside a Project with the repo attached, as its run reported; a 403 on push = the token, not git); on Windows use WSL or Git Bash.
+- Outside Claude Code's cloud: follow `docs/portability.md` (installs, `EXHIBIT_KEY` in the tool's secret store, never
+  a file or chat; a GitHub token with write access: a 403 on push is the token, not git; Antigravity: a Project with
+  the repo attached), then doctor.py. Windows: WSL or Git Bash.
 - Never work around a session's limits: no deleting logs or run records, no workflows that move data past a blocked
   host, no re-pushing what a safety check refused. Report the block and use the documented fallback.
 - Infrastructure (workflows, CI, anything outside engine/, episodes/, docs/) needs the owner's OK: propose it on a branch.
@@ -48,7 +46,7 @@ evidence (a pay-stub line, a statement box, a contract clause). Its name is the 
 Budget ≤ ~110 spoken words, counting every word a number is spoken as ("ninety-two point six one percent" = 6);
 round decimals in `spoken` where the source allows (the caption keeps the exact figure). Over budget = lines past 7 s.
 Shape: 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict · 3–4 the formula and
-the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the x-ray / compounding payoff
+the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the noir payoff (compounding, the hidden cost)
 (noir) · 7 the verdict thesis (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
 - Line 1 names the evidence AND its number (ep005: "term line says eighty-four months"); the metaphor comes second.
   The payoff number is spoken by ~15 s.
@@ -129,7 +127,8 @@ device library.
   scene on the desk (`pan` shapes travel), `bust.show` his on-screen windows by word, `rack` racks focus on one
   travel only, `carry` the props that travel into a line, `egg` the kraft tag with a new dry two-line joke for whoever
   pauses the whip pan (never repeat one). Place the egg where it is off screen at the stations on both sides of its
-  pan; check stills at both.
+  pan; check stills at both. Copied from ep005: check `sheets[0].x` (left-edge clipping) and the desk still life
+  against the caption band on the lines 4–5 stills.
 
 ## 5. Voice
     python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
@@ -238,13 +237,6 @@ Craft (check every one on stills):
   licence into `episodes/epNNN/build/sfx_dl/`. Neither: it renders with the house burn and warns: tell the owner it's below the bar.
 - Never put a oneTake whip pan or carry right after a line that ends on a punch card: the carry reads a bust-only frame
   and fails silently (the prop doubles or vanishes).
-- Outside Claude's cloud: launch the full render detached with its log redirected
-  (`node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`). WORKERS defaults to the
-  CPU count, max 3. A 2-vCPU VM takes ~7–9 min for `--until 8` and ~30–33 min for the full render. With a ~10-min
-  command timeout, check `render.log` every ~8 min instead of one long `wait`.
-  Copying ep005's `oneTake`: check `sheets[0].x` (left-edge clipping) and the desk still-life against the caption
-  band on lines 4–5 stills. A "text over text" audit flag on a rotated pause-egg tag mid-pan can be false: look.
-  Two stills sheets: name the second with `contact.py ... --out build/contact_beats.png`.
 
 ## 8. Render and QC
 **Opening** (the series ident, ep005 v17):
@@ -271,7 +263,9 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
     node engine/render.js episodes/epNNN --audio-only                       # audio changes: then remux, no re-render
 - While the full render runs, write the fact sheet, caption and log entry.
 - The full render blocks a foreground shell past its timeout: run it in the background (Claude Code:
-  `run_in_background`; elsewhere `nohup … &`) and wait on the file / log, not by polling every few seconds.
+  `run_in_background`; elsewhere `node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`)
+  and wait on the log, not by polling every few seconds; with a ~10-min command timeout, check it every ~8 min.
+  WORKERS defaults to the CPU count, max 3; a 2-vCPU VM takes ~7–9 min for `--until 8`, ~30–33 min for the full reel.
 - **One full render, not three** (each costs ~15 min). Before it, all of:
   0. Any change to line 1's hold shifts every timestamp after it: redo the stills after it, before critic pass 1.
   1. Stills every 2 s, not one per line: `--stills $(seq -s, 0 2 50)` (a caption hitting the still life at 23 s
@@ -279,8 +273,9 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
   1b. `node engine/render.js episodes/epNNN --stills beats`: stills at frame 0, the cold open and every line's
      midpoint, each with a layout report (broken images, text over text, text cut by the edge, a prop shown twice)
      text under Instagram's buttons (right edge past x 975, y 1000–1750), and a SCALE line wherever your hero is under 70% of ep005's at the same beat (`docs/champion_beats.json`).
-     Clear every flag and SCALE line, or say in the delivery why the smaller hero is deliberate.
-  2. `--until 8` (1–4 min) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
+     Clear every flag and SCALE line, or say in the delivery why the smaller hero is deliberate. A "text over text"
+     flag on the rotated pause-egg tag mid-pan can be false: look. Sheet of these: `contact.py ... --out build/contact_beats.png`.
+  2. `--until 8` (1–4 min here) and a 10-fps contact strip of it: stills can't show how long the hook holds (~2 s). Look at
      every frame of it: ep009's opening bug was visible there and missed, costing a render.
   3. The critic's first pass on those stills (below); fix its REVISE before rendering.
 - **HARD GATE: you must SEE the stills before the full render and the full-reel scan before delivery.** A session that
