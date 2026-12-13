@@ -1,0 +1,1670 @@
+{
+ "fps": 30,
+ "duration": 50.895,
+ "lines": [
+  {
+   "hold": {
+    "at": 4.674,
+    "sec": 1.35
+   },
+   "id": 1,
+   "start": 1.0,
+   "end": 8.219,
+   "next": 8.519,
+   "words": [
+    {
+     "text": "Your",
+     "hl": false,
+     "start": 1.0,
+     "end": 1.327
+    },
+    {
+     "text": "offer",
+     "hl": false,
+     "start": 1.327,
+     "end": 1.735
+    },
+    {
+     "text": "letter's",
+     "hl": false,
+     "start": 1.735,
+     "end": 2.307
+    },
+    {
+     "text": "vesting",
+     "hl": true,
+     "span": 1,
+     "start": 2.307,
+     "end": 2.879
+    },
+    {
+     "text": "line",
+     "hl": true,
+     "span": 1,
+     "start": 2.879,
+     "end": 3.206
+    },
+    {
+     "text": "says",
+     "hl": false,
+     "start": 3.206,
+     "end": 3.533
+    },
+    {
+     "text": "1-year",
+     "hl": true,
+     "span": 2,
+     "start": 3.533,
+     "end": 4.121
+    },
+    {
+     "text": "cliff.",
+     "hl": true,
+     "span": 2,
+     "start": 4.121,
+     "end": 4.53
+    },
+    {
+     "text": "That's",
+     "hl": false,
+     "start": 6.168,
+     "end": 6.523
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 6.523,
+     "end": 6.7
+    },
+    {
+     "text": "trap,",
+     "hl": true,
+     "span": 3,
+     "start": 6.7,
+     "end": 6.984
+    },
+    {
+     "text": "set",
+     "hl": false,
+     "start": 6.984,
+     "end": 7.197
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 7.197,
+     "end": 7.41
+    },
+    {
+     "text": "month",
+     "hl": true,
+     "span": 4,
+     "start": 7.41,
+     "end": 7.765
+    },
+    {
+     "text": "11.",
+     "hl": true,
+     "span": 4,
+     "start": 7.765,
+     "end": 8.219
+    }
+   ],
+   "chunks": [
+    {
+     "start": 1.0,
+     "words": [
+      {
+       "text": "Your",
+       "hl": false,
+       "start": 1.0,
+       "end": 1.327
+      },
+      {
+       "text": "offer",
+       "hl": false,
+       "start": 1.327,
+       "end": 1.735
+      },
+      {
+       "text": "letter's",
+       "hl": false,
+       "start": 1.735,
+       "end": 2.307
+      }
+     ],
+     "end": 2.307
+    },
+    {
+     "start": 2.307,
+     "words": [
+      {
+       "text": "vesting",
+       "hl": true,
+       "span": 1,
+       "start": 2.307,
+       "end": 2.879
+      },
+      {
+       "text": "line",
+       "hl": true,
+       "span": 1,
+       "start": 2.879,
+       "end": 3.206
+      },
+      {
+       "text": "says",
+       "hl": false,
+       "start": 3.206,
+       "end": 3.533
+      }
+     ],
+     "end": 3.533
+    },
+    {
+     "start": 3.533,
+     "words": [
+      {
+       "text": "1-year",
+       "hl": true,
+       "span": 2,
+       "start": 3.533,
+       "end": 4.121
+      },
+      {
+       "text": "cliff.",
+       "hl": true,
+       "span": 2,
+       "start": 4.121,
+       "end": 4.53
+      }
+     ],
+     "end": 6.168
+    },
+    {
+     "start": 6.168,
+     "words": [
+      {
+       "text": "That's",
+       "hl": false,
+       "start": 6.168,
+       "end": 6.523
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 6.523,
+       "end": 6.7
+      },
+      {
+       "text": "trap,",
+       "hl": true,
+       "span": 3,
+       "start": 6.7,
+       "end": 6.984
+      }
+     ],
+     "end": 6.984
+    },
+    {
+     "start": 6.984,
+     "words": [
+      {
+       "text": "set",
+       "hl": false,
+       "start": 6.984,
+       "end": 7.197
+      },
+      {
+       "text": "for",
+       "hl": false,
+       "start": 7.197,
+       "end": 7.41
+      },
+      {
+       "text": "month",
+       "hl": true,
+       "span": 4,
+       "start": 7.41,
+       "end": 7.765
+      },
+      {
+       "text": "11.",
+       "hl": true,
+       "span": 4,
+       "start": 7.765,
+       "end": 8.219
+      }
+     ],
+     "end": 8.519
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 2,
+   "start": 8.519,
+   "end": 14.423,
+   "next": 14.723,
+   "words": [
+    {
+     "text": "You",
+     "hl": false,
+     "start": 8.519,
+     "end": 8.704
+    },
+    {
+     "text": "see",
+     "hl": false,
+     "start": 8.704,
+     "end": 8.889
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 8.889,
+     "end": 9.074
+    },
+    {
+     "text": "grant.",
+     "hl": false,
+     "start": 9.074,
+     "end": 9.768
+    },
+    {
+     "text": "$100,000,",
+     "hl": true,
+     "span": 1,
+     "start": 9.768,
+     "end": 11.466
+    },
+    {
+     "text": "4",
+     "hl": false,
+     "start": 11.466,
+     "end": 12.161
+    },
+    {
+     "text": "years.",
+     "hl": false,
+     "start": 12.161,
+     "end": 12.469
+    },
+    {
+     "text": "The",
+     "hl": false,
+     "start": 12.469,
+     "end": 12.654
+    },
+    {
+     "text": "trap",
+     "hl": true,
+     "span": 2,
+     "start": 12.654,
+     "end": 12.901
+    },
+    {
+     "text": "sits",
+     "hl": false,
+     "start": 12.901,
+     "end": 13.148
+    },
+    {
+     "text": "still.",
+     "hl": false,
+     "start": 13.148,
+     "end": 13.929
+    },
+    {
+     "text": "Generous.",
+     "hl": true,
+     "span": 3,
+     "start": 13.929,
+     "end": 14.423
+    }
+   ],
+   "chunks": [
+    {
+     "start": 8.519,
+     "words": [
+      {
+       "text": "You",
+       "hl": false,
+       "start": 8.519,
+       "end": 8.704
+      },
+      {
+       "text": "see",
+       "hl": false,
+       "start": 8.704,
+       "end": 8.889
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 8.889,
+       "end": 9.074
+      },
+      {
+       "text": "grant.",
+       "hl": false,
+       "start": 9.074,
+       "end": 9.768
+      }
+     ],
+     "end": 9.768
+    },
+    {
+     "start": 9.768,
+     "words": [
+      {
+       "text": "$100,000,",
+       "hl": true,
+       "span": 1,
+       "start": 9.768,
+       "end": 11.466
+      }
+     ],
+     "end": 11.466
+    },
+    {
+     "start": 11.466,
+     "words": [
+      {
+       "text": "4",
+       "hl": false,
+       "start": 11.466,
+       "end": 12.161
+      },
+      {
+       "text": "years.",
+       "hl": false,
+       "start": 12.161,
+       "end": 12.469
+      }
+     ],
+     "end": 12.469
+    },
+    {
+     "start": 12.469,
+     "words": [
+      {
+       "text": "The",
+       "hl": false,
+       "start": 12.469,
+       "end": 12.654
+      },
+      {
+       "text": "trap",
+       "hl": true,
+       "span": 2,
+       "start": 12.654,
+       "end": 12.901
+      },
+      {
+       "text": "sits",
+       "hl": false,
+       "start": 12.901,
+       "end": 13.148
+      },
+      {
+       "text": "still.",
+       "hl": false,
+       "start": 13.148,
+       "end": 13.929
+      }
+     ],
+     "end": 13.929
+    },
+    {
+     "start": 13.929,
+     "words": [
+      {
+       "text": "Generous.",
+       "hl": true,
+       "span": 3,
+       "start": 13.929,
+       "end": 14.423
+      }
+     ],
+     "end": 14.723
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 3,
+   "start": 14.723,
+   "end": 20.705,
+   "next": 21.005,
+   "words": [
+    {
+     "text": "But",
+     "hl": false,
+     "start": 14.723,
+     "end": 14.965
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 14.965,
+     "end": 15.208
+    },
+    {
+     "text": "trap",
+     "hl": true,
+     "span": 1,
+     "start": 15.208,
+     "end": 15.531
+    },
+    {
+     "text": "holds",
+     "hl": false,
+     "start": 15.531,
+     "end": 15.935
+    },
+    {
+     "text": "every",
+     "hl": false,
+     "start": 15.935,
+     "end": 16.339
+    },
+    {
+     "text": "share",
+     "hl": false,
+     "start": 16.339,
+     "end": 16.743
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 16.743,
+     "end": 16.985
+    },
+    {
+     "text": "12",
+     "hl": true,
+     "span": 2,
+     "start": 16.985,
+     "end": 17.502
+    },
+    {
+     "text": "months.",
+     "hl": true,
+     "span": 2,
+     "start": 17.502,
+     "end": 18.349
+    },
+    {
+     "text": "Month",
+     "hl": false,
+     "start": 18.349,
+     "end": 18.753
+    },
+    {
+     "text": "11,",
+     "hl": false,
+     "start": 18.753,
+     "end": 19.557
+    },
+    {
+     "text": "you",
+     "hl": false,
+     "start": 19.557,
+     "end": 19.8
+    },
+    {
+     "text": "keep",
+     "hl": false,
+     "start": 19.8,
+     "end": 20.123
+    },
+    {
+     "text": "$0.",
+     "hl": true,
+     "span": 3,
+     "start": 20.123,
+     "end": 20.705
+    }
+   ],
+   "chunks": [
+    {
+     "start": 14.723,
+     "words": [
+      {
+       "text": "But",
+       "hl": false,
+       "start": 14.723,
+       "end": 14.965
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 14.965,
+       "end": 15.208
+      },
+      {
+       "text": "trap",
+       "hl": true,
+       "span": 1,
+       "start": 15.208,
+       "end": 15.531
+      }
+     ],
+     "end": 15.531
+    },
+    {
+     "start": 15.531,
+     "words": [
+      {
+       "text": "holds",
+       "hl": false,
+       "start": 15.531,
+       "end": 15.935
+      },
+      {
+       "text": "every",
+       "hl": false,
+       "start": 15.935,
+       "end": 16.339
+      },
+      {
+       "text": "share",
+       "hl": false,
+       "start": 16.339,
+       "end": 16.743
+      }
+     ],
+     "end": 16.743
+    },
+    {
+     "start": 16.743,
+     "words": [
+      {
+       "text": "for",
+       "hl": false,
+       "start": 16.743,
+       "end": 16.985
+      },
+      {
+       "text": "12",
+       "hl": true,
+       "span": 2,
+       "start": 16.985,
+       "end": 17.502
+      },
+      {
+       "text": "months.",
+       "hl": true,
+       "span": 2,
+       "start": 17.502,
+       "end": 18.349
+      }
+     ],
+     "end": 18.349
+    },
+    {
+     "start": 18.349,
+     "words": [
+      {
+       "text": "Month",
+       "hl": false,
+       "start": 18.349,
+       "end": 18.753
+      },
+      {
+       "text": "11,",
+       "hl": false,
+       "start": 18.753,
+       "end": 19.557
+      }
+     ],
+     "end": 19.557
+    },
+    {
+     "start": 19.557,
+     "words": [
+      {
+       "text": "you",
+       "hl": false,
+       "start": 19.557,
+       "end": 19.8
+      },
+      {
+       "text": "keep",
+       "hl": false,
+       "start": 19.8,
+       "end": 20.123
+      },
+      {
+       "text": "$0.",
+       "hl": true,
+       "span": 3,
+       "start": 20.123,
+       "end": 20.705
+      }
+     ],
+     "end": 21.005
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 4,
+   "start": 21.005,
+   "end": 26.517,
+   "next": 26.817,
+   "words": [
+    {
+     "text": "Without",
+     "hl": false,
+     "start": 21.005,
+     "end": 21.545
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 21.545,
+     "end": 21.777
+    },
+    {
+     "text": "trap,",
+     "hl": true,
+     "span": 1,
+     "start": 21.777,
+     "end": 22.302
+    },
+    {
+     "text": "11",
+     "hl": false,
+     "start": 22.302,
+     "end": 22.796
+    },
+    {
+     "text": "months",
+     "hl": false,
+     "start": 22.796,
+     "end": 23.26
+    },
+    {
+     "text": "earns",
+     "hl": false,
+     "start": 23.26,
+     "end": 23.646
+    },
+    {
+     "text": "$22,917.",
+     "hl": true,
+     "span": 2,
+     "start": 23.646,
+     "end": 25.191
+    },
+    {
+     "text": "So",
+     "hl": false,
+     "start": 25.191,
+     "end": 25.705
+    },
+    {
+     "text": "who",
+     "hl": false,
+     "start": 25.705,
+     "end": 25.937
+    },
+    {
+     "text": "keeps",
+     "hl": true,
+     "span": 3,
+     "start": 25.937,
+     "end": 26.323
+    },
+    {
+     "text": "it?",
+     "hl": false,
+     "start": 26.323,
+     "end": 26.517
+    }
+   ],
+   "chunks": [
+    {
+     "start": 21.005,
+     "words": [
+      {
+       "text": "Without",
+       "hl": false,
+       "start": 21.005,
+       "end": 21.545
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 21.545,
+       "end": 21.777
+      },
+      {
+       "text": "trap,",
+       "hl": true,
+       "span": 1,
+       "start": 21.777,
+       "end": 22.302
+      }
+     ],
+     "end": 22.302
+    },
+    {
+     "start": 22.302,
+     "words": [
+      {
+       "text": "11",
+       "hl": false,
+       "start": 22.302,
+       "end": 22.796
+      },
+      {
+       "text": "months",
+       "hl": false,
+       "start": 22.796,
+       "end": 23.26
+      },
+      {
+       "text": "earns",
+       "hl": false,
+       "start": 23.26,
+       "end": 23.646
+      },
+      {
+       "text": "$22,917.",
+       "hl": true,
+       "span": 2,
+       "start": 23.646,
+       "end": 25.191
+      }
+     ],
+     "end": 25.191
+    },
+    {
+     "start": 25.191,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 25.191,
+       "end": 25.705
+      },
+      {
+       "text": "who",
+       "hl": false,
+       "start": 25.705,
+       "end": 25.937
+      },
+      {
+       "text": "keeps",
+       "hl": true,
+       "span": 3,
+       "start": 25.937,
+       "end": 26.323
+      },
+      {
+       "text": "it?",
+       "hl": false,
+       "start": 26.323,
+       "end": 26.517
+      }
+     ],
+     "end": 26.817
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 5,
+   "start": 26.817,
+   "end": 32.067,
+   "next": 32.627,
+   "words": [
+    {
+     "text": "Except",
+     "hl": false,
+     "start": 26.817,
+     "end": 27.221
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 27.221,
+     "end": 27.424
+    },
+    {
+     "text": "plan",
+     "hl": true,
+     "span": 1,
+     "start": 27.424,
+     "end": 27.693
+    },
+    {
+     "text": "says",
+     "hl": false,
+     "start": 27.693,
+     "end": 27.963
+    },
+    {
+     "text": "any",
+     "hl": true,
+     "span": 2,
+     "start": 27.963,
+     "end": 28.165
+    },
+    {
+     "text": "reason",
+     "hl": true,
+     "span": 2,
+     "start": 28.165,
+     "end": 28.57
+    },
+    {
+     "text": "springs",
+     "hl": false,
+     "start": 28.57,
+     "end": 29.042
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 29.042,
+     "end": 29.245
+    },
+    {
+     "text": "trap.",
+     "hl": true,
+     "span": 3,
+     "start": 29.245,
+     "end": 29.918
+    },
+    {
+     "text": "Layoffs",
+     "hl": false,
+     "start": 29.918,
+     "end": 30.39
+    },
+    {
+     "text": "included.",
+     "hl": false,
+     "start": 30.39,
+     "end": 30.93
+    },
+    {
+     "text": "Efficient.",
+     "hl": true,
+     "span": 4,
+     "start": 30.93,
+     "end": 32.067
+    }
+   ],
+   "chunks": [
+    {
+     "start": 26.817,
+     "words": [
+      {
+       "text": "Except",
+       "hl": false,
+       "start": 26.817,
+       "end": 27.221
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 27.221,
+       "end": 27.424
+      },
+      {
+       "text": "plan",
+       "hl": true,
+       "span": 1,
+       "start": 27.424,
+       "end": 27.693
+      }
+     ],
+     "end": 27.693
+    },
+    {
+     "start": 27.693,
+     "words": [
+      {
+       "text": "says",
+       "hl": false,
+       "start": 27.693,
+       "end": 27.963
+      },
+      {
+       "text": "any",
+       "hl": true,
+       "span": 2,
+       "start": 27.963,
+       "end": 28.165
+      },
+      {
+       "text": "reason",
+       "hl": true,
+       "span": 2,
+       "start": 28.165,
+       "end": 28.57
+      }
+     ],
+     "end": 28.57
+    },
+    {
+     "start": 28.57,
+     "words": [
+      {
+       "text": "springs",
+       "hl": false,
+       "start": 28.57,
+       "end": 29.042
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 29.042,
+       "end": 29.245
+      },
+      {
+       "text": "trap.",
+       "hl": true,
+       "span": 3,
+       "start": 29.245,
+       "end": 29.918
+      }
+     ],
+     "end": 29.918
+    },
+    {
+     "start": 29.918,
+     "words": [
+      {
+       "text": "Layoffs",
+       "hl": false,
+       "start": 29.918,
+       "end": 30.39
+      },
+      {
+       "text": "included.",
+       "hl": false,
+       "start": 30.39,
+       "end": 30.93
+      },
+      {
+       "text": "Efficient.",
+       "hl": true,
+       "span": 4,
+       "start": 30.93,
+       "end": 32.067
+      }
+     ],
+     "end": 32.627
+    }
+   ],
+   "noir": false,
+   "coda": false,
+   "vacuum_after": 0.26
+  },
+  {
+   "id": 6,
+   "start": 32.627,
+   "end": 38.139,
+   "next": 38.439,
+   "words": [
+    {
+     "text": "It",
+     "hl": false,
+     "start": 32.627,
+     "end": 32.878
+    },
+    {
+     "text": "goes",
+     "hl": false,
+     "start": 32.878,
+     "end": 33.279
+    },
+    {
+     "text": "back",
+     "hl": false,
+     "start": 33.279,
+     "end": 33.68
+    },
+    {
+     "text": "into",
+     "hl": false,
+     "start": 33.68,
+     "end": 34.081
+    },
+    {
+     "text": "their",
+     "hl": false,
+     "start": 34.081,
+     "end": 34.98
+    },
+    {
+     "text": "pool.",
+     "hl": true,
+     "span": 1,
+     "start": 34.98,
+     "end": 35.381
+    },
+    {
+     "text": "To",
+     "hl": false,
+     "start": 35.381,
+     "end": 35.632
+    },
+    {
+     "text": "bait",
+     "hl": true,
+     "span": 2,
+     "start": 35.632,
+     "end": 36.033
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 36.033,
+     "end": 36.334
+    },
+    {
+     "text": "trap",
+     "hl": true,
+     "span": 3,
+     "start": 36.334,
+     "end": 36.735
+    },
+    {
+     "text": "for",
+     "hl": false,
+     "start": 36.735,
+     "end": 37.036
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 37.036,
+     "end": 37.337
+    },
+    {
+     "text": "next",
+     "hl": true,
+     "span": 4,
+     "start": 37.337,
+     "end": 37.738
+    },
+    {
+     "text": "hire.",
+     "hl": true,
+     "span": 4,
+     "start": 37.738,
+     "end": 38.139
+    }
+   ],
+   "chunks": [
+    {
+     "start": 32.627,
+     "words": [
+      {
+       "text": "It",
+       "hl": false,
+       "start": 32.627,
+       "end": 32.878
+      },
+      {
+       "text": "goes",
+       "hl": false,
+       "start": 32.878,
+       "end": 33.279
+      },
+      {
+       "text": "back",
+       "hl": false,
+       "start": 33.279,
+       "end": 33.68
+      }
+     ],
+     "end": 33.68
+    },
+    {
+     "start": 33.68,
+     "words": [
+      {
+       "text": "into",
+       "hl": false,
+       "start": 33.68,
+       "end": 34.081
+      },
+      {
+       "text": "their",
+       "hl": false,
+       "start": 34.081,
+       "end": 34.98
+      },
+      {
+       "text": "pool.",
+       "hl": true,
+       "span": 1,
+       "start": 34.98,
+       "end": 35.381
+      }
+     ],
+     "end": 35.381
+    },
+    {
+     "start": 35.381,
+     "words": [
+      {
+       "text": "To",
+       "hl": false,
+       "start": 35.381,
+       "end": 35.632
+      },
+      {
+       "text": "bait",
+       "hl": true,
+       "span": 2,
+       "start": 35.632,
+       "end": 36.033
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 36.033,
+       "end": 36.334
+      }
+     ],
+     "end": 36.334
+    },
+    {
+     "start": 36.334,
+     "words": [
+      {
+       "text": "trap",
+       "hl": true,
+       "span": 3,
+       "start": 36.334,
+       "end": 36.735
+      },
+      {
+       "text": "for",
+       "hl": false,
+       "start": 36.735,
+       "end": 37.036
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 37.036,
+       "end": 37.337
+      }
+     ],
+     "end": 37.337
+    },
+    {
+     "start": 37.337,
+     "words": [
+      {
+       "text": "next",
+       "hl": true,
+       "span": 4,
+       "start": 37.337,
+       "end": 37.738
+      },
+      {
+       "text": "hire.",
+       "hl": true,
+       "span": 4,
+       "start": 37.738,
+       "end": 38.139
+      }
+     ],
+     "end": 38.439
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0.5
+  },
+  {
+   "id": 7,
+   "start": 38.439,
+   "end": 41.757,
+   "next": 42.057,
+   "words": [
+    {
+     "text": "So",
+     "hl": false,
+     "start": 38.439,
+     "end": 38.626
+    },
+    {
+     "text": "it",
+     "hl": false,
+     "start": 38.626,
+     "end": 38.813
+    },
+    {
+     "text": "was",
+     "hl": false,
+     "start": 38.813,
+     "end": 39.037
+    },
+    {
+     "text": "never",
+     "hl": false,
+     "start": 39.037,
+     "end": 39.411
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 39.411,
+     "end": 39.597
+    },
+    {
+     "text": "gift.",
+     "hl": true,
+     "span": 1,
+     "start": 39.597,
+     "end": 39.896
+    },
+    {
+     "text": "It's",
+     "hl": false,
+     "start": 39.896,
+     "end": 40.121
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 40.121,
+     "end": 40.673
+    },
+    {
+     "text": "trap",
+     "hl": true,
+     "span": 2,
+     "start": 40.673,
+     "end": 40.972
+    },
+    {
+     "text": "with",
+     "hl": false,
+     "start": 40.972,
+     "end": 41.271
+    },
+    {
+     "text": "a",
+     "hl": false,
+     "start": 41.271,
+     "end": 41.458
+    },
+    {
+     "text": "date.",
+     "hl": true,
+     "span": 3,
+     "start": 41.458,
+     "end": 41.757
+    }
+   ],
+   "chunks": [
+    {
+     "start": 38.439,
+     "words": [
+      {
+       "text": "So",
+       "hl": false,
+       "start": 38.439,
+       "end": 38.626
+      },
+      {
+       "text": "it",
+       "hl": false,
+       "start": 38.626,
+       "end": 38.813
+      },
+      {
+       "text": "was",
+       "hl": false,
+       "start": 38.813,
+       "end": 39.037
+      }
+     ],
+     "end": 39.037
+    },
+    {
+     "start": 39.037,
+     "words": [
+      {
+       "text": "never",
+       "hl": false,
+       "start": 39.037,
+       "end": 39.411
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 39.411,
+       "end": 39.597
+      },
+      {
+       "text": "gift.",
+       "hl": true,
+       "span": 1,
+       "start": 39.597,
+       "end": 39.896
+      }
+     ],
+     "end": 39.896
+    },
+    {
+     "start": 39.896,
+     "words": [
+      {
+       "text": "It's",
+       "hl": false,
+       "start": 39.896,
+       "end": 40.121
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 40.121,
+       "end": 40.673
+      },
+      {
+       "text": "trap",
+       "hl": true,
+       "span": 2,
+       "start": 40.673,
+       "end": 40.972
+      }
+     ],
+     "end": 40.972
+    },
+    {
+     "start": 40.972,
+     "words": [
+      {
+       "text": "with",
+       "hl": false,
+       "start": 40.972,
+       "end": 41.271
+      },
+      {
+       "text": "a",
+       "hl": false,
+       "start": 41.271,
+       "end": 41.458
+      },
+      {
+       "text": "date.",
+       "hl": true,
+       "span": 3,
+       "start": 41.458,
+       "end": 41.757
+      }
+     ],
+     "end": 42.057
+    }
+   ],
+   "noir": true,
+   "coda": false,
+   "vacuum_after": 0
+  },
+  {
+   "id": 8,
+   "start": 42.057,
+   "end": 48.195,
+   "next": 50.895,
+   "words": [
+    {
+     "text": "Read",
+     "hl": false,
+     "start": 42.057,
+     "end": 42.325
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 42.325,
+     "end": 42.526
+    },
+    {
+     "text": "vesting",
+     "hl": true,
+     "span": 1,
+     "start": 42.526,
+     "end": 42.995
+    },
+    {
+     "text": "line",
+     "hl": false,
+     "start": 42.995,
+     "end": 43.263
+    },
+    {
+     "text": "first.",
+     "hl": false,
+     "start": 43.263,
+     "end": 43.975
+    },
+    {
+     "text": "Tie",
+     "hl": false,
+     "start": 43.975,
+     "end": 44.176
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 44.176,
+     "end": 44.377
+    },
+    {
+     "text": "trap",
+     "hl": true,
+     "span": 2,
+     "start": 44.377,
+     "end": 44.645
+    },
+    {
+     "text": "shut.",
+     "hl": false,
+     "start": 44.645,
+     "end": 45.314
+    },
+    {
+     "text": "Quit",
+     "hl": false,
+     "start": 45.314,
+     "end": 45.582
+    },
+    {
+     "text": "after",
+     "hl": true,
+     "span": 3,
+     "start": 45.582,
+     "end": 45.917
+    },
+    {
+     "text": "the",
+     "hl": false,
+     "start": 45.917,
+     "end": 46.118
+    },
+    {
+     "text": "cliff,",
+     "hl": false,
+     "start": 46.118,
+     "end": 46.635
+    },
+    {
+     "text": "not",
+     "hl": false,
+     "start": 46.635,
+     "end": 46.836
+    },
+    {
+     "text": "before.",
+     "hl": false,
+     "start": 46.836,
+     "end": 47.592
+    },
+    {
+     "text": "Otherwise\u2026",
+     "hl": true,
+     "span": 4,
+     "start": 47.592,
+     "end": 48.195
+    }
+   ],
+   "chunks": [
+    {
+     "start": 42.057,
+     "words": [
+      {
+       "text": "Read",
+       "hl": false,
+       "start": 42.057,
+       "end": 42.325
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 42.325,
+       "end": 42.526
+      },
+      {
+       "text": "vesting",
+       "hl": true,
+       "span": 1,
+       "start": 42.526,
+       "end": 42.995
+      }
+     ],
+     "end": 42.995
+    },
+    {
+     "start": 42.995,
+     "words": [
+      {
+       "text": "line",
+       "hl": false,
+       "start": 42.995,
+       "end": 43.263
+      },
+      {
+       "text": "first.",
+       "hl": false,
+       "start": 43.263,
+       "end": 43.975
+      }
+     ],
+     "end": 43.975
+    },
+    {
+     "start": 43.975,
+     "words": [
+      {
+       "text": "Tie",
+       "hl": false,
+       "start": 43.975,
+       "end": 44.176
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 44.176,
+       "end": 44.377
+      },
+      {
+       "text": "trap",
+       "hl": true,
+       "span": 2,
+       "start": 44.377,
+       "end": 44.645
+      },
+      {
+       "text": "shut.",
+       "hl": false,
+       "start": 44.645,
+       "end": 45.314
+      }
+     ],
+     "end": 45.314
+    },
+    {
+     "start": 45.314,
+     "words": [
+      {
+       "text": "Quit",
+       "hl": false,
+       "start": 45.314,
+       "end": 45.582
+      },
+      {
+       "text": "after",
+       "hl": true,
+       "span": 3,
+       "start": 45.582,
+       "end": 45.917
+      },
+      {
+       "text": "the",
+       "hl": false,
+       "start": 45.917,
+       "end": 46.118
+      },
+      {
+       "text": "cliff,",
+       "hl": false,
+       "start": 46.118,
+       "end": 46.635
+      }
+     ],
+     "end": 46.635
+    },
+    {
+     "start": 46.635,
+     "words": [
+      {
+       "text": "not",
+       "hl": false,
+       "start": 46.635,
+       "end": 46.836
+      },
+      {
+       "text": "before.",
+       "hl": false,
+       "start": 46.836,
+       "end": 47.592
+      },
+      {
+       "text": "Otherwise\u2026",
+       "hl": true,
+       "span": 4,
+       "start": 47.592,
+       "end": 48.195
+      }
+     ],
+     "end": 48.595
+    }
+   ],
+   "noir": false,
+   "coda": true,
+   "vacuum_after": 0
+  }
+ ]
+}
