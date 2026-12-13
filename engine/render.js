@@ -18,7 +18,8 @@ const args = process.argv.slice(3);
 const flag = f => args.includes(f);
 const stillsArg = flag('--stills') ? args[args.indexOf('--stills') + 1] : null;
 const until = flag('--until') ? Number(args[args.indexOf('--until') + 1]) : null;   // render only 0..until s (prototypes)
-const WORKERS = Number(process.env.WORKERS || 3);
+const WORKERS = Number(process.env.WORKERS || Math.max(1, Math.min(3, require('os').cpus().length)));   // 3 thrashed a 2-vCPU VM
+process.stdout.on('error', () => {}); process.stderr.on('error', () => {});   // a closed tool pipe (EPIPE) must not kill a render
 const build = path.join(ep, 'build');
 const EP = JSON.parse(fs.readFileSync(path.join(ep, 'episode.json'), 'utf8'));
 const TL = JSON.parse(fs.readFileSync(path.join(build, 'timeline.json'), 'utf8'));

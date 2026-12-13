@@ -95,8 +95,8 @@ def kit_checks(ep, epdir, js, fails, warns):
             if isinstance(pr, dict) and "w" in pr:
                 if pr["w"] > 340:
                     fails.append(f"line {x['line']}: summoned prop is {pr['w']} px wide (max ~330 with a document in shot)")
-                if pr.get("x", 0) + pr["w"] > 990:
-                    fails.append(f"line {x['line']}: prop reaches x {pr.get('x', 0) + pr['w']} (keep x + w ≤ 990; parallax adds ~30)")
+                if pr.get("x", 0) + pr["w"] > 960:
+                    fails.append(f"line {x['line']}: prop reaches x {pr.get('x', 0) + pr['w']} (keep x + w ≤ 960: parallax adds ~30, and Instagram's buttons start ~975)")
     # sources (runbook step 3)
     for i, src in enumerate(ep.get("sources", [])):
         for k in ("claim", "url", "quote"):

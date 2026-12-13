@@ -2,7 +2,7 @@
 """Numbered contact sheets of a reel, for the full-reel scan (runbook step 8).
 
 Usage: python3 engine/contact.py episodes/epNNN/build/reel.mp4 [--fps 1] [--from 0] [--to END] [--cols 10]
-       python3 engine/contact.py episodes/epNNN/build/still_*.png      (a sheet of stills -> contact_stills.png)
+       python3 engine/contact.py episodes/epNNN/build/still_*.png      (a sheet of stills -> contact_stills.png; --out to name it)
 Writes <reel dir>/contact_<from>-<to>@<fps>fps.png: one tile per frame, each stamped with its time in seconds.
 Dense strips (e.g. around a slash): --fps 10 --from 3 --to 5.
 """
@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 ap = argparse.ArgumentParser()
 ap.add_argument("reel", nargs="+"); ap.add_argument("--fps", type=float, default=1); ap.add_argument("--cols", type=int, default=10)
-ap.add_argument("--from", dest="t0", type=float, default=0); ap.add_argument("--to", dest="t1", type=float)
+ap.add_argument("--out"); ap.add_argument("--from", dest="t0", type=float, default=0); ap.add_argument("--to", dest="t1", type=float)
 a = ap.parse_args()
 if a.reel[0].endswith(".png"):   # stills mode: a sheet of still_<t>.png files, in time order
     import re
@@ -23,7 +23,7 @@ if a.reel[0].endswith(".png"):   # stills mode: a sheet of still_<t>.png files, 
         x, y = (i % cols) * W, (i // cols) * (H + 22)
         sheet.paste(Image.open(f).convert("RGB").resize((W, H)), (x, y + 22))
         ImageDraw.Draw(sheet).text((x + 6, y + 5), f.stem.replace("still_", "") + "s", fill="black")
-    out = fs[0].parent / "contact_stills.png"
+    out = Path(a.out) if a.out else fs[0].parent / "contact_stills.png"
     sheet.save(out); print(out); raise SystemExit
 reel = Path(a.reel[0])
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(reel)],

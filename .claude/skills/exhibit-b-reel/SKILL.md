@@ -138,6 +138,8 @@ device library.
   1.7–2.0 if it's a deliberate pause; if it still drags after 3 seeds, add words. Timings are the voice's own
   estimates, not speech recognition. Whole read slow: `"tts_tempo": 1.06`, then `python3 engine/studio.py dsp episodes/epNNN` (no GPU call).
 - Read too long: cut words from the longest lines first, then raise `tts_tempo` (max 1.10); never faster than ep005.
+- Ryan stalls on colons, extra commas and long spelled-out numbers: no colons in `spoken`, and say 4-digit dollars
+  as pairs ("thirty-six forty-one" for $3,641, like ep005's "six thirty-three").
 
 ## 6. Props
 **A prop appears only if the script names it or the line's action needs it.** Write the cast list first: line → the
@@ -162,6 +164,8 @@ when arithmetic is being done. The desk still-life is set dressing.
   perform, house style. plan_check can't see them: check them on stills. Data-URI images in device code use single
   quotes inside `url('…')`; double quotes break the style attribute and the element renders blank.
 - Shared: `assets/props/` (adder, jar, jar_plain for x-rays, desk, mascot_bust).
+- A new device: draw minor labels ≥ 24 px in canvas units (the camera zooms out to ~0.75, and they must stay ≥ 19 px
+  on screen). `bank.form` ≤ 6 characters ("ACCT"), or it wraps the exhibit code.
 
 ## 7. Plan (scenes over the device library)
 `episode.json` → `"plan": [{ "line": N, "device": "<name>", "p": { ... } }]`, one per line. Devices: `engine/devices.js`
@@ -224,6 +228,12 @@ Craft (check every one on stills):
   flare.wav). A lower bitrate than asked is fine; log it. Never commit them or reuse them across episodes or delivered
   versions (internal re-renders before delivery may reuse). No Higgsfield: the owner downloads both under their own
   licence into `episodes/epNNN/build/sfx_dl/`. Neither: it renders with the house burn and warns: tell the owner it's below the bar.
+- Never put a oneTake whip pan or carry right after a line that ends on a punch card: the carry reads a bust-only frame
+  and fails silently (the prop doubles or vanishes).
+- Outside Claude's cloud: launch the full render detached with its log redirected
+  (`node engine/render.js episodes/epNNN >> episodes/epNNN/build/render.log 2>&1 < /dev/null &`). WORKERS defaults to the
+  CPU count, max 3. A 2-vCPU VM takes ~9 min for `--until 8` and ~33 min for the full render.
+  Two stills sheets: name the second with `contact.py ... --out build/contact_beats.png`.
 
 ## 8. Render and QC
 **Opening** (the series ident, ep005 v17):

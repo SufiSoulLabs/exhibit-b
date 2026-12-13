@@ -27,6 +27,8 @@ attach the files, and paste the prompt.
 > and the send test: would a real person forward this, and with what line?
 >
 > Known facts, not defects: the voice is 38–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;
-> the noir slash, the burn verdict and the punch-word card are the series' frame (the champion does them on purpose).
+> the noir slash, the burn verdict and the punch-word card are the series' frame (the champion does them on purpose);
+> so are refile_document clearing on "Otherwise…", the 1-frame caption handoff on a punch seam, the `up` seam's
+> blur-dissolve, the line 1→2 document pullback and summoned props capped at ~330 px.
 >
 > Answer: SHIP or REVISE; the worst defect with its timestamp; one upgrade. Be specific, not polite.
