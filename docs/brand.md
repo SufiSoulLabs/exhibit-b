@@ -88,7 +88,8 @@ compression (detail that compresses away is not lift). Signature rituals count a
 - **The fix** opens on the evidence at full size (refile_document `tight`), at most one still life at the frame edge;
   the hero prop returns changed. Line 8 ends "Otherwise…" so the loop restarts on line 1.
 - **The end:** a Victorian cabinet card (cream mount, double engraved rule with corner rosettes, a gilt-bevelled oval
-  onto noir with the bust inside). A visible stamper stamps "EXHIBIT B" across its foot (no case number, no date):
+  onto noir with the bust inside). A visible stamper stamps "EXHIBIT B" across its foot. The end card is universal (owner, 13.12.26: "the last
+  page is universal"): no case number, no date, no statistic, since a reel can post any day:
   thump, dust welling up, then the self-ironic whisper "Exhibit Beee…" (the last vowel held ~0.8 s and fading,
   `assets/sfx/whisper_exhibit_b.wav`); his ember flares once. Music clears just before the hit. Nothing
   episode-specific on the card ("we never know when we're gonna post").
@@ -145,7 +146,8 @@ compression (detail that compresses away is not lift). Signature rituals count a
 ## Captions
 - 3–4 words a chunk, centred on the reference's caption line, Libre Caslon Text bold; words rise into place as spoken
   (small offset, slight blur, no overshoot). One filled highlight box per chunk, wiping across its word (crimson or
-  brass). No bouncy karaoke, no underlines ("underlined looks very clinical"), no dry-brush swipe.
+  brass). No bouncy karaoke, no underlines in captions ("underlined looks very clinical"; owner, 13.12.26: captions only,
+  straight underline rules under figures in scenes stay), no dry-brush swipe.
 
 ## Sound and voice
 - **Voice:** Qwen3-TTS speaker Ryan, steered dry and deadpan (`engine/studio.py`), ~150 wpm, no hype or upspeak. The
@@ -162,6 +164,8 @@ compression (detail that compresses away is not lift). Signature rituals count a
   buttons. ≥ 45% calm negative space; a real visual turn every ≤ 4.5 s.
 
 ## Never
+- No intentional imperfection (owner, 13.12.26): grit and noir texture that bring cinema into the story, yes;
+  deliberate mistakes, wobbles or "handmade" errors, no.
 3D glossy renders, stock B-roll, neon dark-mode boxes, bouncy captions, CTAs, slogan stamps, chips, teal "success"
 bars, ticks, progress bars, crowded dashboards, frame-0 number spoilers, the loupe, slats, punch-in crops, insert
 shots, handwriting, gold-line re-draws, a red strike line, a still life in noir, cute props.
