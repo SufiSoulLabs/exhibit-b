@@ -9,6 +9,6 @@
     "name": "ep013_trophy_down",
     "prompt": "An antique tarnished brass and aged pewter two-handled loving cup trophy tipped over lying horizontally on its side beside its dark walnut plinth, empty, bound across its mouth with red twine, blank smooth weathered metal with zero engraving and no plaque",
     "seed": 7,
-    "note": "Fix payoff state: trophy shelved and put away"
+    "note": "Fix payoff state: derived from ep013_trophy.png tipped 86 deg CCW on its side in code (PIL) for exact base/handle/ribbon continuity after Critic Pass 1 flagged studio seed-7 shape drift"
   }
 ]
