@@ -182,8 +182,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "So on a hundred thousand at seven percent fees drain forty thousand one fifty-three. Empty trophy.",
-      "caption": "So on *$100,000* at *7%,* fees drain *$40,153.* Empty *trophy.*",
+      "spoken": "So a hundred thousand at seven percent loses forty thousand one fifty-three. Empty trophy.",
+      "caption": "So *$100,000* at 7% loses *$40,153.* Empty *trophy.*",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
