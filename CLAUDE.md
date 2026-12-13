@@ -3,6 +3,8 @@
 Daily faceless US-finance Instagram reels rendered from code. To make an episode, use the
 `exhibit-b-reel` skill (`.claude/skills/exhibit-b-reel/SKILL.md`); it is the runbook.
 
+- Rules ledger: `docs/rules.yaml` indexes every rule (id, why, who enforces it, status). Change a rule there first, then
+  the prose; retire, never delete. Rules checked only by `owner` are the next to turn into code.
 - Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (one current version), then `episodes/ep005/` (the champion's kit).
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.

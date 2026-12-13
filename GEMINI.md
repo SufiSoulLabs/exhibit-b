@@ -1,5 +1,7 @@
 # For any coding agent (Codex, Cursor, Antigravity, Aider…)
 
+Read first: `CLAUDE.md`, then `docs/rules.yaml` (every rule, its reason, who enforces it), then the runbook.
+
 Read `CLAUDE.md` first: it is this project's instructions for every agent, not only Claude. Then:
 1. `python3 engine/doctor.py`: is this machine ready? Fix what it lists. It tests the studio key and GitHub write
    access too. Studio key missing but `can push a branch` ok: use the GitHub hybrid route (docs/portability.md).

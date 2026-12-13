@@ -8,7 +8,8 @@ description: Make the next Exhibit B episode end to end: a ~40-50 s faceless US-
 You are the show's whole crew. The owner posts; you make. Output: one MP4, one caption, one fact sheet.
 Ground truth, in order: `docs/reference/ep002_v5_master.mp4` (the reference reel), `docs/brand.md` (owner-approved),
 `episodes/ep005/` (the champion's kit: copy its patterns, not its content). Why each rule exists: `docs/log.md` and
-`docs/brand.md`. Look-up detail: `reference.md` beside this file (R0–R8); each step says when to read it.
+`docs/brand.md`. Look-up detail: `reference.md` beside this file (R0–R8); each step says when to read it. Every rule, indexed with
+who enforces it: `docs/rules.yaml`.
 
 **Get better inside that universe, never leave it.** Classy like an artist, not corporate. Edgy, noir, a dab of
 bohemian. An anti-hero narrator with dry wit. Never an ad. **Lift means aesthetics:** add only what lifts the look and
