@@ -72,8 +72,9 @@ print("GitHub (pushing your branch; the render-reel fallback)")
 r = run(["git", "push", "--dry-run", "origin", "HEAD:refs/heads/doctor-push-check"])
 ok("can push a branch", bool(r and r.returncode == 0),
    "this agent's GitHub token can't write to the repo: give it contents:write (and actions:write for render-reel), "
-   "or attach the repo with write access in the tool's settings. If `gh api repos/SufiSoulLabs/exhibit-b --jq .permissions.push` "
-   "says true, git is using a different, read-only credential: run `gh auth setup-git` and re-run doctor")
+   "or attach the repo with write access in the tool's settings (Antigravity: a Project with the repo attached). "
+   "`gh api ... .permissions.push` shows your account's role, not the token's scope; don't run `gh auth setup-git` on a "
+   "VM whose gh is a wrapper (it can point git at a logged-out gh)")
 ok("PDF text extraction (pdftotext or pypdf)", bool(shutil.which("pdftotext")) or run([sys.executable, "-c", "import pypdf"]).returncode == 0,
    "apt-get install poppler-utils, or pip install pypdf (runbook step 3: government PDFs)")
 

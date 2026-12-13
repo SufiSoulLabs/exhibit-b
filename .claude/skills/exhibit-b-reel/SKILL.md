@@ -29,7 +29,8 @@ Every episode is premium (ep005's kit). Run every command from the repo root.
 - Outside Claude Code's cloud (full list `docs/portability.md`): `pip install -r requirements.txt`; if
   `node -e "require('playwright')"` fails, `npm i --no-save playwright && npx playwright install --with-deps chromium` (Linux: `--with-deps`
   installs the browser's system libraries; needs sudo); install ffmpeg and poppler-utils; set
-  `EXHIBIT_KEY` in the tool's secret store (never a file or chat); on Windows use WSL or Git Bash.
+  `EXHIBIT_KEY` in the tool's secret store (never a file or chat); give the agent's GitHub token write access to the repo
+  (Antigravity: run inside a Project with the repo attached, as its run reported; a 403 on push = the token, not git); on Windows use WSL or Git Bash.
 - Never work around a session's limits: no deleting logs or run records, no workflows that move data past a blocked
   host, no re-pushing what a safety check refused. Report the block and use the documented fallback.
 - Infrastructure (workflows, CI, anything outside engine/, episodes/, docs/) needs the owner's OK: propose it on a branch.
@@ -294,7 +295,8 @@ owner for their saved copy for sound. Worse anywhere = not shipped; name the one
 - **GitHub fallback** (only when the session can't reach the studio or a browser). Before a voice/props-only run, keep
   `"plan"` out of episode.json or make it plan_check-clean: the workflow runs plan_check whenever a plan exists, and a
   FAIL turns the run red (voice and props are already committed). The token needs contents:write AND actions:write;
-  doctor.py tests the push only, so check `gh workflow run` works before you rely on it. `.github/workflows/render-reel.yml`
+  doctor.py tests the push only, and `gh workflow run` has no dry run: confirm the token's settings grant actions:write
+  before you start. `.github/workflows/render-reel.yml`
   runs voice, props, stills or a full render on GitHub's runner. Inputs: `episode` ("episodes/epNNN"), voice, props,
   stills, `until` (the pre-render gate's partial render: e.g. 8 → a 10-fps strip), `sfx_urls` (extra licensed takes as
   JSON, e.g. {"drip": "<url>"}), and the two burn links (all links read from the event file and masked). A full render
