@@ -5,7 +5,8 @@ name: render-reel
 #   voice:   none | all | 1,3 (lines to (re)voice through the studio; "all" voices every line)
 #   props:   true = generate every prop listed in <episode>/props.json that is not yet in assets/props
 #   commit:  true = commit new vo/ and props back to the branch (the repo stays the source of truth)
-#   stills:  comma list of times = stills only (no full render)
+#   stills:  comma list of times, or "beats" (the layout check) = stills only
+#   full:    true = the full render (never by default: a voice/props run must not start a 15-min render)
 #   until:   seconds = a partial render from 0 plus a 10-fps contact strip of it (the pre-render gate's `--until 8`)
 #   sfx_urls: JSON {"name": "url"} of extra licensed takes (e.g. {"drip": "..."}) -> build/sfx/<name>.wav, never committed
 #   match_url / paper_url: the episode's licensed Epidemic Sound takes (build/sfx_dl), for make_burn.py
@@ -18,8 +19,9 @@ on:
       seed: { description: "Voice / prop seed", default: "7" }
       props: { description: "Generate missing props from props.json", type: boolean, default: false }
       commit: { description: "Commit new voice and props back", type: boolean, default: true }
-      stills: { description: "Stills only, e.g. 0,1.5,6,12 (empty = full render)", default: "" }
+      stills: { description: "Stills only, e.g. 0,1.5,6,12 or beats", default: "" }
       until: { description: "Partial render 0..N s + 10-fps strip, e.g. 8 (empty = off)", default: "" }
+      full: { description: "Full render (otherwise only voice/props/stills/until run)", type: boolean, default: false }
       sfx_urls: { description: 'Extra licensed takes as JSON, e.g. {"drip": "https://..."} (optional)', default: "" }
       match_url: { description: "Licensed match take URL (optional)", default: "" }
       paper_url: { description: "Licensed paper take URL (optional)", default: "" }
@@ -131,7 +133,7 @@ jobs:
           python3 engine/contact.py "$EP/build/reel.mp4" --fps 10 --from 0 --to "$UNTIL"
           mv "$EP/build/reel.mp4" "$EP/build/partial.mp4"
       - name: Render, QC, review copy, contact sheets
-        if: inputs.stills == '' && inputs.until == ''
+        if: inputs.full && inputs.stills == '' && inputs.until == ''
         run: |
           node engine/render.js "$EP"
           B="$EP/build"
