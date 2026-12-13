@@ -6,6 +6,8 @@ In Claude Code, spawn a subagent with this prompt. Anywhere else, open a fresh c
 attach the files, and paste the prompt.
 
 ## Attach
+On a remote VM the owner can't see `build/` (not in git): copy the sheets to the session's viewable folder and paste
+plan_check's output, audit.json and the filled-in prompt inline.
 - Pass 1: the `--stills beats` stills and the 2-s stills, as sheets (`python3 engine/contact.py episodes/epNNN/build/still_*.png`),
   plus plan_check's output and build/audit.json.
 - Pass 2: the reel's 1-fps contact sheet (`python3 engine/contact.py episodes/epNNN/build/reel.mp4`) and

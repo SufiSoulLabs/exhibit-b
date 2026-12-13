@@ -53,6 +53,7 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   stills at both. Copied from ep005: check `sheets[0].x` (left-edge clipping) and the desk still life against the
   caption band on the lines 4–5 stills. ep005's first `oneTake.desk` entry is tied to its line 3: move or drop it when
   your pan moves.
+- `shade` (optional): the day room's edge colour, a deep muted hex from the hero prop; default #2F5947 (brand.md, Look).
 
 ## R5. Voice tuning
 - Re-roll a line: `python3 engine/studio.py voice episodes/epNNN --only N --seed 11`, then 12… (spread ±1.5 s). A
@@ -136,7 +137,8 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
     node engine/render.js episodes/epNNN --stills 0,1.5,…        # ~4 s each; iterate here
     node engine/render.js episodes/epNNN --stills beats          # frame 0, cold open, each line's midpoint + layout report
     node engine/render.js episodes/epNNN --until <s>             # partial render from 0
-    node engine/render.js episodes/epNNN                         # full reel ~7–8 min (begin-frame; CAPTURE=screenshot ~2x slower)
+    node engine/render.js episodes/epNNN                         # full reel ~7–8 min (begin-frame; CAPTURE=screenshot ~2x slower; a
+                                                                  # worker drops to screenshot by itself if begin-frame runs > 5 s a frame)
     node engine/render.js episodes/epNNN --redo 3,4              # or --redo 12.5-18: re-render those frames only
     node engine/render.js episodes/epNNN --audio-only             # then remux:
     ffmpeg -y -i build/reel.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest build/reel_remux.mp4 && mv build/reel_remux.mp4 build/reel.mp4

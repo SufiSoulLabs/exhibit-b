@@ -181,7 +181,7 @@ def main():
                 key = k.split(".")[-1].split("[")[0]
                 if key == "strike" and e["device"] == "verdict_card":
                     continue   # verdict_card's strike is a style (burn, ink, type), not a word
-                if key in WORD_KEYS and isinstance(v, str):
+                if (key in WORD_KEYS or key.endswith("Word")) and isinstance(v, str):   # ep016: custom *Word keys are cue words too
                     if not any(v.lower() in w for w in tl.get(e["line"], [])):
                         fails.append(f"line {e['line']}: cue word '{v}' ({k}) is not spoken in the line")
         # episode-level cue words (ep006 run 2: a bad one passed here and crashed the render)
@@ -320,7 +320,7 @@ def main():
     for e in ep["plan"]:
         for k, v in walk(e["p"]):
             leaf = k.split(".")[-1].split("[")[0]
-            if leaf in WORD_KEYS or leaf in ("file", "seed", "name", "prop"):
+            if leaf in WORD_KEYS or leaf.endswith("Word") or leaf in ("file", "seed", "name", "prop"):
                 continue
             nums = []
             if isinstance(v, str):

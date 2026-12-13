@@ -291,10 +291,15 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
     await Promise.all(Array.from({ length: WORKERS }, async (_, w) => {
       let bf = null;
       if (process.env.CAPTURE !== 'screenshot') bf = await bfPage(port).catch(e => { bfNote = e.message; return null; });
-      const page = bf ? null : await openPage(browser, port);
+      let page = bf ? null : await openPage(browser, port);
       if (w === 0) console.log(bf ? 'capture: begin-frame' : `capture: screenshot${bfNote ? ' (begin-frame unavailable: ' + bfNote + ')' : ''}`);
       for (let k = w; k < todo.length; k += WORKERS) { const f = todo[k], file = path.join(dir, String(f).padStart(5, '0') + '.jpg');
-        if (bf) await bf.shot(f / fps, file); else await shot(page, f / fps, file);
+        if (bf) { const s0 = Date.now(); await bf.shot(f / fps, file);
+          // ep016 (2-vCPU VM, Chromium v1259): begin-frame stalled at ~20 s a frame on SwiftShader. After the first
+          // (warm-up) frame, a frame over 5 s drops this worker to the screenshot path for the rest of the render.
+          if (k >= WORKERS && Date.now() - s0 > 5000) { console.log(`capture: begin-frame too slow (${((Date.now() - s0) / 1000).toFixed(1)}s a frame), worker ${w} -> screenshot`);
+            await bf.close().catch(() => {}); bf = null; page = await openPage(browser, port); } }
+        else await shot(page, f / fps, file);
         if (++done % 300 === 0) console.log(`${done}/${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
       }
       if (bf) await bf.close();
