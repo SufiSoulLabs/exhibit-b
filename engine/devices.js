@@ -1168,11 +1168,12 @@ const DEVICES = {
         extra: `transform-origin:50% 82%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .014).toFixed(4)},${(1 - kk * .028).toFixed(4)})` });
       // Darkroom contact-proof card: two chronological frames (Closing Date inside crop, Due Date outside crop)
       const cropK = mode === 'crop' ? P(t2, tSnap, .26, ease.out) : 1;
-      const barK = mode === 'crop' ? P(t2, tk, .55, ease.out) : 1;
+      const barK = mode === 'crop' ? P(t2, tSnap, .55, ease.out) : 1;
       const barPct = clamp(PR.barPct ?? .30);
       const threshK = mode === 'drop' ? P(t2, tThresh, .32, ease.out) : 0;
       const stampK = mode === 'drop' ? P(t, tStamp, .26) : 0;
       const lockK = mode === 'drop' ? P(t2, tk, .24, ease.out) : 0;
+      const weightK = mode === 'crop' ? P(t, tk, .25) : 1;
       // Corner viewfinder brackets (crimson) snapping around Frame 1
       const brkPad = lerp(18, 0, cropK), bLen = 24, bCol = C.crimson;
       const corner = (pos, b1, b2) => `<div style="position:absolute;${pos};width:${bLen}px;height:${bLen}px;${b1}:4px solid ${bCol};${b2}:4px solid ${bCol}"></div>`;
@@ -1186,7 +1187,7 @@ const DEVICES = {
         (threshK > 0 ? `<div style="position:absolute;left:${threshX.toFixed(1)}%;top:-8px;bottom:-8px;width:4px;background:${C.crimson};transform:scaleY(${threshK.toFixed(3)});transform-origin:50% 50%"></div>` : '') +
         `</div>` +
         `<div style="display:flex;justify-content:space-between;margin-top:8px;${mono(24, mode === 'drop' && threshK > .3 ? C.crimson : C.label, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">` +
-        `<span>${PR.barLeft || '40% USED'}</span><span>${mode === 'drop' && threshK > .3 ? (PR.threshLabel || '30% LINE') : (PR.barRight || '30% WEIGHT')}</span></div>`;
+        `<span>${PR.barLeft || '40% USED'}</span><span style="opacity:${(mode === 'crop' ? lerp(.45, 1, weightK) : 1).toFixed(3)};color:${mode === 'drop' && threshK > .3 ? C.crimson : (mode === 'crop' && weightK > .5 ? C.ink : C.label)}">${mode === 'drop' && threshK > .3 ? (PR.threshLabel || '30% LINE') : (PR.barRight || '30% WEIGHT')}</span></div>`;
       const f1 = `<div style="position:relative;background:#FBF7EE;border:2px solid ${cropK > .5 ? 'rgba(198,40,40,.55)' : 'rgba(22,31,48,.34)'};padding:18px 20px;box-shadow:4px 8px 18px rgba(22,31,48,.13)">${brackets}` +
         `<div style="display:flex;justify-content:space-between;align-items:baseline;${mono(24, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap"><span>${PR.f1Head || 'CLOSING DATE'}</span><span>${PR.f1Tag || 'SNAPPED'}</span></div>` +
         `<div style="${display(54, C.ink)}margin-top:6px;white-space:nowrap">${PR.f1Val || '$4,000 / $10,000'}</div>${gauge}</div>`;
