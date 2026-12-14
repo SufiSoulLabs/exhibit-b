@@ -47,7 +47,7 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - Script strategy (owner 14.12.26) is in the runbook (SKILL.md step 2, rules W9-W13, F4) with plan_check's
   spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W17 (betrayal, one open question, a fix that empowers, never
   fear-mongering; critic-checked) added the same day. Test run 2 is the first run on both.
-- RUNBOOK FROZEN 14.12.26 (git tag `runbook-v1`): the stop rule is met. ep016 v1 = clean run 1, ep017 v1 = clean run 2
+- RUNBOOK FROZEN 14.12.26 (at commit `3428ac2`): the stop rule is met. ep016 v1 = clean run 1, ep017 v1 = clean run 2
   (owner: "I like the video"). ep017 taught F5/F6 (a derived number holds only if its assumption holds; accuracy beats
   impact) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production
   episodes' gaps, logged in the ledger first. Next: the variation menu (10-15 candidates as stills, the owner rates).
