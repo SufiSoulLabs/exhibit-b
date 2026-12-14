@@ -44,15 +44,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   evidence under line 1, then the bust/match ritual, then the reel; A/B vs today's ritual-first via Trial Reels. Blender
   moves (orbit, slow time, dive, pull-back) are also variation-menu candidates. Plates start from our own gouache stills;
   no AI text in plates (type is composited by the engine). Render cost: per-episode shots run on Modal GPUs.
-- Script strategy approved 14.12.26 (owner: "I like this strategy"), NOT yet in the runbook: scripts were too dense
-  (grade 4-6 words, but 10-13 spoken numbers and up to 5 stacked ideas). Rules: (1) one headline number, the one that
-  hurts, said clearly and boxed on screen; (2) at most 3 spoken numbers, rounded ("about"); every other figure only on
-  the document; (3) do the math for the viewer (say the result, never two numbers to compare); (4) two ideas at most;
-  (5) the loss within 3 s, carried by the metaphor object. Keep the props, verdict line, crimson box, short captions,
-  "Otherwise...". Evidence: broadcast news style, Peters' numeracy research, Mayer's coherence/signalling.
-  With it (owner OK 14.12.26): episode.json "figures": {"headline", "screen": [...]}; plan_check FAILs a listed figure
-  not placed in any plan[].p, and a headline not in the voice + a caption highlight + a crimson ruled box; the layout
-  audit flags a listed figure under 19 px. Apply both after ep016's verdict.
+- Script strategy (owner 14.12.26) is in the runbook (SKILL.md step 2, rules W9-W13, F4) with plan_check's
+  spoken-number and figures checks and the audit's 19 px figure flag. Test run 2 is the first run on it.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;

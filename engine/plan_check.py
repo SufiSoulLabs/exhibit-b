@@ -71,6 +71,68 @@ def features(ep):
     return f
 
 
+NUMW = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+           "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion "
+           "percent quarter-million half-million".split())
+GLUE = {"and", "a", "half", "point", "oh"}
+
+
+def spoken_numbers(text):
+    """distinct numbers said aloud: runs of number words (or digits), 'and a half' / 'point' kept inside a run"""
+    ws, runs, cur = re.findall(r"[A-Za-z0-9'%.,-]+", text.lower()), [], []
+    for w in ws:
+        w = w.strip(".,")
+        isn = w in NUMW or w.split("-")[0] in NUMW or re.fullmatch(r"\d[\d,.]*%?", w) is not None
+        if isn or (cur and w in GLUE):
+            cur.append(w)
+        elif cur:
+            runs.append(cur); cur = []
+    if cur:
+        runs.append(cur)
+    runs = [" ".join(r[:-1] if r[-1] in GLUE else r) for r in runs]
+    return list(dict.fromkeys(r for r in runs if r not in GLUE))
+
+
+def norm(x):
+    return re.sub(r"\s+", "", str(x)).lower()
+
+
+def script_checks(ep, epdir, fails, warns):
+    """the script strategy (owner 14.12.26): one headline number, at most 3 spoken, do the math, two ideas, the loss
+    within 3 s; and the figures cut from the voice stay on screen (episode.json "figures")"""
+    said = spoken_numbers(" ".join(l["spoken"] for l in ep["lines"]))
+    if len(said) > 3:
+        fails.append(f"{len(said)} spoken numbers ({', '.join(said[:6])}{'...' if len(said) > 6 else ''}); max 3, rounded: "
+                     "say the one that hurts, do the math for the viewer, leave the rest on the document")
+    fig = ep.get("figures")
+    if not fig or not fig.get("headline"):
+        fails.append('no "figures": {"headline": "<the number that hurts>", "screen": [...the figures shown, not said]}')
+        return
+    head, screen = norm(fig["headline"]), [norm(x) for x in fig.get("screen", [])]
+    placed = " ".join(norm(v) for e in ep["plan"] for _, v in walk(e["p"]) if isinstance(v, str))
+    for f in [head] + screen:
+        if f not in placed:
+            fails.append(f"figure {f} is in figures but never on screen (put it on a document row or a counter)")
+    if not any(head in norm(m) for l in ep["lines"] for m in re.findall(r"\*([^*]+)\*", l.get("caption", ""))):
+        fails.append(f"headline {fig['headline']} is not a caption highlight (*{fig['headline']}*)")
+    rows = set()
+    for e in ep["plan"]:
+        for k, v in walk(e["p"]):
+            if k.endswith("rows") and isinstance(v, list):
+                rows |= {i for i, r in enumerate(v) if isinstance(r, list) and any(head in norm(c) for c in r)}
+    boxed = any(isinstance(v, int) and k.split(".")[-1] == "row" and v in rows and ("box" in k or "marks" in k or "newRow" in k)
+                for e in ep["plan"] for k, v in walk(e["p"])) or any(head in norm(v) for e in ep["plan"]
+                for k, v in walk(e["p"]) if isinstance(v, str) and k.split(".")[-1] in ("tag", "label", "word"))
+    if not boxed:
+        fails.append(f"headline {fig['headline']} gets no crimson ruled box (a box/marks on its row, or a tag/counter)")
+    tlp = epdir / "build/timeline.json"
+    if tlp.exists():
+        l1 = json.loads(tlp.read_text())["lines"][0]
+        hit = [w for w in l1["words"] if spoken_numbers(w["text"])]
+        if not hit or hit[0]["start"] - l1["start"] > 3.0:
+            warns.append("line 1: no number spoken in its first 3 s (the loss within 3 s, carried by the metaphor object)")
+
+
 def kit_checks(ep, epdir, js, fails, warns):
     """the runbook's mechanical rules as checks (12.12.26): a rule the agent must remember is a rule it can forget"""
     lines = ep["lines"]
@@ -352,6 +414,7 @@ def main():
             f"similarity to {x['id']}: {j:.2f} (max {CAT['similarity_max']})")
     kf = []
     kit_checks(ep, epdir, js, kf, warns)
+    script_checks(ep, epdir, kf, warns)
     legacy = any(x["id"] == ep["id"] for x in led["episodes"])
     (warns if legacy else fails).extend(("(made before this check) " if legacy else "") + f for f in kf)
     for w in warns:

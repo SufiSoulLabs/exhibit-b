@@ -36,11 +36,20 @@ built on ONE physical piece of evidence (a pay-stub line, a statement box, a con
 **Shape:** 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict · 3–4 the formula and
 the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the noir payoff · 7 the verdict thesis
 (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
-- **Budget:** ≤ ~110 spoken words, counting every word a number is spoken as; six or more spoken numbers: ≤ ~100.
-  Round decimals in `spoken` where the source allows. A number taking > 1.8 s to say needs a beat inside it or a
-  shorter form. No colons in `spoken` (Ryan stalls).
-- **Hook:** line 1 names the evidence AND its number (ep005: "term line says eighty-four months"), metaphor second,
-  ≤ 14 words; its tail fits the kinetic `hit` (≤ ~14 characters). The payoff number is spoken by ~15 s.
+- **Few numbers, said simply (owner, 14.12.26: the scripts were too dense to follow by ear; plan_check FAILS these).**
+  Viewers keep one number, not ten; the documents keep the rest, so the reel still looks forensic.
+  1. **One headline number:** the one that hurts. Said clearly, a caption highlight, a crimson ruled box on screen.
+  2. **At most 3 spoken numbers in the reel, rounded** ("about fourteen thousand"). Every other figure lives only on
+     the document or a counter.
+  3. **Do the math for the viewer:** say the result ("two extra years of payments"), never two numbers to compare.
+  4. **Two ideas at most:** what they think is happening, and what is. Cut every other concept.
+  5. **The loss within 3 s,** carried by the metaphor object.
+  Declare them: `"figures": {"headline": "$14,000", "screen": ["$41,705", "7.17%"]}`. plan_check FAILS a listed
+  figure never placed on screen, and a headline with no caption highlight or box; the layout audit flags a listed
+  figure under 19 px. ≤ ~110 spoken words. A number taking > 1.8 s to say needs a shorter form. No colons in `spoken`.
+- **Hook:** line 1 states the loss with the headline number and names the evidence (ep005 rewritten: "That 84-month
+  car loan? Five years in, you still owe fourteen thousand."), ≤ 14 words; its tail fits the kinetic `hit`
+  (≤ ~14 characters).
 - Sketch three story shapes (a different villain or way in each) and drop the first: it's usually the cliché.
 - Withhold the label (Roth, ESPP, APR) until the evidence and villain have hooked; name it when it pays off.
 - Lines connect by BUT, SO or EXCEPT, never "and then". Open a second question before the slash (line 4 or 5).

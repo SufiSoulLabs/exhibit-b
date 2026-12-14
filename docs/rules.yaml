@@ -65,8 +65,14 @@ documents:
 
 script:
   - {id: W1, rule: "8 lines in the house shape; 38-44 s of voice; each line under 7 s and at least 2.0 words/s", why: brand, check: plan_check, where: skill}
-  - {id: W2, rule: "Hook names the evidence and its number, <= 14 words", why: ep015, check: plan_check, where: skill}
-  - {id: W3, rule: "<= ~110 spoken words (<= ~100 with six or more numbers)", why: ep015, check: owner, where: skill}
+  - {id: W2, rule: "Hook states the loss with the headline number and names the evidence, <= 14 words", why: ep015, check: plan_check, where: skill}
+  - {id: W3, rule: "<= ~110 spoken words", why: ep015, check: owner, where: skill}
+  - {id: W9, rule: "One headline number (the one that hurts): said, a caption highlight, a crimson ruled box; declared in figures.headline", why: owner 14.12.26 scripts too dense, check: plan_check, where: skill}
+  - {id: W10, rule: "At most 3 spoken numbers in the reel, rounded; every other figure only on screen", why: owner 14.12.26; broadcast style, Peters numeracy, Mayer coherence, check: plan_check, where: skill}
+  - {id: W11, rule: "Do the math for the viewer: say the result, never two numbers to compare", why: owner 14.12.26; Peters numeracy, check: critic, where: skill}
+  - {id: W12, rule: "Two ideas at most per reel", why: owner 14.12.26; Mayer coherence, check: critic, where: skill}
+  - {id: W13, rule: "The loss within 3 s, carried by the metaphor object", why: owner 14.12.26; hook practice, check: plan_check, where: skill}
+  - {id: F4, rule: "Every figure in figures.screen is placed on screen; none renders under 19 px", why: owner 14.12.26, check: plan_check, where: skill}
   - {id: W4, rule: "No CTA, slogans, hype, 'Did you know', AI-giveaway words", why: brand, check: plan_check, where: skill}
   - {id: W5, rule: "No colons in spoken (the voice stalls)", why: ep015, check: plan_check, where: skill}
   - {id: W6, rule: "Two dry-wit punch words per episode", why: brand, check: owner, where: skill}

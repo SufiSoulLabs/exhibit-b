@@ -94,9 +94,15 @@ function audit() {
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     if (n.nodeValue.trim().length < 2 || !shown(n.parentElement)) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); const b = conv(rg.getBoundingClientRect());
-    if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: n.nodeValue.trim().slice(0, 24), ...b });
+    // fs: the type size as seen (computed size x every transform on the way up: camera zoom, scale-ins)
+    const el = n.parentElement, sc = el.offsetWidth ? el.getBoundingClientRect().width * k / el.offsetWidth : 1;
+    if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: n.nodeValue.trim().slice(0, 24), full: n.nodeValue.replace(/\s/g, ''), fs: parseFloat(getComputedStyle(el).fontSize) * sc, ...b });
   }
   texts.forEach(b => { if (frac(b) > .6 && frac(b) < .999) flags.push(`text "${b.s}" cut by the frame edge`); });
+  // the figures cut from the voice must stay readable on screen (owner 14.12.26): no listed figure under 19 px type
+  const FIG = (window.EP && EP.figures) ? [EP.figures.headline, ...(EP.figures.screen || [])].map(f => String(f).replace(/\s/g, '')) : [];
+  texts.forEach(b => { if (frac(b) > .9 && b.fs < 18.5 && FIG.some(f => b.full.includes(f)))
+    flags.push(`figure "${b.s}" is ${b.fs.toFixed(1)} px type on screen (19 px minimum)`); });
   // Instagram draws its like / comment / share buttons over the right edge, about x 975+ and y 1000-1750
   texts.forEach(b => { if (frac(b) > .9 && b.x + b.w > 975 && b.y + b.h > 1000 && b.y < 1750)
     flags.push(`text "${b.s}" under Instagram's buttons (right edge x ${Math.round(b.x + b.w)})`); });
