@@ -8,6 +8,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (one current version), then `episodes/ep005/` (the champion's kit).
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.
+  ep016 v1 (commit `69e30d5`; owner 14.12.26: "the new alternative champion, the floor", 7.5–8/10) is the floor and the
+  first reel on the 13.12.26 colour. It is also clean test run 1 of 2 (owner's verdict given).
 - Stay inside that universe. Artist-classy, noir, a dab of bohemian, an anti-hero's dry wit. Never an ad.
 - Voice and props come from the Modal studio (`engine/modal_app.py`, deployed by GitHub Actions) via `engine/studio.py`.
   Its key is injected by the cloud environment's network proxy: never ask for it, print it, or commit it.

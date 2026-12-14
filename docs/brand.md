@@ -25,7 +25,9 @@ compression (detail that compresses away is not lift). Signature rituals count a
 0, a visible change every 3–5 s, voice ≤ 44 s) are the floor under the aesthetics.
 
 ## The bar
-- **Champions (owner, 12.07.26):** the ep002 v5 reference reel and ep005 v17 (commit `ecc0176`). Every new reel is at
+- **Champions (owner, 12.07.26):** the ep002 v5 reference reel and ep005 v17 (commit `ecc0176`). **ep016 v1 (owner,
+  14.12.26: "the new alternative champion, the floor", 7.5–8/10; commit `69e30d5`) is the floor:** the first reel on the
+  13.12.26 colour; nothing ships below it. Every new reel is at
   least as good on every axis (story, mascot, paper motion, type, sound, voice, no static, no collisions) and better
   on at least one. Worse anywhere: it doesn't ship. We aim for 10.
 

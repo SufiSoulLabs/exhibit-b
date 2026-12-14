@@ -11,7 +11,7 @@
 
 ground_truth:
   - {id: G1, rule: "Ground truth in order: the reference reel ep002 v5, then brand.md, then ep005 (copy patterns, not content)", why: owner 12.07.26, check: owner, where: CLAUDE.md}
-  - {id: G2, rule: "Champions are the bar: ep002 v5 and ep005 v17. Every reel is at least as good on every axis and better on one; worse anywhere does not ship", why: owner 12.07.26, check: critic, where: brand}
+  - {id: G2, rule: "Champions are the bar: ep002 v5 and ep005 v17; ep016 v1 (commit 69e30d5, owner 14.12.26, 7.5-8/10) is the floor. Every reel is at least as good on every axis and better on one; worse anywhere does not ship", why: owner 12.07.26, check: critic, where: brand}
   - {id: G3, rule: "Lift means aesthetics on a phone after IG compression; >10% lift changes are applied without asking", why: owner 12.06.26, check: owner, where: brand}
   - {id: G4, rule: "Stay inside the universe: artist-classy, noir, a dab of bohemian, an anti-hero's dry wit. Never an ad", why: owner, check: critic, where: brand}
   - {id: G5, rule: "No intentional imperfection: grit that serves the story yes, deliberate wobbles or errors no", why: owner 13.12.26, check: critic, where: brand}
