@@ -1,0 +1,13 @@
+[
+  {
+    "name": "ep018_funnel",
+    "prompt": "an antique tarnished brass apothecary funnel with a rolled rim, slim tapered spout pointing straight down, small side brass ring loop tied with a short frayed red twine, upright front three-quarter view, matte worn patina, blank metal surfaces with no letters or numbers, no tag, no shadow",
+    "seed": 7,
+    "note": "Villain prop: pours accrued unpaid student-loan interest straight into principal at the end of deferment. Post-processed in PIL: 15% desaturation (ImageEnhance.Color 0.85, mean_sat 0.650 -> 0.576) to match matte gouache palette."
+  },
+  {
+    "name": "ep018_funnel_inverted",
+    "derived_from": "ep018_funnel",
+    "note": "Derived locally in PIL from desaturated ep018_funnel.png by rotating +73.0 deg CCW so both rim and spout sit flush (diff=0 px) on the desk surface on its side, bottom-aligned on a 779x779 square canvas, for line 8 refile_document."
+  }
+]
