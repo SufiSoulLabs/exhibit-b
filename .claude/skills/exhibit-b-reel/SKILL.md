@@ -39,6 +39,7 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **Few numbers, said simply (owner, 14.12.26: the scripts were too dense to follow by ear; plan_check FAILS these).**
   Viewers keep one number, not ten; the documents keep the rest, so the reel still looks forensic.
   1. **One headline number:** the one that hurts. Said clearly, a caption highlight, a crimson ruled box on screen.
+     If the honest number is smaller, use the smaller one: accuracy beats impact (ep017).
   2. **At most 3 spoken numbers in the reel, rounded** ("about fourteen thousand"). Every other figure lives only on
      the document or a counter.
   3. **Do the math for the viewer:** say the result ("two extra years of payments"), never two numbers to compare.
@@ -216,6 +217,7 @@ Commands, background running, redo and scans: R8. While the full render runs, wr
   lines of substance, no CTA, ≤ 5 hashtags. Strip AI tells from it and the fact sheet (Claude: the ig-human skill;
   elsewhere blader/humanizer's 26 patterns): no em dashes, no "not just X, it's Y".
 - Fact sheet: sources and arithmetic, doubts at the top, any highlight comparison flagged.
+  A doubt that touches a spoken or boxed number stops delivery: fix the line, or the owner OKs it in writing (ep017).
 - Suggest a Trial Reel with Instagram's "Upload at highest quality" on; watch skip rate, average watch time, sends, saves.
 - Commit the episode sources (not MP4s, not build/ except timeline.json); update `docs/log.md`; tick the topic in
   `docs/topics.md`; `python3 engine/plan_check.py episodes/epNNN --record` (again after a redelivery that changes the

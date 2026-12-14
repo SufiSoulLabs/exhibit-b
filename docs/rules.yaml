@@ -89,6 +89,7 @@ facts:
   - {id: F2, rule: "Every on-screen number (anywhere in plan, refilled rows and labels included) is in a caption, a source quote or math; math formulas evaluate", why: ep016, check: plan_check, where: skill}
   - {id: F3, rule: "Rounding between voice, caption and document is fine; one number, one value", why: owner 13.12.26, check: owner, where: skill}
   - {id: F5, rule: "A derived number only holds if a source says its inputs stay true over the span; otherwise say the sourced number as it stands, qualified", why: ep017 ($31,000 from year-one renewable term x 20), check: critic, where: skill}
+  - {id: F6, rule: "Accuracy beats impact: if the honest headline number is smaller, use it. A fact-sheet doubt touching a spoken or boxed number stops delivery until fixed or OKd by the owner", why: ep017, check: critic, where: skill}
 
 captions:
   - {id: C1, rule: "3-4 words a chunk, one highlight per chunk (crimson or brass), words rise into place; numbers as words in spoken, digits in caption", why: brand, check: plan_check, where: brand}
