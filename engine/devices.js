@@ -129,8 +129,9 @@ const DEVICES = {
         [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .88 }), .04]], c.end));
       const g = P(t, c.start, Math.min(.6, Math.max(.2, tb - .06 - c.start)), ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
       const ins = p.insert === true && t >= tb - .04 && t < ts - .12;
+      const [ax, ay] = p.arrowTo || [100, 80];
       return insertWin(L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
-          inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + (p.arrowDy ?? 74), pr.x + 100, pr.y + 80, -50, { dash: true }))) +
+          inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + (p.arrowDy ?? 74), pr.x + ax, pr.y + ay, p.arrowCurve ?? -50, { dash: true }))) +
         (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
         L(cm, 1.03, prop(pr.img || pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 })), ins, tb - .04);
     },
@@ -1416,12 +1417,13 @@ const DEVICES = {
         const bw = p.box && p.box.word;
         const tBox = bw ? at(c, bw) : 1e9;
         const shotKeys = [[c.start, frame(...A, { fill: .93 }), .05],
-          ...(bw ? [[tBox - .05, frame(80, 310, 890, 1155, { fill: .95 }), .04]] : []),
+          ...(bw ? [[tBox - .05, frame(A[0] + 8, A[1] + 15, A[2] - 8, A[3] - 10, { fill: .95 }), .04]] : []),
           ...(p.cut ? [[at(c, p.cut.word) - .05, frame(...(p.cut.frame || [85, 315, 885, 1155]), { fill: .96 }), .04]] : [])]
           .sort((a, b) => a[0] - b[0]);
         const cm = camAt(t, shots(shotKeys, c.end));
-        const haze = `<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg, rgba(255,216,158,.22) 0%, rgba(255,196,126,.10) 24%, rgba(4,6,14,.22) 52%, rgba(4,6,14,.62) 100%)"></div>`;
-        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 580px 500px at 265px 525px, rgba(255,198,132,.32), rgba(255,168,96,.10) 44%, rgba(4,6,14,0) 74%)"></div>`;
+        const haze = `<div style="position:absolute;inset:-60px;pointer-events:none;background:linear-gradient(112deg, rgba(255,216,158,.22) 0%, rgba(255,196,126,.10) 24%, rgba(4,6,14,.22) 52%, rgba(4,6,14,.62) 100%)"></div>`;
+        const pcx = B.x + B.w * .50, pcy = B.y + B.w * .65;
+        const pool = `<div style="position:absolute;left:${(pcx - 650).toFixed(0)}px;top:${(pcy - 580).toFixed(0)}px;width:1300px;height:1160px;pointer-events:none;background:radial-gradient(ellipse 580px 500px at 650px 580px, rgba(255,198,132,.32), rgba(255,168,96,.10) 44%, rgba(4,6,14,0) 74%)"></div>`;
         const rowHits = (p.rows || []).filter(r => r.word).map(r => at(c, r.word));
         const hits = [...rowHits, tBox, tk].filter(x => x < 1e8);
         const joinK = rowHits[0] ? P(t, rowHits[0], .38, ease.out) : 0;
@@ -1452,7 +1454,7 @@ const DEVICES = {
         const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.14em;')}">${K.label}</div>` +
           `<div style="${display(K.size || 174, C.cream)}margin-top:4px;white-space:nowrap">${valStr}</div>` +
           (p.assumes ? `<div style="${mono(24, '#D5DFEE', 'font-weight:600;letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .35, .3).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
-        return L(cm, 1, haze + pool + obj + nGlint + slipCard) + L(cm, 1.04, num);
+        return haze + L(cm, 1, pool + obj + nGlint + slipCard) + L(cm, 1.04, num);
       }
       const PR = p.pour || {}, mode = PR.mode || 'pour';
       const CA = p.cardAt || { x: 155, y: 635, w: 660 };
