@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copied 13.12.26 from SufiSoulLabs/social-media-video-agent scripts/voice_align.py (owner's repo, retired).
-# For CLAUDE.md to-do (1): local CPU Parakeet word alignment. Not wired into the pipeline yet.
+# Issue #5 (speech-recognition check): local CPU Parakeet word alignment. Not wired into the pipeline yet.
 """Local $0/mo Neural TTS (Kokoro-82M ONNX) & Forced Word Alignment (Parakeet TDT int8).
 
 Runs in-process when kokoro_onnx/sherpa_onnx are importable in the current interpreter,

@@ -5,7 +5,7 @@ dry wit, every number sourced.
 
 Start here:
 
-- `CLAUDE.md`: the standing decisions, the champions and what is next.
+- `CLAUDE.md`: the standing rules and the bar. Open work: GitHub Issues (`now`, `next`, `later`).
 - `.claude/skills/exhibit-b-reel/SKILL.md`: the runbook (steps), with `reference.md` beside it (look-up detail).
 - `docs/rules.yaml`: every rule, why it exists and what enforces it (plan_check, the layout audit, qc, the critic or the owner).
 - `docs/brand.md`: the brand card. `docs/reference/ep002_v5_master.mp4` and `episodes/ep005` (commit `ecc0176`): the champions.
