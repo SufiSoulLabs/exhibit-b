@@ -124,8 +124,8 @@
     {
       "id": 3,
       "act": 1,
-      "spoken": "But unsubsidized interest runs daily. One year on pause adds eighteen hundred.",
-      "caption": "But *unsubsidized* interest runs *daily.* One year on pause adds *$1,800.*",
+      "spoken": "With an unsubsidized loan, it runs daily. A year on pause adds eighteen hundred.",
+      "caption": "With an *unsubsidized* loan, it runs *daily.* A year on pause adds *$1,800.*",
       "seam": "left",
       "shot": {
         "key": {
