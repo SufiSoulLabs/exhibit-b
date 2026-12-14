@@ -40,3 +40,4 @@ payoffs, Britannica on Chekhov's gun, explainer-motion guides on visual metaphor
 | hourglass | idle cash earning 0.01% while the bank collects the Fed rate (ep012; upright in acts 1–2, tipped on its side and stopped in the fix) |
 | tarnished brass trophy | paying active-management fees upfront for market-beating skill that rarely arrives (ep013; upright in acts 1–3, tipped on its side in the fix) |
 | folding bellows camera | the bureau's balance snapshot taken at statement closing, 21 days before the due date (ep016; tilts and snaps in acts 1–2, lit in noir in act 3, turned away resting on its back in the fix) |
+| antique brass padlock | extra whole-life premiums locked inside the insurer's reserve (ep017; arrives open on summon and line 3, snaps shut on "locks" in act 2, stays locked in noir, returns visibly unlatched on its side in the fix) |

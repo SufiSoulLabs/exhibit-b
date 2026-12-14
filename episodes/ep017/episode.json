@@ -39,9 +39,9 @@
   },
   "kinetic": [
     [
-      ["That policy", "lead", true],
-      ["illustration", "big"],
-      ["locks", "lead", true],
+      ["That", "lead"],
+      ["policy", "big", true],
+      ["illustration locks", "lead", true],
       ["$31,000.", "hit"]
     ],
     [
@@ -117,15 +117,7 @@
           "y": 30,
           "r": 70
         },
-        "mascot": {
-          "x": -40,
-          "y": 1035,
-          "w": 350,
-          "front": true,
-          "blur": 1.2,
-          "trace": false,
-          "flip": true
-        }
+        "mascot": false
       }
     },
     {
@@ -274,15 +266,17 @@
       "device": "summon_prop",
       "p": {
         "box": {
-          "word": "extra",
+          "word": "padlock",
           "row": 2
         },
+        "arrowDy": 0,
         "prop": {
           "name": "ep017_padlock",
-          "word": "padlock",
-          "w": 320,
-          "x": 630,
-          "y": 865,
+          "img": "ep017_padlock_open",
+          "word": "keeps",
+          "w": 330,
+          "x": 625,
+          "y": 830,
           "job": "metaphor"
         }
       }
@@ -293,21 +287,23 @@
       "p": {
         "meter": {
           "name": "ep017_padlock",
-          "x": 370,
-          "y": 865,
-          "w": 340,
+          "img": "ep017_padlock_open",
+          "x": 267,
+          "y": 665,
+          "w": 545,
           "job": "metaphor"
         },
         "head": {
           "word": "7×",
           "kicker": "NAIC AGE-35 EXAMPLE",
           "text": "7.2× COST",
-          "y": 355,
+          "y": 266,
           "size": 112
         },
-        "w": 680,
-        "y0": 515,
-        "gap": 105,
+        "w": 660,
+        "y0": 394,
+        "gap": 74,
+        "scale": 1.0,
         "strips": [
           {
             "word": "whole",
@@ -329,13 +325,13 @@
           }
         ],
         "cam": [
-          [110, 340, 970, 1185, 0.92],
-          [110, 340, 970, 1185, 0.95]
+          [100, 260, 980, 1215, 0.99],
+          [100, 260, 980, 1215, 1.01]
         ],
         "fig": {
           "word": "coverage.",
           "text": "SOURCE · NAIC CONSUMER GUIDE",
-          "y": 835
+          "y": 626
         }
       }
     },
@@ -345,17 +341,18 @@
       "p": {
         "prop": {
           "name": "ep017_padlock",
-          "x": 315,
-          "y": 265,
-          "w": 450,
+          "openName": "ep017_padlock_open",
+          "x": 270,
+          "y": 165,
+          "w": 540,
           "job": "metaphor"
         },
         "cardAt": {
           "x": 185,
-          "y": 730,
+          "y": 655,
           "w": 660
         },
-        "frame": [125, 270, 905, 1095],
+        "frame": [125, 220, 905, 1020],
         "count": {
           "word": "difference",
           "value": 1550
@@ -373,8 +370,8 @@
           },
           "head": "POLICY RESERVE // NAIC EXAMPLE",
           "bigVal": "$1,550/YR",
-          "subLeft": "YR 1–2 STATUTORY MIN",
-          "subRight": "$0",
+          "subLeft": "",
+          "subRight": "",
           "lawLeft": "NAIC MODEL 808",
           "lawRight": "3 FULL YEARS MIN",
           "tagText": "LOCKED SURPLUS"
@@ -388,23 +385,24 @@
         "enter": false,
         "prop": {
           "name": "ep017_padlock",
-          "x": 315,
-          "y": 265,
-          "w": 450,
+          "x": 270,
+          "y": 165,
+          "w": 540,
           "job": "metaphor"
         },
         "cardAt": {
           "x": 185,
-          "y": 730,
+          "y": 655,
           "w": 660
         },
-        "frame": [125, 270, 905, 1095],
+        "frame": [115, 210, 915, 1020],
         "cut": {
           "word": "borrowing",
-          "frame": [145, 285, 885, 1080]
+          "frame": [155, 240, 875, 1010]
         },
         "count": {
           "word": "$31,000",
+          "from": 1550,
           "value": 31000,
           "hot": true
         },
@@ -432,15 +430,15 @@
         "noir": true,
         "prop": {
           "name": "ep017_padlock",
-          "x": 95,
-          "y": 315,
-          "w": 270,
+          "x": 46,
+          "y": 148,
+          "w": 440,
           "job": "metaphor"
         },
         "slipHead": "DEATH CLAIM // STANDARD WHOLE LIFE",
         "slipAt": {
           "x": 120,
-          "y": 560,
+          "y": 580,
           "w": 735
         },
         "rows": [
@@ -456,22 +454,22 @@
           }
         ],
         "box": {
-          "word": "$0"
+          "word": "value."
         },
-        "numY": 885,
+        "numY": 900,
         "count": {
-          "word": "$0",
+          "word": "gets",
           "label": "CASH VALUE PAID AT DEATH",
           "value": 0,
           "text": "$0",
           "size": 174
         },
         "cut": {
-          "word": "$0",
-          "frame": [95, 365, 880, 1145]
+          "word": "gets",
+          "frame": [90, 325, 885, 1155]
         },
         "assumes": "NAIC CONSUMER GUIDE · STANDARD POLICY",
-        "frame": [75, 335, 900, 1165]
+        "frame": [68, 290, 905, 1175]
       }
     },
     {
@@ -513,13 +511,15 @@
         },
         "prop": {
           "name": "ep017_padlock",
-          "img": "ep017_padlock_flat",
+          "img": "ep017_padlock_open_flat",
           "word": "padlock,",
-          "x": 655,
-          "y": 825,
-          "w": 295,
+          "x": 455,
+          "y": 850,
+          "w": 285,
           "job": "payoff"
         },
+        "pullFrame": [92, 420, 810, 1135],
+        "pullFill": 0.99,
         "clear": "otherwise",
         "docAt": {
           "x": 100,
@@ -572,12 +572,12 @@
         "y": 1010,
         "w": 300,
         "rot": -5,
-        "lines": [3]
+        "lines": [2, 3]
       },
       {
-        "x": 4330,
-        "y": 1130,
-        "w": 300,
+        "x": 4345,
+        "y": 935,
+        "w": 250,
         "rot": -5
       },
       {
@@ -595,10 +595,9 @@
       "w": 265,
       "flip": true,
       "blur": 0,
-      "lines": [1, 2],
+      "lines": [1],
       "show": [
-        [1, null, "padlock"],
-        [2, "padlock", null]
+        [1, null, "padlock"]
       ]
     },
     "sheets": [
