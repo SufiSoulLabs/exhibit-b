@@ -1,0 +1,20 @@
+[
+  {
+    "name": "ep017_padlock",
+    "prompt": "an antique tarnished brass and dark iron padlock, closed arched shackle, heavy weathered brass body with a dark iron keyhole plate and subtle folk botanical engraving, upright front three-quarter view, blank surfaces with no letters or numbers, no tag, no shadow",
+    "seed": 7,
+    "note": "Villain prop: locks away the extra whole-life premium while the insurer holds the key to the cash value. Post-processed in PIL: muted two tiny red-orange right-rim specular streaks, desaturated 15%, and padded onto a unified 880x880 canvas aligned pixel-for-pixel with ep017_padlock_open."
+  },
+  {
+    "name": "ep017_padlock_open",
+    "prompt": "derived in PIL from ep017_padlock.png (steel shackle lifted 126px out of the right catch socket with recessed dark socket rim and extended left steel post on unified 880x880 canvas so brass body coordinates match locked state pixel-for-pixel)",
+    "seed": 7,
+    "note": "Open-shackle state for Lines 2-3 and Line 4 entry; snaps shut to ep017_padlock on 'locks' at 18.1s."
+  },
+  {
+    "name": "ep017_padlock_open_flat",
+    "prompt": "derived in PIL from ep017_padlock_open.png (rotated -88 deg lying flat on its side, shackle visibly unlatched and open, bottom-aligned on square canvas for Line 8 fix payoff)",
+    "seed": 7,
+    "note": "Fix payoff pose: visibly unlatched and set aside when refiling to level term."
+  }
+]
