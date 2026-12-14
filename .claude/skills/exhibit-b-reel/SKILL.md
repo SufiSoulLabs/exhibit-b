@@ -101,6 +101,10 @@ goes at the top of the fact sheet. Hosts, PDFs, filings, documents on screen: R3
 - Mixed data years: say the year on screen and in the caption. A derived figure's definition matches what the screen
   implies. Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
   assumption also as a small mono line on screen.
+- **A derived number only holds if its assumption holds** (ep017: NAIC's $250 is year-one renewable term, which rises
+  yearly, so $1,550 × 20 = $31,000 overstated the gap). Before you multiply over time, add, or compare, a source must
+  say the input stays true for that span. If none does, use the sourced number as it stands ("$1,550 a year") and
+  qualify it in the voice ("at thirty-five"). A caveat in the fact sheet does not fix a number the voice states as fact.
 
 ## 4. Episode files
 Copy `episodes/ep005/episode.json` (always ep005: a copy of the newest fails similarity) into `episodes/epNNN/` and
