@@ -59,21 +59,16 @@ documents:
 
 script:
   - {id: W1, rule: "8 lines in the house shape; 32-44 s of voice (floor lowered 14.12.26 for fewer spoken numbers); each line under 7 s and at least 2.0 words/s", why: brand, check: plan_check, where: skill}
-  - {id: W2, rule: "Hook states the loss with the headline number and names the evidence, <= 14 words", why: ep015, check: plan_check, where: skill}
+  - {id: W2, rule: "Heard, not seen (the screen-off test): before any voice is made, a fresh reader gets only the spoken lines and answers by quoting them: which document; what do I lose (one amount, over what time or condition; two numbers to compare is not one result); why, in one sentence, and which line answers the question lines 1-2 raise; what do I do tomorrow; what would I type forwarding it (the send line is the key). It flags lines with two ideas, lines no one would say aloud, lines that do not follow, and metaphor lines a listener cannot decode. PASS: the document, the loss and the action are quoted, and at most 2 lines are flagged. Code part: the hook names the evidence and the loss in <= 14 words. Reference script: ep002", why: "owner 14.12.26 (the scripts were always dense by ear; ep018); calibrated blind twice: ep002 passes, ep005/016/017/018 fail, ranking stable", check: "critic (screen-off pass, docs/critic_prompt.md) + plan_check (hook length, send line present)", where: skill}
   - {id: W3, rule: "<= ~110 spoken words", why: ep015, check: plan_check, where: skill}
   - {id: W9, rule: "One headline number (the one that hurts): said, a caption highlight, a crimson ruled box; declared in figures.headline", why: owner 14.12.26 scripts too dense, check: plan_check, where: skill}
   - {id: W10, rule: "At most 3 spoken numbers in the reel, rounded; every other figure only on screen", why: owner 14.12.26; broadcast style, Peters numeracy, Mayer coherence, check: plan_check, where: skill}
-  - {id: W11, rule: "Do the math for the viewer: say the result, never two numbers to compare", why: owner 14.12.26; Peters numeracy, check: critic, where: skill}
-  - {id: W12, rule: "Two ideas at most per reel", why: owner 14.12.26; Mayer coherence, check: critic, where: skill}
   - {id: W13, rule: "The loss within 3 s, carried by the metaphor object", why: owner 14.12.26; hook practice, check: plan_check, where: skill}
   - {id: W14, rule: "A betrayal: the topic is a responsible choice that backfires; indignation in the viewer, delivered dry", why: owner 14.12.26; Berger & Milkman high-arousal sharing, check: critic, where: skill}
-  - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", why: owner 14.12.26; Loewenstein information gap, check: critic, where: skill}
-  - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", why: owner 14.12.26; Berger & Milkman (positive, useful content shared more), check: critic, where: skill}
   - {id: F4, rule: "Every figure in figures.screen is placed on screen (size: X1)", why: owner 14.12.26, check: plan_check, where: skill}
   - {id: W4, rule: "Register: the narrator is a dry insider who plays the game. Any other register is a defect. Known failures: salesman (a CTA, slogans, hype, 'Did you know', AI-giveaway words), alarmist (scare words, worst cases, outrage, a conspiracy tone; facts sourced, voice cool), coach or teacher (encouragement, a lesson voice)", why: "brand; owner 14.12.26 (W14-W16 must not pull the voice out of the anti-hero)", check: "plan_check (phrase lists) + critic (the rest)", where: skill}
   - {id: W5, rule: "spoken is exactly what the voice reads aloud: words only; no digits, symbols ($ % / &), colons, abbreviations or parentheses (the voice stalls or misreads: colons, ep015); numbers written as words", why: ep015, check: plan_check, where: skill}
   - {id: W6, rule: "Two dry-wit punch words per episode", why: brand, check: plan_check, where: skill}
-  - {id: W7, rule: "A send test: who would this be sent to, and what would they type", why: skill, check: plan_check, where: skill}
   - {id: W8, rule: "Every cue word (any key named word or ending in Word) is spoken in its line", why: ep006 crash, check: plan_check, where: skill}
 
 facts:
@@ -126,3 +121,8 @@ retired:
   - {id: N3, rule: "Nothing covers him: no paper, prop, caption or foreground object overlaps him; he leaves by a cut, never a fade", status: "merged 14.12.26 into X1 (covering) and P10 (exit) (a rule solves the whole class)"}
   - {id: L5, rule: "At most one light event per reel, only when the script implies a light source", status: "merged 14.12.26 into L3 (a rule solves the whole class)"}
   - {id: P6, rule: "Every prop is recorded in props.json and present in assets/props", status: "merged 14.12.26 into R3 (a rule solves the whole class)"}
+  - {id: W7, rule: "A send test: who would this be sent to, and what would they type", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
+  - {id: W11, rule: "Do the math for the viewer: say the result, never two numbers to compare", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
+  - {id: W12, rule: "Two ideas at most per reel", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
+  - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
+  - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}

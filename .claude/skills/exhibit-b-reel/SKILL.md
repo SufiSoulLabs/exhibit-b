@@ -42,9 +42,7 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
      If the honest number is smaller, use the smaller one (F5).
   2. **At most 3 spoken numbers in the reel, rounded** ("about fourteen thousand"). Every other figure lives only on
      the document or a counter.
-  3. **Do the math for the viewer:** say the result ("two extra years of payments"), never two numbers to compare.
-  4. **Two ideas at most:** what they think is happening, and what is. Cut every other concept.
-  5. **The loss within 3 s,** carried by the metaphor object.
+  3. **The loss within 3 s,** carried by the metaphor object.
   Declare them: `"figures": {"headline": "$14,000", "screen": ["$41,705", "7.17%"]}`. plan_check FAILS a listed
   figure never placed on screen, and a headline with no caption highlight or box; the layout audit flags a listed
   figure under 19 px. ≤ ~110 spoken words. A number taking > 1.8 s to say needs a shorter form. No colons in `spoken`.
@@ -54,21 +52,17 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **Gripping, never fear-mongering (owner, 14.12.26; Berger & Milkman on sharing, Loewenstein on curiosity):**
   1. **A betrayal:** frame the topic as a responsible choice that backfires ("you pay in full; the report still says
      40%"). Indignation in the viewer, delivered dry by the narrator. A topic with no betrayal is a weak topic.
-  2. **One open question** in lines 1–2, answered at the slash into noir. Only one, and the answer must be honest.
-  3. **The fix leaves them smart and in control,** never doomed: the last thing they feel is "now I know".
   Never fear-mongering: no "you're being robbed", no worst-case scaremongering, no outrage words. The facts are
   sourced and the voice stays cool; the viewer supplies the anger. Optional: one sourced line on who gains from the
   mistake (an incentive, never a conspiracy).
-  4. **Insider, not coach:** the fix and the math are said by someone who plays the game, never a cheerful coach or a
+  2. **Insider, not coach:** the fix and the math are said by someone who plays the game, never a cheerful coach or a
      patient teacher. No encouragement ("you've got this"), no lesson voice ("every extra month means more interest").
      Yes: "Take the shortest term you can carry. The dealer won't mention it. Now you know why."
 - Sketch three story shapes (a different villain or way in each) and drop the first: it's usually the cliché.
 - Withhold the label (Roth, ESPP, APR) until the evidence and villain have hooked; name it when it pays off.
-- Lines connect by BUT, SO or EXCEPT, never "and then".
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats (`"punch": ["word"]`).
 - Never a CTA, slogans, hype, "Did you know", AI-giveaway words (plan_check FAILS them).
-- **Send test:** `"send": {"to": "<who>", "says": "<the line they'd type>"}`. No believable line → sharpen the villain
-  or the proof before voicing.
+- `"send": {"to": "<who>", "says": "<the line they'd type>"}`: the answer key for the screen-off test below.
 - **Story, not spreadsheet:** pick the villain object first (`docs/props.md`: an object already given a meaning can't
   play a different one); `"villain"`: set up in act 1, performs in the middle, put away in the last line. Its fix state
   is a pose (rotate/flip in code) or an added object (twine, a seal), never a mechanical change (ep014). At most one
@@ -89,6 +83,10 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **One number, one value** (owner, 13.12.26: rounding is fine): voice and caption may round a long figure ("$454,000"
   for $454,206); a counter shows the rounded figure (≈) or the exact one; documents keep the exact figure; the fact
   sheet gives both. Never a different number.
+
+- **Heard, not seen (W2):** before any voice, a fresh agent gets only the spoken lines and runs the screen-off test
+  (`docs/critic_prompt.md`). FAIL: rewrite and re-test; cut an idea, never the grammar. Model: ep002's script, where
+  the objects perform on screen and the voice says the plain thing.
 
 ## 3. Fact check (hard gate)
 Every number and claim gets a primary source (IRS, SEC, Fed, CFPB, the provider's own research, a statute) in
