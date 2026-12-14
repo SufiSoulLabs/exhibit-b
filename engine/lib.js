@@ -606,13 +606,15 @@ const SHADE = '#2F5947';   // the default shade colour: a banker's-lamp green, d
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
 function keyLight(t, noir, k = {}) {
   const x = k.x ?? 38, y = k.y ?? 34, r = k.r ?? 62, br = 1 + .02 * Math.sin(t * .4);
-  // COLOUR (owner 12.13.26: "lacks a little on color"): a warm amber lamp pool, and the room falling off into the
-  // episode's shade colour (EP.shade, default banker's-lamp green) instead of brown-grey. The pool keeps the
-  // documents and captions on cream; the colour lives in the light and the edges, never in the type.
-  const sh = hexRgb((window.EP && EP.shade) || SHADE);
-  return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(128deg, rgba(255,214,150,.36) 0%, rgba(255,214,150,.10) 34%, rgba(255,214,150,0) 52%)"></div>` +
-    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse ${r * 1.05}% ${r * .75}% at ${x}% ${y}%, rgba(255,212,150,.42) 0%, rgba(255,212,150,.26) 45%, rgba(255,212,150,0) 80%)"></div>` +
-    `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse ${r}% ${r * .72}% at ${x}% ${y}%, rgba(${sh},0) 42%, rgba(${sh},.34) 76%, rgba(${sh},.66) 100%)"></div>`;
+  if (!noir) {
+    // COLOUR (owner 12.13.26: "lacks a little on color"): a warm amber lamp pool, and the room falling off into the
+    // episode's shade colour (EP.shade, default banker's-lamp green) instead of brown-grey. The pool keeps the
+    // documents and captions on cream; the colour lives in the light and the edges, never in the type.
+    const sh = hexRgb((window.EP && EP.shade) || SHADE);
+    return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(128deg, rgba(255,214,150,.36) 0%, rgba(255,214,150,.10) 34%, rgba(255,214,150,0) 52%)"></div>` +
+      `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse ${r * 1.05}% ${r * .75}% at ${x}% ${y}%, rgba(255,212,150,.42) 0%, rgba(255,212,150,.26) 45%, rgba(255,212,150,0) 80%)"></div>` +
+      `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:radial-gradient(ellipse ${r}% ${r * .72}% at ${x}% ${y}%, rgba(${sh},0) 42%, rgba(${sh},.34) 76%, rgba(${sh},.66) 100%)"></div>`;
+  }
   return `<div style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse ${(r * .8 * br).toFixed(1)}% ${(r * .5 * br).toFixed(1)}% at ${x}% ${y}%, rgba(255,206,150,.16), rgba(255,190,120,.05) 55%, rgba(0,0,0,0) 80%)"></div>` +
     `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse ${r}% ${r * .62}% at ${x}% ${y}%, rgba(3,4,8,0) 30%, rgba(3,4,8,.55) 70%, rgba(3,4,8,.9) 100%)"></div>`;
 }
