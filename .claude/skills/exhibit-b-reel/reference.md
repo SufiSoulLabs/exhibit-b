@@ -132,8 +132,16 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 - Licensed music in place of a house bed: a track with a real ending (a button or final hit; measure the last seconds,
   don't trust the title) and `"music_backtime": true`: it plays once, unlooped, its last note on the music's end before
   the stamp. The house beds are loops with no ending: leave it off for them.
+- New devices (ep016): tag any custom evidence sheet or slip `data-doc="1"` so the SCALE audit measures it; a prop
+  pose swap takes `pr.img || pr.name` in both `summon_prop` and `refile_document`.
+- `oneTake.carry` (ep016): check each carried object at mid-pan (`tb + .35 s`) against the caption band (y 1290–1420);
+  carry only the hero villain if a still life's path would cross it.
 
 ## R8. Render detail
+- Engine edits to light, grade or colour (ep016, the 13.12.26 noir regression): render `--stills beats` on ep005 and
+  look at a noir beat (lines 6–7) before pushing to main.
+- Remote VMs with a 10-min command timeout (ep016, a full render ~30 min on 2 vCPU): run long renders detached,
+  `nohup bash -c 'node engine/render.js episodes/epNNN && touch episodes/epNNN/build/render.done' &`, and watch the file.
     node engine/render.js episodes/epNNN --stills 0,1.5,…        # ~4 s each; iterate here
     node engine/render.js episodes/epNNN --stills beats          # frame 0, cold open, each line's midpoint + layout report
     node engine/render.js episodes/epNNN --until <s>             # partial render from 0
