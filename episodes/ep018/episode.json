@@ -1,0 +1,632 @@
+{
+  "id": "ep018",
+  "case": "018",
+  "topic": "Capitalized student-loan interest",
+  "title": "The funnel on your student loan",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "bank": {
+    "name": "ALDER & VANE LOAN SERVICING",
+    "form": "DL-018"
+  },
+  "acts": [
+    {
+      "name": "THE PAUSE",
+      "tab": "01 PAUSE"
+    },
+    {
+      "name": "THE POUR",
+      "tab": "02 POUR"
+    },
+    {
+      "name": "THE TAB",
+      "tab": "03 TAB"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "$598.",
+    "until_word": "funnel",
+    "kicker": "FSA EXAMPLE // 1-YR DEFERMENT",
+    "value": "$598",
+    "sub": "EXTRA INTEREST ON INTEREST"
+  },
+  "kinetic": [
+    [
+      ["Your student loan", "lead", true],
+      ["statement", "big", true],
+      ["can add", "lead"],
+      ["$598.", "hit"]
+    ],
+    [
+      ["A", "lead"],
+      ["funnel", "big", true],
+      ["into", "lead"],
+      ["principal.", "hit"]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.08,
+  "villain": "ep018_funnel",
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "$598"
+  },
+  "figures": {
+    "headline": "$598",
+    "screen": ["$30,000", "6%", "$1,800", "$31,800", "$333", "$353", "$41,767", "$42,365"]
+  },
+  "send": {
+    "to": "a friend in grad school or on student-loan deferment",
+    "says": "wait if you don't pay the interest during deferment it gets added to your principal and starts charging interest on itself?"
+  },
+  "premium": true,
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "$598.",
+        "sec": 1.2
+      },
+      "act": 0,
+      "spoken": "Your student loan statement can add five hundred ninety-eight. A funnel into principal.",
+      "caption": "Your *student loan* statement can add *$598.* A *funnel* into principal.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 46,
+          "y": 46,
+          "r": 86
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "Deferment prints zero due, so you miss the funnel. Where does interest go? Harmless.",
+      "caption": "Deferment prints *$0* due, so you miss the *funnel.* Where does *interest* go? *Harmless.*",
+      "seam": "sheet",
+      "punch": [
+        "harmless"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Except unsubsidized interest runs daily. A year in deferment stacks eighteen hundred.",
+      "caption": "Except *unsubsidized* interest runs *daily.* A year in deferment stacks *$1,800.*",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "When deferment ends, the funnel tips. Unpaid interest capitalizes straight into principal.",
+      "caption": "When *deferment* ends, the *funnel* tips. Unpaid interest *capitalizes* straight into principal.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Now the loan charges interest on interest, every month for a decade. Generous.",
+      "caption": "Now the loan charges *interest* on interest, every month for a *decade.* *Generous.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "generous"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "every",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "Eighteen hundred joins principal. In the federal example, capitalization alone adds five hundred ninety-eight.",
+      "caption": "*$1,800* joins principal. In the *federal* example, capitalization alone adds *$598.*",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So deferment was never a free pause. It's a bigger principal.",
+      "caption": "So deferment was never a *free pause.* It's a *bigger principal.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Pay accrued interest before deferment ends. Tip the funnel aside, or opt out. Otherwise...",
+      "caption": "Pay accrued *interest* before deferment ends. Tip the *funnel* aside, or *opt out.* *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE STATEMENT",
+        "tag": "EXTRA $598",
+        "tagWord": "$598.",
+        "doc": {
+          "title": "LOAN STATEMENT #018",
+          "sub": "FSA EXAMPLE // 12-MO DEFERMENT",
+          "rows": [
+            ["UNSUBSIDIZED LOAN", "$30,000", "dim"],
+            ["FIXED RATE", "6%"],
+            ["DEFERMENT DUE", "$0.00"],
+            ["ACCRUED INTEREST", "$1,800"]
+          ],
+          "file": "018-A",
+          "seed": 18
+        },
+        "row": 2,
+        "punch": "funnel",
+        "cam0": [1.14, 540, 660, 0, 0],
+        "titleSize": 138,
+        "titleY": 345,
+        "tagY": 530,
+        "at": {
+          "x": 325,
+          "y": 625
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "$0",
+          "row": 2
+        },
+        "arrowDy": 0,
+        "prop": {
+          "name": "ep018_funnel",
+          "word": "Where",
+          "w": 325,
+          "x": 630,
+          "y": 845,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "doc_marks",
+      "p": {
+        "marks": [
+          {
+            "word": "unsubsidized",
+            "row": 0
+          },
+          {
+            "word": "daily.",
+            "row": 1
+          },
+          {
+            "word": "$1,800.",
+            "row": 3
+          }
+        ],
+        "fig": {
+          "word": "daily.",
+          "text": "SOURCE · FEDERAL STUDENT AID"
+        }
+      }
+    },
+    {
+      "line": 4,
+      "device": "interest_funnel",
+      "p": {
+        "prop": {
+          "name": "ep018_funnel",
+          "x": 285,
+          "y": 205,
+          "w": 390,
+          "job": "metaphor"
+        },
+        "cardAt": {
+          "x": 155,
+          "y": 635,
+          "w": 660
+        },
+        "frame": [115, 220, 895, 1080],
+        "count": {
+          "word": "capitalizes",
+          "from": 30000,
+          "value": 31800
+        },
+        "pour": {
+          "mode": "pour",
+          "tip": {
+            "word": "tips"
+          },
+          "law": {
+            "word": "capitalizes"
+          },
+          "box": {
+            "word": "principal."
+          },
+          "head": "PRINCIPAL BALANCE // FSA EXAMPLE",
+          "subLeft": "UNPAID INTEREST ADDED",
+          "subRight": "+$1,800",
+          "lawLeft": "34 CFR 685.202",
+          "lawRight": "CAPITALIZED AT END",
+          "tagText": "NEW PRINCIPAL"
+        }
+      }
+    },
+    {
+      "line": 5,
+      "device": "interest_funnel",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep018_funnel",
+          "x": 285,
+          "y": 205,
+          "w": 390,
+          "job": "metaphor"
+        },
+        "cardAt": {
+          "x": 155,
+          "y": 635,
+          "w": 660
+        },
+        "frame": [115, 220, 895, 1080],
+        "cut": {
+          "word": "charges",
+          "frame": [125, 285, 885, 1110]
+        },
+        "count": {
+          "word": "charges",
+          "from": 0,
+          "value": 598,
+          "hot": true
+        },
+        "pour": {
+          "mode": "compound",
+          "bill": {
+            "word": "every"
+          },
+          "stamp": {
+            "word": "decade."
+          },
+          "compHead": "10-YR STANDARD · 120 PAYMENTS",
+          "compSub": "NEW PRINCIPAL: $31,800",
+          "billLeft": "MONTHLY: $333 → $353",
+          "billRight": "+$20/MO",
+          "stampText": "INTEREST ON INTEREST",
+          "tagText": "NEW PRINCIPAL"
+        }
+      }
+    },
+    {
+      "line": 6,
+      "device": "interest_funnel",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep018_funnel",
+          "x": 56,
+          "y": 155,
+          "w": 390,
+          "job": "metaphor"
+        },
+        "slipHead": "10-YR TOTAL REPAID // FSA EXAMPLE",
+        "slipAt": {
+          "x": 115,
+          "y": 560,
+          "w": 735
+        },
+        "rows": [
+          {
+            "label": "INTEREST PAID",
+            "value": "$41,767"
+          },
+          {
+            "label": "CAPITALIZED",
+            "value": "$42,365",
+            "word": "joins",
+            "hot": true
+          }
+        ],
+        "box": {
+          "word": "federal"
+        },
+        "numY": 885,
+        "count": {
+          "word": "$598.",
+          "label": "EXTRA INTEREST ON INTEREST",
+          "from": 0,
+          "value": 598,
+          "size": 174
+        },
+        "cut": {
+          "word": "$598.",
+          "frame": [85, 315, 885, 1155]
+        },
+        "assumes": "FSA DEFERMENT CHART · 120 PAYMENTS",
+        "frame": [68, 285, 900, 1170]
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE STATEMENT",
+        "before": "A free pause.",
+        "after": "A bigger principal.",
+        "strikeWord": "pause.",
+        "afterWord": "bigger",
+        "plain": true,
+        "dy": -265,
+        "size": 106,
+        "strikeX": [290, 790],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "LOAN STATEMENT #018",
+          "sub": "FSA EXAMPLE // 12-MO DEFERMENT",
+          "rows": [
+            ["UNSUBSIDIZED LOAN", "$30,000", "dim"],
+            ["FIXED RATE", "6%", "dim"],
+            ["ACCRUED INTEREST", "PAID", "dim"]
+          ],
+          "file": "018-B",
+          "seed": 18
+        },
+        "newRow": {
+          "label": "CAPITALIZED",
+          "before": "$1,800",
+          "value": "$0",
+          "word": "interest"
+        },
+        "prop": {
+          "name": "ep018_funnel",
+          "word": "funnel",
+          "x": 565,
+          "y": 840,
+          "w": 285,
+          "job": "payoff"
+        },
+        "pullFrame": [92, 420, 860, 1135],
+        "pullFill": 0.99,
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "FSA In-School Deferment Request Capitalization Chart (OMB 1845-0011): on a $30,000 unsubsidized loan at 6% for a 12-month deferment, $1,800 accrues; paying interest yields $333/mo for 120 payments ($41,767 total repaid) vs capitalizing to $31,800 yields $353/mo for 120 payments ($42,365 total repaid)",
+      "url": "https://studentaid.gov/sites/default/files/InSchoolDeferment-en-us.pdf",
+      "quote": "The Capitalization Chart below provides an example of the monthly payments and the total amount repaid for a $30,000 unsubsidized loan. The example loan has a 6% interest rate and the example deferment lasts for 12 months and begins when the loan entered repayment. ... Interest is paid $30,000 $0 $30,000 $333 120 $41,767 Interest is capitalized at the end $30,000 $1,800 $31,800 $353 120 $42,365"
+    },
+    {
+      "claim": "34 CFR § 685.202(b): unpaid interest accrued during a deferment on an unsubsidized Direct Loan is capitalized upon expiration of the deferment",
+      "url": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-685/subpart-B/section-685.202",
+      "quote": "34 CFR § 685.202 ... (b) Capitalization. (1) The Secretary may add unpaid accrued interest to the borrower's unpaid principal balance. This increase in the principal balance of a loan is called \"capitalization.\" (2) For a Direct Loan not eligible for interest subsidies during periods of deferment, the Secretary capitalizes the unpaid interest that has accrued on the loan upon the expiration of the deferment."
+    },
+    {
+      "claim": "FSA Deferment & Forbearance: capitalization increases monthly Standard payment by about $20/mo; borrowers can opt out of automatic in-school deferment",
+      "url": "https://studentaid.gov/manage-loans/lower-payments/get-temporary-relief",
+      "quote": "In this example, if you are on the Standard Repayment Plan, interest capitalization would increase your monthly payment by about $20 per month and increase the total amount that you would pay by about $620. ... You have the option to opt out of an automatic in-school deferment if you'd like to continue making payments."
+    },
+    {
+      "claim": "FSA Interest Rates & Fees: Direct Loans accrue daily interest, unpaid interest capitalizes after deferment on unsubsidized loans or when leaving/not qualifying under IBR; 2026-27 fixed rates are 6.52% undergrad / 8.07% grad",
+      "url": "https://studentaid.gov/understand-aid/types/loans/interest-rates",
+      "quote": "Direct Loans are \"daily interest\" loans. On daily interest loans, interest accrues (adds up) every day. ... Unpaid interest on Direct Loans and Federal Family Education Loan (FFEL) Program loans managed by the U.S. Department of Education (ED) capitalizes after a deferment on an unsubsidized loan; or if you are repaying your loans under the income-based repayment (IBR) plan and no longer qualify to make payments based on income or leave the IBR plan. ... Direct Subsidized Loans and Direct Unsubsidized Loans Undergraduate 6.52% Direct Unsubsidized Loans Graduate or Professional 8.07%"
+    },
+    {
+      "claim": "FSA Deferment & In-School Deferment: borrowers responsible for interest during deferment can pay interest as it accrues or allow capitalization at deferment end; borrowers can opt out",
+      "url": "https://studentaid.gov/manage-loans/lower-payments/get-temporary-relief/deferment/in-school",
+      "quote": "Keep in mind that interest will still accrue (add up) on some loan types (unsubsidized and PLUS loans) during an in-school deferment. Any outstanding interest will capitalize at the end of the deferment. ... Can opt out ... Unpaid interest doesn't capitalize at the end of the grace period ... Unpaid interest capitalizes at the end of the deferment"
+    },
+    {
+      "claim": "FSA Standard Repayment Plan: fixed monthly payments made for up to 10 years (120 payments)",
+      "url": "https://studentaid.gov/manage-loans/repayment/plans/standard",
+      "quote": "Payments are fixed and made for up to 10 years (between 10 and 30 years for consolidation loans)."
+    }
+  ],
+  "oneTake": {
+    "at": {
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [3400, -60],
+      "5": [3400, -60],
+      "8": [0, 0]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1010,
+        "w": 300,
+        "rot": -5,
+        "lines": [2, 3]
+      },
+      {
+        "x": 4345,
+        "y": 935,
+        "w": 250,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [8]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -25,
+      "y": 985,
+      "w": 265,
+      "flip": true,
+      "blur": 0,
+      "lines": [1],
+      "show": [
+        [1, null, "funnel"]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2850,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [4],
+    "carry": [
+      {
+        "prop": "ep018_funnel",
+        "into": 4
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "The bill said zero.",
+        "The interest kept a tab."
+      ]
+    }
+  },
+  "math": {
+    "accrued_1yr": {
+      "expr": "30000 * 0.06",
+      "expected": 1800
+    },
+    "new_principal": {
+      "expr": "30000 + 1800",
+      "expected": 31800
+    },
+    "pmt_paid": {
+      "expr": "round(30000 * (0.06 / 12) / (1 - (1 + (0.06 / 12)) ** -120))",
+      "expected": 333
+    },
+    "pmt_cap": {
+      "expr": "round(31800 * (0.06 / 12) / (1 - (1 + (0.06 / 12)) ** -120))",
+      "expected": 353
+    },
+    "monthly_jump": {
+      "expr": "353 - 333",
+      "expected": 20
+    },
+    "cap_cost": {
+      "expr": "42365 - 41767",
+      "expected": 598
+    },
+    "cap_cost_formula": {
+      "expr": "round(1800 * ((0.06 / 12) / (1 - (1 + (0.06 / 12)) ** -120) * 120 - 1))",
+      "expected": 598
+    }
+  }
+}
