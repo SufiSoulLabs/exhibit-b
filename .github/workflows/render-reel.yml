@@ -52,8 +52,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm install --no-audit --no-fund
           npm i --no-save --no-audit --no-fund playwright
-          npx playwright install --with-deps chromium
           pip install -q -r requirements.txt
+      # the browser only draws pictures: voice- or props-only runs skip its ~1 min install (owner OK 14.12.26, ep016 gap 3)
+      - name: Browser (stills, partial or full render only)
+        if: ${{ inputs.stills != '' || inputs.until != '' || inputs.full }}
+        run: npx playwright install --with-deps chromium
       - name: Check the episode path
         run: |
           case "$EP" in episodes/*) ;; *) echo "episode must be under episodes/"; exit 1;; esac
