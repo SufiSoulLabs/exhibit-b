@@ -66,7 +66,7 @@ documents:
 script:
   - {id: W1, rule: "8 lines in the house shape; 32-44 s of voice (floor lowered 14.12.26 for fewer spoken numbers); each line under 7 s and at least 2.0 words/s", why: brand, check: plan_check, where: skill}
   - {id: W2, rule: "Hook states the loss with the headline number and names the evidence, <= 14 words", why: ep015, check: plan_check, where: skill}
-  - {id: W3, rule: "<= ~110 spoken words", why: ep015, check: owner, where: skill}
+  - {id: W3, rule: "<= ~110 spoken words", why: ep015, check: plan_check, where: skill}
   - {id: W9, rule: "One headline number (the one that hurts): said, a caption highlight, a crimson ruled box; declared in figures.headline", why: owner 14.12.26 scripts too dense, check: plan_check, where: skill}
   - {id: W10, rule: "At most 3 spoken numbers in the reel, rounded; every other figure only on screen", why: owner 14.12.26; broadcast style, Peters numeracy, Mayer coherence, check: plan_check, where: skill}
   - {id: W11, rule: "Do the math for the viewer: say the result, never two numbers to compare", why: owner 14.12.26; Peters numeracy, check: critic, where: skill}
@@ -75,12 +75,12 @@ script:
   - {id: W14, rule: "A betrayal: the topic is a responsible choice that backfires; indignation in the viewer, delivered dry", why: owner 14.12.26; Berger & Milkman high-arousal sharing, check: critic, where: skill}
   - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", why: owner 14.12.26; Loewenstein information gap, check: critic, where: skill}
   - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", why: owner 14.12.26; Berger & Milkman (positive, useful content shared more), check: critic, where: skill}
-  - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", why: owner 14.12.26, check: critic, where: skill}
-  - {id: W18, rule: "Insider, not coach: the fix and the math sound like someone who plays the game; no encouragement, no lesson voice", why: owner 14.12.26 (keeps the anti-hero voice under W11 and W16), check: critic, where: skill}
+  - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", why: owner 14.12.26, check: critic + plan_check (phrase list), where: skill}
+  - {id: W18, rule: "Insider, not coach: the fix and the math sound like someone who plays the game; no encouragement, no lesson voice", why: owner 14.12.26 (keeps the anti-hero voice under W11 and W16), check: critic + plan_check (phrase list), where: skill}
   - {id: F4, rule: "Every figure in figures.screen is placed on screen; none renders under 19 px", why: owner 14.12.26, check: plan_check, where: skill}
   - {id: W4, rule: "No CTA, slogans, hype, 'Did you know', AI-giveaway words", why: brand, check: plan_check, where: skill}
   - {id: W5, rule: "No colons in spoken (the voice stalls)", why: ep015, check: plan_check, where: skill}
-  - {id: W6, rule: "Two dry-wit punch words per episode", why: brand, check: owner, where: skill}
+  - {id: W6, rule: "Two dry-wit punch words per episode", why: brand, check: plan_check, where: skill}
   - {id: W7, rule: "A send test: who would this be sent to, and what would they type", why: skill, check: plan_check, where: skill}
   - {id: W8, rule: "Every cue word (any key named word or ending in Word) is spoken in its line", why: ep006 crash, check: plan_check, where: skill}
 

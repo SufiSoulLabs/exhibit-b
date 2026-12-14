@@ -113,6 +113,25 @@ def script_checks(ep, epdir, fails, warns):
     if len(said) > 3:
         fails.append(f"{len(said)} spoken numbers ({', '.join(said[:6])}{'...' if len(said) > 6 else ''}); max 3, rounded: "
                      "say the one that hurts, do the math for the viewer, leave the rest on the document")
+    words = sum(len(l["spoken"].split()) for l in ep["lines"])
+    if words > 115:   # W3
+        warns.append(f"{words} spoken words (W3: ≤ ~110; cut a clause, not a beat)")
+    punches = sum(len(l.get("punch") or []) for l in ep["lines"])
+    if punches != 2:   # W6
+        warns.append(f"{punches} punch words (W6: two dry-wit beats per episode)")
+    # W17 (never fear-mongering) and W18 (insider, not coach): phrases that give the tone away; the critic judges the rest
+    TONE = {"W17 fear-mongering": ["robbed", "robbing", "scam", "scammed", "stealing", "steal from you", "nightmare",
+                                   "terrifying", "shocking", "disaster", "they don't want you to know", "wake up",
+                                   "destroy your", "ruin your", "trap you"],
+            "W18 coach/teacher voice": ["you've got this", "you got this", "don't worry", "remember to", "make sure to",
+                                        "it's important to", "the good news", "you can do it", "the key is",
+                                        "take control of your", "here's how", "let me explain", "simply put"]}
+    for l in ep["lines"]:
+        txt = l["spoken"].lower().replace("’", "'")
+        for rule, phrases in TONE.items():
+            for p in phrases:
+                if re.search(r"\b" + re.escape(p) + r"\b", txt):
+                    warns.append(f"line {l['id']}: '{p}' ({rule}; say it dry, as an insider)")
     fig = ep.get("figures")
     if not fig or not fig.get("headline"):
         fails.append('no "figures": {"headline": "<the number that hurts>", "screen": [...the figures shown, not said]}')
