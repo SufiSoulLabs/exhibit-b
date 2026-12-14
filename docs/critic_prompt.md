@@ -29,6 +29,8 @@ plan_check's output, audit.json and the filled-in prompt inline.
 > and the send test: would a real person forward this, and with what line? The script (owner, 14.12.26): is there a
 > betrayal of a responsible choice, one open question answered at the noir, a fix that leaves the viewer smart and in
 > control, at most 3 spoken numbers, and NO fear-mongering (scare words, worst cases, outrage, a conspiracy tone)?
+> Is the voice still the anti-hero's: insider advice, never a coach's encouragement or a teacher's lesson? Mark any
+> coach or teacher line as a defect.
 >
 > Known facts, not defects: the voice is 32–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;
 > the noir slash, the burn verdict and the punch-word card are the series' frame (the champion does them on purpose);

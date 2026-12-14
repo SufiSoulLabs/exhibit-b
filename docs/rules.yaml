@@ -76,6 +76,7 @@ script:
   - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", why: owner 14.12.26; Loewenstein information gap, check: critic, where: skill}
   - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", why: owner 14.12.26; Berger & Milkman (positive, useful content shared more), check: critic, where: skill}
   - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", why: owner 14.12.26, check: critic, where: skill}
+  - {id: W18, rule: "Insider, not coach: the fix and the math sound like someone who plays the game; no encouragement, no lesson voice", why: owner 14.12.26 (keeps the anti-hero voice under W11 and W16), check: critic, where: skill}
   - {id: F4, rule: "Every figure in figures.screen is placed on screen; none renders under 19 px", why: owner 14.12.26, check: plan_check, where: skill}
   - {id: W4, rule: "No CTA, slogans, hype, 'Did you know', AI-giveaway words", why: brand, check: plan_check, where: skill}
   - {id: W5, rule: "No colons in spoken (the voice stalls)", why: ep015, check: plan_check, where: skill}

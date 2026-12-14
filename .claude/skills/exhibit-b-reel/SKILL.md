@@ -58,6 +58,9 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
   Never fear-mongering: no "you're being robbed", no worst-case scaremongering, no outrage words. The facts are
   sourced and the voice stays cool; the viewer supplies the anger. Optional: one sourced line on who gains from the
   mistake (an incentive, never a conspiracy).
+  4. **Insider, not coach:** the fix and the math are said by someone who plays the game, never a cheerful coach or a
+     patient teacher. No encouragement ("you've got this"), no lesson voice ("every extra month means more interest").
+     Yes: "Take the shortest term you can carry. The dealer won't mention it. Now you know why."
 - Sketch three story shapes (a different villain or way in each) and drop the first: it's usually the cliché.
 - Withhold the label (Roth, ESPP, APR) until the evidence and villain have hooked; name it when it pays off.
 - Lines connect by BUT, SO or EXCEPT, never "and then".
