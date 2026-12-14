@@ -32,7 +32,7 @@ Top unchecked line of `docs/topics.md` unless the owner named one. An earlier te
 (`episodes/*_test/`, `docs/log.md`): read its log row and the owner's notes first and act on them. Every episode is
 built on ONE physical piece of evidence (a pay-stub line, a statement box, a contract clause). Its name is the hook.
 
-## 2. Script (8 lines, 38–44 s of voice, ~150 wpm)
+## 2. Script (8 lines, 32–44 s of voice, ~150 wpm)
 **Shape:** 1 hook naming the evidence · 2 what people think, ending on a deadpan one-word verdict · 3–4 the formula and
 the real numbers · 5 the loss, ending on a quiet twist word → slash into noir · 6 the noir payoff · 7 the verdict thesis
 (noir) → slash back · 8 the fix, ending "Otherwise..." so the loop restarts on line 1.
@@ -103,7 +103,7 @@ rewrite every key; nothing inherited by accident. No scenes.js: an episode is a 
     python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3
     python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json; prints cut times
 - No speech recognition here: check by numbers, and say so at delivery. Each line 4–6.5 s and ≥ 2.0 words/s (the
-  champion runs 2.0–2.4); voice 38–44 s; reel ~48–50 s (ep005 v17: 49.6 s). Over 7 s or dragging: re-roll seeds 11
+  champion runs 2.0–2.4); voice 32–44 s; reel ~48–50 s (ep005 v17: 49.6 s). Over 7 s or dragging: re-roll seeds 11
   and 12 before cutting words (R5). Timings are the voice's own estimates.
 
 ## 6. Props

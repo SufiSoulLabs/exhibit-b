@@ -75,22 +75,31 @@ NUMW = set("zero one two three four five six seven eight nine ten eleven twelve 
            "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion "
            "percent quarter-million half-million".split())
 GLUE = {"and", "a", "half", "point", "oh"}
+UNITS = ["percent", "year", "years", "month", "months", "dollar", "dollars", "day", "days", "point"]
 
 
 def spoken_numbers(text):
     """distinct numbers said aloud: runs of number words (or digits), 'and a half' / 'point' kept inside a run"""
     ws, runs, cur = re.findall(r"[A-Za-z0-9'%.,-]+", text.lower()), [], []
-    for w in ws:
-        w = w.strip(".,")
+    for raw in ws:
+        w = raw.strip(".,")
         isn = w in NUMW or w.split("-")[0] in NUMW or re.fullmatch(r"\d[\d,.]*%?", w) is not None
         if isn or (cur and w in GLUE):
             cur.append(w)
+            if raw[-1] in ".," and not re.fullmatch(r"\d[\d,.]*%?", raw):   # a comma or full stop ends the number
+                runs.append(cur); cur = []
         elif cur:
             runs.append(cur); cur = []
     if cur:
         runs.append(cur)
     runs = [" ".join(r[:-1] if r[-1] in GLUE else r) for r in runs]
-    return list(dict.fromkeys(r for r in runs if r not in GLUE))
+    # a lone "one" is a pronoun or an article ("the one that hurts", "one tier down") unless a unit follows it
+    out, text_l = [], " " + " ".join(w.strip(".,") for w in ws) + " "
+    for r in runs:
+        if r == "one" and not re.search(r" one (" + "|".join(UNITS) + r") ", text_l):
+            continue
+        out.append(r)
+    return list(dict.fromkeys(r for r in out if r not in GLUE))
 
 
 def norm(x):
@@ -209,8 +218,8 @@ def kit_checks(ep, epdir, js, fails, warns):
         T = json.loads(tlp.read_text())["lines"]
         held = sum((x.get("hold") or {}).get("sec", 0) for x in lines)
         voice = sum(l["end"] - l["start"] for l in T) - held   # speech only: no gaps, vacuums or the line-1 hold
-        if not 38 <= voice <= 44.5:
-            warns.append(f"voice is {voice:.1f} s of speech (38–44)")
+        if not 32 <= voice <= 44.5:   # floor 32 (14.12.26): fewer spoken numbers make shorter scripts
+            warns.append(f"voice is {voice:.1f} s of speech (32–44)")
         for l, spec in zip(T, lines):
             d = l["end"] - l["start"] - ((spec.get("hold") or {}).get("sec", 0))
             n = len(re.findall(r"[A-Za-z0-9']+", spec["spoken"]))
