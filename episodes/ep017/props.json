@@ -3,6 +3,12 @@
     "name": "ep017_padlock",
     "prompt": "an antique tarnished brass and dark iron padlock, closed arched shackle, heavy weathered brass body with a dark iron keyhole plate and subtle folk botanical engraving, upright front three-quarter view, blank surfaces with no letters or numbers, no tag, no shadow",
     "seed": 7,
-    "note": "Villain prop: locks away the extra whole-life premium while the insurer holds the key to the cash value"
+    "note": "Villain prop: locks away the extra whole-life premium while the insurer holds the key to the cash value. Post-processed in PIL: muted two tiny red-orange right-rim specular streaks and desaturated 15% so the day grade keeps tarnished brass muted."
+  },
+  {
+    "name": "ep017_padlock_flat",
+    "prompt": "derived in PIL from ep017_padlock.png (rotated -92 deg lying flat on its side, bottom-aligned on square canvas for exact pixel continuity in the Line 8 fix)",
+    "seed": 7,
+    "note": "Fix payoff pose (no separate generation; derived directly from accepted ep017_padlock.png)"
   }
 ]

@@ -59,7 +59,7 @@
     "at": "end"
   },
   "tts_speaker": "Ryan",
-  "tts_tempo": 1.08,
+  "tts_tempo": 1.10,
   "villain": "ep017_padlock",
   "mascot": {
     "name": "mascot_bust",
@@ -161,8 +161,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "Wait decades, pay thirty-one thousand extra, and borrowing your own cash charges interest. Clever.",
-      "caption": "Wait decades, pay *$31,000* extra, and *borrowing* your own cash charges interest. *Clever.*",
+      "spoken": "Pay thirty-one thousand extra, and borrowing your own cash charges interest. Clever.",
+      "caption": "Pay *$31,000* extra, and *borrowing* your own cash charges interest. *Clever.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -223,8 +223,8 @@
       "id": 8,
       "act": 3,
       "coda": true,
-      "spoken": "Price level term first. Drop the padlock, and keep the difference in your name. Otherwise...",
-      "caption": "Price *level term* first. Drop the *padlock,* and keep the *difference* in your name. *Otherwise…*",
+      "spoken": "Price level term first. Drop the padlock, and keep the difference yourself. Otherwise...",
+      "caption": "Price *level term* first. Drop the *padlock,* and keep the *difference* yourself. *Otherwise…*",
       "gap_after": 0.1,
       "seam": "cut",
       "shot": {
@@ -513,6 +513,7 @@
         },
         "prop": {
           "name": "ep017_padlock",
+          "img": "ep017_padlock_flat",
           "word": "padlock,",
           "x": 655,
           "y": 825,
