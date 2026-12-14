@@ -15,6 +15,8 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 
 ## R3. Sources
 - A summarizer's reading is not a read; a web-reader tool showing the passage is fine.
+- A number inside a `math` formula is not grounded by the formula (ep017: the 20 in `20-YR` needed a source quote).
+  Every number on screen is in a quote, a caption or a `math` result; a multiplier also needs F5's source for the span.
 - Mortgage and housing: www.freddiemac.com (PMMS rate), www.census.gov (new-home prices); both on the environment
   since 13.12.26. A missing host: ask once for all you need, before writing (Claude cloud: propose it with the
   environment tools, the approval prompt is the ask; elsewhere ask the owner). Never cite from memory.
@@ -91,8 +93,16 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   `underlineAt`/`arrowAt` in `inkLayer`), `xray`, `count`/`money`, `slam`, `rise`, `wipe`, motion (`turn`, `land`,
   `coinArc`/`coinTimes`). Minor labels ≥ 24 px in canvas units (the camera zooms out to ~0.75; they must stay ≥ 19 px).
 - ep004 is deliberately not in the ledger (recorded out of order it fails similarity against ep005): don't add it.
+  ep002 and ep004 carry `"legacy"` in episode.json (pre-premium kit): plan_check warns instead of failing. Never copy them.
+- Listed `figures` go in ≥ 22 px document rows and ≥ 24 px cards only: repeated in a 13–15 px `doc.sub` or mono
+  footnote, the audit's 19 px check flags them (ep017).
 - Device notes:
-  - A fix prop that returns changed keeps its name and swaps the picture with `prop.img`.
+  - A fix prop that returns changed keeps its name and swaps the picture with `prop.img`. Every prop-bearing device
+    takes `img || name` (`summon_prop`, `refile_document`, `ledger_strips.meter`; ep017's open → shut → open padlock).
+  - `summon_prop`: `prop.word` after the line's midpoint, `box.word` ~1.5–2 s earlier, so the full-scale document
+    carries the midpoint with no hold over 1.8 s (ep017: an early summon shrank the hero to 17% and held 3.2 s). The
+    dashed connector starts `arrowDy` below the boxed row's centre (default 74 for older episodes; use 0).
+  - `refile_document`: `pullFrame` overrides its wide pull-back when the refilled sheet would fall under ~20% of frame.
   - `refile_document`: the prop's word comes after `newRow.word` (plan_check fails it) and not right before `clear`
     (ep005 gives it 0.4 s).
   - `box_reveal`: `fmt` from `NUMFMT` (`pct` → 16,378%, `int` → 38; default dollars) and `size`; the hot row's word at
@@ -106,6 +116,8 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 ## R7b. Opening (the series ident, ep005 v17)
 - `"opening": {"push": 0.05, "flare_gain": 10}` (`portrait {face, screen, ember, zoom}` only to override what the
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
+- Never delete `oneTake.bust`: the 0–3.6 s portrait opening is built from it (ep017: deleting it silently dropped the
+  whole opening). To keep the bust off line 2's desk, set its `lines` and `show` to line 1 only.
 - `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
   number, back on the villain word; the lamp and crane happen behind it.
 - Line 1 `"hold": {"after": "<last word of the evidence phrase>", "sec": 0.8}` so the card holds ~2 s (0.8 for a long
@@ -141,7 +153,10 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 - Engine edits to light, grade or colour (ep016, the 13.12.26 noir regression): render `--stills beats` on ep005 and
   look at a noir beat (lines 6–7) before pushing to main.
 - Remote VMs with a 10-min command timeout (ep016, a full render ~30 min on 2 vCPU): run long renders detached,
-  `nohup bash -c 'node engine/render.js episodes/epNNN && touch episodes/epNNN/build/render.done' &`, and watch the file.
+  `nohup bash -c 'node engine/render.js episodes/epNNN && touch episodes/epNNN/build/render.done' < /dev/null &`, and
+  watch the file. The same for `--redo` (ep017: a foreground full render was cut off at 9 m 52 s).
+- Hybrid route (GitHub Actions makes voice and props): add PIL-derived pose files (`prop.img`) to episode.json only
+  after pulling the generated base prop; the workflow's plan_check runs before they exist (ep017).
     node engine/render.js episodes/epNNN --stills 0,1.5,…        # ~4 s each; iterate here
     node engine/render.js episodes/epNNN --stills beats          # frame 0, cold open, each line's midpoint + layout report
     node engine/render.js episodes/epNNN --until <s>             # partial render from 0
@@ -154,9 +169,10 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   2>&1 < /dev/null &`. Wait on the log; with a ~10-min command timeout check every ~8 min. WORKERS defaults to the CPU
   count, max 3; a 2-vCPU VM is ~2x slower.
 - `--stills beats` writes `build/audit.json` (broken images, text over text, text cut by the edge, a prop shown twice,
-  text under Instagram's buttons: right edge past x 975, y 1000–1750) and a SCALE line where your hero is under 70% of
+  text under Instagram's buttons: right edge past x 975, y 1000–1750; since ep017 also a prop's painted area covering
+  readable text, a quarter of a prop under the buttons, and typed fill-ins measured as words) and a SCALE line where your hero is under 70% of
   ep005's at the same beat (`docs/champion_beats.json`). It overwrites the audit: run it last, or copy it between runs.
-  A "text over text" flag on the rotated pause-egg tag mid-pan can be false: look. Sheet: `contact.py … --out build/contact_beats.png`.
+  It reads what is painted on top (hidden text and a document parked off-frame are not flagged); still look. Sheet: `contact.py … --out build/contact_beats.png`.
 - `--redo`: ±0.5 s around the span, over the frames the full render kept; ~5 min minimum (whole-reel re-grade and
   re-encode) plus ~1 s a frame; also re-mixes the audio. Refuses when the frame count no longer matches. Log it as a redo.
 - Scans: opening `python3 engine/contact.py episodes/epNNN/build/reel.mp4 --fps 10 --from 0 --to 8`; full reel

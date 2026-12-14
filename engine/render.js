@@ -80,7 +80,7 @@ function audit() {
   const flags = [], SET = /^(desk|desk_[a-z]+|mascot_bust|lamp|bg_[a-z_]+|stamper)$/;
   const imgs = [...st.querySelectorAll('img')].filter(shown);
   imgs.forEach(i => { if (i.complete && i.naturalWidth === 0) flags.push('broken image ' + i.src.split('/').pop()); });
-  const props = imgs.map(i => ({ name: decodeURIComponent(i.src.split('/').pop().replace(/\.png.*$/, '')), ...box(i) }))
+  const props = imgs.map(i => ({ name: decodeURIComponent(i.src.split('/').pop().replace(/\.png.*$/, '')), el: i, ...box(i) }))
     .filter(p => frac(p) > .5 && p.w > 30 && !SET.test(p.name));
   const by = {}; props.forEach(p => { (by[p.name] = by[p.name] || []).push(p); });
   Object.entries(by).forEach(([n, ps]) => { const big = ps.filter(p => vis(p) > 1080 * 1920 * .01);
@@ -91,25 +91,63 @@ function audit() {
   const hero = [...props.filter(p => !/coin|chip/.test(p.name)), ...docs].sort((a, b) => vis(b) - vis(a))[0];
   // text, measured by its letters (a Range), not its container
   const texts = [], w = document.createTreeWalker(st, NodeFilter.SHOW_TEXT);
+  // typed() fill-ins set one glyph per span (ep017 audit: the document's figures were invisible to every check):
+  // a run of one-glyph spans is measured as one word, through its parent
+  const runs = new Set();
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    if (n.nodeValue.trim().length < 2 || !shown(n.parentElement)) continue;
-    const rg = document.createRange(); rg.selectNodeContents(n); const b = conv(rg.getBoundingClientRect());
+    let node = n, txt = n.nodeValue.trim();
+    if (txt.length < 2) { const g = n.parentElement && n.parentElement.parentElement;
+      if (!g || runs.has(g) || g === st || g.children.length < 2 || [...g.children].some(c => c.textContent.trim().length > 1)) continue;
+      runs.add(g); node = g; txt = g.textContent.trim(); if (txt.length < 2) continue; }
+    const el = node.nodeType === 1 ? node.children[0] : node.parentElement;
+    if (!shown(el)) continue;
+    const rg = document.createRange(); rg.selectNodeContents(node); const b = conv(rg.getBoundingClientRect());
     // fs: the type size as seen (computed size x every transform on the way up: camera zoom, scale-ins)
-    const el = n.parentElement, sc = el.offsetWidth ? el.getBoundingClientRect().width * k / el.offsetWidth : 1;
-    if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: n.nodeValue.trim().slice(0, 24), full: n.nodeValue.replace(/\s/g, ''), fs: parseFloat(getComputedStyle(el).fontSize) * sc, ...b });
+    const sc = el.offsetWidth ? el.getBoundingClientRect().width * k / el.offsetWidth : 1;
+    if (b.w > 2 && b.h > 2 && frac(b) > 0) texts.push({ s: txt.slice(0, 24), full: txt.replace(/\s/g, ''), fs: parseFloat(getComputedStyle(el).fontSize) * sc, el, ...b });
   }
-  texts.forEach(b => { if (frac(b) > .6 && frac(b) < .999) flags.push(`text "${b.s}" cut by the frame edge`); });
+  // what is actually painted on top at a point: the whole paint stack, pointer-events forced on (props inherit 'none'),
+  // minus decorative layers (light, vignette, glints: elements that set pointer-events:none themselves) unless a picture
+  const force = document.createElement('style'); force.textContent = '#stage, #stage * { pointer-events: auto !important }';
+  document.head.appendChild(force);
+  const deco = e => e.tagName !== 'IMG' && !!e.closest && (() => { for (let x = e; x && x !== st; x = x.parentElement) if (x.style && x.style.pointerEvents === 'none') return true; return false; })();
+  const stack = (x, y) => document.elementsFromPoint(R.left + x / k, R.top + y / k).filter(e => st.contains(e) && e !== st && !deco(e));
+  const rel = (e, t) => e === t || e.contains(t) || t.contains(e);
+  const seen = b => { const x = Math.max(0, b.x) + (Math.min(1080, b.x + b.w) - Math.max(0, b.x)) / 2, y = Math.max(0, b.y) + (Math.min(1920, b.y + b.h) - Math.max(0, b.y)) / 2;
+    const s = stack(x, y); return !s.length || rel(s[0], b.el) || s[0].nodeName === 'SPAN' && b.el.contains(s[0]); };
+  // a document parked half off-frame is staging (ep005 keeps the old slip at the edge), not a cut
+  const parked = b => { const d = b.el.closest('[data-doc]'); return d && frac(box(d)) < .7; };
+  texts.forEach(b => { if (frac(b) > .6 && frac(b) < .999 && !parked(b) && seen(b)) flags.push(`text "${b.s}" cut by the frame edge`); });
   // the figures cut from the voice must stay readable on screen (owner 14.12.26): no listed figure under 19 px type
   const FIG = (window.EP && EP.figures) ? [EP.figures.headline, ...(EP.figures.screen || [])].map(f => String(f).replace(/\s/g, '')) : [];
-  texts.forEach(b => { if (frac(b) > .9 && b.fs < 18.5 && FIG.some(f => b.full.includes(f)))
+  texts.forEach(b => { if (frac(b) > .9 && b.fs < 18.5 && FIG.some(f => b.full.includes(f)) && seen(b))
     flags.push(`figure "${b.s}" is ${b.fs.toFixed(1)} px type on screen (19 px minimum)`); });
   // Instagram draws its like / comment / share buttons over the right edge, about x 975+ and y 1000-1750
-  texts.forEach(b => { if (frac(b) > .9 && b.x + b.w > 975 && b.y + b.h > 1000 && b.y < 1750)
+  texts.forEach(b => { if (frac(b) > .9 && b.x + b.w > 975 && b.y + b.h > 1000 && b.y < 1750 && seen(b))
     flags.push(`text "${b.s}" under Instagram's buttons (right edge x ${Math.round(b.x + b.w)})`); });
+  // a prop's painted pixels over readable text, or a quarter of it under Instagram's buttons (ep017: an open shackle hid
+  // a row and its source line, and audit saw nothing). Measured on the prop's opaque area, not its transparent PNG box.
+  const tight = p => { const i = p.el; if (i._ab === undefined) { i._ab = null; try {
+      const c = document.createElement('canvas'), N = 48; c.width = c.height = N; const g = c.getContext('2d');
+      g.drawImage(i, 0, 0, N, N); const d = g.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (d[(y * N + x) * 4 + 3] > 60) {
+        x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      if (x1 >= 0) i._ab = [x0 / N, y0 / N, (x1 + 1) / N, (y1 + 1) / N]; } catch (e) { i._ab = [0, 0, 1, 1]; } }
+    const a = i._ab; return a && { x: p.x + a[0] * p.w, y: p.y + a[1] * p.h, w: (a[2] - a[0]) * p.w, h: (a[3] - a[1]) * p.h }; };
+  props.forEach(p => { const t = tight(p); if (!t) return;
+    const zx = Math.max(0, t.x + t.w - Math.max(975, t.x)), zy = Math.max(0, Math.min(1750, t.y + t.h) - Math.max(1000, t.y));
+    if (zx * zy > .25 * t.w * t.h) flags.push(`${p.name} under Instagram's buttons (right edge x ${Math.round(t.x + t.w)})`);
+    texts.forEach(b => { if (frac(b) < .9 || b.fs < 14) return;
+      const x0 = Math.max(t.x, b.x), y0 = Math.max(t.y, b.y), ox = Math.min(t.x + t.w, b.x + b.w) - x0, oy = Math.min(t.y + t.h, b.y + b.h) - y0;
+      if (ox <= 0 || oy <= 0 || ox * oy < .45 * b.w * b.h) return;
+      const s = document.elementsFromPoint(R.left + (x0 + ox / 2) / k, R.top + (y0 + oy / 2) / k), ip = s.indexOf(p.el), it = s.findIndex(e => rel(e, b.el));
+      if (ip >= 0 && (it < 0 || ip < it)) flags.push(`${p.name} covers text "${b.s}"`); }); });
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], b = texts[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-    if (a.s !== b.s && Math.max(a.h, b.h) < 2.5 * Math.min(a.h, b.h) && ox > 4 && oy > .35 * Math.min(a.h, b.h) && ox * oy > .5 * Math.min(a.w * a.h, b.w * b.h) && frac(a) > .9 && frac(b) > .9)
-      flags.push(`text over text: "${a.s}" / "${b.s}"`); }
+    if (a.s !== b.s && Math.max(a.h, b.h) < 2.5 * Math.min(a.h, b.h) && ox > 4 && oy > .35 * Math.min(a.h, b.h) && ox * oy > .5 * Math.min(a.w * a.h, b.w * b.h) && frac(a) > .9 && frac(b) > .9) {
+      const top = stack(Math.max(a.x, b.x) + ox / 2, Math.max(a.y, b.y) + oy / 2)[0];   // only if one of the two is what shows there
+      if (!top || rel(top, a.el) || rel(top, b.el)) flags.push(`text over text: "${a.s}" / "${b.s}"`); } }
+  force.remove();
   return { hero: hero ? { name: hero.name, w: Math.round(Math.min(hero.w, 1080)), h: Math.round(Math.min(hero.h, 1920)),
            area_pct: +(100 * vis(hero) / (1080 * 1920)).toFixed(1) } : null,
            props: props.length, texts: texts.length, flags: [...new Set(flags)].slice(0, 12) };

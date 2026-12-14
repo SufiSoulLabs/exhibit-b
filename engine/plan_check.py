@@ -445,6 +445,9 @@ def main():
     script_checks(ep, epdir, kf, warns)
     legacy = any(x["id"] == ep["id"] for x in led["episodes"])
     (warns if legacy else fails).extend(("(made before this check) " if legacy else "") + f for f in kf)
+    if ep.get("legacy"):   # a shipped episode from before the premium kit: kept as history, never copied
+        warns.extend(f"(legacy: {ep['legacy']}) " + f for f in fails)
+        fails = []
     for w in warns:
         print("WARN ", w)
     for f in fails:

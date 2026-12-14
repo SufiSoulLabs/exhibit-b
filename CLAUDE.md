@@ -21,11 +21,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   (docs/brand.md) are applied without asking. Open idea, not yet approved: one hero shot per act break (the
   opening's craft: one colour, one motivated light, macro, depth; ~1.5 s; never the oxblood velvet), prototyped
   first at ep005's odometer reveal as stills for the owner to judge.
-- Next (owner, 12.07.26): a couple more test runs of the runbook in fresh chats (gap lists folded back in) to finalize it;
-  THEN the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
+- Next (owner, 12.07.26; the test runs it waited on finished 14.12.26): the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
   10-15 candidates shown as stills on a rating page; sum up the owner's taste from the ratings before
   building (method: zahT3/china general-workflow.md, step 2) (sources: reports/, brand.md audit, gaps in docs/devices.json, the declassify reveal
-  (a black bar wipes OFF the hidden figure; code in docs/menu_sources/declassify_reveal.md) and the video-shotcraft shot cards; a stronger ease-out, cubic-bezier(.23,1,.32,1) in place of lib.js's cubic, shown as a motion clip, from emilkowalski/skills). Not before.
+  (a black bar wipes OFF the hidden figure; code in docs/menu_sources/declassify_reveal.md) and the video-shotcraft shot cards; a stronger ease-out, cubic-bezier(.23,1,.32,1) in place of lib.js's cubic, shown as a motion clip, from emilkowalski/skills).
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
   `engine/voice_align.py`, copied from the retired social-media-video-agent; model from github.com releases, no GPU, no Modal change); (2) an A/B of the music dipping under the voice, for the owner's ears (starting recipe, Moh4696/cinematic-skill
@@ -51,6 +50,9 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   (owner: "I like the video"). ep017 taught F5/F6 (a derived number holds only if its assumption holds; accuracy beats
   impact) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production
   episodes' gaps, logged in the ledger first. Next: the variation menu (10-15 candidates as stills, the owner rates).
+  ep017's 12 gaps were folded in the same day (reference.md R3, R7, R7b, R8; the layout audit now measures typed
+  figures and flags a prop painted over text); ep006_w4_test and ep007_bnpl_test moved to episodes/_archive/;
+  ep002 and ep004 are marked `legacy` so plan_check is clean on every live episode.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
