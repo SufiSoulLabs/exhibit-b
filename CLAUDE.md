@@ -48,6 +48,9 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   the document; (3) do the math for the viewer (say the result, never two numbers to compare); (4) two ideas at most;
   (5) the loss within 3 s, carried by the metaphor object. Keep the props, verdict line, crimson box, short captions,
   "Otherwise...". Evidence: broadcast news style, Peters' numeracy research, Mayer's coherence/signalling.
+  With it (owner OK 14.12.26): episode.json "figures": {"headline", "screen": [...]}; plan_check FAILs a listed figure
+  not placed in any plan[].p, and a headline not in the voice + a caption highlight + a crimson ruled box; the layout
+  audit flags a listed figure under 19 px. Apply both after ep016's verdict.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
