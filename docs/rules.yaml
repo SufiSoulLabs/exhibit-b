@@ -72,6 +72,10 @@ script:
   - {id: W11, rule: "Do the math for the viewer: say the result, never two numbers to compare", why: owner 14.12.26; Peters numeracy, check: critic, where: skill}
   - {id: W12, rule: "Two ideas at most per reel", why: owner 14.12.26; Mayer coherence, check: critic, where: skill}
   - {id: W13, rule: "The loss within 3 s, carried by the metaphor object", why: owner 14.12.26; hook practice, check: plan_check, where: skill}
+  - {id: W14, rule: "A betrayal: the topic is a responsible choice that backfires; indignation in the viewer, delivered dry", why: owner 14.12.26; Berger & Milkman high-arousal sharing, check: critic, where: skill}
+  - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", why: owner 14.12.26; Loewenstein information gap, check: critic, where: skill}
+  - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", why: owner 14.12.26; Berger & Milkman (positive, useful content shared more), check: critic, where: skill}
+  - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", why: owner 14.12.26, check: critic, where: skill}
   - {id: F4, rule: "Every figure in figures.screen is placed on screen; none renders under 19 px", why: owner 14.12.26, check: plan_check, where: skill}
   - {id: W4, rule: "No CTA, slogans, hype, 'Did you know', AI-giveaway words", why: brand, check: plan_check, where: skill}
   - {id: W5, rule: "No colons in spoken (the voice stalls)", why: ep015, check: plan_check, where: skill}

@@ -26,9 +26,11 @@ plan_check's output, audit.json and the filled-in prompt inline.
 > champion at the same beat), a hero object in every line, clean seams (no blank or spliced frames at any cut), no
 > dead holds over 1.8 s outside the twist and end card, nothing clipped or in the UI zones (header above y 300,
 > captions y 1290–1420), the house fonts (no fallback serif), clean prop cut-outs, loudness and cue sync (qc.json, pass 2 only),
-> and the send test: would a real person forward this, and with what line?
+> and the send test: would a real person forward this, and with what line? The script (owner, 14.12.26): is there a
+> betrayal of a responsible choice, one open question answered at the noir, a fix that leaves the viewer smart and in
+> control, at most 3 spoken numbers, and NO fear-mongering (scare words, worst cases, outrage, a conspiracy tone)?
 >
-> Known facts, not defects: the voice is 38–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;
+> Known facts, not defects: the voice is 32–44 s and the reel ~48–50 s; counters show mid-roll numbers while they run;
 > the noir slash, the burn verdict and the punch-word card are the series' frame (the champion does them on purpose);
 > so are refile_document clearing on "Otherwise…", the 1-frame caption handoff on a punch seam, the `up` seam's
 > blur-dissolve, the line 1→2 document pullback and summoned props capped at ~330 px.

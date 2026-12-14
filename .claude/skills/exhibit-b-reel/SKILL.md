@@ -50,9 +50,17 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **Hook:** line 1 states the loss with the headline number and names the evidence (ep005 rewritten: "That 84-month
   car loan? Five years in, you still owe fourteen thousand."), ≤ 14 words; its tail fits the kinetic `hit`
   (≤ ~14 characters).
+- **Gripping, never fear-mongering (owner, 14.12.26; Berger & Milkman on sharing, Loewenstein on curiosity):**
+  1. **A betrayal:** frame the topic as a responsible choice that backfires ("you pay in full; the report still says
+     40%"). Indignation in the viewer, delivered dry by the narrator. A topic with no betrayal is a weak topic.
+  2. **One open question** in lines 1–2, answered at the slash into noir. Only one, and the answer must be honest.
+  3. **The fix leaves them smart and in control,** never doomed: the last thing they feel is "now I know".
+  Never fear-mongering: no "you're being robbed", no worst-case scaremongering, no outrage words. The facts are
+  sourced and the voice stays cool; the viewer supplies the anger. Optional: one sourced line on who gains from the
+  mistake (an incentive, never a conspiracy).
 - Sketch three story shapes (a different villain or way in each) and drop the first: it's usually the cliché.
 - Withhold the label (Roth, ESPP, APR) until the evidence and villain have hooked; name it when it pays off.
-- Lines connect by BUT, SO or EXCEPT, never "and then". Open a second question before the slash (line 4 or 5).
+- Lines connect by BUT, SO or EXCEPT, never "and then".
 - Voice: dry, understated, a little menacing, amused. Two dry-wit beats (`"punch": ["word"]`).
 - Never a CTA, slogans, hype, "Did you know", AI-giveaway words (plan_check FAILS them).
 - **Send test:** `"send": {"to": "<who>", "says": "<the line they'd type>"}`. No believable line → sharpen the villain

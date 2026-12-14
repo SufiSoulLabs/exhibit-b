@@ -45,7 +45,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   moves (orbit, slow time, dive, pull-back) are also variation-menu candidates. Plates start from our own gouache stills;
   no AI text in plates (type is composited by the engine). Render cost: per-episode shots run on Modal GPUs.
 - Script strategy (owner 14.12.26) is in the runbook (SKILL.md step 2, rules W9-W13, F4) with plan_check's
-  spoken-number and figures checks and the audit's 19 px figure flag. Test run 2 is the first run on it.
+  spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W17 (betrayal, one open question, a fix that empowers, never
+  fear-mongering; critic-checked) added the same day. Test run 2 is the first run on both.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
