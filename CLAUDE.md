@@ -9,7 +9,7 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.
   ep016 v1 (commit `69e30d5`; owner 14.12.26: "the new alternative champion, the floor", 7.5–8/10) is the floor and the
-  first reel on the 13.12.26 colour. It is also clean test run 1 of 2 (owner's verdict given).
+  first reel on the 13.12.26 colour. It is also clean test run 1 of 2 (owner's verdict given); ep017 is run 2.
 - Stay inside that universe. Artist-classy, noir, a dab of bohemian, an anti-hero's dry wit. Never an ad.
 - Voice and props come from the Modal studio (`engine/modal_app.py`, deployed by GitHub Actions) via `engine/studio.py`.
   Its key is injected by the cloud environment's network proxy: never ask for it, print it, or commit it.
@@ -47,6 +47,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - Script strategy (owner 14.12.26) is in the runbook (SKILL.md step 2, rules W9-W13, F4) with plan_check's
   spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W17 (betrayal, one open question, a fix that empowers, never
   fear-mongering; critic-checked) added the same day. Test run 2 is the first run on both.
+- RUNBOOK FROZEN 14.12.26 (git tag `runbook-v1`): the stop rule is met. ep016 v1 = clean run 1, ep017 v1 = clean run 2
+  (owner: "I like the video"). ep017 taught F5/F6 (a derived number holds only if its assumption holds; accuracy beats
+  impact) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production
+  episodes' gaps, logged in the ledger first. Next: the variation menu (10-15 candidates as stills, the owner rates).
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
