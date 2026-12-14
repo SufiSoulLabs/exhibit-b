@@ -103,7 +103,7 @@ sound:
   - {id: A5, rule: "Epidemic Sound: one download per track per delivered version", why: licence, check: owner, where: ref}
 
 frame:
-  - {id: X1, rule: "Nothing leaves the frame; no text cut by the edge, under IG's buttons or over other text; no broken images", why: brand, check: audit, where: brand}
+  - {id: X1, rule: "Nothing leaves the frame; no text cut by the edge, under IG's buttons, over other text or covered by a prop; no broken images", why: brand, check: audit, where: brand}
   - {id: X2, rule: "Bust, still life and stamp inside the IG safe box (y 270-1375, x 64-888)", why: brand, check: audit, where: brand}
   - {id: X3, rule: ">= 45% calm space; a visible turn every <= 4.5 s", why: brand, check: critic, where: brand}
 

@@ -1,17 +1,33 @@
 # Exhibit B: reel factory
 
-A daily, faceless US-finance Instagram reel, rendered from code.
+A daily, faceless US-finance Instagram reel, rendered from code: noir, painted props on a paper desk, an anti-hero's
+dry wit, every number sourced.
 
-- `engine/`: HTML frame engine (`page.html`, `lib.js`), Playwright renderer + ffmpeg mix (`render.js`), timeline builder (`build_timeline.py`)
-- `episodes/epNNN/`: `episode.json` (script, captions, seams, music), `scenes.js` (one render function per line), `vo/lineN.mp3`
-- `assets/`: props (gouache PNGs), music (piano for daylight, jazz for noir), recorded Foley (CC0, see `assets/sfx/LICENSES.md`)
-- `docs/brand.md`: the brand card. `docs/reference/ep002_v5_master.mp4`: the reference reel. When they disagree, the reel wins.
+Start here:
 
-Render:
+- `CLAUDE.md`: the standing decisions, the champions and what is next.
+- `.claude/skills/exhibit-b-reel/SKILL.md`: the runbook (steps), with `reference.md` beside it (look-up detail).
+- `docs/rules.yaml`: every rule, why it exists and what enforces it (plan_check, the layout audit, qc, the critic or the owner).
+- `docs/brand.md`: the brand card. `docs/reference/ep002_v5_master.mp4` and `episodes/ep005` (commit `ecc0176`): the champions.
+- `docs/portability.md`: running it outside Claude Code (Antigravity, other agents), every external dependency.
 
-    npm install
-    python3 engine/build_timeline.py episodes/ep001      # vo/line*.mp3 -> build/vo.wav + timeline.json
-    node engine/render.js episodes/ep001                 # -> episodes/ep001/build/reel.mp4
-    node engine/render.js episodes/ep001 --stills 1.5,12 # quick stills
+Layout:
 
-Needs Node, Python 3, ffmpeg and Playwright's Chromium.
+- `engine/`: the frame engine (`page.html`, `lib.js`, `devices.js`), the renderer and mix (`render.js`), the timeline
+  (`build_timeline.py`), the checks (`plan_check.py`, `qc.py`, `doctor.py`), the studio client (`studio.py`, Modal app `modal_app.py`).
+- `episodes/epNNN/`: `episode.json` (script, captions, figures, sources, math, the plan of devices), `props.json`,
+  `factsheet.md`, `vo/`. ep002 and ep004 are legacy (before the premium kit); copy ep005. `episodes/_archive/`: prototypes and test builds.
+- `assets/`: props (gouache PNGs), music beds, Foley (licences in `assets/sfx/LICENSES*.md`), LUTs.
+- `docs/log.md`: every episode; `docs/topics.md`: the queue.
+
+Make an episode (the runbook has the detail):
+
+    npm install && python3 engine/doctor.py                  # checks the machine
+    python3 engine/studio.py voice episodes/epNNN            # voice (the studio key comes from the environment)
+    python3 engine/build_timeline.py episodes/epNNN          # -> build/vo.wav + build/timeline.json
+    python3 engine/plan_check.py episodes/epNNN              # the gate: facts, figures, script, devices
+    node engine/render.js episodes/epNNN --stills beats      # stills + layout audit (build/audit.json)
+    node engine/render.js episodes/epNNN                     # -> build/reel.mp4
+    python3 engine/qc.py episodes/epNNN/build/reel.mp4       # loudness, peaks, Instagram re-encode
+
+Needs Node, Python 3, ffmpeg and Playwright's Chromium. MP4s and `build/` (except `timeline.json`) are never committed.
