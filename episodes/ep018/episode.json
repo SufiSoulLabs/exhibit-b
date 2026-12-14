@@ -385,7 +385,7 @@
           "stamp": {
             "word": "decade."
           },
-          "compHead": "10-YR STANDARD · 120 PAYMENTS",
+          "compHead": "10-YR STANDARD · FSA EXAMPLE",
           "compSub": "NEW PRINCIPAL: $31,800",
           "billLeft": "MONTHLY: $333 → $353",
           "billRight": "+$20/MO",
@@ -484,7 +484,7 @@
           "name": "ep018_funnel",
           "img": "ep018_funnel_inverted",
           "word": "opt",
-          "x": 535,
+          "x": 470,
           "y": 865,
           "w": 275,
           "job": "payoff"

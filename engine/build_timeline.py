@@ -87,10 +87,12 @@ def chunk(words, max_words=3):
             cur = []
     if cur:
         chunks.append(cur)
-    # No one-word chunks: fold them into a neighbour (max 4 words on screen).
+    # No one-word chunks: fold them into a neighbour (max 4 words on screen), unless folding across a sentence end makes the line too wide for IG buttons.
     merged = []
     for c in chunks:
-        if len(c) == 1 and merged and len(merged[-1]) <= max_words:
+        if len(c) == 1 and merged and len(merged[-1]) <= max_words and not (
+            merged[-1][-1]["text"][-1] in ".!?" and len(" ".join(w["text"] for w in merged[-1] + c)) > 24
+        ):
             merged[-1] = merged[-1] + c
         else:
             merged.append(c)
