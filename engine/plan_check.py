@@ -254,8 +254,9 @@ def kit_checks(ep, epdir, js, fails, warns):
 def main():
     epdir = Path(sys.argv[1]).resolve()
     ep = json.loads((epdir / "episode.json").read_text())
-    if "plan" not in ep:
-        sys.exit(f"{epdir.name}: no plan (legacy scenes.js episode)")
+    if "plan" not in ep:   # ep001: hand-written scenes.js from before the device library; nothing to check
+        print(f"{epdir.name}: no plan (legacy scenes.js episode), not checked")
+        sys.exit(0 if ep.get("legacy") else 1)
     fails, warns = [], []
     js = (ROOT / "engine/devices.js").read_text()
     lib = set(re.findall(r"^  (\w+): \{\n    family:", js, re.M))
