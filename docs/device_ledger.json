@@ -759,6 +759,59 @@
     "summon_prop:prop.x=625",
     "summon_prop:prop.y=830"
    ]
+  },
+  {
+   "id": "ep018",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "doc_marks",
+    "interest_funnel",
+    "interest_funnel",
+    "interest_funnel",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:doc_marks",
+    "device:hook_document",
+    "device:interest_funnel",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:verdict_card",
+    "doc:LOAN STATEMENT #018",
+    "doc:THE STATEMENT",
+    "hook_document:at.x=325",
+    "hook_document:at.y=625",
+    "interest_funnel:cardAt.w=660",
+    "interest_funnel:cardAt.x=155",
+    "interest_funnel:cardAt.y=635",
+    "interest_funnel:prop.w=390",
+    "interest_funnel:prop.x=285",
+    "interest_funnel:prop.x=56",
+    "interest_funnel:prop.y=155",
+    "interest_funnel:prop.y=205",
+    "interest_funnel:slipAt.w=735",
+    "interest_funnel:slipAt.x=115",
+    "interest_funnel:slipAt.y=560",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:doc_marks",
+    "line4:interest_funnel",
+    "line5:interest_funnel",
+    "line6:interest_funnel",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep018_funnel",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=285",
+    "refile_document:prop.x=565",
+    "refile_document:prop.y=840",
+    "summon_prop:prop.w=325",
+    "summon_prop:prop.x=630",
+    "summon_prop:prop.y=845"
+   ]
   }
  ]
 }

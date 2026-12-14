@@ -1428,8 +1428,9 @@ const DEVICES = {
         const nDeg = Math.sin(t2 * 1.6) * .9 - 12 * joinK + (rowHits[0] ? recoil(rowHits[0], -14) : 0) + recoil(tk, 10);
         const nDrop = 6 * joinK;
         const kk = kick(t, hits, 16);
-        const obj = prop(B.name, t, { ...B, t0: -9, seed: 4, noir: true, foot: .90,
-          extra: `transform-origin:50% 82%;transform:translateY(${nDrop.toFixed(1)}px) rotate(${nDeg.toFixed(2)}deg) scale(${(1 + kk * .028).toFixed(4)},${(1 - kk * .044).toFixed(4)})` });
+        const obj = prop(B.name, t, { ...B, t0: -9, seed: 4, noir: true, foot: .98,
+          extra: `transform-origin:50% 82%;transform:translateY(${nDrop.toFixed(1)}px) rotate(${nDeg.toFixed(2)}deg) scale(${(1 + kk * .028).toFixed(4)},${(1 - kk * .044).toFixed(4)})` })
+          .replace(/<div style="position:absolute;left:[^"]*border-radius:50%[^<]*<\/div>/, '');
         const nGlintAge = rowHits[0] ? t - rowHits[0] : -1;
         const nGlint = nGlintAge >= 0 && nGlintAge <= .36 ? `<div style="position:absolute;left:${(B.x + B.w * .14).toFixed(1)}px;top:${(B.y + B.w * .14).toFixed(1)}px;width:${(B.w * .72).toFixed(1)}px;height:${(B.w * .72).toFixed(1)}px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:${(Math.sin(nGlintAge / .36 * Math.PI) * .54).toFixed(3)};background:radial-gradient(closest-side, rgba(255,236,192,.9), rgba(242,197,107,.32) 48%, rgba(242,197,107,0) 100%)"></div>` : '';
         const SA = p.slipAt || { x: 115, y: 560, w: 735 };
@@ -1469,14 +1470,17 @@ const DEVICES = {
       const hits = mode === 'pour' ? [tTip, tk, tBox] : [tk, tBill, tStamp];
       const kk = kick(t, hits.filter(x => x < 1e8), 16);
       const tp = enter && B.word ? at(c, B.word) - .05 : -9;
-      const obj = prop(B.name, t, { ...B, t0: tp, seed: 4, foot: .88,
-        extra: `transform-origin:50% 82%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .028).toFixed(4)},${(1 - kk * .045).toFixed(4)})` });
+      const obj = prop(B.name, t, { ...B, t0: tp, seed: 4, foot: .98,
+        extra: `transform-origin:50% 82%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .028).toFixed(4)},${(1 - kk * .045).toFixed(4)})` })
+        .replace(/<div style="position:absolute;left:[^"]*border-radius:50%[^<]*<\/div>/, '');
       const glintT = mode === 'pour' ? tTip : (t >= tBill ? tBill : tk);
       const gAge = t - glintT;
       const glint = gAge >= 0 && gAge <= .34 ? `<div style="position:absolute;left:${(B.x + B.w * .18).toFixed(1)}px;top:${(B.y + B.w * .18).toFixed(1)}px;width:${(B.w * .64).toFixed(1)}px;height:${(B.w * .64).toFixed(1)}px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:${(Math.sin(gAge / .34 * Math.PI) * .62).toFixed(3)};background:radial-gradient(closest-side, rgba(255,244,210,.94), rgba(242,197,107,.38) 48%, rgba(242,197,107,0) 100%)"></div>` : '';
-      // Staggered brass/crimson droplets falling on twos from funnel spout into ledger top
+      // Staggered brass/crimson droplets falling on twos from rotated funnel spout into ledger top
       const pourStart = mode === 'pour' ? tTip : tk;
-      const sx = B.x + B.w * .50 + (mode === 'pour' ? 14 : -10), sy0 = B.y + B.w * .86, sy1 = CA.y + 4;
+      const rad = deg * Math.PI / 180, dx0 = -0.013 * B.w, dy0 = 0.17 * B.w;
+      const sx = B.x + B.w * .50 + dx0 * Math.cos(rad) - dy0 * Math.sin(rad);
+      const sy0 = B.y + B.w * .82 + dx0 * Math.sin(rad) + dy0 * Math.cos(rad), sy1 = CA.y + 4;
       let drops = '';
       for (let i = 0; i < 5; i++) {
         const u = (t2 - pourStart - i * .11) / .38;

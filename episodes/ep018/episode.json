@@ -185,9 +185,9 @@
       "seam": "up",
       "shot": {
         "key": {
-          "x": 45,
-          "y": 34,
-          "r": 70
+          "x": 46,
+          "y": 46,
+          "r": 92
         },
         "mascot": false
       }
@@ -412,11 +412,11 @@
         },
         "rows": [
           {
-            "label": "INTEREST PAID",
+            "label": "IF INTEREST PAID",
             "value": "$41,767"
           },
           {
-            "label": "CAPITALIZED",
+            "label": "IF CAPITALIZED",
             "value": "$42,365",
             "word": "joins",
             "hot": true
@@ -425,9 +425,9 @@
         "box": {
           "word": "federal"
         },
-        "numY": 885,
+        "numY": 865,
         "count": {
-          "word": "$598.",
+          "word": "capitalizing",
           "label": "EXTRA INTEREST ON INTEREST",
           "from": 0,
           "value": 598,
@@ -543,7 +543,7 @@
     "desk": [
       {
         "x": -70,
-        "y": 1010,
+        "y": 1070,
         "w": 300,
         "rot": -5,
         "lines": [2, 3]
@@ -577,7 +577,7 @@
     "sheets": [
       {
         "line": 1,
-        "x": 2850,
+        "x": 2970,
         "y": 640,
         "rot": -7,
         "s": 0.85

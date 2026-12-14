@@ -17,4 +17,4 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [x] Buy now, pay later (evidence: the receipt)
 - [x] Credit utilization (evidence: the credit report)
 - [x] Whole life vs term insurance (evidence: the policy illustration)
-- [ ] Capitalized student-loan interest (evidence: the loan statement)
+- [x] Capitalized student-loan interest (evidence: the loan statement)
