@@ -161,11 +161,11 @@ def script_checks(ep, epdir, fails, warns):
     punches = sum(len(l.get("punch") or []) for l in ep["lines"])
     if punches != 2:   # W6
         warns.append(f"{punches} punch words (W6: two dry-wit beats per episode)")
-    # W17 (never fear-mongering) and W18 (insider, not coach): phrases that give the tone away; the critic judges the rest
-    TONE = {"W17 fear-mongering": ["robbed", "robbing", "scam", "scammed", "stealing", "steal from you", "nightmare",
+    # W4 (register: a dry insider; never alarmist, never a coach): phrases that give the tone away; the critic judges the rest
+    TONE = {"W4 alarmist": ["robbed", "robbing", "scam", "scammed", "stealing", "steal from you", "nightmare",
                                    "terrifying", "shocking", "disaster", "they don't want you to know", "wake up",
                                    "destroy your", "ruin your", "trap you"],
-            "W18 coach/teacher voice": ["you've got this", "you got this", "don't worry", "remember to", "make sure to",
+            "W4 coach/teacher": ["you've got this", "you got this", "don't worry", "remember to", "make sure to",
                                         "it's important to", "the good news", "you can do it", "the key is",
                                         "take control of your", "here's how", "let me explain", "simply put"]}
     for l in ep["lines"]:
@@ -368,8 +368,9 @@ def main():
             "save this", "link in bio", "comment"]
     # runbook sentences made checks (cleanup 13.12.26)
     for l in ep.get("lines", []):
-        if ":" in l["spoken"]:
-            warns.append(f"line {l['id']}: a colon in 'spoken' (Ryan stalls on colons: use a full stop or a comma)")
+        bad = sorted(set(re.findall(r"[0-9:$%/&()@#+=]", l["spoken"])))
+        if bad:   # W5: spoken is exactly what the voice reads; Ryan stalls on colons and misreads digits and symbols
+            warns.append(f"line {l['id']}: {' '.join(bad)} in 'spoken' (W5: words only; write it as it is said)")
     form = str((ep.get("bank") or {}).get("form", ""))
     if len(form) > 6:
         warns.append(f"bank.form '{form}' is {len(form)} characters (≤ 6, or it wraps the exhibit code)")

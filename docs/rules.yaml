@@ -19,12 +19,11 @@ ground_truth:
 look:
   - {id: L1, rule: "Palette: paper, ink, crimson (loss), brass, teal (gain, typed on the document only); noir navy, cream, gold. No pure black, no neon", why: brand, check: critic, where: brand}
   - {id: L2, rule: "Colour lives in the light and the room, not the type: amber lamp pool falling off into the episode's shade (default #2F5947; never oxblood or bright); day grade saturation 1.06", why: owner 13.12.26 lacks colour, check: owner, where: brand}
-  - {id: L3, rule: "One warm key from up-left; shadows warm or coloured, never black. Noir paper sits in a lamp pool with haze; no slats, no gobos", why: brand, check: critic, where: brand}
+  - {id: L3, rule: "Motivated light: every light has a source in the world. One warm key from up-left; shadows warm or coloured, never black; noir paper sits in a lamp pool with haze; no slats or gobos; at most one light event per reel, only when the script implies a source. Holds for cinema plates too (O2)", why: brand, check: critic, where: brand}
   - {id: L4, rule: "The light moves with the plot: the loss line cools and closes in on its key word", why: ep005, check: owner, where: brand}
-  - {id: L5, rule: "At most one light event per reel, only when the script implies a light source", why: brand, check: critic, where: brand}
   - {id: L6, rule: "Finish: drawn world on twos, series LUTs, one photographed look (bloom, halation, filmic curve), lens falloff on the one take, grain", why: owner 12.07.26, check: owner, where: brand}
-  - {id: L7, rule: "Type: Bodoni Moda big only; captions Libre Caslon Text bold; labels IBM Plex Mono; typed fill-ins Courier Prime; no label under 19 px", why: owner 12.07.26, check: owner, where: brand}
-  - {id: L8, rule: "Header EXHIBIT A // CHAPTER + 4 tabs, no folio; content never touches the tabs; premium shots run clean", why: brand, check: audit, where: brand}
+  - {id: L7, rule: "Type: Bodoni Moda big only; captions Libre Caslon Text bold; labels IBM Plex Mono; typed fill-ins Courier Prime; labels never under 19 px (X1)", why: owner 12.07.26, check: owner, where: brand}
+  - {id: L8, rule: "Header EXHIBIT A // CHAPTER + 4 tabs, no folio (clearance: X1); premium shots run clean", why: brand, check: audit, where: brand}
 
 spine:
   - {id: S1, rule: "Frame 0 is the finished portrait ident: the bust at ~3x on oxblood velvet, match at his lips, lamp settling", why: brand, check: critic, where: brand}
@@ -43,25 +42,20 @@ spine:
 narrator:
   - {id: N1, rule: "The bust is shown, never animated: no mouth, no expressions, never moves on his own", why: brand, check: critic, where: brand}
   - {id: N2, rule: "On each dry-wit word, cut to him (whole bust, centred); the caption shows only the punch word", why: brand, check: critic, where: brand}
-  - {id: N3, rule: "Nothing covers him: no paper, prop, caption or foreground object overlaps him; he leaves by a cut, never a fade", why: owner, check: critic, where: brand}
 
 story_and_props:
   - {id: P1, rule: "Cinema, not spreadsheets: at most one table per act, every other number on an object that performs it; documents at most half the scenes", why: owner, check: plan_check, where: brand}
   - {id: P2, rule: "A villain object: set up in act 1, performs in the middle, put away in the last line", why: ep004, check: plan_check, where: brand}
-  - {id: P3, rule: "A villain performs its verb visibly (at least 12 degrees of motion)", why: ep015 critic, check: critic, where: skill}
   - {id: P4, rule: "A prop appears only on a line that names it, has one job, performs on its word", why: brand, check: plan_check, where: brand}
   - {id: P5, rule: "Props: well known and aesthetic, flat matte gouache, blank surfaces, one finish per episode. Never cute, glossy or saturated orange. No hands", why: owner, check: owner, where: brand}
-  - {id: P6, rule: "Every prop is recorded in props.json and present in assets/props", why: ep006, check: plan_check, where: skill}
-  - {id: P7, rule: "Summoned props stay small beside a document (w <= ~330 px, x + w <= 960)", why: ep010, check: plan_check, where: skill}
   - {id: P8, rule: "The x-ray only when the story opens a container; never on the villain; no laser sound", why: brand, check: owner, where: brand}
   - {id: P9, rule: "The still life lives at daylight frame edges and the last page; never in noir", why: owner 12.07.26, check: critic, where: brand}
-  - {id: P10, rule: "Paper is dropped onto the desk; never enters from off frame, never fades in", why: brand, check: critic, where: brand}
+  - {id: P10, rule: "Desk physics: things move as they would on a real desk. Paper is dropped and lands; nothing enters from off frame or fades in; what has landed holds still; the bust leaves by a cut, never a fade; no video effects stand in for a physical move", why: brand; owner, check: critic, where: brand}
   - {id: P11, rule: "Rotating devices: max 2 episodes in a row, and respect each device's cooldown", why: variation, check: plan_check, where: skill}
 
 documents:
-  - {id: D1, rule: "Documents frame whole; no insert shots or punch-in crops; landed titles and documents hold still", why: owner, check: critic, where: brand}
+  - {id: D1, rule: "Documents frame whole; no insert shots or punch-in crops (holding still: P10)", why: owner, check: critic, where: brand}
   - {id: D2, rule: "No handwriting or hand-drawn marks: crisp ruled crimson marks, soft click sound", why: owner, check: critic, where: brand}
-  - {id: D3, rule: "The issuer's name sits on its own line; 'bank' set for non-bank issuers; bank.form <= 6 characters", why: ep012, check: plan_check, where: skill}
 
 script:
   - {id: W1, rule: "8 lines in the house shape; 32-44 s of voice (floor lowered 14.12.26 for fewer spoken numbers); each line under 7 s and at least 2.0 words/s", why: brand, check: plan_check, where: skill}
@@ -75,23 +69,19 @@ script:
   - {id: W14, rule: "A betrayal: the topic is a responsible choice that backfires; indignation in the viewer, delivered dry", why: owner 14.12.26; Berger & Milkman high-arousal sharing, check: critic, where: skill}
   - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", why: owner 14.12.26; Loewenstein information gap, check: critic, where: skill}
   - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", why: owner 14.12.26; Berger & Milkman (positive, useful content shared more), check: critic, where: skill}
-  - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", why: owner 14.12.26, check: critic + plan_check (phrase list), where: skill}
-  - {id: W18, rule: "Insider, not coach: the fix and the math sound like someone who plays the game; no encouragement, no lesson voice", why: owner 14.12.26 (keeps the anti-hero voice under W11 and W16), check: critic + plan_check (phrase list), where: skill}
-  - {id: F4, rule: "Every figure in figures.screen is placed on screen; none renders under 19 px", why: owner 14.12.26, check: plan_check, where: skill}
-  - {id: W4, rule: "No CTA, slogans, hype, 'Did you know', AI-giveaway words", why: brand, check: plan_check, where: skill}
-  - {id: W5, rule: "No colons in spoken (the voice stalls)", why: ep015, check: plan_check, where: skill}
+  - {id: F4, rule: "Every figure in figures.screen is placed on screen (size: X1)", why: owner 14.12.26, check: plan_check, where: skill}
+  - {id: W4, rule: "Register: the narrator is a dry insider who plays the game. Any other register is a defect. Known failures: salesman (a CTA, slogans, hype, 'Did you know', AI-giveaway words), alarmist (scare words, worst cases, outrage, a conspiracy tone; facts sourced, voice cool), coach or teacher (encouragement, a lesson voice)", why: "brand; owner 14.12.26 (W14-W16 must not pull the voice out of the anti-hero)", check: "plan_check (phrase lists) + critic (the rest)", where: skill}
+  - {id: W5, rule: "spoken is exactly what the voice reads aloud: words only; no digits, symbols ($ % / &), colons, abbreviations or parentheses (the voice stalls or misreads: colons, ep015); numbers written as words", why: ep015, check: plan_check, where: skill}
   - {id: W6, rule: "Two dry-wit punch words per episode", why: brand, check: plan_check, where: skill}
   - {id: W7, rule: "A send test: who would this be sent to, and what would they type", why: skill, check: plan_check, where: skill}
   - {id: W8, rule: "Every cue word (any key named word or ending in Word) is spoken in its line", why: ep006 crash, check: plan_check, where: skill}
 
 facts:
-  - {id: F1, rule: "Every number has a primary source actually read, quoted in sources[]", why: owner, check: plan_check, where: skill}
   - {id: F2, rule: "Every number on screen, in a caption or in the voice is in a source quote (or its URL), a declared example or a math result whose inputs are sourced; our own words (captions, claims) never ground a number", why: ep016; red team 14.12.26 (a made-up $9,999 passed), check: plan_check, where: skill}
-  - {id: F3, rule: "Rounding between voice, caption and document is fine; one number, one value", why: owner 13.12.26, check: owner, where: skill}
-  - {id: F5, rule: "Number truth: every number the viewer sees or hears is what a source states, or a calculation whose inputs AND assumptions a source states; an illustration is declared and labelled as one; when two honest numbers differ, use the smaller; a doubt about a number on screen or in the voice stops delivery until fixed or OKd by the owner", why: "ep017 ($31,000 = a year-one rate x 20) and the 14.12.26 red team (a made-up number passed)", check: "plan_check (sourcing, examples) + critic (assumptions) + owner (the stop)", where: skill}
+  - {id: F5, rule: "Number truth: every number the viewer sees or hears has a primary source actually read and quoted in sources[] (F2 is how plan_check checks it). It is what the source states, or a calculation whose inputs AND assumptions a source states; an illustration is declared and labelled as one; when two honest numbers differ, use the smaller; rounding between voice, caption and document is fine (one number, one value); a doubt about any number stops delivery until fixed or OKd by the owner", why: "owner; ep017 ($31,000 = a year-one rate x 20); red team 14.12.26", check: "plan_check (sourcing, examples) + critic (assumptions) + owner (the stop)", where: skill}
 
 captions:
-  - {id: C1, rule: "3-4 words a chunk, one highlight per chunk (crimson or brass), words rise into place; numbers as words in spoken, digits in caption", why: brand, check: plan_check, where: brand}
+  - {id: C1, rule: "3-4 words a chunk, one highlight per chunk (crimson or brass), words rise into place; numbers as digits in caption (spoken: W5)", why: brand, check: plan_check, where: brand}
   - {id: C2, rule: "No bouncy karaoke, no underlines in captions (underline rules in scenes stay), no dry-brush swipe", why: owner 13.12.26, check: critic, where: brand}
 
 sound:
@@ -99,17 +89,16 @@ sound:
   - {id: A2, rule: "Score: noir_B_piano in daylight, noir_A_jazz on the noir cut entered on a clean downbeat; no static at any music start", why: brand, check: owner, where: brand}
   - {id: A3, rule: "Foley: recorded, frame-synced; no room tone, no stacked whooshes, no laser; pencil -9 dB or quieter", why: brand, check: owner, where: brand}
   - {id: A4, rule: "Loudness -16 +-1 LUFS, true peak <= -1 dBTP, IG re-encode SSIM >= 0.90", why: platform, check: qc, where: skill}
-  - {id: A5, rule: "Epidemic Sound: one download per track per delivered version", why: licence, check: owner, where: ref}
+  - {id: A5, rule: "Licences: every asset and model that touches a delivered reel (music, Foley, fonts, images, model weights) has a commercial licence we checked, wrote down and follow. Known terms: Epidemic Sound, one download per track per delivered version, never reused, committed or fed to AI tools; MMAudio and Depth-Anything-V2-Large weights are non-commercial (CC-BY-NC): never in a delivered reel (Depth-Anything-V2-Small is Apache)", why: "licence; owner 14.12.26", check: owner, where: ref}
 
 frame:
-  - {id: X1, rule: "Nothing leaves the frame; no text cut by the edge, under IG's buttons, over other text or covered by a prop; no broken images", why: brand, check: audit, where: brand}
-  - {id: X2, rule: "Bust, still life and stamp inside the IG safe box (y 270-1375, x 64-888)", why: brand, check: audit, where: brand}
+  - {id: X1, rule: "Seen on a phone: everything meant to be read or seen is fully seen after IG compression: inside the frame and the IG safe box (bust, still life, stamp: y 270-1375, x 64-888), clear of the header tabs and IG's buttons, never cut by an edge, never covered (by a prop, text or anything over the bust), no broken images, nothing under 19 px, and motion big enough to read (a villain moves >= 12 degrees, ep015). Fits its box: a summoned prop beside a document w <= ~330 px and x + w <= 960 (ep010); the issuer on its own line, bank.form <= 6 characters (ep012)", why: "brand; ep010, ep012, ep015", check: "audit + plan_check (sizes) + critic (motion)", where: brand}
   - {id: X3, rule: ">= 45% calm space; a visible turn every <= 4.5 s", why: brand, check: critic, where: brand}
 
 process:
   - {id: R1, rule: "See the stills before the full render and scan the reel before delivery; one full render, not three", why: ep009-ep015, check: owner, where: skill}
   - {id: R2, rule: "Independent critic (fresh agent) on the stills and the reel; log the score card to docs/aesthetic_scores.jsonl", why: 13.12.26, check: critic, where: skill}
-  - {id: R3, rule: "Case number: highest across log table, episodes/ and device_ledger + 1", why: ep016, check: owner, where: skill}
+  - {id: R3, rule: "One truth in two places is checked by code: what is recorded twice must agree (a prop in props.json and in assets/props, ep006; the case number = highest across the log table, episodes/ and device_ledger + 1, ep016)", why: "ep006, ep016", check: "plan_check (props) + owner (case number)", where: skill}
   - {id: R4, rule: "Never commit MP4s or build/ (except timeline.json); never print or commit the studio key", why: owner, check: owner, where: CLAUDE.md}
   - {id: R5, rule: "Never work around a session's limits; infrastructure changes (workflows, CI) need the owner's OK", why: owner, check: owner, where: skill}
   - {id: R6, rule: "Test runs: gaps go to test_run_gaps.md; stop rule is 2 clean runs on the runbook plus the owner's verdict", why: owner 13.12.26, check: owner, where: CLAUDE.md}
@@ -126,3 +115,14 @@ retired:
   - {id: Z4, rule: "engine/score.py music", status: retired (lost the A/B)}
   - {id: Z5, rule: "Violet-grey dusk at the daylight edges", status: retired 13.12.26 (replaced by L2's shade colour)}
   - {id: Z6, rule: "F5 derived-number assumption, F6 accuracy beats impact, F7 declared examples (three incident rules)", status: "merged 14.12.26 into F5 number truth (owner: a rule solves the whole class of problem)"}
+  - {id: F1, rule: "Every number has a primary source actually read, quoted in sources[]", status: "merged 14.12.26 into F5 (a rule solves the whole class)"}
+  - {id: F3, rule: "Rounding between voice, caption and document is fine; one number, one value", status: "merged 14.12.26 into F5 (a rule solves the whole class)"}
+  - {id: W17, rule: "Never fear-mongering: no scare words, worst cases, outrage or conspiracy tone; facts sourced, voice cool", status: "merged 14.12.26 into W4 (a rule solves the whole class)"}
+  - {id: W18, rule: "Insider, not coach: the fix and the math sound like someone who plays the game; no encouragement, no lesson voice", status: "merged 14.12.26 into W4 (a rule solves the whole class)"}
+  - {id: X2, rule: "Bust, still life and stamp inside the IG safe box (y 270-1375, x 64-888)", status: "merged 14.12.26 into X1 (a rule solves the whole class)"}
+  - {id: P7, rule: "Summoned props stay small beside a document (w <= ~330 px, x + w <= 960)", status: "merged 14.12.26 into X1 (a rule solves the whole class)"}
+  - {id: D3, rule: "The issuer's name sits on its own line; 'bank' set for non-bank issuers; bank.form <= 6 characters", status: "merged 14.12.26 into X1 (a rule solves the whole class)"}
+  - {id: P3, rule: "A villain performs its verb visibly (at least 12 degrees of motion)", status: "merged 14.12.26 into X1 (a rule solves the whole class)"}
+  - {id: N3, rule: "Nothing covers him: no paper, prop, caption or foreground object overlaps him; he leaves by a cut, never a fade", status: "merged 14.12.26 into X1 (covering) and P10 (exit) (a rule solves the whole class)"}
+  - {id: L5, rule: "At most one light event per reel, only when the script implies a light source", status: "merged 14.12.26 into L3 (a rule solves the whole class)"}
+  - {id: P6, rule: "Every prop is recorded in props.json and present in assets/props", status: "merged 14.12.26 into R3 (a rule solves the whole class)"}

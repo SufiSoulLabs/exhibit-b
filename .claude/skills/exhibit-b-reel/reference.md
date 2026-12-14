@@ -136,6 +136,9 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   ran off both edges). Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
 
 ## R7c. Sound
+- **Licences (rules A5):** every asset or model that touches a delivered reel has a commercial licence we checked and
+  follow. Non-commercial (never in a delivered reel): MMAudio and Depth-Anything-V2-Large weights. Epidemic files are
+  never reused, committed or fed to AI tools.
 - **The burn's licensed takes** (per delivered version): download fresh for THIS episode via Higgsfield
   `download_sound_effect` (quality high; host pdn.epidemicsound.com): match
   `epidemic_sound:80020986-1ba3-4d50-8447-c4599fbd4871`, paper `epidemic_sound:7a2a2052-ec0f-4ece-9437-2ccbd6c37e13`.

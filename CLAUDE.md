@@ -8,6 +8,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 - How a rule is written (owner, 14.12.26): it solves the whole class of problem, not the one incident. State the
   general principle; the incident is its example. Before adding a rule, extend an existing one if it covers the class.
   This is the ratchet: each mistake tightens the system once, for its whole class, and the rule count stays small.
+  Applied 14.12.26: number truth (F5), register (W4), spoken text (W5), seen on a phone (X1), desk physics (P10),
+  motivated light (L3), one truth in two places (R3), licences (A5). Exact thresholds stay inside the rule.
 - Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (one current version), then `episodes/ep005/` (the champion's kit).
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.
@@ -47,8 +49,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   moves (orbit, slow time, dive, pull-back) are also variation-menu candidates. Plates start from our own gouache stills;
   no AI text in plates (type is composited by the engine). Render cost: per-episode shots run on Modal GPUs.
 - Script strategy (owner 14.12.26) is in the runbook (SKILL.md step 2, rules W9-W13, F4) with plan_check's
-  spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W17 (betrayal, one open question, a fix that empowers, never
-  fear-mongering; critic-checked) added the same day. Test run 2 is the first run on both.
+  spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W16 (betrayal, one open question, a fix that empowers)
+  and W4's register (never alarmist, never a coach; critic-checked) added the same day. Test run 2 is the first run on both.
 - RUNBOOK FROZEN 14.12.26 (at commit `3428ac2`): the stop rule is met. ep016 v1 = clean run 1, ep017 v1 = clean run 2
   (owner: "I like the video"). ep017 taught F5 number truth (every number is stated by a source, or calculated from sourced
   inputs and assumptions; the smaller honest number wins) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production

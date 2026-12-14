@@ -29,8 +29,8 @@ plan_check's output, audit.json and the filled-in prompt inline.
 > and the send test: would a real person forward this, and with what line? The script (owner, 14.12.26): is there a
 > betrayal of a responsible choice, one open question answered at the noir, a fix that leaves the viewer smart and in
 > control, at most 3 spoken numbers, and NO fear-mongering (scare words, worst cases, outrage, a conspiracy tone)?
-> Is the voice still the anti-hero's: insider advice, never a coach's encouragement or a teacher's lesson? Mark any
-> coach or teacher line as a defect. Facts (number truth): does any number on screen or in the voice rest on an input
+> Register (W4): is every line the dry insider's? Mark any other register as a defect: a salesman, an alarmist, a
+> coach's encouragement, a teacher's lesson, or one not on this list. Facts (number truth): does any number on screen or in the voice rest on an input
 > or an assumption its source does not state (a year-one rate multiplied over 20 years, a comparison true only at one
 > age, an example not labelled as one)? That is a defect, whatever the fact sheet's caveats say.
 >
