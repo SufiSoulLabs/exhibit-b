@@ -273,6 +273,10 @@ def kit_checks(ep, epdir, js, fails, warns):
     # device code: data-URI images in double quotes break the style attribute (ep008: blank cards)
     if re.search(r"url\(\s*\"data:", js):
         fails.append("engine/devices.js has url(\"data:...\"): use single quotes inside url('...')")
+    # W1 (owner 14.12.26): fit the length by cutting words, never by speeding the voice past the champions' 1.06
+    case = int(re.sub(r"\D", "", str(ep.get("case", ""))) or 0)
+    if case > 18 and float(ep.get("tts_tempo", 1.0)) > 1.06:
+        fails.append(f"tts_tempo {ep['tts_tempo']} is faster than the champions' 1.06 (W1): cut words instead")
     # the voice, by numbers (runbook step 5), once build_timeline has run
     tlp = epdir / "build/timeline.json"
     if tlp.exists():

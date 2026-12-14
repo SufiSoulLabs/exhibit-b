@@ -67,8 +67,8 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 - Re-roll a line: `python3 engine/studio.py voice episodes/epNNN --only N --seed 11`, then 12… (spread ±1.5 s). A
   short line ending on a punch word can sit at 1.7–2.0 words/s if it's a deliberate pause; still dragging after 3
   seeds: add words.
-- Whole read slow: `"tts_tempo": 1.06`, then `python3 engine/studio.py dsp episodes/epNNN` (no GPU call); max 1.10,
-  never faster than ep005. Read too long: cut words from the longest lines first.
+- Whole read slow: `"tts_tempo": 1.06`, then `python3 engine/studio.py dsp episodes/epNNN` (no GPU call); never above
+  1.06, the champions' speed (plan_check FAILS it from ep019). Read too long: cut words, never speed up.
 - Ryan reads numbers at ~2.2 words/s; say 4-digit dollars as pairs ("thirty-six forty-one" for $3,641, like ep005's
   "six thirty-three").
 
