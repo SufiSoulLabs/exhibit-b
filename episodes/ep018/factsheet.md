@@ -6,7 +6,7 @@
 - **Scope of capitalization on Direct Loans (34 CFR § 685.202(b) and post-2023 rules):** Under current FSA guidance, unpaid interest on Direct Loans managed by the U.S. Department of Education capitalizes after a deferment on an unsubsidized loan (and if a borrower leaves or no longer qualifies for income-based payments under IBR). Unpaid interest does not capitalize at the end of an initial 6-month post-school grace period or after a forbearance on Direct Loans, and never capitalizes on Direct Subsidized Loans (where the government pays deferment interest) or Federal Perkins Loans. Note also that under the One Big Beautiful Bill Act (Public Law 119-21), economic hardship and unemployment deferments are eliminated for loans made on or after July 1, 2027, and Direct Loans disbursed on or after July 1, 2026 move from Standard to the Tiered Standard Repayment Plan.
 - **Opting out applies to automatic in-school deferment, not initial in-school status:** FSA's In-School Deferment guidance notes that borrowers who return to school at least half-time after using their 6-month grace period can opt out of an automatic in-school deferment to keep making payments (and can always pay accruing interest during any deferment or status).
 - **The loan statement on screen is a recreation** (`LOAN STATEMENT #018`, `ALDER & VANE LOAN SERVICING`, `DL-018 · 018-A/B` are fictional exhibit labels).
-- **Licensed burn/flare Foley:** freshly downloaded per-episode Epidemic Sound takes (`match.mp3` 7.54 s at 129 kbps, `paper.mp3` 17.47 s at 128 kbps; lower bitrate than 320 kbps asked, logged per R7c), compiled via `engine/make_burn.py` into `episodes/ep018/build/sfx/flare.wav` (1.30 s, -20.0 dB mean, -1.1 dB peak) and `burn.wav` (2.50 s, -20.2 dB mean, 0.0 dB peak); raw downloads removed and neither WAV is committed.
+- **Licensed burn/flare Foley (v2, downloaded 14.12.26):** freshly downloaded per-episode Epidemic Sound takes (`match.mp3` 7.54 s at 129 kbps, `paper.mp3` 17.47 s at 128 kbps; lower bitrate than 320 kbps asked, logged per R7c), compiled via `engine/make_burn.py` into `episodes/ep018/build/sfx/flare.wav` (1.30 s, -20.0 dB mean, -1.1 dB peak) and `burn.wav` (2.50 s, -20.2 dB mean, 0.0 dB peak); raw downloads removed and neither WAV is committed.
 - **No speech recognition here:** the voice is checked by line durations and words/s only.
 - **No highlight comparison:** no caption chunk carries two highlights.
 
@@ -32,27 +32,76 @@
 - Monthly payment increase from capitalization: `$353 - $333 = $20`.
 - Total extra interest-on-interest cost from capitalization alone (FSA chart): `$42,365 - $41,767 = $598` (`round($1,800 * ((0.06/12)/(1 - (1 + 0.06/12)^-120)*120 - 1)) = $598`).
 
+## Screen-Off Test (Pass 0, W2)
+Blind fresh-agent test on ONLY the 8 spoken lines (`docs/critic_prompt.md`, Pass 0):
+
+### Questions
+
+**Q1 (Which document):**
+- Quote: Line 1: `"Your student loan statement"` (also Line 2: `"Your bill"`).
+- Answer: A student loan statement / bill.
+
+**Q2 (What I lose: one amount, over what time or under what condition):**
+- Quote: Line 1: `"That pause costs five hundred ninety-eight dollars."`; Line 3: `"On a thirty thousand dollar unsubsidized loan, daily interest still builds all year."`; Line 4: `"When deferment ends, that unpaid interest funnels into principal."`; Line 5: `"every month for a decade."`; Line 6: `"In Federal Student Aid's example, capitalizing that interest adds five hundred ninety-eight dollars extra."`
+- Answer: $598 extra in Federal Student Aid's example, under the condition of pausing a $30,000 unsubsidized loan in deferment all year and letting unpaid interest capitalize when deferment ends, paid out over a decade of monthly interest-on-interest charges.
+
+**Q3 (Why, in one sentence; what question lines 1–2 raise; which line answers it):**
+- Quote: Line 1: `"Your student loan statement says zero due. That pause costs five hundred ninety-eight dollars."`; Line 2: `"Your bill shows zero in deferment. No interest seems to funnel into your loan. Harmless."`; Line 3: `"On a thirty thousand dollar unsubsidized loan, daily interest still builds all year."`; Line 4: `"When deferment ends, that unpaid interest funnels into principal. They call it capitalization."`; Line 5: `"Now your loan charges interest on interest every month for a decade."`; Line 6: `"In Federal Student Aid's example, capitalizing that interest adds five hundred ninety-eight dollars extra."`
+- Why (one sentence): Daily interest keeps building all year on an unsubsidized loan during deferment, and when deferment ends that unpaid interest capitalizes into principal so the loan charges interest on interest every month for a decade.
+- Question raised by lines 1–2: If my bill shows zero due in deferment and no interest seems to be added, how can that pause cost $598?
+- Which line answers it: Lines 3–6 answer it together—Line 3 reveals daily interest still builds, Line 4 gives the core mechanism (capitalization into principal), Line 5 shows the resulting interest-on-interest compounding, and Line 6 ties it back to the $598 extra cost.
+
+**Q4 (What I do tomorrow):**
+- Quote: Line 8: `"Pay the interest before deferment ends, or opt out and keep paying."`
+- Answer: Pay the accruing interest before deferment ends, or opt out of deferment and keep paying.
+
+**Q5 (What I would type forwarding it to a friend):**
+- Quote basis: Lines 1, 3, 4, 6, 8 (`"Your student loan statement says zero due."`, `"On a thirty thousand dollar unsubsidized loan, daily interest still builds all year."`, `"When deferment ends, that unpaid interest funnels into principal."`, `"capitalizing that interest adds five hundred ninety-eight dollars extra."`, `"Pay the interest before deferment ends, or opt out and keep paying."`).
+- Text: "If your unsubsidized student loans are in deferment, $0 due isn't free—daily interest still builds and capitalizes into principal when deferment ends ($598 extra in Federal Student Aid's example), so pay the interest before it ends or opt out."
+
+---
+
+### Line-by-Line Flags
+
+- **Line 2 — F2:** `"No interest seems to funnel into your loan."` Nobody says this aloud, and on first hearing without visuals it is unclear what "funnel into your loan" means before unpaid interest and principal are distinguished in Line 4. (The aside `"Harmless."` works fine as series style.)
+- **Lines 1, 3, 4, 5, 6, 7, 8 — No flags:** Each sentence carries one clear idea, follows logically from the previous line, and is clear on first hearing. In Line 4 (`"that unpaid interest funnels into principal"`), naming both unpaid interest and principal makes the recurring verb immediately decodable; `"Generous."` (Line 5) and `"Otherwise..."` (Line 8) fit series style.
+
+---
+
+### Reasoning & Verdict
+
+Q1 (`"Your student loan statement"`, Line 1), Q2 ($598 extra in Federal Student Aid's example on a $30,000 unsubsidized loan after a year of deferment capitalized over a decade, Lines 1 & 3–6), and Q4 (`"Pay the interest before deferment ends, or opt out and keep paying."`, Line 8) are all explicitly quoted in the spoken lines. Only 1 line (Line 2, F2) causes a first-time listener stumble, which is within the limit of at most 2 flagged lines.
+
+---
+
+Q1: Line 1 `"Your student loan statement"` (Line 2 `"Your bill"`) — your student loan statement/bill.
+Q2: Lines 1, 3–6 `"five hundred ninety-eight dollars"` / `"adds five hundred ninety-eight dollars extra"` — $598 extra on a $30,000 unsubsidized loan paused in deferment all year after unpaid interest capitalizes and accrues interest on interest every month for a decade (Federal Student Aid's example).
+Q3: Lines 3–6 — Daily interest still builds during deferment and capitalizes into principal when it ends so you pay interest on interest for a decade; lines 1–2 ask how a $0-due deferment can cost $598, answered across lines 3–6 (core mechanism in Line 4, compounding in Line 5, $598 total in Line 6).
+Q4: Line 8 `"Pay the interest before deferment ends, or opt out and keep paying."` — pay the interest before deferment ends or opt out and keep paying.
+Q5: "Deferment on an unsubsidized student loan isn't free—daily interest still builds and capitalizes into principal when it ends ($598 extra in Federal Student Aid's example), so pay the interest before deferment ends or opt out."
+Flagged lines: Line 2 (F2)
+Verdict: PASS
+
 ## Caption
-Capitalized student loan interest can add $598 to a $30,000 loan after a single year of deferment.
+Capitalized student loan interest adds $598 on a $30,000 loan after one year of deferment.
 
-Under 34 CFR § 685.202, unpaid interest that accrues on unsubsidized Direct Loans during deferment is added to your principal balance when the deferment ends.
-
-In Federal Student Aid's $30,000 example at 6% over 12 months, letting $1,800 capitalize raises the Standard 10-year payment from $333 to $353 a month ($42,365 repaid vs. $41,767 if paid as it accrued). Paying accrued interest before deferment ends, or opting out of an automatic in-school deferment, keeps principal from growing. Example figures; your loan type, rate, and repayment plan vary.
+On unsubsidized federal loans, daily interest accrues during deferment and rolls into principal when the pause ends, raising the 10-year Standard payment from $333 to $353 a month in Federal Student Aid's 6% example.
+Paying the interest before deferment ends, or opting out of an automatic in-school deferment, keeps principal from growing (example figures; loan terms vary).
 
 #studentloans #studentloaninterest #deferment #personalfinance #exhibitb
 
-## Render, QC and Critic (14.12.26)
-- **Branch / Delivery:** `run-antigravity-ep018`, deliverable `exhibitb_018_v1.mp4` (`89 MB`, `1,544 frames` at `30 fps` CFR, `1080x1920`, rendered in `1,979 s` with `39/39` audio cues mixed).
-- **Voice (`Ryan`, `tts_tempo: 1.1`):** `51.46 s` total duration, `44.25 s` raw speech across 8 lines / 104 spoken words (`hold +1.2 s` after `"$598."` at `2.96 s`):
-  - Line 1 (`1.00 -> 6.75`, `4.60 s` raw, `13 w`, `2.83 wps`): `"Your student loan statement can add five hundred ninety-eight. A funnel into principal."`
-  - Line 2 (`7.05 -> 11.93`, `4.88 s` raw, `14 w`, `2.87 wps`): `"Deferment prints zero due, so you miss the funnel. Where does interest go? Harmless."`
-  - Line 3 (`12.23 -> 18.34`, `6.11 s` raw, `13 w`, `2.13 wps`): `"But on unsubsidized loans it runs daily. A year paused adds eighteen hundred."`
-  - Line 4 (`18.64 -> 24.00`, `5.36 s` raw, `12 w`, `2.24 wps`): `"When deferment ends, the funnel tips. Unpaid interest capitalizes straight into principal."`
-  - Line 5 (`24.30 -> 30.65`, `6.35 s` raw, `13 w`, `2.05 wps`): `"Now your loan charges interest on interest every month for a decade. Generous."`
-  - Line 6 (`31.21 -> 37.48`, `6.27 s` raw, `14 w`, `2.23 wps`): `"Eighteen hundred joins principal. On the federal chart, capitalizing it adds five hundred ninety-eight."`
-  - Line 7 (`37.78 -> 42.09`, `4.31 s` raw, `12 w`, `2.78 wps`): `"So deferment was never a free pause. It builds a bigger principal."`
-  - Line 8 (`42.39 -> 48.76`, `6.37 s` raw, `13 w`, `2.04 wps`): `"Pay interest before deferment ends. Tip the funnel aside, or opt out. Otherwise..."`
-- **QC (`qc.json`):** `lufs: -15.9`, `true_peak: -2.4 dBTP`, `still_pct: 38.3%`, `max_hold_s: 0.77` at `4.3 s`, `ssim_open: 0.9211`, `ssim_noir: 0.9172`, `fails: []`.
-- **Critic Pass 1:** `REVISE` -> fixes applied (Line 6 `IF INTEREST PAID` / `IF CAPITALIZED` labels, expanded `shot.key` `46,46,92` + `numY: 865`, `oneTake.sheets[0].x: 2970`) -> `SHIP` (`composition: 4, light: 4, type: 4, texture: 4, motion: 4, props: 4`).
-- **Critic Pass 2:** `SHIP` (`composition: 3, light: 4, type: 4, texture: 4, motion: 4, props: 4, sound: 4`). Non-blocking composition note: Line 8 tipped funnel spout reaches `x ≈ 1055 px` (`x 975+` IG UI rail) under tight `pullFrame` `[92, 420, 860, 1135]` after `45.90 s` (text remains unobscured; noted in `gaps.md` for widening `pullFrame` right bound in future builds).
-
+## Render, QC and Critic (v2, 14.12.26)
+- **Branch / Delivery:** `run-antigravity-ep018-v2` (resolves GitHub Issue #11 without merging to `main`), deliverable `exhibitb_018_v2.mp4` (`1,568 frames` at `30 fps` CFR, `1080x1920`, initial full render `1,844 s` + `--redo 5,8` `504/1568 frames` in `1,121 s`, `41/41` audio cues mixed).
+- **Voice (`Ryan`, `tts_tempo: 1.1`):** `52.24 s` total duration, `44.58 s` raw speech across 8 lines / 107 spoken words (`hold +1.6 s` after `"due."` at `2.73 s`; flash-forward `3.73 -> 5.52 s = 1.80 s`). Only changed lines (`1, 2, 3, 4, 6, 8`) were re-voiced via GitHub Actions `render-reel`; Lines 5 and 7 reused unchanged from v1:
+  - Line 1 (`1.00 -> 8.57`, `5.97 s` raw, `14 w`, `2.35 wps`, re-voiced): `"Your student loan statement says zero due. That pause costs five hundred ninety-eight dollars."`
+  - Line 2 (`8.87 -> 13.81`, `4.94 s` raw, `15 w`, `3.04 wps`, re-voiced): `"Your bill shows zero in deferment. No interest seems to funnel into your loan. Harmless."`
+  - Line 3 (`14.11 -> 18.91`, `4.81 s` raw, `13 w`, `2.70 wps`, re-voiced): `"On a thirty thousand dollar unsubsidized loan, daily interest still builds all year."`
+  - Line 4 (`19.21 -> 25.06`, `5.85 s` raw, `13 w`, `2.22 wps`, re-voiced): `"When deferment ends, that unpaid interest funnels into principal. They call it capitalization."`
+  - Line 5 (`25.36 -> 31.71`, `6.35 s` raw, `13 w`, `2.05 wps`, reused from v1): `"Now your loan charges interest on interest every month for a decade. Generous."`
+  - Line 6 (`32.27 -> 38.96`, `6.69 s` raw, `14 w`, `2.09 wps`, re-voiced): `"In Federal Student Aid's example, capitalizing that interest adds five hundred ninety-eight dollars extra."`
+  - Line 7 (`39.26 -> 43.57`, `4.31 s` raw, `12 w`, `2.78 wps`, reused from v1): `"So deferment was never a free pause. It builds a bigger principal."`
+  - Line 8 (`43.87 -> 49.54`, `5.67 s` raw, `13 w`, `2.29 wps`, re-voiced): `"Pay the interest before deferment ends, or opt out and keep paying. Otherwise..."`
+- **QC (`qc.json`):** `lufs: -16.0`, `true_peak: -2.3 dBTP`, `still_pct: 40.2%`, `max_hold_s: 0.73` at `3.9 s`, `ssim_open: 0.922`, `ssim_noir: 0.9247`, `fails: []`.
+- **Critic Pass 1 (pre-render stills):** `REVISE` (`interest_funnel` noir `inset:0` haze clipped inside `L()` zoom + funnel rim above `y 300`, Line 2 arrow hit cone, Line 1 title held `0.35 s`) -> fixes applied (`64eb79b`) -> **SHIP** (`composition: 4, light: 4, type: 4, texture: 4, motion: 3, props: 4`).
+- **Critic Pass 2 (full video + `--redo 5,8`):** `REVISE` (Line 4→5 bare card swap & lingering top overlays; Line 8 funnel spout/chunk width) -> fixed in `devices.js`, `build_timeline.py`, `episode.json` -> `--redo 5,8` -> **SHIP** (`composition: 4, light: 4, type: 4, texture: 4, motion: 4, props: 4, sound: 4`).
+- **v1 History (superseded by v2):** Branch `run-antigravity-ep018`, `exhibitb_018_v1.mp4` (`89 MB`, `51.46 s`, `−15.9 LUFS` / `−2.4 dBTP`, Issue #11 flagged W2 hook/L2/L8 script defects, caption length, `"Generous."` clip, and Line 8 IG button overlap).

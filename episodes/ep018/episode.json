@@ -31,8 +31,8 @@
   "music": "noir_B_piano_c.wav",
   "music_noir": "noir_A_jazz_c.wav",
   "hook": {
-    "after_word": "$598.",
-    "until_word": "funnel",
+    "after_word": "due.",
+    "until_word": "That",
     "kicker": "FSA EXAMPLE // 1-YR DEFERMENT",
     "value": "$598",
     "sub": "EXTRA INTEREST ON INTEREST"
@@ -41,14 +41,14 @@
     [
       ["Your student loan", "lead", true],
       ["statement", "big", true],
-      ["can add", "lead"],
-      ["$598.", "hit"]
+      ["says", "lead"],
+      ["$0 due.", "hit"]
     ],
     [
-      ["A", "lead"],
-      ["funnel", "big", true],
-      ["into", "lead"],
-      ["principal.", "hit"]
+      ["That", "lead"],
+      ["pause", "big", true],
+      ["costs", "lead"],
+      ["$598.", "hit"]
     ]
   ],
   "opening": {
@@ -79,12 +79,12 @@
     {
       "id": 1,
       "hold": {
-        "after": "$598.",
-        "sec": 1.2
+        "after": "due.",
+        "sec": 1.6
       },
       "act": 0,
-      "spoken": "Your student loan statement can add five hundred ninety-eight. A funnel into principal.",
-      "caption": "Your *student loan* statement can add *$598.* A *funnel* into principal.",
+      "spoken": "Your student loan statement says zero due. That pause costs five hundred ninety-eight dollars.",
+      "caption": "Your *student loan* statement says *$0* due. That pause costs *$598.*",
       "seam": "carry",
       "shot": {
         "key": {
@@ -106,8 +106,8 @@
     {
       "id": 2,
       "act": 0,
-      "spoken": "Deferment prints zero due, so you miss the funnel. Where does interest go? Harmless.",
-      "caption": "Deferment prints *$0* due, so you miss the *funnel.* Where does *interest* go? *Harmless.*",
+      "spoken": "Your bill shows zero in deferment. No interest seems to funnel into your loan. Harmless.",
+      "caption": "Your bill shows *$0* in deferment. No interest seems to *funnel* into your loan. *Harmless.*",
       "seam": "sheet",
       "punch": [
         "harmless"
@@ -124,8 +124,8 @@
     {
       "id": 3,
       "act": 1,
-      "spoken": "But on unsubsidized loans it runs daily. A year paused adds eighteen hundred.",
-      "caption": "But on *unsubsidized* loans it runs *daily.* A year paused adds *$1,800.*",
+      "spoken": "On a thirty thousand dollar unsubsidized loan, daily interest still builds all year.",
+      "caption": "On a *$30,000* unsubsidized loan, *daily* interest still builds all *year.*",
       "seam": "left",
       "shot": {
         "key": {
@@ -139,8 +139,8 @@
     {
       "id": 4,
       "act": 1,
-      "spoken": "When deferment ends, the funnel tips. Unpaid interest capitalizes straight into principal.",
-      "caption": "When *deferment* ends, the *funnel* tips. Unpaid interest *capitalizes* straight into principal.",
+      "spoken": "When deferment ends, that unpaid interest funnels into principal. They call it capitalization.",
+      "caption": "When *deferment* ends, that unpaid interest *funnels* into principal. They call it *capitalization.*",
       "seam": "carry",
       "shot": {
         "key": {
@@ -179,8 +179,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "Eighteen hundred joins principal. On the federal chart, capitalizing it adds five hundred ninety-eight.",
-      "caption": "*$1,800* joins principal. On the *federal* chart, capitalizing it adds *$598.*",
+      "spoken": "In Federal Student Aid's example, capitalizing that interest adds five hundred ninety-eight dollars extra.",
+      "caption": "In Federal Student Aid's *example,* capitalizing that interest adds *$598* extra.",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
@@ -216,8 +216,8 @@
       "id": 8,
       "act": 3,
       "coda": true,
-      "spoken": "Pay interest before deferment ends. Tip the funnel aside, or opt out. Otherwise...",
-      "caption": "Pay *interest* before deferment ends. Tip the *funnel* aside, or *opt out.* *Otherwise…*",
+      "spoken": "Pay the interest before deferment ends, or opt out and keep paying. Otherwise...",
+      "caption": "Pay the *interest* before deferment ends, or *opt out* and keep paying. *Otherwise…*",
       "gap_after": 0.1,
       "seam": "cut",
       "shot": {
@@ -237,7 +237,7 @@
       "p": {
         "title": "THE STATEMENT",
         "tag": "EXTRA $598",
-        "tagWord": "$598.",
+        "tagWord": "due.",
         "doc": {
           "title": "LOAN STATEMENT #018",
           "sub": "FSA EXAMPLE // 12-MO DEFERMENT",
@@ -251,10 +251,10 @@
           "seed": 18
         },
         "row": 2,
-        "punch": "funnel",
+        "punch": "costs",
         "cam0": [1.14, 540, 660, 0, 0],
-        "titleSize": 138,
-        "titleY": 345,
+        "titleSize": 108,
+        "titleY": 375,
         "tagY": 530,
         "at": {
           "x": 325,
@@ -271,9 +271,11 @@
           "row": 2
         },
         "arrowDy": 0,
+        "arrowTo": [165, 25],
+        "arrowCurve": -75,
         "prop": {
           "name": "ep018_funnel",
-          "word": "Where",
+          "word": "funnel",
           "w": 325,
           "x": 630,
           "y": 845,
@@ -287,20 +289,20 @@
       "p": {
         "marks": [
           {
-            "word": "unsubsidized",
+            "word": "$30,000",
             "row": 0
           },
           {
-            "word": "daily.",
+            "word": "daily",
             "row": 1
           },
           {
-            "word": "$1,800.",
+            "word": "year.",
             "row": 3
           }
         ],
         "fig": {
-          "word": "daily.",
+          "word": "daily",
           "text": "SOURCE · FEDERAL STUDENT AID"
         }
       }
@@ -323,20 +325,20 @@
         },
         "frame": [115, 220, 895, 1080],
         "count": {
-          "word": "capitalizes",
+          "word": "principal.",
           "from": 30000,
           "value": 31800
         },
         "pour": {
           "mode": "pour",
           "tip": {
-            "word": "tips"
+            "word": "funnels"
           },
           "law": {
-            "word": "capitalizes"
+            "word": "call"
           },
           "box": {
-            "word": "principal."
+            "word": "capitalization."
           },
           "head": "PRINCIPAL BALANCE // FSA EXAMPLE",
           "subLeft": "UNPAID INTEREST ADDED",
@@ -383,7 +385,7 @@
           "stamp": {
             "word": "decade."
           },
-          "compHead": "10-YR STANDARD · 120 PAYMENTS",
+          "compHead": "10-YR STANDARD · FSA EXAMPLE",
           "compSub": "NEW PRINCIPAL: $31,800",
           "billLeft": "MONTHLY: $333 → $353",
           "billRight": "+$20/MO",
@@ -399,16 +401,16 @@
         "noir": true,
         "prop": {
           "name": "ep018_funnel",
-          "x": 56,
-          "y": 155,
-          "w": 390,
+          "x": 290,
+          "y": 200,
+          "w": 395,
           "job": "metaphor"
         },
         "slipHead": "10-YR TOTAL REPAID // FSA EXAMPLE",
         "slipAt": {
-          "x": 115,
-          "y": 560,
-          "w": 735
+          "x": 110,
+          "y": 575,
+          "w": 750
         },
         "rows": [
           {
@@ -418,27 +420,27 @@
           {
             "label": "IF CAPITALIZED",
             "value": "$42,365",
-            "word": "joins",
+            "word": "example,",
             "hot": true
           }
         ],
         "box": {
-          "word": "federal"
+          "word": "capitalizing"
         },
-        "numY": 865,
+        "numY": 875,
         "count": {
-          "word": "capitalizing",
+          "word": "adds",
           "label": "EXTRA INTEREST ON INTEREST",
           "from": 0,
           "value": 598,
           "size": 174
         },
         "cut": {
-          "word": "$598.",
-          "frame": [85, 315, 885, 1155]
+          "word": "$598",
+          "frame": [85, 265, 885, 1135]
         },
         "assumes": "FSA DEFERMENT CHART · 120 PAYMENTS",
-        "frame": [68, 285, 900, 1170]
+        "frame": [75, 255, 895, 1135]
       }
     },
     {
@@ -481,14 +483,14 @@
         "prop": {
           "name": "ep018_funnel",
           "img": "ep018_funnel_inverted",
-          "word": "funnel",
-          "x": 565,
-          "y": 840,
-          "w": 285,
+          "word": "opt",
+          "x": 470,
+          "y": 865,
+          "w": 275,
           "job": "payoff"
         },
-        "pullFrame": [92, 420, 860, 1135],
-        "pullFill": 0.99,
+        "pullFrame": [85, 420, 930, 1150],
+        "pullFill": 0.92,
         "clear": "otherwise",
         "docAt": {
           "x": 100,
@@ -571,7 +573,7 @@
       "blur": 0,
       "lines": [1],
       "show": [
-        [1, null, "funnel"]
+        [1, null, "costs"]
       ]
     },
     "sheets": [

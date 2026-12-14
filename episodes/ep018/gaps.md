@@ -34,3 +34,24 @@ Observed during the build of `episodes/ep018` on `run-antigravity-ep018` under `
 ## 8. Diagnostic still filename collision with `still_*.png` cleanup (`H4` build hygiene)
 - **What happened:** Diagnostic intermediate stills named `still_midpan*.png` were inadvertently deleted by running `rm -f episodes/ep018/build/still_*.png` before `--stills beats`.
 - **General fix for the runbook:** State explicitly in `SKILL.md` never to prefix retained diagnostic stills (like the mid-pan carry check) with `still_`, so pre-beats `rm -f still_*.png` cleanup cannot delete retained inspection frames.
+
+## 9. `capWord()` mid-wipe premature `lit` flip clips last punctuation/letters (`C1` / highlight animation)
+- **What happened:** On Line 5 (`"Generous."`), `engine/lib.js`'s `capWord()` animated the crimson pill via `scaleX(wipe)` over `0.16 s` while flipping the entire word's ink to `#F8F5EE` cream at `wipe > 0.5`. Midway through the wipe (`0.12 s`), `"s."` turned cream ahead of the pill edge and disappeared against the light desk background.
+- **Why it matters:** On wide italic/period endings or bright daylight backdrops, a step threshold `wipe > 0.5` causes trailing characters to clip/vanish visibly during motion and pause stills.
+- **General fix applied (`41d8d8d`):** Replaced `scaleX` + binary `lit` flip in `engine/lib.js` (`capWord`) with a synchronized `clip-path: inset(...)` overlay holding both the solid crimson/gold pill and `#F8F5EE` lit text so pill and text always reveal along the exact same pixel edge.
+
+## 10. `interest_funnel` noir zoom haze clip + Line 4→5 bare card swap (`M3` / `L1` scene craft)
+- **What happened:** Placing the noir background `haze` (`inset: 0`) inside `L(cm, 1, ...)` revealed a sharp darker vignette rectangle at `x=48, y=58` under zoom-out, while Line 4→5 (`mode: 'compound'`) snapped Line 4's `$31,800` crimson box off at `25.36 s` and cross-swapped the card in 1 frame on `"charges"` (`26.28 s`), leaving `NEW PRINCIPAL` and `34 CFR 685.202` fading out on top of the new card (and if the incoming card used `land()`'s default opacity fade, Line 4's dark crimson `$31,800` bled through the translucent falling card).
+- **Why it matters:** Breaks physical paper continuity across consecutive beats on the same device.
+- **General fix applied (`64eb79b` + v2 fix):** Moved noir `haze` full-bleed `inset: -60px` outside `L(cm, ...)`; held Line 4's ledger, crimson ruleBox, law slip, and brass tag continuous until `tk` (`"charges"`), tucked `lawSlip`/`tagHtml` behind the card, and dropped the Line 5 compound slip cleanly opaque from above (`dk` tilt/drop) with seamless camera continuity.
+
+## 11. `hook_document` long title width under `cam0: 1.14` zoom (`L5` / `O1`)
+- **What happened:** Changing Line 1's opening title to `"THE STATEMENT"` at `titleSize: 138` extended the outer letters (`T` / `T`) to the exact edges (`x = 0` / `1080`) when zoomed at `cam0: [1.14, 540, 660, 0, 0]`, only visible in the full `--until 8` strip (`5.60–5.90 s`).
+- **Why it matters:** `titleSize: 138` fits shorter 1–2 word titles (`THE TERM`), not 13-character titles under `1.14×` zoom.
+- **General fix applied (`64eb79b`):** Set `titleSize: 108, titleY: 375` for long titles and check `--until 8` strips at high-zoom timestamps before full render.
+
+## 12. `build_timeline.chunk()` folding 1-word `"Otherwise…"` across sentence ends past IG's right rail (`X1` / `C1`)
+- **What happened:** Even though `"Otherwise…"` starts a new sentence, `build_timeline.chunk()`'s 1-word fold rule folded it into `"and keep paying."`, pushing the 4-word / 27-char chunk (`x = 94..985 px`) into Instagram's `x 975+` right button rail at `48.8–49.5 s`. Setting `chunk: 2` would isolate `"Otherwise…"`, except `chunk: 2` also split earlier phrases unnaturally (`"or opt" / "out and"`).
+- **Why it matters:** Line 8 ends with `"Otherwise…"` across the entire series, so long penultimate sentences (`Pay ... or opt out and keep paying.`) trigger X1 collisions unless guarded.
+- **General fix applied:** Guarded `chunk()`'s 1-word fold in `engine/build_timeline.py` so a single word after `.`, `!`, or `?` stays on its own centered chunk whenever folding would push the chunk past 24 characters.
+

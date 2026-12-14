@@ -129,8 +129,9 @@ const DEVICES = {
         [ts - .12, frame(Math.min(D.x, pr.x) - 10, D.y - 10, Math.max(D.x + 560, pr.x + pr.w), Math.max(D.y + 410, pr.y + pr.w), { fill: .88 }), .04]], c.end));
       const g = P(t, c.start, Math.min(.6, Math.max(.2, tb - .06 - c.start)), ease.inOut), v = docValue(D.x, D.y, row, doc.rows[row][1]);
       const ins = p.insert === true && t >= tb - .04 && t < ts - .12;
+      const [ax, ay] = p.arrowTo || [100, 80];
       return insertWin(L(cm, 1, box(lerp(H0.x, D.x, g), lerp(H0.y, D.y, g), null, null, `transform:${turn(t, .25)}`, docHTML(doc)) +
-          inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + (p.arrowDy ?? 74), pr.x + 100, pr.y + 80, -50, { dash: true }))) +
+          inkLayer(t, circleAt(t, tb + .05, v.cx, v.cy, v.rx, v.ry) + arrowAt(t, ts - .1, D.x + 560, v.cy + (p.arrowDy ?? 74), pr.x + ax, pr.y + ay, p.arrowCurve ?? -50, { dash: true }))) +
         (prev.aside ? L(cm, 1.04, `<div style="opacity:${ko.toFixed(3)}">${scrawl(prev.aside.x ?? H0.x + 340, prev.aside.y ?? H0.y + 430, prev.aside.text, t, -9, { size: 60 })}</div>`) : '') +
         L(cm, 1.03, prop(pr.img || pr.name, t, { ...pr, t0: ts, seed: 5, foot: .995 })), ins, tb - .04);
     },
@@ -1416,12 +1417,13 @@ const DEVICES = {
         const bw = p.box && p.box.word;
         const tBox = bw ? at(c, bw) : 1e9;
         const shotKeys = [[c.start, frame(...A, { fill: .93 }), .05],
-          ...(bw ? [[tBox - .05, frame(80, 310, 890, 1155, { fill: .95 }), .04]] : []),
+          ...(bw ? [[tBox - .05, frame(A[0] + 8, A[1] + 15, A[2] - 8, A[3] - 10, { fill: .95 }), .04]] : []),
           ...(p.cut ? [[at(c, p.cut.word) - .05, frame(...(p.cut.frame || [85, 315, 885, 1155]), { fill: .96 }), .04]] : [])]
           .sort((a, b) => a[0] - b[0]);
         const cm = camAt(t, shots(shotKeys, c.end));
-        const haze = `<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg, rgba(255,216,158,.22) 0%, rgba(255,196,126,.10) 24%, rgba(4,6,14,.22) 52%, rgba(4,6,14,.62) 100%)"></div>`;
-        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 580px 500px at 265px 525px, rgba(255,198,132,.32), rgba(255,168,96,.10) 44%, rgba(4,6,14,0) 74%)"></div>`;
+        const haze = `<div style="position:absolute;inset:-60px;pointer-events:none;background:linear-gradient(112deg, rgba(255,216,158,.22) 0%, rgba(255,196,126,.10) 24%, rgba(4,6,14,.22) 52%, rgba(4,6,14,.62) 100%)"></div>`;
+        const pcx = B.x + B.w * .50, pcy = B.y + B.w * .65;
+        const pool = `<div style="position:absolute;left:${(pcx - 650).toFixed(0)}px;top:${(pcy - 580).toFixed(0)}px;width:1300px;height:1160px;pointer-events:none;background:radial-gradient(ellipse 580px 500px at 650px 580px, rgba(255,198,132,.32), rgba(255,168,96,.10) 44%, rgba(4,6,14,0) 74%)"></div>`;
         const rowHits = (p.rows || []).filter(r => r.word).map(r => at(c, r.word));
         const hits = [...rowHits, tBox, tk].filter(x => x < 1e8);
         const joinK = rowHits[0] ? P(t, rowHits[0], .38, ease.out) : 0;
@@ -1452,7 +1454,7 @@ const DEVICES = {
         const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.14em;')}">${K.label}</div>` +
           `<div style="${display(K.size || 174, C.cream)}margin-top:4px;white-space:nowrap">${valStr}</div>` +
           (p.assumes ? `<div style="${mono(24, '#D5DFEE', 'font-weight:600;letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .35, .3).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
-        return L(cm, 1, haze + pool + obj + nGlint + slipCard) + L(cm, 1.04, num);
+        return haze + L(cm, 1, pool + obj + nGlint + slipCard) + L(cm, 1.04, num);
       }
       const PR = p.pour || {}, mode = PR.mode || 'pour';
       const CA = p.cardAt || { x: 155, y: 635, w: 660 };
@@ -1463,7 +1465,7 @@ const DEVICES = {
       const tStamp = PR.stamp && PR.stamp.word ? at(c, PR.stamp.word) : 1e9;
       const tipLean = mode === 'pour'
         ? lerp(0, -16, P(t, tTip, .28, ease.out)) * (1 - .45 * P(t, tBox, .4, ease.inOut))
-        : lerp(-9, 14, P(t, tk, .34, ease.out)) + lerp(0, -11, P(t, tBill, .32, ease.out)) + lerp(0, 7, P(t, tStamp, .28, ease.out));
+        : lerp(-8.8, -11.5, P(t, c.start, Math.max(.2, tk - c.start), ease.inOut)) + lerp(0, 25.5, P(t, tk, .34, ease.out)) + lerp(0, -11, P(t, tBill, .32, ease.out)) + lerp(0, 7, P(t, tStamp, .28, ease.out));
       const deg = Math.sin(t2 * 1.7) * 1.0 + tipLean + (mode === 'pour'
         ? recoil(tTip, -13) + recoil(tk, 8) + recoil(tBox, -6)
         : recoil(tk, 16) + recoil(tBill, -15) + recoil(tStamp, 10));
@@ -1494,54 +1496,87 @@ const DEVICES = {
         }
       }
       const dropLayer = drops ? `<svg width="${W}" height="${H}" style="position:absolute;left:0;top:0;overflow:visible;pointer-events:none">${drops}</svg>` : '';
-      const showComp = mode === 'compound' && t >= tk;
-      const lawK = mode === 'pour' ? P(t, tLaw, .34, ease.out) : 1;
-      const boxK = mode === 'pour' ? P(t, tBox, .32, ease.inOut) : P(t, tk + .45, .32, ease.inOut);
-      const billK = mode === 'compound' ? P(t, tBill, .38, ease.out) : 0;
-      const stampK = mode === 'compound' ? P(t, tStamp, .26) : 0;
-      const bigVal = showComp
-        ? count(t, tk, .72, K.from ?? 0, K.value, fmt)
-        : count(t, mode === 'pour' ? tk : -9, .65, K.from ?? 30000, mode === 'pour' ? K.value : 31800, fmt);
-      const bigCol = showComp || (mode === 'pour' && t >= tk) || mode === 'compound' ? C.crimson : C.ink;
-      const headText = showComp ? (PR.compHead || '10-YR STANDARD · 120 PAYMENTS') : (PR.head || 'PRINCIPAL BALANCE // FSA EXAMPLE');
-      const headCol = showComp ? C.crimson : FORM_INK;
-      const footLeft = mode === 'compound' && stampK > .05 ? (PR.stampText || 'INTEREST ON INTEREST')
-        : showComp ? (PR.compSub || 'NEW PRINCIPAL: $31,800')
-        : (PR.subLeft || 'UNPAID INTEREST ADDED');
-      const footRight = mode === 'compound' && stampK > .05 ? ''
-        : showComp ? ''
-        : (PR.subRight || '+$1,800');
-      const footOp = mode === 'pour' ? clamp(.35 + .65 * P(t, tTip, .3)) : 1;
-      const footCol = (mode === 'compound' && stampK > .05) ? C.crimson : (showComp ? FORM_INK : C.ink);
-      const cardRot = mode === 'compound' ? lerp(-1.0, 1.2, P(t, tk, .36, ease.out)) - lerp(0, 2.0, billK) : lerp(-3.0, -1.0, P(t, c.start, .35));
-      const ruleBox = boxK > 0 ? `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-14px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * boxK).toFixed(1)}% 0 0)"></span>` : '';
-      const footHtml = `<div style="padding-top:14px;margin-top:8px;border-top:1.5px solid ${mode === 'compound' && stampK > .05 ? C.crimson : 'rgba(22,31,48,.24)'};display:flex;justify-content:${footRight ? 'space-between' : 'center'};align-items:baseline;opacity:${footOp.toFixed(3)}">` +
-        `<span style="${mono(24, footCol, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${footLeft}</span>` +
-        (footRight ? `<span style="${mono(26, C.crimson, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${footRight}</span>` : '') + `</div>`;
-      const cardInner = `<div data-doc="1" style="position:relative;background:#FBF7EE;border:2px solid ${showComp ? 'rgba(198,40,40,.65)' : 'rgba(22,31,48,.34)'};border-top:5px solid ${showComp ? C.crimson : C.ink};padding:24px 30px 22px;text-align:center;box-shadow:4px 14px 26px rgba(14,20,34,.26), 0 4px 10px rgba(14,20,34,.18)">` +
-        `<div style="${mono(24, headCol, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${headText}</div>` +
-        `<div style="margin:${showComp ? '18px 0 18px' : '16px 0 14px'}"><span style="position:relative;display:inline-block;${display(showComp ? 142 : 134, bigCol)}line-height:1.05;white-space:nowrap;${showComp ? slam(t, tk, 0) : ''}">${bigVal}${ruleBox}</span></div>` +
-        footHtml + `</div>`;
-      const cardHtml = box(CA.x, CA.y, CA.w, null, `transform:rotate(${cardRot.toFixed(2)}deg);`, cardInner);
-      const tagOutK = mode === 'compound' ? P(t, tk, .26, ease.inOut) : 0;
-      const showLaw = (mode === 'pour' && lawK > 0) || (mode === 'compound' && tagOutK < 1);
-      const lawSlip = showLaw ? box(CA.x + 24, CA.y + 306, CA.w - 48, null,
-        `transform:translateY(${(-26 * (1 - lawK) - 22 * tagOutK).toFixed(1)}px) rotate(.8deg);opacity:${(lawK * (1 - tagOutK)).toFixed(3)};background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:0 12px 24px rgba(14,20,34,.24), inset 0 8px 12px -8px rgba(14,20,34,.36)`,
-        `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.lawLeft || '34 CFR 685.202'}</span>` +
-        `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.lawRight || 'CAPITALIZED AT END'}</span>`) : '';
+      const F = p.frame || [115, 220, 895, 1080];
+      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || [125, 285, 885, 1110];
+      const fBase = frame(...F, { fill: mode === 'compound' ? .93 : .90 });
+      const fCont = [fBase[0] * 1.04, ...fBase.slice(1)];
+      const fCut = p.cut ? frame(...F2, { fill: .99 }) : null;
+      const shotKeys = mode === 'compound'
+        ? [[c.start, fCont, .015], ...(p.cut ? [[tc, [Math.max(fCut[0], fCont[0] * 1.02), ...fCut.slice(1)], .05]] : [[tk - .05, [fBase[0] * 1.06, ...fBase.slice(1)], .04]])]
+        : [[c.start, fBase, .04], [tk - .05, frame(...F, { fill: .93 }), .04], ...(p.cut ? [[tc, fCut, .05]] : [])].sort((a, b) => a[0] - b[0]);
+      const cm = camAt(t, shots(shotKeys, c.end));
+      if (mode === 'pour') {
+        const lawK = P(t, tLaw, .34, ease.out), boxK = P(t, tBox, .32, ease.inOut);
+        const bigVal = count(t, tk, .65, K.from ?? 30000, K.value, fmt);
+        const bigCol = t >= tk ? C.crimson : C.ink;
+        const headText = PR.head || 'PRINCIPAL BALANCE // FSA EXAMPLE';
+        const footLeft = PR.subLeft || 'UNPAID INTEREST ADDED', footRight = PR.subRight || '+$1,800';
+        const footOp = clamp(.35 + .65 * P(t, tTip, .3));
+        const cardRot = lerp(-3.0, -1.0, P(t, c.start, .35));
+        const ruleBox = boxK > 0 ? `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-14px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * boxK).toFixed(1)}% 0 0)"></span>` : '';
+        const footHtml = `<div style="padding-top:14px;margin-top:8px;border-top:1.5px solid rgba(22,31,48,.24);display:flex;justify-content:space-between;align-items:baseline;opacity:${footOp.toFixed(3)}">` +
+          `<span style="${mono(24, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${footLeft}</span>` +
+          `<span style="${mono(26, C.crimson, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${footRight}</span></div>`;
+        const cardInner = `<div data-doc="1" style="position:relative;background:#FBF7EE;border:2px solid rgba(22,31,48,.34);border-top:5px solid ${C.ink};padding:24px 30px 22px;text-align:center;box-shadow:4px 14px 26px rgba(14,20,34,.26), 0 4px 10px rgba(14,20,34,.18)">` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${headText}</div>` +
+          `<div style="margin:16px 0 14px"><span style="position:relative;display:inline-block;${display(134, bigCol)}line-height:1.05;white-space:nowrap">${bigVal}${ruleBox}</span></div>` +
+          footHtml + `</div>`;
+        const cardHtml = box(CA.x, CA.y, CA.w, null, `transform:rotate(${cardRot.toFixed(2)}deg);`, cardInner);
+        const lawSlip = lawK > 0 ? box(CA.x + 24, CA.y + 306, CA.w - 48, null,
+          `transform:translateY(${(-26 * (1 - lawK)).toFixed(1)}px) rotate(.8deg);opacity:${lawK.toFixed(3)};background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:0 12px 24px rgba(14,20,34,.24), inset 0 8px 12px -8px rgba(14,20,34,.36)`,
+          `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.lawLeft || '34 CFR 685.202'}</span>` +
+          `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.lawRight || 'CAPITALIZED AT END'}</span>`) : '';
+        const tagHtml = t >= tBox ? box(CA.x + CA.w - 256, CA.y - 30, 272, null,
+          `transform:rotate(3deg);background:#F6EDD8;border:3px solid ${C.brass};padding:8px 14px;text-align:center;box-shadow:4px 10px 18px rgba(14,20,34,.26);${slam(t, tBox, 3)}`,
+          `<div style="${mono(24, C.brass, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.tagText || 'NEW PRINCIPAL'}</div>`) : '';
+        return L(cm, .97, obj + glint) + L(cm, 1, lawSlip + cardHtml + tagHtml + dropLayer);
+      }
+      const prevPR = (planOf(c.id - 1).p || {}).pour || {};
+      const baseOut = P(t, tk, .12, ease.out);
+      const billK = P(t, tBill, .38, ease.out), stampK = P(t, tStamp, .26), compBoxK = P(t, tk + .45, .32, ease.inOut);
+      let baseGroup = '';
+      if (baseOut < 1) {
+        const pRule = `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-14px;border:3.5px solid ${C.crimson};clip-path:inset(0 0% 0 0)"></span>`;
+        const pFoot = `<div style="padding-top:14px;margin-top:8px;border-top:1.5px solid rgba(22,31,48,.24);display:flex;justify-content:space-between;align-items:baseline">` +
+          `<span style="${mono(24, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${prevPR.subLeft || 'UNPAID INTEREST ADDED'}</span>` +
+          `<span style="${mono(26, C.crimson, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${prevPR.subRight || '+$1,800'}</span></div>`;
+        const pInner = `<div ${t < tk ? 'data-doc="1"' : ''} style="position:relative;background:#FBF7EE;border:2px solid rgba(22,31,48,.34);border-top:5px solid ${C.ink};padding:24px 30px 22px;text-align:center;box-shadow:4px 14px 26px rgba(14,20,34,.26), 0 4px 10px rgba(14,20,34,.18)">` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${prevPR.head || 'PRINCIPAL BALANCE // FSA EXAMPLE'}</div>` +
+          `<div style="margin:16px 0 14px"><span style="position:relative;display:inline-block;${display(134, C.crimson)}line-height:1.05;white-space:nowrap">${fmt(31800)}${pRule}</span></div>` +
+          pFoot + `</div>`;
+        const pCard = box(CA.x, CA.y, CA.w, null, `transform:rotate(-1.00deg);`, pInner);
+        const pLaw = box(CA.x + 24, CA.y + 306, CA.w - 48, null,
+          `transform:translateY(${(-54 * baseOut).toFixed(1)}px) rotate(.8deg);background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:0 12px 24px rgba(14,20,34,.24), inset 0 8px 12px -8px rgba(14,20,34,.36)`,
+          `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${prevPR.lawLeft || '34 CFR 685.202'}</span>` +
+          `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${prevPR.lawRight || 'CAPITALIZED AT END'}</span>`);
+        const pTag = box(CA.x + CA.w - 256, CA.y - 30, 272, null,
+          `transform:translateY(${(48 * baseOut).toFixed(1)}px) rotate(3.00deg);background:#F6EDD8;border:3px solid ${C.brass};padding:8px 14px;text-align:center;box-shadow:4px 10px 18px rgba(14,20,34,.26)`,
+          `<div style="${mono(24, C.brass, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${prevPR.tagText || PR.tagText || 'NEW PRINCIPAL'}</div>`);
+        baseGroup = `<div style="position:absolute;inset:0;opacity:${(1 - baseOut).toFixed(3)}">${pLaw + pCard + pTag}</div>`;
+      }
       const billSlip = billK > 0 ? box(CA.x + 20, CA.y + 312, CA.w - 40, null,
         `transform:translateY(${(-28 * (1 - billK)).toFixed(1)}px) rotate(-1.2deg);opacity:${billK.toFixed(3)};background:#F7EEE4;border:2.5px solid ${C.crimson};padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:6px 14px 26px rgba(14,20,34,.26), inset 0 8px 12px -8px rgba(14,20,34,.34)`,
         `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.billLeft || 'MONTHLY: $333 -> $353'}</span>` +
         `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.billRight || '+$20/MO'}</span>`) : '';
-      const showTag = (mode === 'pour' && t >= tBox) || (mode === 'compound' && tagOutK < 1);
-      const tagHtml = showTag ? box(CA.x + CA.w - 256, CA.y - 30, 272, null,
-        `transform:translate(${(38 * tagOutK).toFixed(1)}px,${(-10 * tagOutK).toFixed(1)}px) rotate(${(3 + 4 * tagOutK).toFixed(2)}deg);opacity:${(1 - tagOutK).toFixed(3)};background:#F6EDD8;border:3px solid ${C.brass};padding:8px 14px;text-align:center;box-shadow:4px 10px 18px rgba(14,20,34,.26);${mode === 'pour' ? slam(t, tBox, 3) : ''}`,
-        `<div style="${mono(24, C.brass, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${PR.tagText || 'NEW PRINCIPAL'}</div>`) : '';
-      const F = p.frame || [115, 220, 895, 1080];
-      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || [125, 285, 885, 1110];
-      const shotKeys = [[c.start, frame(...F, { fill: mode === 'compound' ? .92 : .90 }), .04], [tk - .05, frame(...F, { fill: mode === 'compound' ? .96 : .93 }), .04], ...(p.cut ? [[tc, frame(...F2, { fill: .99 }), .05]] : [])].sort((a, b) => a[0] - b[0]);
-      const cm = camAt(t, shots(shotKeys, c.end));
-      return L(cm, .97, obj + glint) + L(cm, 1, lawSlip + billSlip + cardHtml + tagHtml + dropLayer);
+      let compCard = '';
+      if (t >= tk) {
+        const dk = P(t, tk, .34, ease.out);
+        const compVal = count(t, tk, .72, K.from ?? 0, K.value, fmt);
+        const compHead = PR.compHead || '10-YR STANDARD · FSA EXAMPLE';
+        const compFoot = stampK > .05 ? (PR.stampText || 'INTEREST ON INTEREST') : (PR.compSub || 'NEW PRINCIPAL: $31,800');
+        const compFootCol = stampK > .05 ? C.crimson : FORM_INK;
+        const compRot = lerp(-0.4, 1.2, dk) - lerp(0, 2.0, billK);
+        const compRule = compBoxK > 0 ? `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-14px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * compBoxK).toFixed(1)}% 0 0)"></span>` : '';
+        const cFootHtml = `<div style="padding-top:14px;margin-top:8px;border-top:1.5px solid ${stampK > .05 ? C.crimson : 'rgba(22,31,48,.24)'};display:flex;justify-content:center;align-items:baseline">` +
+          `<span style="${mono(24, compFootCol, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${compFoot}</span></div>`;
+        const compInner = `<div data-doc="1" style="position:relative;transform:rotate(${compRot.toFixed(2)}deg);background:#FBF7EE;border:2px solid rgba(198,40,40,.65);border-top:5px solid ${C.crimson};padding:24px 30px 22px;text-align:center;box-shadow:8px 18px 34px rgba(14,20,34,.32), 0 4px 10px rgba(14,20,34,.20)">` +
+          `<div style="${mono(24, C.crimson, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${compHead}</div>` +
+          `<div style="margin:18px 0 18px"><span style="position:relative;display:inline-block;${display(142, C.crimson)}line-height:1.05;white-space:nowrap">${compVal}${compRule}</span></div>` +
+          cFootHtml + `</div>`;
+        const dropCss = `transform-origin:50% 100%;transform:perspective(1400px) translateY(${((1 - dk) * -52).toFixed(1)}px) rotateX(${((1 - dk) * 24).toFixed(2)}deg) ${turn(t, .5)};`;
+        compCard = box(CA.x, CA.y, CA.w, null, dropCss, compInner);
+      }
+      return L(cm, .97, obj + glint) + L(cm, 1, baseGroup + billSlip + compCard + dropLayer);
     },
     cues: (c, p) => {
       const tk = at(c, p.count.word);
@@ -1553,7 +1588,7 @@ const DEVICES = {
         if (PR.law && PR.law.word && PR.law.word !== p.count.word) out.push([at(c, PR.law.word), 'paper2', -12]);
         if (PR.box && PR.box.word) out.push([at(c, PR.box.word), 'pen_underline', -15]);
       } else {
-        out.push([tk, 'click', -10], [tk + .20, 'click', -16], [tk + .40, 'click', -16]);
+        out.push([tk, 'paper', -10], [tk, 'click', -10], [tk + .20, 'click', -16], [tk + .40, 'click', -16]);
         if (PR.bill && PR.bill.word) out.push([at(c, PR.bill.word), 'paper2', -10]);
         if (PR.stamp && PR.stamp.word) out.push([at(c, PR.stamp.word), 'stamp', -8]);
       }

@@ -668,17 +668,24 @@ function capWord(w, t, noir, until = 1e9, kinetic = true) {
   // ink rule draws in under it as it is spoken. 'box' (approved): the crimson box wipes across the word.
   // 'brush' (proposal): a gouache swipe instead of a hard box: painted, dry-brushed edges, same wipe timing
   const bcol = noir ? C.gold : C.crimson, seed = (w.text.length * 7 + Math.round(w.start * 10)) % 4;
-  const pill = !w.hl ? '' : brush
-    ? `<span style="position:absolute;left:-16px;right:-14px;top:2px;bottom:-4px;transform:scaleX(${wipe.toFixed(3)}) rotate(-1.2deg);transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"><svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="none" style="display:block;overflow:visible"><defs><filter id="gw${seed}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="2" seed="${seed + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5 .03" numOctaves="2" seed="${seed + 9}" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><path d="M4,14 C40,6 120,8 196,12 L198,48 C130,54 60,52 2,50 Z" fill="${bcol}" filter="url(#gw${seed})"/></svg></span>`
-    : ink
-    ? `<span style="position:absolute;left:2px;right:2px;bottom:4px;height:4px;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"></span>`
-    : `<span style="position:absolute;left:-10px;right:-10px;top:6px;bottom:0;border-radius:2px;background:${noir ? C.gold : C.crimson};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span>`;
-  const lit = wipe > .5 && off < .5;
-  const col = brush ? (lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink)) : ink ? (lit ? (noir ? C.gold : C.crimson) : (noir ? C.cream : C.ink)) : lit ? (noir ? C.noir : C.cream) : (noir ? C.cream : C.ink);
-  const face = ink && w.hl && lit ? "font-family:'Display';font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:0;" : '';
-  // a word arrives as it is spoken: rises 16px out of a slight blur, no overshoot (the card bans bouncy captions)
   const e = kinetic ? P(t, w.start - .08, .2, ease.out) : 1;
-  return `<span style="position:relative;display:inline-block;margin:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);filter:blur(${((1 - e) * 3).toFixed(2)}px)"><span style="position:relative;z-index:1;color:${col};${face}">${w.text}</span>${pill}</span>`;
+  const blur = (1 - e) * 3, blurCss = blur > .02 ? `filter:blur(${blur.toFixed(2)}px);` : '';
+  const baseCol = noir ? C.cream : C.ink, litCol = noir ? C.noir : C.cream;
+  if (!w.hl || brush || ink) {
+    const pill = !w.hl ? '' : brush
+      ? `<span style="position:absolute;left:-4px;right:-2px;top:2px;bottom:-4px;transform:scaleX(${wipe.toFixed(3)}) rotate(-1.2deg);transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"><svg width="100%" height="100%" viewBox="0 0 200 60" preserveAspectRatio="none" style="display:block;overflow:visible"><defs><filter id="gw${seed}" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9 .06" numOctaves="2" seed="${seed + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".5 .03" numOctaves="2" seed="${seed + 9}" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs><path d="M4,14 C40,6 120,8 196,12 L198,48 C130,54 60,52 2,50 Z" fill="${bcol}" filter="url(#gw${seed})"/></svg></span>`
+      : `<span style="position:absolute;left:14px;right:14px;bottom:4px;height:4px;border-radius:2px;background:${bcol};transform:scaleX(${wipe.toFixed(3)});transform-origin:0 50%;opacity:${(1 - off).toFixed(3)}"></span>`;
+    const lit = wipe > .5 && off < .5;
+    const col = brush ? (lit ? litCol : baseCol) : ink ? (lit ? bcol : baseCol) : baseCol;
+    const face = ink && w.hl && lit ? "font-family:'Display';font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:0;" : '';
+    return `<span style="position:relative;display:inline-block;padding:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);${blurCss}"><span style="position:relative;z-index:1;color:${col};${face}">${w.text}</span>${pill}</span>`;
+  }
+  // Synchronized clip-path wipe keeps the highlight pill and lit text locked to the same edge so trailing letters never turn cream outside the box
+  const clip = wipe >= .999 ? '' : `clip-path:inset(-12px ${((1 - wipe) * 100).toFixed(2)}% -12px -12px);`;
+  const overlay = wipe > .001 && off < .999
+    ? `<span style="position:absolute;inset:0;pointer-events:none;z-index:2;opacity:${(1 - off).toFixed(3)};${clip}"><span style="position:absolute;left:2px;right:2px;top:6px;bottom:0;border-radius:2px;background:${bcol};box-shadow:0 3px 0 rgba(0,0,0,.15)"></span><span style="position:relative;z-index:1;display:block;padding:0 12px;color:${litCol}">${w.text}</span></span>`
+    : '';
+  return `<span style="position:relative;display:inline-block;padding:0 12px;opacity:${e.toFixed(3)};transform:translateY(${((1 - e) * 16).toFixed(1)}px);${blurCss}"><span style="position:relative;z-index:1;color:${baseCol}">${w.text}</span>${overlay}</span>`;
 }
 // full: show the whole line at once (the hook on frame 0), highlight still lands on its word
 function caption(tl, t, noir, full = false, solo = null) {
