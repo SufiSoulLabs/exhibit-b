@@ -7,7 +7,7 @@
 - **Mortgage interest example uses myFICO's Aug. 19, 2025 national rate averages** for a 30-year fixed $250,000 loan (clearly dated on screen as `MYFICO AUG. 2025 AVG`). Dropping one tier from 760-850 (6.924% APR, $345,271 total interest) to 700-759 (7.227% APR, $362,554 total interest) adds $17,283 in total interest ($48/month). Current 2026 rates and other loan sizes will differ.
 - **0% vs low single-digit utilization:** myFICO notes that people with 850 FICO Scores average around 4.1% overall utilization and that a low reported balance can score slightly better than 0% across all cards. Paying down to 4% before closing (rather than $0 on every card) avoids an all-zero penalty while staying in single digits.
 - **The credit report on screen is a recreation** (`CREDIT REPORT #016`, `ALDER & VANE CREDIT BUREAU`, `CR-16 · 016-A/B` are fictional exhibit labels).
-- **Licensed burn/flare Foley:** this Antigravity VM has no Higgsfield / Epidemic Sound connector, so `build/sfx/burn.wav` and `flare.wav` are not present locally yet. Before posting, download licensed Epidemic Sound match + paper takes into `episodes/ep016/build/sfx_dl/` and run `make_burn.py` (or pass them to `render-reel.yml`).
+- **Licensed burn/flare Foley:** compiled from owner-supplied licensed Epidemic Sound takes (`match.mp3` + `paper.mp3`) via `make_burn.py` into `episodes/ep016/build/sfx/{burn,flare}.wav` for ep016's delivered version only (uncommitted, never reused). All 34 cues mixed with zero warnings.
 - **No speech recognition here:** the voice is checked by line durations and words/s only.
 - **No highlight comparison:** no caption chunk carries two highlights.
 
