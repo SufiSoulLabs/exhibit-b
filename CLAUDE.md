@@ -42,10 +42,12 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   evidence under line 1, then the bust/match ritual, then the reel; A/B vs today's ritual-first via Trial Reels. Blender
   moves (orbit, slow time, dive, pull-back) are also variation-menu candidates. Plates start from our own gouache stills;
   no AI text in plates (type is composited by the engine). Render cost: per-episode shots run on Modal GPUs.
-- Agreed 14.12.26 (owner), NOT applied yet: scripts are too dense for a US audience. Words are easy (grade 4-6) but
-  10-13 spoken numbers a reel and up to 5 stacked concepts; viewers keep the vibe, not the proof. Fix when the owner
-  says: one headline number (the one that hurts), one comparison done for the viewer, other figures on screen only,
-  at most two ideas, the loss within 3 s. plan_check would count spoken numbers.
+- Script strategy approved 14.12.26 (owner: "I like this strategy"), NOT yet in the runbook: scripts were too dense
+  (grade 4-6 words, but 10-13 spoken numbers and up to 5 stacked ideas). Rules: (1) one headline number, the one that
+  hurts, said clearly and boxed on screen; (2) at most 3 spoken numbers, rounded ("about"); every other figure only on
+  the document; (3) do the math for the viewer (say the result, never two numbers to compare); (4) two ideas at most;
+  (5) the loss within 3 s, carried by the metaphor object. Keep the props, verdict line, crimson box, short captions,
+  "Otherwise...". Evidence: broadcast news style, Peters' numeracy research, Mayer's coherence/signalling.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
