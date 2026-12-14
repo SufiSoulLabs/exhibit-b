@@ -1247,6 +1247,140 @@ const DEVICES = {
       if (PR.stamp && PR.stamp.word) out.push([at(c, PR.stamp.word), 'stamp', -10]);
       return out;
     } },
+
+  // POLICY LOCK (ep017): centered archival policy-reserve card beneath the villain padlock (zero progress bars, inside
+  // x 64-888, all figures >= 24 px canvas). Daylight mode 'clamp': padlock tilts (-15 deg) with brass glint on
+  // lock.clamp.word, dropping a cream reserve ledger card onto the desk ($1,550/YR with crimson ruled box on
+  // lock.box.word); on lock.drain.word padlock swings (+14 deg), reveals YR 1-2 STATUTORY MIN $0, slides the NAIC
+  // Model 808 statutory slip beneath, and stamps a brass LOCKED SURPLUS seal. Daylight enter:false mode 'vault':
+  // padlock swings (+15 deg) as giant crimson $31,000 slams onto the card on count.word (brass seal exits smoothly),
+  // then on lock.loan.word padlock recoils (-14 deg) as a Policy Loan slip drops beneath, and lock.stamp.word stamps
+  // BORROW YOUR OWN CASH at the foot. Noir (p.noir): real gouache padlock in a warm overhead lamp pool + soft haze
+  // shaft beside a tilted cream-to-umber DEATH CLAIM slip with cast shadow and crimson ruled box, giant cream $0 below.
+  policy_lock: {
+    family: 'lock', render: (t, c, p) => {
+      const t2 = T2(t), K = p.count, tk = at(c, K.word);
+      const fmt = v => (NUMFMT[K.fmt] || money)(v);
+      const B = p.prop, enter = p.enter !== false;
+      const recoil = (t0, amp) => { const u = t2 - t0; return u >= 0 && u < 1.1 ? amp * Math.exp(-4.4 * u) * Math.sin(13 * u) : 0; };
+      if (p.noir) {
+        const A = p.frame || [75, 345, 900, 1170];
+        const bw = p.box && p.box.word;
+        const tBox = bw ? at(c, bw) : 1e9;
+        const shotKeys = [[c.start, frame(...A, { fill: .93 }), .05],
+          ...(bw ? [[tBox - .05, frame(85, 360, 890, 1155, { fill: .95 }), .04]] : []),
+          ...(p.cut ? [[at(c, p.cut.word) - .05, frame(...(p.cut.frame || [95, 375, 880, 1145]), { fill: .96 }), .04]] : [])]
+          .sort((a, b) => a[0] - b[0]);
+        const cm = camAt(t, shots(shotKeys, c.end));
+        const haze = `<div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(122deg, rgba(255,214,154,.16) 0%, rgba(255,200,130,.08) 32%, rgba(0,0,0,0) 64%)"></div>`;
+        const pool = `<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 780px 660px at 380px 560px, rgba(255,198,132,.30), rgba(255,168,96,.10) 52%, rgba(0,0,0,0) 80%)"></div>`;
+        const rowHits = (p.rows || []).filter(r => r.word).map(r => at(c, r.word));
+        const hits = [...rowHits, tBox, tk].filter(x => x < 1e8);
+        const nDeg = Math.sin(t2 * 1.6) * .9 + (rowHits[0] ? recoil(rowHits[0], -12) : 0) + recoil(tk, 9);
+        const kk = kick(t, hits, 15);
+        const obj = prop(B.name, t, { ...B, t0: -9, seed: 4, noir: true, foot: .90,
+          extra: `transform-origin:50% 86%;transform:rotate(${nDeg.toFixed(2)}deg) scale(${(1 + kk * .022).toFixed(4)},${(1 - kk * .036).toFixed(4)})` });
+        const SA = p.slipAt || { x: 120, y: 560, w: 735 };
+        const rowsHtml = (p.rows || []).map((r, i) => {
+          const tr = r.word ? at(c, r.word) : (c.afterSlash ? c.start - 1 : c.start + .12 + i * .18);
+          const op = c.afterSlash && !r.word ? 1 : P(t, tr, .26);
+          const vCol = r.hot ? '#B71C1C' : C.ink, lCol = r.hot ? '#8C1D1D' : FORM_INK;
+          const bK = r.hot && bw ? P(t, tBox, .28, ease.inOut) : 0;
+          const valBox = bK > 0 ? `<span style="position:absolute;left:-14px;right:-14px;top:-6px;bottom:-6px;border:3px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * bK).toFixed(1)}% 0 0)"></span>` : '';
+          return `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1.5px dotted rgba(22,31,48,.28);opacity:${op.toFixed(3)}">` +
+            `<span style="${mono(24, lCol, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${r.label}</span>` +
+            `<span style="position:relative;display:inline-block;${mono(29, vCol, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${r.value}${valBox}</span></div>`;
+        }).join('');
+        const slipCard = box(SA.x, SA.y, SA.w, null, `transform:rotate(-2.0deg);`,
+          `<div data-doc="1" style="background:radial-gradient(ellipse 115% 120% at 18% 12%, #FAF4E6 0%, #EFE5D0 52%, #C4B49A 100%);border-top:5px solid ${C.ink};padding:24px 30px 22px;box-shadow:18px 28px 44px rgba(4,6,14,.74), 0 2px 6px rgba(0,0,0,.35)">` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap;margin-bottom:6px">${p.slipHead || 'DEATH CLAIM // SETTLEMENT'}</div>` + rowsHtml + `</div>`);
+        const ny = p.numY ?? 885;
+        const valStr = K.text != null ? K.text : count(t, tk, .7, K.from ?? 0, K.value, fmt);
+        const num = t >= tk ? center(ny, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center"><div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.14em;')}">${K.label}</div>` +
+          `<div style="${display(K.size || 174, C.cream)}margin-top:4px;white-space:nowrap">${valStr}</div>` +
+          (p.assumes ? `<div style="${mono(24, '#D5DFEE', 'font-weight:600;letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .35, .3).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return L(cm, 1, haze + pool + obj + slipCard) + L(cm, 1.04, num);
+      }
+      const LK = p.lock || {}, mode = LK.mode || 'clamp';
+      const CA = p.cardAt || { x: 185, y: 730, w: 660 };
+      const tClamp = LK.clamp && LK.clamp.word ? at(c, LK.clamp.word) : c.start + .15;
+      const tBox = LK.box && LK.box.word ? at(c, LK.box.word) : 1e9;
+      const tDrain = LK.drain && LK.drain.word ? at(c, LK.drain.word) : 1e9;
+      const tLoan = LK.loan && LK.loan.word ? at(c, LK.loan.word) : 1e9;
+      const tStamp = LK.stamp && LK.stamp.word ? at(c, LK.stamp.word) : 1e9;
+      const deg = Math.sin(t2 * 1.8) * 1.1 + (mode === 'clamp'
+        ? recoil(tClamp, -15) + recoil(tBox, 6) + recoil(tDrain, 14)
+        : recoil(tk, 15) + recoil(tLoan, -14) + recoil(tStamp, 6));
+      const hits = mode === 'clamp' ? [tClamp, tBox, tDrain, tk] : [tk, tLoan, tStamp];
+      const kk = kick(t, hits.filter(x => x < 1e8), 16);
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      const obj = prop(B.name, t, { ...B, t0: tp, seed: 4, foot: .88,
+        extra: `transform-origin:50% 82%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .026).toFixed(4)},${(1 - kk * .042).toFixed(4)})` });
+      // Subtle warm brass metallic glint on the shackle when it clamps
+      const glintT = mode === 'clamp' ? tClamp : tk;
+      const gAge = t - glintT;
+      const glint = gAge >= 0 && gAge <= .32 ? `<div style="position:absolute;left:${(B.x + B.w * .18).toFixed(1)}px;top:${(B.y + B.w * .12).toFixed(1)}px;width:${(B.w * .64).toFixed(1)}px;height:${(B.w * .64).toFixed(1)}px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:${(Math.sin(gAge / .32 * Math.PI) * .58).toFixed(3)};background:radial-gradient(closest-side, rgba(255,244,210,.92), rgba(242,197,107,.34) 48%, rgba(242,197,107,0) 100%)"></div>` : '';
+      const dropK = mode === 'clamp' ? P(t, tClamp, .42, ease.out) : 1;
+      const dropOp = mode === 'clamp' ? P(t, tClamp, .16) : 1;
+      const drainK = mode === 'clamp' ? P(t, tDrain, .35, ease.out) : 1;
+      const boxK = mode === 'clamp' ? P(t, tBox, .32, ease.inOut) : P(t, tk, .32, ease.inOut);
+      const loanK = mode === 'vault' ? P(t, tLoan, .38, ease.out) : 0;
+      const stampK = mode === 'vault' ? P(t, tStamp, .26) : 0;
+      const showVault = mode === 'vault' && t >= tk;
+      const bigVal = showVault ? fmt(K.value) : (LK.bigVal || '$1,550/YR');
+      const bigCol = showVault ? C.crimson : C.ink;
+      const headText = showVault ? (LK.vaultHead || '20-YR EXTRA OVER TERM') : (LK.head || 'POLICY RESERVE // NAIC EXAMPLE');
+      const headCol = showVault ? C.crimson : FORM_INK;
+      const footLeft = mode === 'vault' && stampK > .05 ? (LK.stampText || 'BORROW YOUR OWN CASH')
+        : showVault ? (LK.vaultSub || '20 YR × $1,550/YR GAP')
+        : (LK.subLeft || 'YR 1–2 STATUTORY MIN');
+      const footRight = mode === 'vault' && stampK > .05 ? '' : showVault ? '' : (LK.subRight || '$0');
+      const footOp = mode === 'clamp' ? drainK : 1;
+      const footCol = (mode === 'vault' && stampK > .05) ? C.crimson : FORM_INK;
+      const cardRot = mode === 'vault' ? lerp(-1.1, .9, P(t, tk, .34, ease.out)) : lerp(-4.5, -1.1, dropK);
+      const air = 1 - dropK;
+      const ruleBox = boxK > 0 ? `<span style="position:absolute;left:-14px;right:-14px;top:4px;bottom:4px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * boxK).toFixed(1)}% 0 0)"></span>` : '';
+      const cardInner = `<div data-doc="1" style="position:relative;background:#FBF7EE;border:2px solid ${showVault ? 'rgba(198,40,40,.65)' : 'rgba(22,31,48,.34)'};border-top:5px solid ${showVault ? C.crimson : C.ink};padding:24px 30px 22px;text-align:center;box-shadow:${(4 + 18 * air).toFixed(1)}px ${(10 + 26 * air).toFixed(1)}px ${(18 + 22 * air).toFixed(1)}px rgba(22,31,48,${(.20 + .10 * air).toFixed(3)})">` +
+        `<div style="${mono(24, headCol, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${headText}</div>` +
+        `<div style="margin:${showVault ? '14px 0 12px' : '10px 0 8px'}"><span style="position:relative;display:inline-block;${display(showVault ? 142 : 128, bigCol)}line-height:1.05;white-space:nowrap;${showVault ? slam(t, tk, 0) : ''}">${bigVal}${ruleBox}</span></div>` +
+        `<div style="padding-top:12px;border-top:1.5px solid ${mode === 'vault' && stampK > .05 ? C.crimson : 'rgba(22,31,48,.24)'};display:flex;justify-content:${footRight ? 'space-between' : 'center'};align-items:baseline;opacity:${footOp.toFixed(3)}">` +
+        `<span style="${mono(24, footCol, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${footLeft}</span>` +
+        (footRight ? `<span style="${mono(28, C.crimson, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${footRight}</span>` : '') + `</div></div>`;
+      const cardHtml = dropOp > 0 ? box(CA.x, CA.y, CA.w, null,
+        `transform:translateY(${(-95 * air).toFixed(1)}px) rotate(${cardRot.toFixed(2)}deg) scale(${lerp(.86, 1, dropK).toFixed(3)});opacity:${dropOp.toFixed(3)}`, cardInner) : '';
+      // Bottom secondary slip: statutory nonforfeiture slip in clamp, replaced cleanly by Policy Loan slip in vault
+      const showLaw = (mode === 'clamp' && drainK > 0) || (mode === 'vault' && loanK < 1);
+      const lawSlip = showLaw ? box(CA.x + 24, CA.y + 296, CA.w - 48, null,
+        `transform:translateY(${(-26 * (1 - drainK) + 18 * loanK).toFixed(1)}px) rotate(.8deg);opacity:${(drainK * (1 - loanK)).toFixed(3)};background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:11px 20px;display:flex;justify-content:space-between;align-items:baseline`,
+        `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${LK.lawLeft || 'NAIC MODEL 808'}</span>` +
+        `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${LK.lawRight || '3 FULL YEARS MIN'}</span>`) : '';
+      const loanSlip = loanK > 0 ? box(CA.x + 20, CA.y + 296, CA.w - 40, null,
+        `transform:translateY(${(-28 * (1 - loanK)).toFixed(1)}px) rotate(-1.3deg);opacity:${loanK.toFixed(3)};background:#F7EEE4;border:2.5px solid ${C.crimson};padding:11px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:4px 8px 16px rgba(22,31,48,.16)`,
+        `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${LK.loanLeft || 'POLICY LOAN'}</span>` +
+        `<span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${LK.loanRight || 'CHARGES INTEREST'}</span>`) : '';
+      // Brass seal on top-right corner of card: stamps in on drain, slides off cleanly on vault count
+      const tagOutK = mode === 'vault' ? P(t, tk, .26, ease.inOut) : 0;
+      const showTag = (mode === 'clamp' && t >= tDrain) || (mode === 'vault' && tagOutK < 1);
+      const tagHtml = showTag ? box(CA.x + CA.w - 256, CA.y - 30, 272, null,
+        `transform:translate(${(38 * tagOutK).toFixed(1)}px,${(-10 * tagOutK).toFixed(1)}px) rotate(${(3 + 4 * tagOutK).toFixed(2)}deg);opacity:${(1 - tagOutK).toFixed(3)};background:#F6EDD8;border:3px solid ${C.brass};padding:8px 14px;text-align:center;box-shadow:3px 6px 14px rgba(22,31,48,.18);${mode === 'clamp' ? slam(t, tDrain, 3) : ''}`,
+        `<div style="${mono(24, C.brass, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${LK.tagText || 'LOCKED SURPLUS'}</div>`) : '';
+      const F = p.frame || [125, 270, 905, 1095];
+      const tc = p.cut ? at(c, p.cut.word) - .05 : 1e9, F2 = (p.cut && p.cut.frame) || [145, 285, 885, 1080];
+      const shotKeys = [[c.start, frame(...F, { fill: .90 }), .04], [tk - .05, frame(...F, { fill: .93 }), .03], ...(p.cut ? [[tc, frame(...F2, { fill: .95 }), .04]] : [])].sort((a, b) => a[0] - b[0]);
+      const cm = camAt(t, shots(shotKeys, c.end));
+      return L(cm, .97, obj + glint) + L(cm, 1, lawSlip + loanSlip + cardHtml + tagHtml);
+    },
+    cues: (c, p) => {
+      const tk = at(c, p.count.word), out = [[tk, p.count.hot ? 'stamp' : 'click', p.count.hot ? -8 : -12]];
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.rows || []).filter(r => r.word).map(r => [at(c, r.word), 'click', -14]), ...(p.box && p.box.word ? [[at(c, p.box.word), 'pen_underline', -16]] : []), ...out, ...(p.cut ? [[at(c, p.cut.word) - .05, 'click', -16]] : [])];
+      const LK = p.lock || {};
+      if (LK.clamp && LK.clamp.word) out.push([at(c, LK.clamp.word), 'click', -8]);
+      if (LK.box && LK.box.word) out.push([at(c, LK.box.word), 'pen_underline', -15]);
+      if (LK.drain && LK.drain.word) out.push([at(c, LK.drain.word), 'paper2', -12]);
+      if (LK.loan && LK.loan.word) out.push([at(c, LK.loan.word), 'paper2', -10]);
+      if (LK.stamp && LK.stamp.word) out.push([at(c, LK.stamp.word), 'stamp', -10]);
+      return out;
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,

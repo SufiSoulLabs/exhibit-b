@@ -1,0 +1,647 @@
+{
+  "id": "ep017",
+  "case": "017",
+  "topic": "Whole life vs term insurance",
+  "title": "The padlock on your policy illustration",
+  "fps": 30,
+  "lead_in": 1.0,
+  "tail": 2.7,
+  "bank": {
+    "name": "ALDER & VANE MUTUAL LIFE",
+    "form": "WL-17"
+  },
+  "acts": [
+    {
+      "name": "THE POLICY",
+      "tab": "01 POLICY"
+    },
+    {
+      "name": "THE LOCK",
+      "tab": "02 LOCK"
+    },
+    {
+      "name": "THE CLAIM",
+      "tab": "03 CLAIM"
+    },
+    {
+      "name": "THE FIX",
+      "tab": "04 FIX"
+    }
+  ],
+  "music": "noir_B_piano_c.wav",
+  "music_noir": "noir_A_jazz_c.wav",
+  "hook": {
+    "after_word": "$31,000.",
+    "until_word": "padlock",
+    "kicker": "EXTRA OVER TERM // 20 YR",
+    "value": "$31,000",
+    "sub": "LOCKED IN THE POLICY"
+  },
+  "kinetic": [
+    [
+      ["That policy", "lead", true],
+      ["illustration", "big"],
+      ["locks", "lead", true],
+      ["$31,000.", "hit"]
+    ],
+    [
+      ["A", "lead", true],
+      ["padlock", "big", true],
+      ["on your cash.", "hit"]
+    ]
+  ],
+  "opening": {
+    "push": 0.05,
+    "flare_gain": 10
+  },
+  "open": {
+    "stamp": "EXHIBIT B",
+    "at": "end"
+  },
+  "tts_speaker": "Ryan",
+  "tts_tempo": 1.08,
+  "villain": "ep017_padlock",
+  "mascot": {
+    "name": "mascot_bust",
+    "trace": "$31,000"
+  },
+  "figures": {
+    "headline": "$31,000",
+    "screen": ["$100,000", "$1,800", "$250", "$1,550"]
+  },
+  "send": {
+    "to": "a friend whose advisor just pitched them whole life insurance",
+    "says": "wait if you die the insurance company keeps the cash value and only pays the death benefit?"
+  },
+  "premium": true,
+  "lines": [
+    {
+      "id": 1,
+      "hold": {
+        "after": "$31,000.",
+        "sec": 1.2
+      },
+      "act": 0,
+      "spoken": "That policy illustration locks thirty-one thousand. A padlock on your cash.",
+      "caption": "That policy *illustration* locks *$31,000.* A *padlock* on your cash.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 46,
+          "y": 46,
+          "r": 86
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "act": 0,
+      "spoken": "You pay extra so the padlock builds savings. Who keeps it when you die? Dutiful.",
+      "caption": "You pay *extra* so the *padlock* builds savings. Who keeps it when you *die?* *Dutiful.*",
+      "seam": "sheet",
+      "punch": [
+        "dutiful"
+      ],
+      "shot": {
+        "key": {
+          "x": 34,
+          "y": 30,
+          "r": 70
+        },
+        "mascot": {
+          "x": -40,
+          "y": 1035,
+          "w": 350,
+          "front": true,
+          "blur": 1.2,
+          "trace": false,
+          "flip": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "spoken": "Except whole life bills over seven times term for the same coverage.",
+      "caption": "Except *whole life* bills over *7×* term for the same *coverage.*",
+      "seam": "left",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 4,
+      "act": 1,
+      "spoken": "So the padlock locks the difference while early costs drain the start.",
+      "caption": "So the *padlock* locks the *difference* while early costs *drain* the start.",
+      "seam": "carry",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 5,
+      "act": 1,
+      "spoken": "Wait decades, pay thirty-one thousand extra, and borrowing your own cash charges interest. Clever.",
+      "caption": "Wait decades, pay *$31,000* extra, and *borrowing* your own cash charges interest. *Clever.*",
+      "vacuum_after": 0.26,
+      "gap_after": 0.56,
+      "seam": "slash",
+      "punch": [
+        "clever"
+      ],
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      },
+      "light": {
+        "word": "borrowing",
+        "d": 1.4
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "noir": true,
+      "spoken": "When you die, the insurer keeps the cash value. Your family gets zero extra.",
+      "caption": "When you die, the insurer *keeps* the cash value. Your family gets *$0* extra.",
+      "vacuum_after": 0.5,
+      "seam": "up",
+      "shot": {
+        "key": {
+          "x": 45,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "noir": true,
+      "spoken": "So it was never your savings account. It's the insurer's reserve.",
+      "caption": "So it was never your *savings account.* It's the *insurer's reserve.*",
+      "seam": "slash",
+      "shot": {
+        "key": {
+          "x": 48,
+          "y": 36,
+          "r": 80
+        },
+        "mascot": {
+          "x": 280,
+          "y": 690,
+          "w": 520
+        }
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "coda": true,
+      "spoken": "Price level term first. Drop the padlock, and keep the difference in your name. Otherwise...",
+      "caption": "Price *level term* first. Drop the *padlock,* and keep the *difference* in your name. *Otherwise…*",
+      "gap_after": 0.1,
+      "seam": "cut",
+      "shot": {
+        "key": {
+          "x": 36,
+          "y": 34,
+          "r": 70
+        },
+        "mascot": false
+      }
+    }
+  ],
+  "plan": [
+    {
+      "line": 1,
+      "device": "hook_document",
+      "p": {
+        "title": "THE ILLUSTRATION",
+        "tag": "EXTRA $31,000",
+        "tagWord": "$31,000.",
+        "doc": {
+          "title": "POLICY ILLUSTRATION #017",
+          "sub": "WHOLE LIFE // AGE 35 EXAMPLE",
+          "rows": [
+            ["DEATH BENEFIT", "$100,000", "dim"],
+            ["WHOLE LIFE", "$1,800/YR"],
+            ["20-YR EXTRA", "$31,000"],
+            ["TERM (YR 1)", "$250/YR"]
+          ],
+          "file": "017-A",
+          "seed": 17
+        },
+        "row": 2,
+        "punch": "padlock",
+        "cam0": [1.14, 540, 660, 0, 0],
+        "titleSize": 134,
+        "titleY": 345,
+        "tagY": 530,
+        "at": {
+          "x": 325,
+          "y": 625
+        }
+      }
+    },
+    {
+      "line": 2,
+      "device": "summon_prop",
+      "p": {
+        "box": {
+          "word": "extra",
+          "row": 2
+        },
+        "prop": {
+          "name": "ep017_padlock",
+          "word": "padlock",
+          "w": 320,
+          "x": 630,
+          "y": 865,
+          "job": "metaphor"
+        }
+      }
+    },
+    {
+      "line": 3,
+      "device": "ledger_strips",
+      "p": {
+        "meter": {
+          "name": "ep017_padlock",
+          "x": 370,
+          "y": 865,
+          "w": 340,
+          "job": "metaphor"
+        },
+        "head": {
+          "word": "7×",
+          "kicker": "NAIC AGE-35 EXAMPLE",
+          "text": "7.2× COST",
+          "y": 355,
+          "size": 112
+        },
+        "w": 680,
+        "y0": 515,
+        "gap": 105,
+        "strips": [
+          {
+            "word": "whole",
+            "label": "WHOLE LIFE · $1,800/YR",
+            "status": "7.2×",
+            "color": "crimson"
+          },
+          {
+            "word": "term",
+            "label": "TERM (YR 1) · $250/YR",
+            "status": "BASE",
+            "color": "teal"
+          },
+          {
+            "word": "coverage.",
+            "label": "ANNUAL GAP · $1,550/YR",
+            "status": "EXTRA",
+            "color": "crimson"
+          }
+        ],
+        "cam": [
+          [110, 340, 970, 1185, 0.92],
+          [110, 340, 970, 1185, 0.95]
+        ],
+        "fig": {
+          "word": "coverage.",
+          "text": "SOURCE · NAIC CONSUMER GUIDE",
+          "y": 835
+        }
+      }
+    },
+    {
+      "line": 4,
+      "device": "policy_lock",
+      "p": {
+        "prop": {
+          "name": "ep017_padlock",
+          "x": 315,
+          "y": 265,
+          "w": 450,
+          "job": "metaphor"
+        },
+        "cardAt": {
+          "x": 185,
+          "y": 730,
+          "w": 660
+        },
+        "frame": [125, 270, 905, 1095],
+        "count": {
+          "word": "difference",
+          "value": 1550
+        },
+        "lock": {
+          "mode": "clamp",
+          "clamp": {
+            "word": "locks"
+          },
+          "box": {
+            "word": "difference"
+          },
+          "drain": {
+            "word": "drain"
+          },
+          "head": "POLICY RESERVE // NAIC EXAMPLE",
+          "bigVal": "$1,550/YR",
+          "subLeft": "YR 1–2 STATUTORY MIN",
+          "subRight": "$0",
+          "lawLeft": "NAIC MODEL 808",
+          "lawRight": "3 FULL YEARS MIN",
+          "tagText": "LOCKED SURPLUS"
+        }
+      }
+    },
+    {
+      "line": 5,
+      "device": "policy_lock",
+      "p": {
+        "enter": false,
+        "prop": {
+          "name": "ep017_padlock",
+          "x": 315,
+          "y": 265,
+          "w": 450,
+          "job": "metaphor"
+        },
+        "cardAt": {
+          "x": 185,
+          "y": 730,
+          "w": 660
+        },
+        "frame": [125, 270, 905, 1095],
+        "cut": {
+          "word": "borrowing",
+          "frame": [145, 285, 885, 1080]
+        },
+        "count": {
+          "word": "$31,000",
+          "value": 31000,
+          "hot": true
+        },
+        "lock": {
+          "mode": "vault",
+          "loan": {
+            "word": "borrowing"
+          },
+          "stamp": {
+            "word": "interest."
+          },
+          "vaultHead": "20-YR EXTRA OVER TERM",
+          "vaultSub": "20 YR × $1,550/YR GAP",
+          "loanLeft": "POLICY LOAN",
+          "loanRight": "CHARGES INTEREST",
+          "stampText": "BORROW YOUR OWN CASH",
+          "tagText": "LOCKED SURPLUS"
+        }
+      }
+    },
+    {
+      "line": 6,
+      "device": "policy_lock",
+      "p": {
+        "noir": true,
+        "prop": {
+          "name": "ep017_padlock",
+          "x": 95,
+          "y": 315,
+          "w": 270,
+          "job": "metaphor"
+        },
+        "slipHead": "DEATH CLAIM // STANDARD WHOLE LIFE",
+        "slipAt": {
+          "x": 120,
+          "y": 560,
+          "w": 735
+        },
+        "rows": [
+          {
+            "label": "STATED DEATH BENEFIT",
+            "value": "$100,000"
+          },
+          {
+            "label": "CASH VALUE TO FAMILY",
+            "value": "$0",
+            "word": "keeps",
+            "hot": true
+          }
+        ],
+        "box": {
+          "word": "$0"
+        },
+        "numY": 885,
+        "count": {
+          "word": "$0",
+          "label": "CASH VALUE PAID AT DEATH",
+          "value": 0,
+          "text": "$0",
+          "size": 174
+        },
+        "cut": {
+          "word": "$0",
+          "frame": [95, 365, 880, 1145]
+        },
+        "assumes": "NAIC CONSUMER GUIDE · STANDARD POLICY",
+        "frame": [75, 335, 900, 1165]
+      }
+    },
+    {
+      "line": 7,
+      "device": "verdict_card",
+      "p": {
+        "kicker": "THE VERDICT // THE ILLUSTRATION",
+        "before": "Your savings account.",
+        "after": "The insurer's reserve.",
+        "strikeWord": "account.",
+        "afterWord": "reserve.",
+        "plain": true,
+        "dy": -265,
+        "size": 106,
+        "strikeX": [260, 820],
+        "strike": "burn"
+      }
+    },
+    {
+      "line": 8,
+      "device": "refile_document",
+      "p": {
+        "doc": {
+          "title": "POLICY ILLUSTRATION #017",
+          "sub": "LEVEL TERM // AGE 35 EXAMPLE",
+          "rows": [
+            ["DEATH BENEFIT", "$100,000", "dim"],
+            ["PRIOR POLICY", "$1,800/YR", "dim"],
+            ["20-YR GAP KEPT", "$31,000", "dim"]
+          ],
+          "file": "017-B",
+          "seed": 17
+        },
+        "newRow": {
+          "label": "REFILED POLICY",
+          "before": "$1,800/YR",
+          "value": "TERM · $250/YR",
+          "word": "term"
+        },
+        "prop": {
+          "name": "ep017_padlock",
+          "word": "padlock,",
+          "x": 655,
+          "y": 825,
+          "w": 295,
+          "job": "payoff"
+        },
+        "clear": "otherwise",
+        "docAt": {
+          "x": 100,
+          "y": 430
+        },
+        "tight": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "claim": "NAIC age-35 $100,000 policy comparison: annual whole life premium $1,800 vs annual renewable term premium $250, difference $1,550; buy term lets you keep the difference",
+      "url": "https://content.naic.org/consumer/life-insurance.htm",
+      "quote": "Example: $100,000 death benefit at age 35 Annual whole life premium: $1,800 Annual renewable term premium: $250 Difference: $1,550 ... Buy term. You keep the difference."
+    },
+    {
+      "claim": "When the insured dies, beneficiaries collect no more than the stated death benefit regardless of how much cash value accumulated; unpaid loans plus interest are subtracted",
+      "url": "https://content.naic.org/consumer/life-insurance.htm",
+      "quote": "What happens to the cash value in my policy when I die? When you die, the insurance company will pay the death benefit. No matter how much cash value you may have had in the policy the moment before you died, your beneficiaries can collect no more than the stated death benefit. Any loans you have not repaid (plus interest) will be subtracted from the death benefit."
+    },
+    {
+      "claim": "NAIC Standard Nonforfeiture Law for Life Insurance (Model #808, Section 2B): statutory cash surrender value applies after premiums have been paid for at least 3 full years for ordinary insurance",
+      "url": "https://content.naic.org/sites/default/files/model-law-808.pdf",
+      "quote": "upon surrender of the policy within sixty (60) days after the due date of any premium payment in default after premiums have been paid for at least three (3) full years in the case of ordinary insurance or five (5) full years in the case of industrial insurance, the company will pay, in lieu of any paid-up nonforfeiture benefit, a cash surrender value"
+    },
+    {
+      "claim": "Whole life excess premiums at younger ages build a reserve (cash value) that helps pay for the policy in later years; policy loans charge interest and unpaid loans reduce death proceeds",
+      "url": "https://www.insurance.ca.gov/01-consumers/105-type/95-guides/07-life/life-ins-guide.cfm",
+      "quote": "To keep the premium level, the premium at the younger ages exceed the actual cost of protection. This extra premium builds a reserve (cash value) which helps pay for the policy in later years as the cost of protection rises above the premium. ... The cash value can be used as loan collateral for borrowing funds at the interest rate specified in the policy. Any outstanding loans are deducted from policy proceeds at death or at policy surrender."
+    },
+    {
+      "claim": "Term insurance covers a specific period such as 5, 10, or 20 years; under a level term policy the face amount and annual premium stay fixed for the entire period; whole life has higher premiums and sometimes no correlation between cash value and premiums paid",
+      "url": "https://www.dfs.ny.gov/consumers/life_insurance",
+      "quote": "This period could be as short as one year or provide coverage for a specific number of years such as 5, 10, 20 years ... Under a level term policy the face amount of the policy remains the same for the entire period. ... The premium stays the same each year. ... Sometimes, there is no correlation between the size of the cash value and the premiums paid."
+    }
+  ],
+  "oneTake": {
+    "at": {
+      "1": [0, 0],
+      "2": [0, 0],
+      "3": [0, 0],
+      "4": [3400, -60],
+      "5": [3400, -60],
+      "8": [0, 0]
+    },
+    "pan": 0.55,
+    "desk": [
+      {
+        "x": -70,
+        "y": 1010,
+        "w": 300,
+        "rot": -5,
+        "lines": [3]
+      },
+      {
+        "x": 4330,
+        "y": 1130,
+        "w": 300,
+        "rot": -5
+      },
+      {
+        "x": -40,
+        "y": 1030,
+        "w": 300,
+        "rot": -6,
+        "lines": [8]
+      }
+    ],
+    "fg": [],
+    "bust": {
+      "x": -25,
+      "y": 985,
+      "w": 265,
+      "flip": true,
+      "blur": 0,
+      "lines": [1, 2],
+      "show": [
+        [1, null, "padlock"],
+        [2, "padlock", null]
+      ]
+    },
+    "sheets": [
+      {
+        "line": 1,
+        "x": 2850,
+        "y": 640,
+        "rot": -7,
+        "s": 0.85
+      }
+    ],
+    "rack": [4],
+    "carry": [
+      {
+        "prop": "ep017_padlock",
+        "into": 4
+      }
+    ],
+    "egg": {
+      "x": 2080,
+      "y": 330,
+      "rot": -4,
+      "lines": [
+        "You funded both pots.",
+        "They only mail one."
+      ]
+    }
+  },
+  "math": {
+    "annual_gap": {
+      "expr": "1800 - 250",
+      "expected": 1550
+    },
+    "premium_ratio": {
+      "expr": "round(1800 / 250, 1)",
+      "expected": 7.2
+    },
+    "twenty_yr_extra": {
+      "expr": "1550 * 20",
+      "expected": 31000
+    },
+    "twenty_yr_wl_total": {
+      "expr": "1800 * 20",
+      "expected": 36000
+    }
+  }
+}
