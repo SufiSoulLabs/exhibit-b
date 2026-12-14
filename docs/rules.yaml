@@ -105,6 +105,7 @@ process:
 open:   # approved in principle or proposed; not rules yet
   - {id: O1, rule: "The narrator's shadow crossing the evidence on a thesis line", status: approved in principle, where: brand}
   - {id: O2, rule: "One hero shot per act break (cinema plates): one hero object, motivated warm light with a rim, foreground depth, no people or text, calm centre", status: to prototype, where: brand}
+  - {id: O3, rule: "Wow-first opening (owner 14.12.26, 'I like this'): 0-4 s a Blender + Wan shot of the episode's evidence (slow time / orbit / dive) with line 1 spoken over it, then a short cut to the bust and match ritual, then the reel as now. A/B against the ritual-first opening as two Trial Reels; keep the winner. First test: ep005", status: to prototype, where: CLAUDE.md}
 
 retired:
   - {id: Z1, rule: "Gold-line re-draws of the villain in noir", status: retired 12.07.26 (owner, not our thing)}

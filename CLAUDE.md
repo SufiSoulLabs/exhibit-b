@@ -38,6 +38,10 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   three sentences became plan_check warnings; ep004p/s/t moved to episodes/_archive/. Taste pass: the owner's
   corrections across all sessions were checked against brand.md and the runbook; all but four were already written.
   Test runs from here count toward the stop rule (2 clean runs on this runbook).
+- Decided 14.12.26 (owner): build a wow-first opening as a variant (rules.yaml O3): 0-4 s Blender + Wan shot of the
+  evidence under line 1, then the bust/match ritual, then the reel; A/B vs today's ritual-first via Trial Reels. Blender
+  moves (orbit, slow time, dive, pull-back) are also variation-menu candidates. Plates start from our own gouache stills;
+  no AI text in plates (type is composited by the engine). Render cost: per-episode shots run on Modal GPUs.
 - Later, topic choice by demand (mvanhorn/last30days-skill): rank the next topics by what people asked in the last
   30 days (r/personalfinance upvotes, YouTube and TikTok questions); needs reddit.com reachable (not in this cloud's list).
 - Later, in daily production (not before the test runs end): a post-release loop per reel (snapshots at 24 h, 72 h, 7 d;
