@@ -15,8 +15,14 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 
 ## R3. Sources
 - A summarizer's reading is not a read; a web-reader tool showing the passage is fine.
-- A number inside a `math` formula is not grounded by the formula (ep017: the 20 in `20-YR` needed a source quote).
-  Every number on screen is in a quote, a caption or a `math` result; a multiplier also needs F5's source for the span.
+- What grounds a number (plan_check, from ep017 on; ep016 and earlier only warn): a source `quote` or its `url` (a
+  model law's number), a declared example, or a `math` result whose own inputs over 100 are grounded the same way (no
+  formula vouches for itself or a twin). Captions and `claim` are our own words and ground nothing. It checks the
+  screen, every caption, and every spoken number of 10 or more (read from words; "six thirty-three" = 633; a rounding
+  within 5% passes). A multiplier also needs F5's source for the span.
+- Illustrative numbers (ep016's example card, $10,000 limit and $4,000 balance) go in `"examples": {"10,000":
+  "illustrative card limit"}`, and the screen or caption says it is an example (F7).
+- `"legacy"` in episode.json works only for ep001, ep002, ep004; anywhere else it fails.
 - Mortgage and housing: www.freddiemac.com (PMMS rate), www.census.gov (new-home prices); both on the environment
   since 13.12.26. A missing host: ask once for all you need, before writing (Claude cloud: propose it with the
   environment tools, the approval prompt is the ask; elsewhere ask the owner). Never cite from memory.

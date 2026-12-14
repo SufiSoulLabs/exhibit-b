@@ -95,6 +95,9 @@ Every number and claim gets a primary source (IRS, SEC, Fed, CFPB, the provider'
 `"sources": [{"claim", "url", "quote"}]`. Open the page, quote the line; the quote states the claim itself ("shall be
 forfeited", not a clause about the next step over). No source you read → rewrite or drop the line; anything doubtful
 goes at the top of the fact sheet. Hosts, PDFs, filings, documents on screen: R3.
+plan_check holds every number on screen, in the captions and in the voice to that: only a quote (or its URL), a
+declared `examples` entry (an illustrative number, said to be one) or sourced `math` grounds it; captions and claims are
+our own words and ground nothing (R3).
 - Every derived number is a formula in `"math": {"key": {"expr", "expected", "tol"?}}`; plan_check FAILS an on-screen
   number not in a caption, a source quote or this block: anywhere in `plan[].p`, refilled document rows and
   timeline labels included. Show the viewer's real case (ep005: interest from the rounded

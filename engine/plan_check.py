@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CAT = json.loads((ROOT / "docs/devices.json").read_text())
 LEDGER = ROOT / "docs/device_ledger.json"
+GRANDFATHERED = 16                       # last case number made before the 14.12.26 checks
+LEGACY = {"ep001", "ep002", "ep004"}     # pre-premium-kit episodes kept as history
 SPINE = {"hook_document", "summon_prop", "refile_document", "verdict_card"}   # the series frame (line 7 is always the verdict card)
 WORD_KEYS = {"word", "tagWord", "punch", "close", "spend", "strike", "xray", "strikeWord", "afterWord", "clear", "statusWord", "until"}
 
@@ -100,6 +102,46 @@ def spoken_numbers(text):
             continue
         out.append(r)
     return list(dict.fromkeys(r for r in out if r not in GLUE))
+
+
+SMALL = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                     "fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+
+
+def word_value(run):
+    """'forty-one thousand seven hundred' -> 41700; 'six thirty-three' (a price said the short way) -> 633;
+    'seven percent' -> 7; 'two and a half' -> 2.5; digits pass through. None if it can't be read."""
+    ws = [w for w in re.split(r"[\s-]+", run.replace("percent", "").replace("%", "")) if w and w not in ("and", "a")]
+    if len(ws) == 1 and re.fullmatch(r"\d[\d,.]*", ws[0]):
+        return float(ws[0].replace(",", ""))
+    total, cur, groups, frac = 0.0, 0.0, [], None
+    for w in ws:
+        if w == "half":
+            frac = .5
+        elif w in ("point", "oh"):
+            return None
+        elif w in SMALL:
+            cur += SMALL[w]
+        elif w in TENS:
+            if 1 <= cur < 20:                          # "six thirty", "fifteen fifty": a price said the short way
+                groups.append(cur); cur = TENS[w]
+            else:
+                cur += TENS[w]
+        elif w == "hundred":
+            cur = (cur or 1) * 100
+        elif w in ("thousand", "million", "billion"):
+            total += (cur or 1) * {"thousand": 1e3, "million": 1e6, "billion": 1e9}[w]; cur = 0
+        elif w in ("quarter-million", "half-million"):
+            total += 250000 if w.startswith("quarter") else 500000
+        else:
+            return None
+    if groups:   # short-form price: "six thirty-three" = 6 * 100 + 33
+        if len(groups) == 1 and groups[0] < 100 and cur < 100 and not total:
+            return groups[0] * 100 + cur
+        return None
+    v = total + cur
+    return v + (frac or 0) if v or frac else 0.0
 
 
 def norm(x):
@@ -256,7 +298,7 @@ def main():
     ep = json.loads((epdir / "episode.json").read_text())
     if "plan" not in ep:   # ep001: hand-written scenes.js from before the device library; nothing to check
         print(f"{epdir.name}: no plan (legacy scenes.js episode), not checked")
-        sys.exit(0 if ep.get("legacy") else 1)
+        sys.exit(0 if ep["id"] in LEGACY else 1)
     fails, warns = [], []
     js = (ROOT / "engine/devices.js").read_text()
     lib = set(re.findall(r"^  (\w+): \{\n    family:", js, re.M))
@@ -390,7 +432,7 @@ def main():
         if last not in on:
             fails.append(f"villain {vil} is not put away in the last line")
     # math: every derived number is a formula with its expected result (episode.json "math")
-    mvals = []
+    mvals, own_only = [], []
     for k, m in (ep.get("math") or {}).items():
         try:
             got = calc(m["expr"])
@@ -403,11 +445,65 @@ def main():
         warns.append('no "math" block: derived numbers are unchecked (legacy episodes warn; new ones fail)')
     # numbers on screen are said, sourced or computed (owner: no source, no number). Every string and every
     # drum/number value in the plan is scanned, not just a few keys.
-    said = " ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("quote", "") + " " + s.get("claim", "") + " " + s.get("url", "") for s in ep.get("sources", []))
-    said_n = {n.rstrip(".") for n in re.findall(r"\d[\d.]*", said.replace(",", ""))}
-    def grounded(x):
+    nums = lambda txt: {n.rstrip(".") for n in re.findall(r"\d[\d.]*", txt.replace(",", "")) if n.rstrip(".").replace(".", "", 1).isdigit()}
+    quoted = nums(" ".join(s.get("quote", "") + " " + s.get("url", "") for s in ep.get("sources", [])))   # a URL's number names the document (Model 808)
+    own = nums(" ".join(l["caption"] for l in ep["lines"]) + " " + " ".join(s.get("claim", "") for s in ep.get("sources", [])))
+    # illustrative numbers (a made-up example card: ep016's $10,000 limit) are allowed only when declared in
+    # episode.json "examples": {"10,000": "why it is an example"}; the screen or caption must say it is an example
+    examples = {}
+    for kx, why in (ep.get("examples") or {}).items():
+        try:
+            examples[float(str(kx).replace(",", "").replace("$", "").replace("%", ""))] = why
+        except ValueError:
+            own_only.append(f'examples key {kx!r} is not a number')
+    if examples:
+        warns.append("illustrative numbers (examples): " + ", ".join(f"{k:g}" for k in examples) + ": the fact sheet and the screen or caption must say 'example'")
+    # a math formula grounds its result only if its own inputs are sourced (red team: "expr": "9999" sourced anything)
+    # grounded results build up from real sources only (no formula vouches for itself or for a twin)
+    M = ep.get("math") or {}
+    ins = {kx: [float(c) for c in re.findall(r"\d+(?:\.\d+)?", str(m.get("expr", ""))) if float(c) > 100] for kx, m in M.items()}
+    base = [float(n) for n in quoted] + list(examples)
+    near = lambda v, gs: any(abs(v - g) <= max(.006, abs(g) * 1e-6) for g in gs)
+    good, grew = set(), True
+    while grew:
+        grew = False
+        known = base + [float(M[kk]["expected"]) for kk in good]
+        for kx in M:
+            if kx not in good and "expected" in M[kx] and all(near(v, known) for v in ins[kx]):
+                good.add(kx); grew = True
+    for kx in M:
+        if kx not in good:
+            bad = [f"{v:g}" for v in ins[kx] if not near(v, base + [float(M[kk]["expected"]) for kk in good])]
+            own_only.append(f"math {kx}: input {', '.join(bad) or '?'} is in no source quote, example or sourced math result")
+    good_vals = [float(M[kk]["expected"]) for kk in good]
+    pool = [float(n) for n in quoted] + good_vals + list(examples)
+    def sourced(x, rounded=False):
+        """x is in a source quote or a checked math result; rounded=True also takes x as a rounding of one (2-3 figures)"""
         x = float(x)
-        return any(abs(x - float(n)) < 1e-9 for n in said_n if n.replace(".", "", 1).isdigit()) or any(abs(x - m) <= max(.006, abs(m) * 1e-6) for m in mvals)
+        if any(abs(x - g) <= max(.006, abs(g) * 1e-6) for g in pool):
+            return True
+        sig = len(re.sub(r"^0+|\.|0+$", "", f"{x:g}"))
+        return rounded and sig <= 3 and any(g and abs(x - g) <= abs(g) * .05 for g in pool)
+    def grounded(x):   # legacy grounding (episodes made before 14.12.26): a caption, a claim or any math result counted
+        return sourced(x) or any(abs(float(x) - float(n)) < 1e-9 for n in own) or any(abs(float(x) - m) <= max(.006, abs(m) * 1e-6) for m in mvals)
+    # a number grounded only by our own words (a caption, a claim) is not sourced (red team 14.12.26: a made-up
+    # $9,999 in a caption and on a document passed). Captions mirror the voice, so they are checked too.
+    for e in ep["plan"]:
+        for k, v in walk(e["p"]):
+            leaf = k.split(".")[-1].split("[")[0]
+            if isinstance(v, str) and leaf not in WORD_KEYS and not leaf.endswith("Word") and leaf not in ("file", "seed", "name", "prop"):
+                for n in nums(v):
+                    if len(n.replace(".", "")) > 1 and not re.fullmatch(r"0\d+", n) and grounded(n) and not sourced(n):
+                        own_only.append(f"line {e['line']}: on-screen {n} is only in our own words (a caption or a claim): quote the source or put it in math")
+    for l in ep["lines"]:   # the voice too: a spoken number is a rounding of something sourced (misspoken or made up fails)
+        for run in spoken_numbers(l["spoken"]):
+            v = word_value(run)
+            if v is not None and v >= 10 and not sourced(v, rounded=True):
+                own_only.append(f"line {l['id']}: spoken '{run}' ({v:g}) is in no source quote, example or sourced math")
+    for l in ep["lines"]:
+        for n in nums(l.get("caption", "")):
+            if len(n.replace(".", "")) > 1 and not sourced(n, rounded=True):
+                own_only.append(f"line {l['id']}: caption number {n} is in no source quote or math (the voice says it too)")
     for e in ep["plan"]:
         for k, v in walk(e["p"]):
             leaf = k.split(".")[-1].split("[")[0]
@@ -441,14 +537,20 @@ def main():
         j = len(mine & other) / max(1, len(mine | other))
         (fails if j > CAT["similarity_max"] else warns if j > CAT["similarity_max"] * .8 else []).append(
             f"similarity to {x['id']}: {j:.2f} (max {CAT['similarity_max']})")
-    kf = []
+    kf = own_only
     kit_checks(ep, epdir, js, kf, warns)
     script_checks(ep, epdir, kf, warns)
-    legacy = any(x["id"] == ep["id"] for x in led["episodes"])
-    (warns if legacy else fails).extend(("(made before this check) " if legacy else "") + f for f in kf)
-    if ep.get("legacy"):   # a shipped episode from before the premium kit: kept as history, never copied
-        warns.extend(f"(legacy: {ep['legacy']}) " + f for f in fails)
-        fails = []
+    # grandfathered: episodes made before these checks (case numbers up to 016, 14.12.26) warn; from 017 on they fail,
+    # re-edits included. Not by "recorded in the ledger": that let any recorded episode skip them (red team 14.12.26).
+    num = int(re.sub(r"\D", "", ep["id"]) or 0)
+    old = 0 < num <= GRANDFATHERED
+    (warns if old else fails).extend(("(made before this check) " if old else "") + f for f in kf)
+    if ep.get("legacy"):   # pre-premium episodes kept as history, never copied; the flag works only for these
+        if ep["id"] in LEGACY:
+            warns.extend(f"(legacy: {ep['legacy']}) " + f for f in fails)
+            fails = []
+        else:
+            fails.append(f'"legacy" is reserved for {", ".join(sorted(LEGACY))}: remove it')
     for w in warns:
         print("WARN ", w)
     for f in fails:

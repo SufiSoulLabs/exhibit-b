@@ -9,3 +9,11 @@ frames/
 episodes/*/vo/raw/
 __pycache__/
 episodes/*/props/raw/
+# never committed (red team 14.12.26): secrets, and licensed or stray downloads outside the episode build folders
+.env
+.env.*
+*.key
+*.pem
+/*.mp3
+/*.wav
+**/sfx_dl/
