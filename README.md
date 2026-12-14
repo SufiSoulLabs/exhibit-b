@@ -10,6 +10,7 @@ Start here:
 - `docs/rules.yaml`: every rule, why it exists and what enforces it (plan_check, the layout audit, qc, the critic or the owner).
 - `docs/brand.md`: the brand card. `docs/reference/ep002_v5_master.mp4` and `episodes/ep005` (commit `ecc0176`): the champions.
 - `docs/portability.md`: running it outside Claude Code (Antigravity, other agents), every external dependency.
+- `docs/research/`: research reports and their notes, visual-upgrade notes. `docs/voices/`: the voice auditions.
 
 Layout:
 

@@ -65,7 +65,7 @@ Test run (ep015 mortgage row 1, "the scale in your mortgage", Claude cloud, supe
   first at ep005's odometer reveal as stills for the owner to judge.
 - Next (owner, 12.07.26; the test runs it waited on finished 14.12.26): the variation system: locked spine + one new signature move per episode, from a menu the owner picks from
   10-15 candidates shown as stills on a rating page; sum up the owner's taste from the ratings before
-  building (method: zahT3/china general-workflow.md, step 2) (sources: reports/, brand.md audit, gaps in docs/devices.json, the declassify reveal
+  building (method: zahT3/china general-workflow.md, step 2) (sources: docs/research/reports/, brand.md audit, gaps in docs/devices.json, the declassify reveal
   (a black bar wipes OFF the hidden figure; code in docs/menu_sources/declassify_reveal.md) and the video-shotcraft shot cards; a stronger ease-out, cubic-bezier(.23,1,.32,1) in place of lib.js's cubic, shown as a motion clip, from emilkowalski/skills).
 - To do (owner, 12.12.26), after the test runs: (1) a speech-recognition check of the voice (catches
   misspoken numbers, gives exact word timings): candidate, local CPU Parakeet TDT 0.6B int8 via sherpa-onnx (as in
