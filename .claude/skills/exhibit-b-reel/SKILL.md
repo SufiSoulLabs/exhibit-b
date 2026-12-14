@@ -39,7 +39,7 @@ the real numbers · 5 the loss, ending on a quiet twist word → slash into noir
 - **Few numbers, said simply (owner, 14.12.26: the scripts were too dense to follow by ear; plan_check FAILS these).**
   Viewers keep one number, not ten; the documents keep the rest, so the reel still looks forensic.
   1. **One headline number:** the one that hurts. Said clearly, a caption highlight, a crimson ruled box on screen.
-     If the honest number is smaller, use the smaller one: accuracy beats impact (ep017).
+     If the honest number is smaller, use the smaller one (F5).
   2. **At most 3 spoken numbers in the reel, rounded** ("about fourteen thousand"). Every other figure lives only on
      the document or a counter.
   3. **Do the math for the viewer:** say the result ("two extra years of payments"), never two numbers to compare.
@@ -105,10 +105,11 @@ our own words and ground nothing (R3).
 - Mixed data years: say the year on screen and in the caption. A derived figure's definition matches what the screen
   implies. Caveats (eligibility, assumptions, rate, years, before inflation) go in the fact sheet and caption; a growth
   assumption also as a small mono line on screen.
-- **A derived number only holds if its assumption holds** (ep017: NAIC's $250 is year-one renewable term, which rises
-  yearly, so $1,550 × 20 = $31,000 overstated the gap). Before you multiply over time, add, or compare, a source must
-  say the input stays true for that span. If none does, use the sourced number as it stands ("$1,550 a year") and
-  qualify it in the voice ("at thirty-five"). A caveat in the fact sheet does not fix a number the voice states as fact.
+- **Number truth (F5):** every number the viewer sees or hears is what a source states, or a calculation whose inputs
+  *and assumptions* a source states. An illustration is declared (`examples`) and labelled as one on screen. When two
+  honest numbers differ, use the smaller. A caveat in the fact sheet does not fix a number the voice states as fact.
+  Example (ep017): NAIC's $250 is a year-one rate that rises yearly, so $1,550 × 20 = $31,000 overstated the gap; the
+  true headline was "$1,550 a year, at thirty-five".
 
 ## 4. Episode files
 Copy `episodes/ep005/episode.json` (always ep005: a copy of the newest fails similarity) into `episodes/epNNN/` and
@@ -220,7 +221,7 @@ Commands, background running, redo and scans: R8. While the full render runs, wr
   lines of substance, no CTA, ≤ 5 hashtags. Strip AI tells from it and the fact sheet (Claude: the ig-human skill;
   elsewhere blader/humanizer's 26 patterns): no em dashes, no "not just X, it's Y".
 - Fact sheet: sources and arithmetic, doubts at the top, any highlight comparison flagged.
-  A doubt that touches a spoken or boxed number stops delivery: fix the line, or the owner OKs it in writing (ep017).
+  A doubt that touches a number on screen or in the voice stops delivery: fix it, or the owner OKs it in writing (F5).
 - Suggest a Trial Reel with Instagram's "Upload at highest quality" on; watch skip rate, average watch time, sends, saves.
 - Commit the episode sources (not MP4s, not build/ except timeline.json); update `docs/log.md`; tick the topic in
   `docs/topics.md`; `python3 engine/plan_check.py episodes/epNNN --record` (again after a redelivery that changes the

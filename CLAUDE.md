@@ -5,6 +5,9 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
 
 - Rules ledger: `docs/rules.yaml` indexes every rule (id, why, who enforces it, status). Change a rule there first, then
   the prose; retire, never delete. Rules checked only by `owner` are the next to turn into code.
+- How a rule is written (owner, 14.12.26): it solves the whole class of problem, not the one incident. State the
+  general principle; the incident is its example. Before adding a rule, extend an existing one if it covers the class.
+  This is the ratchet: each mistake tightens the system once, for its whole class, and the rule count stays small.
 - Ground truth: `docs/reference/ep002_v5_master.mp4`, then `docs/brand.md` (one current version), then `episodes/ep005/` (the champion's kit).
 - The two champions (owner, 12.07.26): the reference reel ep002 v5 (`docs/reference/ep002_v5_master.mp4`) and
   ep005 v17 (`episodes/ep005`, commit `ecc0176`; replaced v16 on 12.07.26). They are the bar. Never ship below them; aim for 10.
@@ -47,8 +50,8 @@ Daily faceless US-finance Instagram reels rendered from code. To make an episode
   spoken-number and figures checks and the audit's 19 px figure flag. Gripping rules W14-W17 (betrayal, one open question, a fix that empowers, never
   fear-mongering; critic-checked) added the same day. Test run 2 is the first run on both.
 - RUNBOOK FROZEN 14.12.26 (at commit `3428ac2`): the stop rule is met. ep016 v1 = clean run 1, ep017 v1 = clean run 2
-  (owner: "I like the video"). ep017 taught F5/F6 (a derived number holds only if its assumption holds; accuracy beats
-  impact) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production
+  (owner: "I like the video"). ep017 taught F5 number truth (every number is stated by a source, or calculated from sourced
+  inputs and assumptions; the smaller honest number wins) and needs its $1,550-a-year fix before posting. From here, runbook changes come only from production
   episodes' gaps, logged in the ledger first. Next: the variation menu (10-15 candidates as stills, the owner rates).
   ep017's 12 gaps were folded in the same day (reference.md R3, R7, R7b, R8; the layout audit now measures typed
   figures and flags a prop painted over text); ep006_w4_test and ep007_bnpl_test moved to episodes/_archive/;

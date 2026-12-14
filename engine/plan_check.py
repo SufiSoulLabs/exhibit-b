@@ -457,7 +457,7 @@ def main():
         except ValueError:
             own_only.append(f'examples key {kx!r} is not a number')
     if examples:
-        warns.append("illustrative numbers (examples): " + ", ".join(f"{k:g}" for k in examples) + ": the fact sheet and the screen or caption must say 'example'")
+        warns.append("illustrative numbers (examples): " + ", ".join(f"{k:g}" for k in examples) + ": the fact sheet and the screen or caption must say 'example' (F5)")
     # a math formula grounds its result only if its own inputs are sourced (red team: "expr": "9999" sourced anything)
     # grounded results build up from real sources only (no formula vouches for itself or for a twin)
     M = ep.get("math") or {}

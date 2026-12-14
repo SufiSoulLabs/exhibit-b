@@ -21,7 +21,7 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   screen, every caption, and every spoken number of 10 or more (read from words; "six thirty-three" = 633; a rounding
   within 5% passes). A multiplier also needs F5's source for the span.
 - Illustrative numbers (ep016's example card, $10,000 limit and $4,000 balance) go in `"examples": {"10,000":
-  "illustrative card limit"}`, and the screen or caption says it is an example (F7).
+  "illustrative card limit"}`, and the screen or caption says it is an example (F5).
 - `"legacy"` in episode.json works only for ep001, ep002, ep004; anywhere else it fails.
 - Mortgage and housing: www.freddiemac.com (PMMS rate), www.census.gov (new-home prices); both on the environment
   since 13.12.26. A missing host: ask once for all you need, before writing (Claude cloud: propose it with the

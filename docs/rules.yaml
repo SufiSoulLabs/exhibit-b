@@ -88,9 +88,7 @@ facts:
   - {id: F1, rule: "Every number has a primary source actually read, quoted in sources[]", why: owner, check: plan_check, where: skill}
   - {id: F2, rule: "Every number on screen, in a caption or in the voice is in a source quote (or its URL), a declared example or a math result whose inputs are sourced; our own words (captions, claims) never ground a number", why: ep016; red team 14.12.26 (a made-up $9,999 passed), check: plan_check, where: skill}
   - {id: F3, rule: "Rounding between voice, caption and document is fine; one number, one value", why: owner 13.12.26, check: owner, where: skill}
-  - {id: F5, rule: "A derived number only holds if a source says its inputs stay true over the span; otherwise say the sourced number as it stands, qualified", why: ep017 ($31,000 from year-one renewable term x 20), check: critic, where: skill}
-  - {id: F6, rule: "Accuracy beats impact: if the honest headline number is smaller, use it. A fact-sheet doubt touching a spoken or boxed number stops delivery until fixed or OKd by the owner", why: ep017, check: critic, where: skill}
-  - {id: F7, rule: "Illustrative numbers (a made-up example card) are declared in episode.json examples with a reason, and the screen or caption says example", why: red team 14.12.26, check: plan_check, where: skill}
+  - {id: F5, rule: "Number truth: every number the viewer sees or hears is what a source states, or a calculation whose inputs AND assumptions a source states; an illustration is declared and labelled as one; when two honest numbers differ, use the smaller; a doubt about a number on screen or in the voice stops delivery until fixed or OKd by the owner", why: "ep017 ($31,000 = a year-one rate x 20) and the 14.12.26 red team (a made-up number passed)", check: "plan_check (sourcing, examples) + critic (assumptions) + owner (the stop)", where: skill}
 
 captions:
   - {id: C1, rule: "3-4 words a chunk, one highlight per chunk (crimson or brass), words rise into place; numbers as words in spoken, digits in caption", why: brand, check: plan_check, where: brand}
@@ -127,3 +125,4 @@ retired:
   - {id: Z3, rule: "The folio in the header", status: retired 12.2026 (owner)}
   - {id: Z4, rule: "engine/score.py music", status: retired (lost the A/B)}
   - {id: Z5, rule: "Violet-grey dusk at the daylight edges", status: retired 13.12.26 (replaced by L2's shade colour)}
+  - {id: Z6, rule: "F5 derived-number assumption, F6 accuracy beats impact, F7 declared examples (three incident rules)", status: "merged 14.12.26 into F5 number truth (owner: a rule solves the whole class of problem)"}
