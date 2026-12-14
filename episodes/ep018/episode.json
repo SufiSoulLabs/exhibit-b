@@ -60,7 +60,7 @@
     "at": "end"
   },
   "tts_speaker": "Ryan",
-  "tts_tempo": 1.08,
+  "tts_tempo": 1.1,
   "villain": "ep018_funnel",
   "mascot": {
     "name": "mascot_bust",
@@ -124,8 +124,8 @@
     {
       "id": 3,
       "act": 1,
-      "spoken": "Except unsubsidized interest runs daily. A year in deferment stacks eighteen hundred.",
-      "caption": "Except *unsubsidized* interest runs *daily.* A year in deferment stacks *$1,800.*",
+      "spoken": "Except unsubsidized interest still runs daily. A paused year stacks up eighteen hundred.",
+      "caption": "Except *unsubsidized* interest still runs *daily.* A paused year stacks up *$1,800.*",
       "seam": "left",
       "shot": {
         "key": {
@@ -154,8 +154,8 @@
     {
       "id": 5,
       "act": 1,
-      "spoken": "Now the loan charges interest on interest, every month for a decade. Generous.",
-      "caption": "Now the loan charges *interest* on interest, every month for a *decade.* *Generous.*",
+      "spoken": "Now your loan charges interest on interest every month for a decade. Generous.",
+      "caption": "Now your loan charges *interest* on interest every month for a *decade.* *Generous.*",
       "vacuum_after": 0.26,
       "gap_after": 0.56,
       "seam": "slash",
@@ -179,8 +179,8 @@
       "id": 6,
       "act": 2,
       "noir": true,
-      "spoken": "Eighteen hundred joins principal. In the federal example, capitalization alone adds five hundred ninety-eight.",
-      "caption": "*$1,800* joins principal. In the *federal* example, capitalization alone adds *$598.*",
+      "spoken": "Eighteen hundred joins principal. On the federal chart, capitalizing it adds five hundred ninety-eight.",
+      "caption": "*$1,800* joins principal. On the *federal* chart, capitalizing it adds *$598.*",
       "vacuum_after": 0.5,
       "seam": "up",
       "shot": {
@@ -196,8 +196,8 @@
       "id": 7,
       "act": 3,
       "noir": true,
-      "spoken": "So deferment was never a free pause. It's a bigger principal.",
-      "caption": "So deferment was never a *free pause.* It's a *bigger principal.*",
+      "spoken": "So deferment was never a free pause. It builds a bigger principal.",
+      "caption": "So deferment was never a *free pause.* It builds a *bigger principal.*",
       "seam": "slash",
       "shot": {
         "key": {
@@ -216,8 +216,8 @@
       "id": 8,
       "act": 3,
       "coda": true,
-      "spoken": "Pay accrued interest before deferment ends. Tip the funnel aside, or opt out. Otherwise...",
-      "caption": "Pay accrued *interest* before deferment ends. Tip the *funnel* aside, or *opt out.* *Otherwise…*",
+      "spoken": "Pay interest before deferment ends. Tip the funnel aside, or opt out. Otherwise...",
+      "caption": "Pay *interest* before deferment ends. Tip the *funnel* aside, or *opt out.* *Otherwise…*",
       "gap_after": 0.1,
       "seam": "cut",
       "shot": {
@@ -480,6 +480,7 @@
         },
         "prop": {
           "name": "ep018_funnel",
+          "img": "ep018_funnel_inverted",
           "word": "funnel",
           "x": 565,
           "y": 840,
