@@ -124,8 +124,8 @@
     {
       "id": 3,
       "act": 1,
-      "spoken": "Except unsubsidized interest still runs daily. A paused year stacks up eighteen hundred.",
-      "caption": "Except *unsubsidized* interest still runs *daily.* A paused year stacks up *$1,800.*",
+      "spoken": "But unsubsidized interest runs daily. One year on pause adds eighteen hundred.",
+      "caption": "But *unsubsidized* interest runs *daily.* One year on pause adds *$1,800.*",
       "seam": "left",
       "shot": {
         "key": {
