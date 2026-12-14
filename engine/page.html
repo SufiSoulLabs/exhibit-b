@@ -229,7 +229,8 @@ function oneTakeHTML(j, t) {
   // DEPTH (owner 12.07.26, "what lacks"): a real lens, sharp where the story is and softer toward the frame's edges,
   // so the desk reads as photographed, not drawn on a plane. The bust, the egg and carried objects stay sharp.
   const dof = `<div style="position:absolute;inset:0;pointer-events:none;backdrop-filter:blur(2.4px);-webkit-mask-image:radial-gradient(ellipse 64% 52% at 50% 42%, transparent 62%, #000 100%);mask-image:radial-gradient(ellipse 64% 52% at 50% 42%, transparent 62%, #000 100%)"></div>`;
-  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}</div>` + dof + `<div style="position:absolute;inset:0;${mb.css}">${bust}</div>` + egg + fg + keyLight(t, false, { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
+  const sk = EP.lines[j] && EP.lines[j].shot && EP.lines[j].shot.key;
+  return desk + mb.def + `<div style="position:absolute;inset:0;${mb.css}">${world}${sheets}${scenes}</div>` + dof + `<div style="position:absolute;inset:0;${mb.css}">${bust}</div>` + egg + fg + keyLight(t, false, sk || { x: 36, y: 32, r: 72 }) + irisHTML(j, t);
 }
 // on a fresh sheet of paper that slides up over this one from below, with a lifted-paper shadow on its top edge.
 const SHEET_D = .42;
@@ -442,8 +443,10 @@ function propPose(t, name) {
     // missing on every travel frame in the worker render and silently never drawn); size it from its width then
     const r = im.getBoundingClientRect(); if (r.width < 20) continue;
     if (r.right < st.left || r.left > st.right || (r.height >= 1 && r.bottom < st.top) || r.top > st.bottom) continue;   // only what is in frame
-    const p = imgPose(im, r); if (r.height < 1) p.cy = r.top + p.h / 2;
-    p.cx -= st.left; p.cy -= st.top; p.src = im.getAttribute('src');
+    const p = imgPose(im, r);
+    // an unloaded img with a 3D rotateY/X or CSS rotate projects a non-zero sliver height (~9-24px), bypassing r.height < 1
+    if (!im.naturalWidth || r.height < p.h * .5) p.cy = r.top + p.h / 2;
+    p.cx -= st.left; p.cy -= st.top; p.src = im.getAttribute('src'); p.loaded = im.naturalWidth > 0;
     if (!best || p.w > best.w) best = p;
   }
   return best;
@@ -454,16 +457,21 @@ window.renderAt = function (t) {
   const act = cam && cam.k > 0 && cam.k < 1 ? cfs.filter(cf => TL.lines[cam.b].id === cf.into) : [];
   if (!act.length) { renderBase(t); return; }
   const tb = TL.lines[cam.b].start;
-  // measured once the images have loaded (an unloaded img has no height): an empty measurement is not cached
+  // measured once the images have loaded (an unloaded img has naturalWidth 0): only cache once both ends decoded
+  const poses = {};
   for (const cf of act) { const key = cam.b + ':' + cf.prop;
     if (!CARRY[key]) { const m = { a: propPose(tb - (O.pre ?? .15) - .001, cf.prop), b: propPose(tb + (O.post ?? .85) + .001, cf.prop) };
-      if (m.a && m.b) CARRY[key] = m; } }
+      if (m.a && m.b) { poses[key] = m; if (m.a.loaded && m.b.loaded) CARRY[key] = m; } } }
   renderBase(t);
   const stage = document.getElementById('stage'), k = cam.k;
   const v = Math.abs(ease.inOut(Math.min(1, k + .04)) - ease.inOut(Math.max(0, k - .04)));   // speed, for a touch of blur
   for (const cf of act) {
-    const C0 = CARRY[cam.b + ':' + cf.prop]; if (!C0) continue;
-    stage.querySelectorAll(`#stage img[src*="${cf.prop}"]`).forEach(im => { im.style.visibility = 'hidden'; });
+    const key = cam.b + ':' + cf.prop, C0 = CARRY[key] || poses[key]; if (!C0) continue;
+    stage.querySelectorAll(`#stage img[src*="${cf.prop}"]`).forEach(im => {
+      im.style.visibility = 'hidden';
+      if (im.previousElementSibling && im.parentElement && im.parentElement.children.length === 2)
+        im.previousElementSibling.style.visibility = 'hidden';
+    });
     const A = C0.a, B = C0.b, w = lerp(A.w, B.w, k), h = lerp(A.h, B.h, k), cx = lerp(A.cx, B.cx, k), cy = lerp(A.cy, B.cy, k);
     const th = lerp(A.th, B.th, k), mir = k < .5 ? A.mir : B.mir;
     const el = document.createElement('img'); el.src = B.src;
