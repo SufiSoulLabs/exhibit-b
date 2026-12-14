@@ -95,7 +95,7 @@ process:
   - {id: R2, rule: "Independent critic (fresh agent) on the stills and the reel; log the score card to docs/aesthetic_scores.jsonl", why: 13.12.26, check: critic, where: skill}
   - {id: R3, rule: "One truth in two places is checked by code: what is recorded twice must agree (a prop in props.json and in assets/props, ep006; the case number = highest across the log table, episodes/ and device_ledger + 1, ep016)", why: "ep006, ep016", check: "plan_check (props) + owner (case number)", where: skill}
   - {id: R4, rule: "Never commit MP4s or build/ (except timeline.json); never print or commit the studio key", why: owner, check: owner, where: CLAUDE.md}
-  - {id: R5, rule: "Never work around a session's limits; infrastructure changes (workflows, CI) need the owner's OK", why: owner, check: owner, where: skill}
+  - {id: R5, rule: "Never work around a session's limits; infrastructure changes (workflows, CI) need the owner's OK; a branch that touches engine/ is merged only after engine/regress.py passes (the champions render the same) and plan_check passes on every episode", why: owner, check: "owner + regress.py (engine changes)", where: skill}
   - {id: R6, rule: "Test runs: gaps go to test_run_gaps.md; stop rule is 2 clean runs on the runbook plus the owner's verdict", why: owner 13.12.26, check: owner, where: CLAUDE.md}
 
 open:   # approved in principle or proposed; not rules yet
