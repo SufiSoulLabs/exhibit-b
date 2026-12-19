@@ -15,7 +15,7 @@ Start here:
 Layout:
 
 - `engine/`: the frame engine (`page.html`, `lib.js`, `devices.js`), the renderer and mix (`render.js`), the timeline
-  (`build_timeline.py`), the checks (`plan_check.py`, `qc.py`, `doctor.py`), the studio client (`studio.py`, Modal app `modal_app.py`).
+  (`build_timeline.py`), the checks (`plan_check.py`, `qc.py`, `doctor.py`, `regress.py` for engine changes), the studio client (`studio.py`, Modal app `modal_app.py`).
 - `episodes/epNNN/`: `episode.json` (script, captions, figures, sources, math, the plan of devices), `props.json`,
   `factsheet.md`, `vo/`. ep002 and ep004 are legacy (before the premium kit); copy ep005. `episodes/_archive/`: prototypes and test builds.
 - `assets/`: props (gouache PNGs), music beds, Foley (licences in `assets/sfx/LICENSES*.md`), LUTs.
@@ -30,5 +30,6 @@ Make an episode (the runbook has the detail):
     node engine/render.js episodes/epNNN --stills beats      # stills + layout audit (build/audit.json)
     node engine/render.js episodes/epNNN                     # -> build/reel.mp4
     python3 engine/qc.py episodes/epNNN/build/reel.mp4       # loudness, peaks, Instagram re-encode
+    python3 engine/regress.py                                # before merging an engine change: champions unchanged
 
 Needs Node, Python 3, ffmpeg and Playwright's Chromium. MP4s and `build/` (except `timeline.json`) are never committed.
