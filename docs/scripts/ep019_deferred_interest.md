@@ -1,7 +1,7 @@
 # ep019 script draft: deferred interest (issue #13, 21.12.26)
 
 First script written for the screen-off test from the start, and the first without the cold open (S4 retired).
-Status: **W2 PASS** (fresh readers, 3 in a row); awaiting the owner's ear. Not yet an episode: no episode.json,
+Status: **W2 PASS** (4 fresh readers in a row); **owner by ear 21.12.26: "It's nice"** (Ryan preview). Not yet an episode: no episode.json,
 props or render.
 
 Topic: "no interest if paid in full" card deals (deferred interest). Evidence: the promo line on the card statement,
