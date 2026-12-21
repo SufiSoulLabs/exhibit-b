@@ -18,3 +18,4 @@ Pick the top unchecked one unless the owner names another. Tick it at delivery (
 - [x] Credit utilization (evidence: the credit report)
 - [x] Whole life vs term insurance (evidence: the policy illustration)
 - [x] Capitalized student-loan interest (evidence: the loan statement)
+- [ ] Deferred interest: "no interest if paid in full" (evidence: the promo line on the card statement; script drafted, docs/scripts/ep019_deferred_interest.md)
