@@ -115,7 +115,7 @@ rewrite every key; nothing inherited by accident. No scenes.js: an episode is a 
 - Each line's `shot` is copied from ep005's matching line, then adjusted (without it text lands on the header tabs).
 - Seams, each the cut AFTER its line: `carry` (same shot), `left` (default slide; also where `oneTake.at` changes
   station), `up` (reveal), `slash` (into/out of noir), `cut` (coda). `vacuum_after: .26` before the slash into noir.
-- `opening`, `hook`, `kinetic`, line 1's `hold`: R7b.
+- `opening`, `kinetic`: R7b. No `hook` and no line-1 `hold`: the cold open is retired (S4, 21.12.26).
 
 ## 5. Voice
     python3 engine/studio.py voice episodes/epNNN            # Ryan, dry instruct, local DSP -> vo/line<N>.mp3

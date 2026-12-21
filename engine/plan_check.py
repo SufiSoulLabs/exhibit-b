@@ -277,6 +277,11 @@ def kit_checks(ep, epdir, js, fails, warns):
     case = int(re.sub(r"\D", "", str(ep.get("case", ""))) or 0)
     if case > 18 and float(ep.get("tts_tempo", 1.0)) > 1.06:
         fails.append(f"tts_tempo {ep['tts_tempo']} is faster than the champions' 1.06 (W1): cut words instead")
+    # S4 retired (owner 21.12.26): no cold open, so no `hook` and no line-1 `hold` (its silent beat) in new episodes
+    if case > 18 and ep.get("hook"):
+        fails.append("`hook` is the cold open, retired 21.12.26 (rules S4): remove it")
+    if case > 18 and lines and lines[0].get("hold"):
+        fails.append("line 1 `hold` was the cold open's silent beat (S4 retired 21.12.26): remove it")
     # the voice, by numbers (runbook step 5), once build_timeline has run
     tlp = epdir / "build/timeline.json"
     if tlp.exists():

@@ -124,15 +124,11 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
   engine derives from `oneTake.bust`; never set `out` or `d`). flare.wav is cued at 0.0 s.
 - Never delete `oneTake.bust`: the 0–3.6 s portrait opening is built from it (ep017: deleting it silently dropped the
   whole opening). To keep the bust off line 2's desk, set its `lines` and `show` to line 1 only.
-- `"hook": {"after_word", "until_word", "kicker", "value", "sub"}`: the noir flash-forward, in after the evidence's
-  number, back on the villain word; the lamp and crane happen behind it.
-- Line 1 `"hold": {"after": "<last word of the evidence phrase>", "sec": 0.8}` so the card holds ~2 s (0.8 for a long
-  word like "months", 1.2 for a short number like "$10,000.", 1.35 for one syllable like "cliff."; ep008 1.3): set it by
-  the `--until 8` strip. Confirm the silence sits right after the hold word:
-  `ffmpeg -i episodes/epNNN/build/vo.wav -af silencedetect=n=-40dB:d=0.5 -f null -` (first silence ≈ the word's end).
+- No `"hook"` and no line-1 `"hold"` (owner 21.12.26: the cold open is retired, rules S4; plan_check FAILs them).
+  The champions' files still carry both; don't copy them.
 - `"kinetic"`: line 1 as type: cards of `[text, "lead"|"big"|"hit", break?]` covering line 1's words in order. One `big`
   (the evidence) and one `hit` per card, `big`/`hit` ≤ ~14 characters, ≤ 3 rows a card (2 is safe: a tall 3-row card
-  touches the bust's hair), card 1 ending ON the hold word. Check every ROW's width on the strip ("RECURRING LINE says"
+  touches the bust's hair). Check every ROW's width on the strip ("RECURRING LINE says"
   ran off both edges). Card 1 in the velvet above his head, card 2 on the lit desk at y 1290+ (doc above y 1270).
 
 ## R7c. Sound
@@ -167,7 +163,7 @@ Look-up detail for `SKILL.md`. Each section matches a runbook step; the step say
 - Hybrid route (GitHub Actions makes voice and props): add PIL-derived pose files (`prop.img`) to episode.json only
   after pulling the generated base prop; the workflow's plan_check runs before they exist (ep017).
     node engine/render.js episodes/epNNN --stills 0,1.5,…        # ~4 s each; iterate here
-    node engine/render.js episodes/epNNN --stills beats          # frame 0, cold open, each line's midpoint + layout report
+    node engine/render.js episodes/epNNN --stills beats          # frame 0, ~5.5 s, each line's midpoint + layout report
     node engine/render.js episodes/epNNN --until <s>             # partial render from 0
     node engine/render.js episodes/epNNN                         # full reel ~7–8 min (begin-frame; CAPTURE=screenshot ~2x slower; a
                                                                   # worker drops to screenshot by itself if begin-frame runs > 5 s a frame)

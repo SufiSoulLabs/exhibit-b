@@ -101,3 +101,6 @@ Test run (ep015 mortgage row 1, "the scale in your mortgage", Claude cloud, supe
   sends per 1,000 plays; one observation → one change tested in the next episode). Method: EH-bitcoin/true-story-video
   references/audience.md. Also from the retired social-media-video-agent: Trial Reel hook variants (two openings,
   same body; each changes both the frame-0 picture and the spoken hook), posted as Trial Reels to pick the winner.
+- Decided 21.12.26 (owner): the cold open is out of the reel (rules S4 retired): no noir flash-forward of the cost
+  after line 1 and no line-1 hold beat. The engine already opens without it (portrait cranes straight to the desk;
+  checked on stills of ep005 without its hook). plan_check FAILs `hook` or `hold` for case > 18; past episodes unchanged.

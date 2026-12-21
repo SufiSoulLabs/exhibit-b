@@ -72,10 +72,9 @@ compression (detail that compresses away is not lift). Signature rituals count a
 - **Line 1 is set as kinetic type, not captioned** (`EP.kinetic`): Bodoni, lead italic, big caps, hit in crimson on
   the desk and GOLD in the velvet (crimson on oxblood doesn't read on a phone). Card 1 in the velvet above his head;
   the room stays dark through the first sentence.
-- **The cold open:** right after line 1 names the evidence's number, the crimson slash cuts to a noir flash-forward of
-  the cost (`EP.hook`): the lamp pool, a gold mono kicker, the cost in big Bodoni on one low boom, a short crimson
-  rule, the sub. It holds ~2 s. Behind it the lamp snaps on with one stutter and the camera cranes out, so the slash
-  back lands on the lit desk, where card 2 sets in ink in the lower third.
+- **No cold open (owner 21.12.26):** no noir flash-forward of the cost after line 1, and no silent beat for one. The
+  camera cranes out from the portrait straight onto the lit desk while line 1 is spoken (ep005 v17 and earlier keep
+  theirs).
 - **One take (owner: "I like it"):** the daylight lines are stations on one continuous desk; the camera travels between
   them (~1 s, eased, motion blur) with the still life passing out of focus in the foreground. No empty frame on a
   travel: the villain object is carried across the move (one copy, growing, `oneTake.carry`); ONE still life rides the

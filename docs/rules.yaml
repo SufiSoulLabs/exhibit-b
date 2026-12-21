@@ -28,8 +28,7 @@ look:
 spine:
   - {id: S1, rule: "Frame 0 is the finished portrait ident: the bust at ~3x on oxblood velvet, match at his lips, lamp settling", why: brand, check: critic, where: brand}
   - {id: S2, rule: "The match gets its due: a real ignition at 0.0 s (licensed flare.wav), dies back before the first word", why: owner, check: critic, where: brand}
-  - {id: S3, rule: "Line 1 is kinetic type: hit in crimson on the desk, GOLD on the velvet; card 1 must end on its hold word; max 3 rows", why: brand, check: plan_check, where: brand}
-  - {id: S4, rule: "Cold open: after line 1 names the number, a crimson slash to a ~2 s noir flash-forward of the cost", why: brand, check: critic, where: brand}
+  - {id: S3, rule: "Line 1 is kinetic type: hit in crimson on the desk, GOLD on the velvet; max 3 rows", why: brand, check: plan_check, where: brand}
   - {id: S5, rule: "One take: daylight lines are stations on one desk, the camera travels; no empty frame on a travel (the villain is carried)", why: owner, check: plan_check, where: brand}
   - {id: S6, rule: "A punch card never sits on a line whose station is not the next line's (the carry fails silently)", why: ep015, check: plan_check, where: skill}
   - {id: S7, rule: "The pause egg: one kraft tag per episode in the whip pan, a new dry line, no numbers", why: owner 12.07.26, check: owner, where: brand}
@@ -126,3 +125,4 @@ retired:
   - {id: W12, rule: "Two ideas at most per reel", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
   - {id: W15, rule: "One open question in lines 1-2, answered honestly at the slash into noir", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
   - {id: W16, rule: "The fix leaves the viewer smart and in control, never doomed", status: "merged 14.12.26 into W2 the screen-off test (calibrated on ep002/005/016/017/018)"}
+  - {id: S4, rule: "Cold open: after line 1 names the number, a crimson slash to a ~2 s noir flash-forward of the cost (EP.hook, with line 1's hold beat)", status: "retired 21.12.26 (owner: not in the reel; plan_check FAILs hook or hold for case > 18; the champions keep theirs)"}
