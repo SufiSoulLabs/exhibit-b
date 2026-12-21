@@ -1,0 +1,13 @@
+[
+ {
+  "name": "ep019_tv",
+  "prompt": "a small worn 1960s portable television set in a walnut wood cabinet, seen from the front with a slight three-quarter turn, a large rounded glass screen that is blank, dark and empty with no picture, two brass control knobs on the right panel, a folded brass antenna on top, a frayed red cloth power cord coiled at its side, matte worn patina, blank surfaces with no letters or numbers",
+  "seed": 7,
+  "note": "Villain: the purchase whose screen runs the deferred-interest meter. Desaturated 15% in PIL (ImageEnhance.Color 0.85). The screen glass sits at x .112-.484, y .366-.751 of the PNG (tv_meter p.screen)."
+ },
+ {
+  "name": "ep019_tv_off",
+  "derived_from": "ep019_tv",
+  "note": "PIL: the accepted TV rotated 90 deg onto its side, cropped and bottom-aligned on a square canvas; screen dark (no glow) for the line-8 fix."
+ }
+]

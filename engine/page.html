@@ -309,7 +309,11 @@ const PORT = () => {
   if (o.portrait === false || !(EP.premium && O && O.bust)) return (_PORT = null);
   const b = O.bust, fl = !!b.flip, fx = f => b.x + b.w * (fl ? f : 1 - f), Z = 3.2;
   const face = [fx(.573), b.y + b.w * .233], ember = [fx(.717), b.y + b.w * .383];
-  return (_PORT = { face, ember, zoom: Z, out: hookWin() ? hookWin()[0] : TL.lines[0].words[0].start + .05, d: hookWin() ? .9 : 1.5, screen: [Math.min(480, face[0] * Z - 12), 860], ...(o.portrait || {}) });
+  // no cold open (S4 retired 21.12.26): the crane waits for kinetic card 1's last word, so card 1 plays in the velvet
+  // above his head as it did under the hook (ep019: starting on the first word slid card 1 across the bust)
+  const n1 = ((EP.kinetic || [])[0] || []).map(r => r[0]).join(' ').split(/\s+/).filter(Boolean).length, w1 = TL.lines[0].words[n1 - 1];
+  const out0 = hookWin() ? hookWin()[0] : (n1 && w1 ? w1.start - .04 : TL.lines[0].words[0].start + .05);
+  return (_PORT = { face, ember, zoom: Z, out: out0, d: hookWin() || (n1 && w1) ? .9 : 1.5, screen: [Math.min(480, face[0] * Z - 12), 860], ...(o.portrait || {}) });
 };
 const portDark = t => { const p = PORT(); if (!p) return 0; const o = p.out ?? .8; return 1 - ease.out(clamp((t - o - .02) / .32)); };
 const portK = t => { const p = PORT(); return p ? ease.inOut(clamp((t - (p.out ?? .8)) / (p.d ?? 1.5))) : 1; };
@@ -374,6 +378,7 @@ function kinCards() {
 const kineticOn = t => { const K = kinCards(); return K && t < TL.lines[0].next; };
 function kineticHTML(t) {
   const K = kinCards(); if (!K || t >= TL.lines[0].next) return '';
+  if (PORT() && !hookWin() && portK(t) > 0 && portK(t) < .85) return '';   // no cold open: no type over the bust while the crane runs (ep019)
   let ci = 0; K.forEach((c, i) => { if (t >= c[0].st - .05) ci = i; });
   const card = K[ci], dk = portDark(t), col = dk > .5 ? '#F3EBDD' : C.ink;
   const SZ = { lead: 62, big: 132, hit: 168 };

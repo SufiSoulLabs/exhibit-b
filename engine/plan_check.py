@@ -210,7 +210,10 @@ def kit_checks(ep, epdir, js, fails, warns):
     for k, want in (("premium", True), ("lead_in", 1.0), ("tail", 2.7)):
         if ep.get(k) != want:
             fails.append(f"{k} is {ep.get(k)!r}, the premium kit needs {want!r} (runbook step 4)")
+    case = int(ep.get("case") or 0)
     for k in ("villain", "mascot", "hook", "kinetic", "opening", "oneTake", "math", "sources"):
+        if k == "hook" and case > 18:   # the cold open is retired from ep019 (S4, 21.12.26): see the check below
+            continue
         if not ep.get(k):
             fails.append(f"episode.json has no '{k}' (runbook step 4: copy ep005's and rewrite it)")
     miss = [l["id"] for l in lines if "shot" not in l]

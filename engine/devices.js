@@ -1594,6 +1594,117 @@ const DEVICES = {
       }
       return out;
     } },
+  // ep019: the villain TV runs the meter on its own screen. Daylight 'back': the set switches on, the month rolls back
+  // from 12 to the purchase day; 'tally': the screen counts the interest recorded each month (not charged) while a
+  // 12-cell month strip fills; noir: the screen shows the year's worth landing. Screen rect in the prop's own box: p.screen.
+  tv_meter: {
+    family: 'screen', render: (t, c, p) => {
+      const t2 = T2(t), B = p.prop, enter = p.enter !== false, mode = p.mode || 'back';
+      const S = p.screen || { x: .112, y: .366, w: .372, h: .385, r: .05 };
+      const sw = B.w * S.w, sh = B.w * S.h;
+      const recoil = (t0, amp) => { const u = t2 - t0; return u >= 0 && u < 1.1 ? amp * Math.exp(-4.4 * u) * Math.sin(13 * u) : 0; };
+      const fl = v => '$' + Math.floor(v + 1e-6).toLocaleString('en-US');
+      // the CFPB example's recorded interest: each month on the balance still owed ($400 falling $25 a month, 25% APR)
+      const cum = m => { let s = 0; for (let i = 0; i < m; i++) s += (400 - 25 * i) * .25 / 12; return s * 65 / 65.625; };
+      const glass = (inner, tOn, noir = false) => {
+        if (t < tOn) return '';
+        const k = P(t, tOn, .26, ease.out), flick = .9 + .1 * Math.sin(t2 * 47);
+        const scan = `repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 2px, rgba(0,0,0,0) 2px 5px)`;
+        const bg = noir ? 'radial-gradient(ellipse 80% 75% at 46% 44%, #3A4A3E 0%, #1A231E 60%, #0B100D 100%)'
+          : 'radial-gradient(ellipse 80% 75% at 46% 44%, #42564A 0%, #1F2B25 62%, #111813 100%)';
+        return `<div style="position:absolute;left:${(B.w * S.x).toFixed(1)}px;top:${(B.w * S.y).toFixed(1)}px;width:${sw.toFixed(1)}px;height:${sh.toFixed(1)}px;border-radius:${(B.w * S.r).toFixed(1)}px;overflow:hidden;background:${bg};opacity:${(k * flick).toFixed(3)};box-shadow:inset 0 0 ${(sw * .12).toFixed(0)}px rgba(0,0,0,.7)">` +
+          `<div style="position:absolute;inset:0;transform:scaleY(${Math.max(.02, k).toFixed(3)});display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${inner}</div>` +
+          `<div style="position:absolute;inset:0;background:${scan};pointer-events:none"></div>` +
+          `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 30% 22%, rgba(255,255,255,.16), rgba(255,255,255,0) 70%);pointer-events:none"></div></div>`;
+      };
+      const ph = (size, col = '#DDF3E2') => `font-family:'JetBrains Mono',monospace;font-weight:600;font-size:${size.toFixed(0)}px;line-height:1;color:${col};text-shadow:0 0 ${(size * .22).toFixed(0)}px rgba(170,240,190,.55);white-space:nowrap;`;
+      const tvWith = (html, o) => prop(B.name, t, o).replace(/<img src="([^"]+)" style="display:block;width:([\d.]+)px;transform-origin:50% 90%;transform:([^;"]*);filter:([^"]*)">/,
+        (m, src, w, tr, f) => `<div style="position:relative;width:${w}px;transform-origin:50% 90%;transform:${tr}"><img src="${src}" style="display:block;width:100%;filter:${f}">${html}</div>`)
+        .replace(/<div style="position:absolute;left:[^"]*border-radius:50%[^<]*<\/div>/, '');
+      if (p.noir) {
+        const A = p.frame || [80, 220, 900, 1150];
+        const bw = p.box && p.box.word, tBox = bw ? at(c, bw) : 1e9, K = p.count, tk = at(c, K.word);
+        const cm = camAt(t, shots([[c.start, frame(...A, { fill: .93 }), .05], ...(p.cut ? [[at(c, p.cut.word) - .05, frame(...p.cut.frame, { fill: .96 }), .04]] : [])].sort((a, b) => a[0] - b[0]), c.end));
+        const haze = `<div style="position:absolute;inset:-60px;pointer-events:none;background:linear-gradient(112deg, rgba(255,216,158,.20) 0%, rgba(255,196,126,.08) 24%, rgba(4,6,14,.22) 52%, rgba(4,6,14,.62) 100%)"></div>`;
+        const pcx = B.x + B.w * .5, pcy = B.y + B.w * .55;
+        const pool = `<div style="position:absolute;left:${(pcx - 600).toFixed(0)}px;top:${(pcy - 520).toFixed(0)}px;width:1200px;height:1040px;pointer-events:none;background:radial-gradient(ellipse 520px 440px at 600px 520px, rgba(170,230,190,.16), rgba(255,168,96,.08) 46%, rgba(4,6,14,0) 74%)"></div>`;
+        const rowHits = (p.rows || []).filter(r => r.word).map(r => at(c, r.word));
+        const kk = kick(t, [...rowHits, tk].filter(x => x < 1e8), 16);
+        const deg = Math.sin(t2 * 1.5) * .8 + recoil(tk, 9);
+        const scr = glass(t >= tk ? `<div style="${ph(sw * .12, '#BFE6C9')}letter-spacing:.1em">12 MONTHS</div><div style="${ph(sw * .40, C.gold)}margin-top:${(sw * .05).toFixed(0)}px">${count(t, tk, .6, 0, K.value, fl)}</div>`
+          : `<div style="${ph(sw * .13, '#BFE6C9')}letter-spacing:.1em">MONTH</div><div style="${ph(sw * .40)}margin-top:${(sw * .05).toFixed(0)}px">12</div>`, c.start - 1, true);
+        const obj = tvWith(scr, { ...B, t0: -9, seed: 4, noir: true, foot: .98, extra: `transform-origin:50% 85%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .02).toFixed(4)},${(1 - kk * .034).toFixed(4)})` });
+        const SA = p.slipAt || { x: 120, y: 700, w: 730 };
+        const rowsHtml = (p.rows || []).map((r, i) => {
+          const tr = r.word ? at(c, r.word) : c.start + .12 + i * .18, op = P(t, tr, .26);
+          const vCol = r.hot ? '#B71C1C' : C.ink, lCol = r.hot ? '#8C1D1D' : FORM_INK;
+          const bK = r.hot && bw ? P(t, tBox, .28, ease.inOut) : 0;
+          const valBox = bK > 0 ? `<span style="position:absolute;left:-14px;right:-14px;top:-6px;bottom:-6px;border:3px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * bK).toFixed(1)}% 0 0)"></span>` : '';
+          return `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1.5px dotted rgba(22,31,48,.28);opacity:${op.toFixed(3)}">` +
+            `<span style="${mono(24, lCol, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${r.label}</span>` +
+            `<span style="position:relative;display:inline-block;${mono(30, vCol, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${r.value}${valBox}</span></div>`;
+        }).join('');
+        const slipCard = box(SA.x, SA.y, SA.w, null, `transform:rotate(-1.6deg);`,
+          `<div data-doc="1" style="background:radial-gradient(ellipse 115% 120% at 18% 12%, #FAF4E6 0%, #EFE5D0 52%, #C4B49A 100%);border-top:5px solid ${C.ink};padding:22px 30px 20px;box-shadow:18px 28px 44px rgba(4,6,14,.74), 0 2px 6px rgba(0,0,0,.35)">` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap;margin-bottom:6px">${p.slipHead}</div>` + rowsHtml + `</div>`);
+        const num = t >= tk ? center(p.numY ?? 1030, rise(t, tk, { dy: 10, d: .3 }), `<div style="text-align:center">` +
+          (K.label ? `<div style="${mono(24, C.gold, 'font-weight:600;letter-spacing:.14em;')}">${K.label}</div><div style="${display(K.size || 170, C.cream)}margin-top:4px;white-space:nowrap">${count(t, tk, .7, 0, K.value, fl)}</div>` : '') +
+          (p.assumes ? `<div style="${mono(24, '#D5DFEE', 'font-weight:600;letter-spacing:.08em;')}margin-top:12px;opacity:${P(t, tk + .35, .3).toFixed(3)}">${p.assumes}</div>` : '') + '</div>') : '';
+        return haze + L(cm, 1, pool + obj + slipCard) + L(cm, 1.04, num);
+      }
+      const CA = p.cardAt || { x: 150, y: 720, w: 680 };
+      const F = p.frame || [110, 200, 900, 1090];
+      const cm = camAt(t, shots([[c.start, frame(...F, { fill: .92 }), .04], ...(p.cut ? [[at(c, p.cut.word) - .05, frame(...p.cut.frame, { fill: .96 }), .04]] : [])].sort((a, b) => a[0] - b[0]), c.end));
+      const tp = enter && B.word ? at(c, B.word) - .05 : -9;
+      let scr = '', deg = Math.sin(t2 * 1.7) * .9, hits = [], card = '';
+      const head = (txt, col = FORM_INK) => `<div style="${mono(24, col, 'font-weight:600;letter-spacing:.12em;')}white-space:nowrap">${txt}</div>`;
+      const shell = (inner, rot) => box(CA.x, CA.y, CA.w, null, `transform:rotate(${rot.toFixed(2)}deg);`,
+        `<div data-doc="1" style="position:relative;background:#FBF7EE;border:2px solid rgba(22,31,48,.34);border-top:5px solid ${C.ink};padding:22px 30px 20px;text-align:center;box-shadow:4px 14px 26px rgba(14,20,34,.26), 0 4px 10px rgba(14,20,34,.18)">${inner}</div>`);
+      if (mode === 'back') {
+        const tOn = at(c, p.on.word), tBack = at(c, p.back.word), tDay = at(c, p.day.word), tLeft = at(c, p.left.word);
+        const roll = P(t, tBack, Math.max(.3, tDay - tBack - .1), ease.inOut), m = Math.round(lerp(12, 1, roll));
+        scr = glass(t < tDay ? `<div style="${ph(sw * .13, '#BFE6C9')}letter-spacing:.1em">MONTH</div><div style="${ph(sw * .44)}margin-top:${(sw * .05).toFixed(0)}px">${m}</div>`
+          : `<div style="${ph(sw * .12, '#BFE6C9')}letter-spacing:.1em">BACK TO</div><div style="${ph(sw * .26)}margin-top:${(sw * .06).toFixed(0)}px;${slam(t, tDay, 0)}">DAY 1</div>`, tOn);
+        deg += lerp(0, -9, P(t, tBack, .3, ease.out)) * (1 - P(t, tDay, .4, ease.inOut)) + recoil(tOn, 6) + recoil(tDay, -8);
+        hits = [tOn, tDay];
+        const leftK = P(t, tLeft, .3), boxK = P(t, tDay, .32, ease.inOut), lawK = P(t, tBack, .34, ease.out);
+        const rule = boxK > 0 ? `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-12px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * boxK).toFixed(1)}% 0 0)"></span>` : '';
+        card = shell(head(p.head) +
+          `<div style="margin:14px 0 8px;opacity:${leftK.toFixed(3)}"><span style="position:relative;display:inline-block;${display(126, C.ink)}line-height:1.05;white-space:nowrap">${p.left.value}${rule}</span></div>` +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.08em;')}opacity:${leftK.toFixed(3)}">${p.left.label}</div>`, lerp(-2.6, -1.0, P(t, c.start, .35))) +
+          (lawK > 0 ? box(CA.x + 24, CA.y + (p.lawDy ?? 250), CA.w - 48, null,
+            `transform:translateY(${(-26 * (1 - lawK)).toFixed(1)}px) rotate(.8deg);opacity:${lawK.toFixed(3)};background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:0 12px 24px rgba(14,20,34,.24)`,
+            `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.law[0]}</span><span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.law[1]}</span>`) : '');
+      } else {
+        const t0 = at(c, p.run.from), t1 = at(c, p.run.to), tSt = p.stamp ? at(c, p.stamp.word) : 1e9;
+        const k = P(t, t0, Math.max(.4, t1 - t0), x => x), m = Math.min(12, Math.floor(k * 12 + 1e-6) + (t >= t0 ? 1 : 0));
+        const mm = t >= t1 ? 12 : Math.max(1, m);
+        scr = glass(`<div style="${ph(sw * .12, '#BFE6C9')}letter-spacing:.1em">MONTH ${mm}</div><div style="${ph(sw * .36)}margin-top:${(sw * .06).toFixed(0)}px">${fl(t >= t1 ? 65 : cum(mm))}</div>` +
+          `<div style="${ph(sw * .10, '#BFE6C9')}margin-top:${(sw * .06).toFixed(0)}px;letter-spacing:.08em">RECORDED</div>`, -9);
+        const mStep = Math.floor(k * 12);
+        deg += recoil(t0 + mStep * Math.max(.4, t1 - t0) / 12, 2.5) + recoil(tSt, -10);
+        hits = [tSt];
+        const cells = Array.from({ length: 12 }, (_, i) => {
+          const on = t >= t0 + i * Math.max(.4, t1 - t0) / 12;
+          return `<div style="flex:1;height:58px;border:2px solid ${on ? C.crimson : 'rgba(22,31,48,.3)'};background:${on ? 'rgba(198,40,40,.16)' : 'transparent'};display:flex;align-items:center;justify-content:center;${mono(22, on ? C.crimson : '#8A8273', 'font-weight:600;')}">${i + 1}</div>`;
+        }).join('');
+        const stK = P(t, tSt, .22);
+        card = shell(head(p.head) + `<div style="display:flex;gap:7px;margin:18px 0 16px">${cells}</div>` +
+          `<div style="padding-top:12px;border-top:1.5px solid rgba(22,31,48,.24);display:flex;justify-content:space-between;align-items:baseline">` +
+          `<span style="${mono(24, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.foot[0]}</span><span style="${mono(28, C.crimson, 'font-weight:600;letter-spacing:.06em;')}white-space:nowrap">${p.foot[1]}</span></div>`, -1.0) +
+          (stK > 0 ? box(CA.x + CA.w - 300, CA.y - 34, 300, null, `transform:rotate(4deg);background:#F6EDD8;border:3px solid ${C.crimson};padding:8px 14px;text-align:center;box-shadow:4px 10px 18px rgba(14,20,34,.26);${slam(t, tSt, 4)}`,
+            `<div style="${mono(24, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.stamp.text}</div>`) : '');
+      }
+      const kk = kick(t, hits.filter(x => x < 1e8), 16);
+      const obj = tvWith(scr, { ...B, t0: tp, seed: 4, foot: .98, extra: `transform-origin:50% 85%;transform:rotate(${deg.toFixed(2)}deg) scale(${(1 + kk * .02).toFixed(4)},${(1 - kk * .034).toFixed(4)})` });
+      return L(cm, .97, obj) + L(cm, 1, card);
+    },
+    cues: (c, p) => {
+      if (p.noir) return [[c.start, 'boom', 2], ...(p.rows || []).filter(r => r.word).map(r => [at(c, r.word), 'click', -14]), ...(p.box && p.box.word ? [[at(c, p.box.word), 'pen_underline', -16]] : []), [at(c, p.count.word), 'stamp', -8]];
+      if ((p.mode || 'back') === 'back') return [[at(c, p.on.word), 'mechanical_click', -10], [at(c, p.back.word), 'detent_click', -12], [at(c, p.day.word), 'stamp', -10], [at(c, p.back.word), 'paper2', -14]];
+      const t0 = at(c, p.run.from), t1 = at(c, p.run.to), d = Math.max(.4, t1 - t0) / 12;
+      return [...Array.from({ length: 12 }, (_, i) => [t0 + i * d, 'paper_tick', -18]), ...(p.stamp ? [[at(c, p.stamp.word), 'stamp', -9]] : [])];
+    } },
 };
 
 // a face-down playing card, typeset in code (no generator numerals), matched to the deck prop's back: a cream card,

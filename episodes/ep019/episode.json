@@ -1,0 +1,705 @@
+{
+ "id": "ep019",
+ "case": "019",
+ "topic": "Deferred interest (no interest if paid in full)",
+ "title": "The TV on your no-interest deal",
+ "fps": 30,
+ "lead_in": 1.0,
+ "tail": 2.7,
+ "premium": true,
+ "acts": [
+  {
+   "name": "THE IF",
+   "tab": "01 IF"
+  },
+  {
+   "name": "THE YEAR",
+   "tab": "02 YEAR"
+  },
+  {
+   "name": "THE BILL",
+   "tab": "03 BILL"
+  },
+  {
+   "name": "THE FIX",
+   "tab": "04 FIX"
+  }
+ ],
+ "music": "noir_B_piano_c.wav",
+ "music_noir": "noir_A_jazz_c.wav",
+ "kinetic": [
+  [
+   [
+    "Your statement says",
+    "lead",
+    true
+   ],
+   [
+    "no interest if",
+    "big",
+    true
+   ],
+   [
+    "paid in full.",
+    "hit"
+   ]
+  ],
+  [
+   [
+    "Fall short?",
+    "lead",
+    true
+   ],
+   [
+    "$65.",
+    "hit"
+   ]
+  ]
+ ],
+ "opening": {
+  "push": 0.05,
+  "flare_gain": 10
+ },
+ "open": {
+  "stamp": "EXHIBIT B",
+  "at": "end"
+ },
+ "tts_speaker": "Ryan",
+ "tts_tempo": 1.06,
+ "villain": "ep019_tv",
+ "mascot": {
+  "name": "mascot_bust",
+  "trace": "$65"
+ },
+ "bank": {
+  "name": "MERCER & VANE CARD SERVICES",
+  "form": "PROMO"
+ },
+ "send": {
+  "to": "a friend who just bought something on a 12-month no-interest card deal",
+  "says": "wait, if you don't pay off the whole thing in 12 months they charge you interest back to the day you bought it?"
+ },
+ "figures": {
+  "headline": "$65",
+  "screen": [
+   "$400",
+   "25%",
+   "$100",
+   "$25"
+  ]
+ },
+ "lines": [
+  {
+   "id": 1,
+   "act": 0,
+   "spoken": "Your statement says no interest if paid in full. Fall short? Sixty-five dollars.",
+   "caption": "Your *statement* says no interest *if* paid in full. Fall short? *$65.*",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   }
+  },
+  {
+   "id": 2,
+   "act": 0,
+   "spoken": "You put a new TV on that card and pay every month. Responsible.",
+   "caption": "You put a new *TV* on that *card* and pay every *month.* *Responsible.*",
+   "seam": "sheet",
+   "shot": {
+    "key": {
+     "x": 34,
+     "y": 30,
+     "r": 70
+    },
+    "mascot": {
+     "x": -40,
+     "y": 1035,
+     "w": 350,
+     "front": true,
+     "blur": 1.2,
+     "trace": false,
+     "flip": true
+    }
+   },
+   "punch": [
+    "responsible"
+   ]
+  },
+  {
+   "id": 3,
+   "act": 1,
+   "spoken": "Paid in full means all of it, within twelve months.",
+   "caption": "*Paid in full* means all of it, within *12 months.*",
+   "seam": "left",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 4,
+   "act": 1,
+   "spoken": "Leave anything unpaid, and the interest reaches back to the day you bought it.",
+   "caption": "Leave anything *unpaid,* and the interest reaches *back* to the day you *bought* it.",
+   "seam": "carry",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 5,
+   "act": 1,
+   "spoken": "All year, the card was counting interest on whatever you still owed. Patient.",
+   "caption": "All *year,* the card was counting *interest* on whatever you still *owed.* *Patient.*",
+   "vacuum_after": 0.26,
+   "gap_after": 0.56,
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   },
+   "punch": [
+    "patient"
+   ],
+   "light": {
+    "word": "owed.",
+    "d": 1.4
+   }
+  },
+  {
+   "id": 6,
+   "act": 2,
+   "noir": true,
+   "spoken": "In the regulator's example, a hundred left over brings sixty-five, a whole year's worth.",
+   "caption": "In the *regulator's* example, a *$100* left over brings *$65,* a whole *year's* worth.",
+   "vacuum_after": 0.5,
+   "seam": "up",
+   "shot": {
+    "key": {
+     "x": 45,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  },
+  {
+   "id": 7,
+   "act": 3,
+   "noir": true,
+   "spoken": "So it was never a free loan. It was interest on a timer.",
+   "caption": "So it was never a *free loan.* It was interest on a *timer.*",
+   "seam": "slash",
+   "shot": {
+    "key": {
+     "x": 48,
+     "y": 36,
+     "r": 80
+    },
+    "mascot": {
+     "x": 280,
+     "y": 690,
+     "w": 520
+    }
+   }
+  },
+  {
+   "id": 8,
+   "act": 3,
+   "coda": true,
+   "spoken": "Find the end date. Pay it all off early, not the minimum. Otherwise...",
+   "caption": "Find the *end date.* Pay it all off *early,* not the *minimum.* *Otherwise…*",
+   "gap_after": 0.1,
+   "seam": "cut",
+   "shot": {
+    "key": {
+     "x": 36,
+     "y": 34,
+     "r": 70
+    },
+    "mascot": false
+   }
+  }
+ ],
+ "oneTake": {
+  "at": {
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3400,
+    -60
+   ],
+   "5": [
+    3400,
+    -60
+   ],
+   "8": [
+    0,
+    0
+   ]
+  },
+  "pan": 0.55,
+  "desk": [
+   {
+    "x": -70,
+    "y": 1070,
+    "w": 300,
+    "rot": -5,
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "x": 4345,
+    "y": 935,
+    "w": 250,
+    "rot": -5
+   },
+   {
+    "x": -40,
+    "y": 1030,
+    "w": 300,
+    "rot": -6,
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "fg": [],
+  "bust": {
+   "x": -25,
+   "y": 985,
+   "w": 265,
+   "flip": true,
+   "blur": 0,
+   "lines": [
+    1
+   ],
+   "show": [
+    [
+     1,
+     null,
+     "short?"
+    ]
+   ]
+  },
+  "sheets": [
+   {
+    "line": 1,
+    "x": 2970,
+    "y": 640,
+    "rot": -7,
+    "s": 0.85
+   }
+  ],
+  "rack": [
+   4
+  ],
+  "carry": [
+   {
+    "prop": "ep019_tv",
+    "into": 4
+   }
+  ],
+  "egg": {
+   "x": 2080,
+   "y": 330,
+   "rot": -4,
+   "lines": [
+    "The TV was paid for.",
+    "The year wasn&rsquo;t."
+   ]
+  }
+ },
+ "plan": [
+  {
+   "line": 1,
+   "device": "hook_document",
+   "p": {
+    "title": "THE IF",
+    "tag": "BACK INT. $65",
+    "tagWord": "if",
+    "doc": {
+     "title": "CARD STATEMENT #019",
+     "sub": "PROMO PURCHASE // DEFERRED INTEREST",
+     "rows": [
+      [
+       "PROMO PURCHASE · TV",
+       "$400.00",
+       "dim"
+      ],
+      [
+       "PURCHASE APR",
+       "25%"
+      ],
+      [
+       "NO INTEREST",
+       "IF PAID IN FULL"
+      ],
+      [
+       "PROMO PERIOD",
+       "12 MONTHS"
+      ]
+     ],
+     "file": "019-A",
+     "seed": 19
+    },
+    "row": 2,
+    "punch": "$65.",
+    "cam0": [
+     1.14,
+     540,
+     660,
+     0,
+     0
+    ],
+    "titleSize": 180,
+    "titleY": 330,
+    "tagY": 530,
+    "at": {
+     "x": 325,
+     "y": 625
+    }
+   }
+  },
+  {
+   "line": 2,
+   "device": "summon_prop",
+   "p": {
+    "box": {
+     "word": "TV",
+     "row": 0
+    },
+    "arrowDy": 0,
+    "prop": {
+     "name": "ep019_tv",
+     "word": "month.",
+     "w": 330,
+     "x": 620,
+     "y": 830,
+     "job": "metaphor"
+    }
+   }
+  },
+  {
+   "line": 3,
+   "device": "doc_marks",
+   "p": {
+    "marks": [
+     {
+      "word": "full",
+      "row": 2
+     },
+     {
+      "word": "12",
+      "row": 3
+     }
+    ],
+    "fig": {
+     "word": "means",
+     "text": "SOURCE · CFPB"
+    }
+   }
+  },
+  {
+   "line": 4,
+   "device": "tv_meter",
+   "p": {
+    "mode": "back",
+    "prop": {
+     "name": "ep019_tv",
+     "x": 250,
+     "y": 140,
+     "w": 580,
+     "job": "metaphor"
+    },
+    "on": {
+     "word": "unpaid,"
+    },
+    "back": {
+     "word": "back"
+    },
+    "day": {
+     "word": "bought"
+    },
+    "left": {
+     "word": "unpaid,",
+     "value": "$100",
+     "label": "LEFT UNPAID AT MONTH 12"
+    },
+    "head": "PROMO BALANCE // CFPB EXAMPLE",
+    "law": [
+     "CFPB",
+     "INTEREST TO PURCHASE DATE"
+    ],
+    "cardAt": {
+     "x": 130,
+     "y": 735,
+     "w": 720
+    },
+    "frame": [
+     100,
+     150,
+     900,
+     1070
+    ]
+   }
+  },
+  {
+   "line": 5,
+   "device": "tv_meter",
+   "p": {
+    "mode": "tally",
+    "enter": false,
+    "prop": {
+     "name": "ep019_tv",
+     "x": 250,
+     "y": 140,
+     "w": 580,
+     "job": "metaphor"
+    },
+    "run": {
+     "from": "year,",
+     "to": "owed."
+    },
+    "stamp": {
+     "word": "owed.",
+     "text": "NOT YET CHARGED"
+    },
+    "head": "INTEREST RECORDED // 25% APR",
+    "foot": [
+     "CHARGED SO FAR",
+     "$0"
+    ],
+    "cardAt": {
+     "x": 130,
+     "y": 735,
+     "w": 720
+    },
+    "frame": [
+     100,
+     150,
+     900,
+     1070
+    ]
+   }
+  },
+  {
+   "line": 6,
+   "device": "tv_meter",
+   "p": {
+    "noir": true,
+    "prop": {
+     "name": "ep019_tv",
+     "x": 260,
+     "y": 110,
+     "w": 560,
+     "job": "metaphor"
+    },
+    "slipHead": "AT MONTH 12 // CFPB EXAMPLE",
+    "slipAt": {
+     "x": 115,
+     "y": 700,
+     "w": 740
+    },
+    "rows": [
+     {
+      "label": "LEFT OVER",
+      "value": "$100",
+      "word": "$100"
+     },
+     {
+      "label": "BACK INTEREST",
+      "value": "$65",
+      "word": "$65,",
+      "hot": true
+     }
+    ],
+    "box": {
+     "word": "year's"
+    },
+    "count": {
+     "word": "$65,",
+     "value": 65
+    },
+    "assumes": "$400 TV · $25/MO · 25% APR",
+    "numY": 930,
+    "frame": [
+     100,
+     110,
+     880,
+     990
+    ]
+   }
+  },
+  {
+   "line": 7,
+   "device": "verdict_card",
+   "p": {
+    "kicker": "THE VERDICT // THE IF",
+    "before": "A free loan.",
+    "after": "Interest on a timer.",
+    "strikeWord": "loan.",
+    "afterWord": "timer.",
+    "plain": true,
+    "dy": -265,
+    "size": 100,
+    "strikeX": [
+     290,
+     790
+    ],
+    "strike": "burn"
+   }
+  },
+  {
+   "line": 8,
+   "device": "refile_document",
+   "p": {
+    "doc": {
+     "title": "CARD STATEMENT #019",
+     "sub": "PROMO PURCHASE // DEFERRED INTEREST",
+     "rows": [
+      [
+       "PROMO PURCHASE · TV",
+       "$400.00",
+       "dim"
+      ],
+      [
+       "PURCHASE APR",
+       "25%",
+       "dim"
+      ],
+      [
+       "PROMO PERIOD",
+       "12 MONTHS",
+       "dim"
+      ]
+     ],
+     "file": "019-B",
+     "seed": 19
+    },
+    "newRow": {
+     "label": "PROMO BALANCE",
+     "before": "$100",
+     "value": "$0",
+     "word": "early,"
+    },
+    "prop": {
+     "name": "ep019_tv",
+     "img": "ep019_tv_off",
+     "word": "minimum.",
+     "x": 610,
+     "y": 800,
+     "w": 280,
+     "job": "payoff"
+    },
+    "pullFrame": [
+     85,
+     420,
+     930,
+     1150
+    ],
+    "pullFill": 0.92,
+    "clear": "otherwise",
+    "docAt": {
+     "x": 100,
+     "y": 430
+    },
+    "tight": true
+   }
+  }
+ ],
+ "math": {
+  "left_over": {
+   "expr": "400 - 25 * 12",
+   "expected": 100
+  },
+  "paid": {
+   "expr": "25 * 12",
+   "expected": 300
+  },
+  "back_interest": {
+   "expr": "round((400 + (400 - 25 * 11)) / 2 * 12 * 0.25 / 12, 2)",
+   "expected": 65.62,
+   "tol": 1
+  },
+  "owed": {
+   "expr": "100 + 65",
+   "expected": 165
+  }
+ },
+ "sources": [
+  {
+   "claim": "Deferred interest offers read 'no interest if paid in full within 12 months'; the 'if' is the catch",
+   "url": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/",
+   "quote": "Look for the “if.” ... Deferred interest offers use language like “No interest if paid in full within 12 months.” The “if” means you could end up paying more than you expected."
+  },
+  {
+   "claim": "Unpaid at the end: interest back to the date of purchase",
+   "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/",
+   "quote": "you could have to pay all of the interest that you expected to be deferred. That means you would owe all of the interest back to the original date of the charge."
+  },
+  {
+   "claim": "Interest is figured on the balance owed each month since the purchase",
+   "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/",
+   "quote": "Usually, the interest is calculated based on the balance you owed in each month since you first made the purchase."
+  },
+  {
+   "claim": "CFPB example: $400 TV, $25 a month, 25% during the promotion, $100 left, $65 interest, $165 owed",
+   "url": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/",
+   "quote": "Purchase amount $400 $400 What you pay off during the promotional period (assume payment of $25 per month) $300 $300 Remaining principal balance after promo ends $100 $100 Interest rate during the promotional period 0% 25% Accrued interest during the first 12 months $0 $65 ... Amount you owe at the end of the promotional period $100 $165"
+  },
+  {
+   "claim": "The example is labelled an example by the CFPB",
+   "url": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/",
+   "quote": "Please note the following calculation is just an example. An actual billing statement might be slightly different."
+  },
+  {
+   "claim": "Interest is recorded each month but not charged until the promotion ends",
+   "url": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/",
+   "quote": "records the interest charge, roughly $8. But, this interest is not charged yet. ... So all the charges that were recorded and not yet charged are now added together"
+  },
+  {
+   "claim": "The minimum payment usually won't clear the balance in time",
+   "url": "https://www.consumerfinance.gov/archive/blog/how-understand-special-promotional-financing-offers-credit-cards/",
+   "quote": "The minimum payment due is usually not enough to pay off the balance by the end of the period."
+  }
+ ]
+}
