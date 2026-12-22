@@ -24,7 +24,7 @@ const T = { // name: [w, h, html, padX]
   nyc: [520, 104, ctr('<span style="font-size:36px;color:#FFFDF6">NOT YET CHARGED</span>'), 16],
   s0: [780, 180, `<div class=r><span>CARD STATEMENT</span><span>CFPB EXAMPLE</span></div><div class=l></div>${row('CHARGED SO FAR', n('$0', 84))}`, 46],
   n0: [800, 74, `<div class=r style="font-size:25px"><span>MONTH 12</span><span>$400 TV, $25/MO, 25% APR</span></div>`, 40],
-  n65: [800, 285, `<div style="width:234px;line-height:1.35;font-size:27px">BACK INTEREST<div class=l></div><span style="font-size:24px">$400 TV<br>$25 A MONTH<br>25% APR<br>CFPB EXAMPLE</span></div>`, 40],
+  n65: [850, 258, `<div style="width:234px;line-height:1.35;font-size:27px">BACK INTEREST<div class=l></div><span style="font-size:24px">$400 TV<br>$25 A MONTH<br>25% APR<br>CFPB EXAMPLE</span></div>`, 52],
   few: [400, 74, ctr('<span style="font-size:27px;color:#FFFDF6">USUALLY NOT ENOUGH</span>'), 8],
   n1: [760, 104, row('LEFT OVER', n('$100', 78)), 46], n2: [780, 124, row('BACK INTEREST', n('$65', 96, '#B71C1C')), 46],
   v1: [700, 150, ctr(n('A free loan.', 112).replace('style="', 'style="font-family:BI;')), 20], v2: [800, 160, ctr(n('Interest on a timer.', 86, '#FFFDF6').replace('style="', 'style="font-family:BI;')), 16],

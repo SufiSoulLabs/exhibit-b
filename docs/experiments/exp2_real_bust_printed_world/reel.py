@@ -202,7 +202,7 @@ for v in range(0, 66):
     if tv_ is not None:
         a = np.zeros((200+2*M, 400+2*M, 4), np.float32); a[M:-M, M:-M] = png(f'txt/c{v}.png'); e = E(a, 96, 455, sh=0); e.from_ = tv_; cnt.append(e)
 for a, b_ in zip(cnt, cnt[1:]): a.out = b_.from_
-SC.append((e0, e1, 0, [E(torn(880, 800, seed=51), 88, 340, rot=.6), E(torn(360, 390, GOLD, .84, ang=45, seed=52), 612, 262, rot=-3, sh=.8), E(torn(500, 124, text='head5', seed=53, rough=.7), 100, 300, e0+.13, -1, amp=.6)]
+SC.append((e0, e1, 0, [E(torn(880, 800, seed=51), 88, 340, rot=.6), E(torn(360, 356, GOLD, .84, ang=45, seed=52), 612, 262, rot=-3, sh=.8), E(torn(500, 124, text='head5', seed=53, rough=.7), 100, 300, e0+.13, -1, amp=.6)]
     + tvseq(310, 630, 285, [(0, 'sc1')]+[(r0+(r1-r0)*(i+.5)/12, f'sc{i+1}') for i in range(1, 12)])
     + cnt + bars + months(y=1022) + [E(torn(520, 110, NAVY, 1., text='nyc', seed=54, rough=.7), 250, 1138, at(5, 'owed')+.10, 2, dur=.2, amp=.45)], [(e0, 1.0, 520, 760), (r1, 1.045, 560, 760), (e1, 1.05, 560, 760)], None))
 
@@ -210,13 +210,15 @@ PT = e1; NO0 = 27.289; T0, T1 = 26.72, 27.36; f1 = 34.276
 SC.append((PT, T1, 0, pair(0)+tvseq(TVW, TVX, TVY, [(0, 'sc12')])+[E(torn(800, 190, text='s0', seed=71), 110, 1046, PT+.16, 1.2, amp=.6)], [(PT, 1.0, 500, 760), (T1, 1.02, 500, 760)], (BX, BY)))
 t65 = at(6, '$65')
 def numeral65():
-    s = torn(800, 285, text='n65', seed=74, tint='E9DFC6'); T = cv2.resize(png('txt/big65.png')[..., 3], (512, 272), interpolation=cv2.INTER_AREA); hh, ww = s.shape[:2]; m = np.zeros((hh, ww), np.float32); m[M+8:M+280, M+278:M+790] = T
+    s = torn(850, 258, text='n65', seed=74, tint='E9DFC6'); T = cv2.resize(png('txt/big65.png')[..., 3], (478, 254), interpolation=cv2.INTER_AREA); hh, ww = s.shape[:2]; m = np.zeros((hh, ww), np.float32); m[M+2:M+256, M+318:M+796] = T
     c = s[..., :3]*(1-(np.roll(m, (6, 6), (0, 1))*.86)[..., None]*(1-hx(NAVY))); red = ink(np.ones_like(c)*hx('F8F5EE'), np.clip(1.02-.28*(yy[:hh, :ww]/hh), 0, 1), 'CF2E22', 45)
     return np.dstack([c*(1-m[..., None])+red*m[..., None], s[..., 3]]).astype(np.float32)
 NTV = (508, 392, 455)   # the noir page is not the day page again: the set is nearer, and dark until the figure
 SC.append((T1, f1, 1, pair(1)+tvseq(NTV[2], NTV[0], NTV[1], [(0, 'off'), (t65, 'sc65')], 1)+[E(torn(800, 80, text='n0', seed=72, tint='E9DFC6', rough=.7), 100, 996, out=t65),
-    E(torn(760, 100, text='n1', seed=73, tint='E9DFC6', rough=.8), 126, 1058, at(6, '$100'), out=t65), E(numeral65(), 100, 985, t65, 1.2), E(boxline(512, 262), 382, 994, at(6, "year's"), how='wipeR', sh=0, dur=.3)],
-    [(T1, 1.02, 500, 760), (t65, 1.02, 500, 780), (t65+.4, 1.04, 520, 860), (f1, 1.05, 520, 860)], (BX, BY)))
+    E(torn(760, 100, text='n1', seed=73, tint='E9DFC6', rough=.8), 126, 1058, at(6, '$100'), out=t65), E(numeral65(), 74, 976, t65, 1.2, amp=.35), E(boxline(490, 226), 386, 990, at(6, "year's"), how='wipeR', sh=0, dur=.3)],
+    [(T1, 1.02, 500, 760), (t65, 1.02, 500, 780), (t65+.4, 1.03, 500, 860), (f1, 1.04, 500, 860)], (BX, BY)))
+def verdict_pool(im, t):   # the verdict sits in one lamp pool: the words and his face, the rest falls off
+    if g0 <= t < g1: im *= (.42+.66*np.exp(-((xx-470)/400)**2-((yy-640)/400)**2))[..., None]*np.array([1.02, 1., .97], np.float32)
 def tvlight(im, t):   # the set comes on: it lights him and the evidence, the lamp drops
     if not (t65 <= t < f1): return
     u = t-t65; k = min(1, u/.10)*(1-.35*np.exp(-((u-.16)/.04)**2))*(.97+.03*np.sin(t*41)); X, Y = NTV[0]+165, NTV[1]+290
@@ -331,6 +333,7 @@ def render(f):
         d = world(5, t).copy(); captions(d, min(t, 27.2)); im = tear(d, world(6, t), t); k = smooth((t-T0-.12)/.42)
     else: im = world(i, t).copy()
     if s[5]: draw_bust(im, s[5], t, k)
+    verdict_pool(im, t)
     if v1b in s[3]: flames(im, v1b, t)
     tvlight(im, t)
     z, cx, cy = cam(s[4], t)
