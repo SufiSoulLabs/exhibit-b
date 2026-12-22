@@ -813,6 +813,63 @@
     "summon_prop:prop.x=630",
     "summon_prop:prop.y=845"
    ]
+  },
+  {
+   "id": "ep019",
+   "devices": [
+    "hook_document",
+    "summon_prop",
+    "doc_marks",
+    "tv_meter",
+    "tv_meter",
+    "tv_meter",
+    "verdict_card",
+    "refile_document"
+   ],
+   "features": [
+    "device:doc_marks",
+    "device:hook_document",
+    "device:refile_document",
+    "device:summon_prop",
+    "device:tv_meter",
+    "device:verdict_card",
+    "doc:CARD STATEMENT #019",
+    "doc:THE IF",
+    "hook_document:aside.x=560",
+    "hook_document:aside.y=560",
+    "hook_document:at.x=325",
+    "hook_document:at.y=625",
+    "line1:hook_document",
+    "line2:summon_prop",
+    "line3:doc_marks",
+    "line4:tv_meter",
+    "line5:tv_meter",
+    "line6:tv_meter",
+    "line7:verdict_card",
+    "line8:refile_document",
+    "prop:ep019_tv",
+    "refile_document:docAt.x=100",
+    "refile_document:docAt.y=430",
+    "refile_document:prop.w=280",
+    "refile_document:prop.x=610",
+    "refile_document:prop.y=800",
+    "stamp:NOT YET CHARGED",
+    "summon_prop:prop.w=330",
+    "summon_prop:prop.x=620",
+    "summon_prop:prop.y=830",
+    "tv_meter:cardAt.w=720",
+    "tv_meter:cardAt.x=130",
+    "tv_meter:cardAt.y=760",
+    "tv_meter:prop.w=650",
+    "tv_meter:prop.w=660",
+    "tv_meter:prop.x=205",
+    "tv_meter:prop.x=210",
+    "tv_meter:prop.y=115",
+    "tv_meter:prop.y=95",
+    "tv_meter:slipAt.w=740",
+    "tv_meter:slipAt.x=115",
+    "tv_meter:slipAt.y=740"
+   ]
   }
  ]
 }

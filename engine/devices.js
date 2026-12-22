@@ -1664,14 +1664,14 @@ const DEVICES = {
         const tOn = at(c, p.on.word), tBack = at(c, p.back.word), tDay = at(c, p.day.word), tLeft = at(c, p.left.word);
         const roll = P(t, tBack, Math.max(.3, tDay - tBack - .1), ease.inOut), m = Math.round(lerp(12, 1, roll));
         scr = glass(t < tDay ? `<div style="${ph(sw * .13, '#BFE6C9')}letter-spacing:.1em">MONTH</div><div style="${ph(sw * .44)}margin-top:${(sw * .05).toFixed(0)}px">${m}</div>`
-          : `<div style="${ph(sw * .12, '#BFE6C9')}letter-spacing:.1em">BACK TO</div><div style="${ph(sw * .26)}margin-top:${(sw * .06).toFixed(0)}px;${slam(t, tDay, 0)}">DAY 1</div>`, tOn);
+          : `<div style="${ph(sw * .12, '#BFE6C9')}letter-spacing:.1em">BACK TO</div><div style="${ph(sw * .21)}margin-top:${(sw * .06).toFixed(0)}px;${slam(t, tDay, 0)}">DAY 1</div>`, tOn);
         deg += lerp(0, -9, P(t, tBack, .3, ease.out)) * (1 - P(t, tDay, .4, ease.inOut)) + recoil(tOn, 6) + recoil(tDay, -8);
         hits = [tOn, tDay];
         const leftK = P(t, tLeft, .3), boxK = P(t, tDay, .32, ease.inOut), lawK = P(t, tBack, .34, ease.out);
         const rule = boxK > 0 ? `<span style="position:absolute;left:-18px;right:-18px;top:-6px;bottom:-12px;border:3.5px solid ${C.crimson};clip-path:inset(0 ${(100 - 100 * boxK).toFixed(1)}% 0 0)"></span>` : '';
         card = shell(head(p.head) +
           `<div style="margin:14px 0 8px;opacity:${leftK.toFixed(3)}"><span style="position:relative;display:inline-block;${display(126, C.ink)}line-height:1.05;white-space:nowrap">${p.left.value}${rule}</span></div>` +
-          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.08em;')}opacity:${leftK.toFixed(3)}">${p.left.label}</div>`, lerp(-2.6, -1.0, P(t, c.start, .35))) +
+          `<div style="${mono(24, FORM_INK, 'font-weight:600;letter-spacing:.08em;')}opacity:${leftK.toFixed(3)}">${p.left.label}</div>`, lerp(-2.6, -1.0, leftK)).replace('transform:rotate(', `opacity:${leftK.toFixed(3)};transform:translateY(${(-24 * (1 - leftK)).toFixed(1)}px) rotate(`) +
           (lawK > 0 ? box(CA.x + 24, CA.y + (p.lawDy ?? 250), CA.w - 48, null,
             `transform:translateY(${(-26 * (1 - lawK)).toFixed(1)}px) rotate(.8deg);opacity:${lawK.toFixed(3)};background:#F2ECE0;border:2px dashed rgba(22,31,48,.52);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;box-shadow:0 12px 24px rgba(14,20,34,.24)`,
             `<span style="${mono(23, C.ink, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.law[0]}</span><span style="${mono(23, C.crimson, 'font-weight:600;letter-spacing:.08em;')}white-space:nowrap">${p.law[1]}</span>`) : '');

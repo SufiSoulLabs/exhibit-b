@@ -354,11 +354,11 @@
    "device": "hook_document",
    "p": {
     "title": "THE IF",
-    "tag": "BACK INT. $65",
+    "tag": "CFPB EXAMPLE $65",
     "tagWord": "if",
     "doc": {
      "title": "CARD STATEMENT #019",
-     "sub": "PROMO PURCHASE // DEFERRED INTEREST",
+     "sub": "CFPB EXAMPLE // DEFERRED INTEREST",
      "rows": [
       [
        "PROMO PURCHASE · TV",
@@ -391,11 +391,17 @@
      0
     ],
     "titleSize": 180,
-    "titleY": 330,
+    "titleY": 370,
     "tagY": 530,
     "at": {
      "x": 325,
      "y": 625
+    },
+    "aside": {
+     "word": "$65.",
+     "text": "CFPB EXAMPLE",
+     "x": 560,
+     "y": 560
     }
    }
   },
@@ -445,9 +451,9 @@
     "mode": "back",
     "prop": {
      "name": "ep019_tv",
-     "x": 250,
-     "y": 140,
-     "w": 580,
+     "x": 205,
+     "y": 115,
+     "w": 660,
      "job": "metaphor"
     },
     "on": {
@@ -471,14 +477,14 @@
     ],
     "cardAt": {
      "x": 130,
-     "y": 735,
+     "y": 760,
      "w": 720
     },
     "frame": [
-     100,
-     150,
+     90,
+     115,
      900,
-     1070
+     1080
     ]
    }
   },
@@ -490,9 +496,9 @@
     "enter": false,
     "prop": {
      "name": "ep019_tv",
-     "x": 250,
-     "y": 140,
-     "w": 580,
+     "x": 205,
+     "y": 115,
+     "w": 660,
      "job": "metaphor"
     },
     "run": {
@@ -510,14 +516,14 @@
     ],
     "cardAt": {
      "x": 130,
-     "y": 735,
+     "y": 760,
      "w": 720
     },
     "frame": [
-     100,
-     150,
+     90,
+     115,
      900,
-     1070
+     1080
     ]
    }
   },
@@ -528,15 +534,15 @@
     "noir": true,
     "prop": {
      "name": "ep019_tv",
-     "x": 260,
-     "y": 110,
-     "w": 560,
+     "x": 210,
+     "y": 95,
+     "w": 650,
      "job": "metaphor"
     },
     "slipHead": "AT MONTH 12 // CFPB EXAMPLE",
     "slipAt": {
      "x": 115,
-     "y": 700,
+     "y": 740,
      "w": 740
     },
     "rows": [
@@ -560,12 +566,12 @@
      "value": 65
     },
     "assumes": "$400 TV · $25/MO · 25% APR",
-    "numY": 930,
+    "numY": 970,
     "frame": [
-     100,
-     110,
-     880,
-     990
+     90,
+     95,
+     890,
+     1030
     ]
    }
   },
@@ -594,7 +600,7 @@
    "p": {
     "doc": {
      "title": "CARD STATEMENT #019",
-     "sub": "PROMO PURCHASE // DEFERRED INTEREST",
+     "sub": "CFPB EXAMPLE // DEFERRED INTEREST",
      "rows": [
       [
        "PROMO PURCHASE · TV",
