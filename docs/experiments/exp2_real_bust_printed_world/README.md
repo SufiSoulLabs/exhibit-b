@@ -20,6 +20,9 @@ the payoff $65 is as large as the hook's, the TV does the counting in line 5, th
 noir has a lamp pool with falloff, the noir page no longer repeats the day page (two TVs showed through the tear),
 "A free loan." burns to ash (rules S10) and no red strike line is left.
 
+**Watch version 2:** `docs/reference/ep019_exp2_v2.mp4` (22 MB copy, kept at the owner's request). Version 1's scripts are
+at commit `6e55d83`.
+
 **Rebuild:** `bash docs/experiments/exp2_real_bust_printed_world/build.sh` (~5 min; `pip install
 opencv-python-headless` first). `reel.py` draws the paper world, `text.cjs` sets the lettering, `cues.json` is the
 sound. `engine/` is not changed: the script patches a copy.
