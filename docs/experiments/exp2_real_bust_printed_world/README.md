@@ -1,0 +1,29 @@
+# Experiment 2: he is real, the evidence is printed (22.12.26)
+
+**Owner's verdict (22.12.26):** "This is the best experiment so far. And is better than our previous floor" (the floor
+was ep016 v1).
+
+**Idea:** the bust is the one real thing in the reel (painted plaster, ember, smoke, real light). Everything he
+investigates is printed: riso ink plates on cream stock, cut and torn paper. The red ruled box and the captions stay
+crisp, as his marks on the evidence. The rule came from the owner's question whether the mascot or the prop should stay
+out of the indie look (`bust_or_prop.jpg`: A all printed, B real bust, C real prop; B chosen).
+
+**The reel:** ep019 whole (45.9 s), same script, voice, timings and figures. `reel_1fps.jpg` is the reel at 1 fps.
+- 0-4.4 s: the engine's opening portrait, unchanged. 43.3 s on: the engine's end card, unchanged.
+- Paper lands from nearer the lens, on twos, with its shadow closing under it.
+- One page tear per episode, on the turn into noir (26.7-27.4 s, in the music's vacuum). He stays whole and still.
+- He faces the evidence, as in the opening portrait.
+
+**Rebuild:** `bash docs/experiments/exp2_real_bust_printed_world/build.sh` (~5 min; `pip install
+opencv-python-headless` first). `reel.py` draws the paper world, `text.cjs` sets the lettering, `cues.json` is the
+sound. `engine/` is not changed: the script patches a copy.
+
+**Checks:** -15.7 LUFS, true peak -2.5 dB; IG re-encode SSIM of the paper scenes (4.4-43.3 s) mean 0.96-0.97, lowest frame
+0.934 (gate 0.90).
+
+**Not done:**
+1. qc.py's layout sweep reads the engine's page, so it cannot see these frames: they were checked by eye on stills.
+2. The licensed match strike (`flare`) is not in the repo, so the opening lights silently. The burn is replaced by a
+   red paper strike.
+3. No critic pass, and nobody has compared it with ep005 beat by beat.
+4. The scenes are placed by hand for ep019. To make episodes in this look, the paper kit has to move into the engine.
