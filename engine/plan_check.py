@@ -532,7 +532,9 @@ def main():
                     (fails if "math" in ep else warns).append(f"line {e['line']}: on-screen number {n} ({k}) is not in a caption, a source quote or the math")
     # cooldowns and similarity against the ledger
     led = json.loads(LEDGER.read_text()) if LEDGER.exists() else {"episodes": []}
-    prev = [x for x in led["episodes"] if x["id"] != ep["id"]][-CAT["window"]:]
+    eps = led["episodes"]   # compare with the episodes recorded BEFORE this one, so re-checking an old episode
+    cut = next((i for i, x in enumerate(eps) if x["id"] == ep["id"]), len(eps))   # doesn't judge it by newer ones
+    prev = eps[:cut][-CAT["window"]:]
     for e in ep["plan"]:
         d = CAT["devices"].get(e["device"], {})
         if e["device"] in SPINE:
