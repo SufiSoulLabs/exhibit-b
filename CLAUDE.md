@@ -3,6 +3,11 @@
 Daily faceless US-finance Instagram reels rendered from code. To make an episode, use the `exhibit-b-reel` skill
 (`.claude/skills/exhibit-b-reel/SKILL.md`, the runbook; look-up detail in `reference.md` beside it).
 
+Checks (each prints only problems):
+- `python3 engine/verify.py`: plan_check on every episode + JS syntax, ~1 s. Run after any edit.
+- `python3 engine/regress.py`: the champions render the same, minutes. Before merging anything under `engine/`.
+- `python3 engine/qc.py episodes/epNNN/build/reel.mp4`: the delivery gate (loudness, IG re-encode, layout sweep).
+
 Where things live:
 - Rules: `docs/rules.yaml` (every rule, why, who catches a breach). Change a rule there first, then the prose; retire,
   never delete. Rules checked only by `owner` are the next to turn into code.
