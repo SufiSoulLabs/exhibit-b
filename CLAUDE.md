@@ -40,5 +40,5 @@ Standing rules:
 - Changes that clear the "high ROI, >10% lift" bar (brand.md) are applied without asking. Infrastructure changes
   (workflows, CI) need the owner's OK.
 - Merging a branch that touches `engine/`: run `python3 engine/regress.py` (the champions must render the same) and
-  plan_check on every episode first. A change it reports is looked at, never merged blind.
+  `python3 engine/verify.py` (plan_check on every episode, ~1 s) first. A change it reports is looked at, never merged blind.
 - Licences (rules A5): non-commercial weights (MMAudio, Depth-Anything-V2-Large) never touch a delivered reel.
