@@ -106,7 +106,7 @@ retired:
   - {id: Z1, rule: "Gold-line re-draws of the villain in noir", status: retired 12.07.26 (owner, not our thing)}
   - {id: Z2, rule: "Still life beside the bust's close-ups (LIFE_CLOSE)", status: retired 12.07.26 (owner)}
   - {id: Z3, rule: "The folio in the header", status: retired 12.2026 (owner)}
-  - {id: Z4, rule: "engine/score.py music", status: retired (lost the A/B)}
+  - {id: Z4, rule: "engine/score.py music", status: "retired (lost the A/B); its samples (assets/instruments) removed 22.12.26, last in da68890"}
   - {id: Z5, rule: "Violet-grey dusk at the daylight edges", status: retired 13.12.26 (replaced by L2's shade colour)}
   - {id: Z6, rule: "F5 derived-number assumption, F6 accuracy beats impact, F7 declared examples (three incident rules)", status: "merged 14.12.26 into F5 number truth (owner: a rule solves the whole class of problem)"}
   - {id: F1, rule: "Every number has a primary source actually read, quoted in sources[]", status: "merged 14.12.26 into F5 (a rule solves the whole class)"}
