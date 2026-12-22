@@ -13,8 +13,12 @@ out of the indie look (`bust_or_prop.jpg`: A all printed, B real bust, C real pr
 - Paper lands from nearer the lens, on twos, with its shadow closing under it.
 - One page tear per episode, on the turn into noir (26.7-27.4 s, in the music's vacuum). He stays whole and still.
 - He faces the evidence, as in the opening portrait.
-- Version 2: "A free loan." burns to ash, left to right (rules S10). Version 1, the one the owner judged, struck it out
-  in red paper and had no match sound; `reel_1fps.jpg` shows version 1.
+- The TV is the noir light: on "sixty-five" it switches on, lights him and the evidence, and the lamp drops.
+
+**Versions:** version 1 is the one the owner judged (`reel_1fps.jpg`). Version 2 answers the critic's pass 2 (REVISE):
+the payoff $65 is as large as the hook's, the TV does the counting in line 5, the chart is labelled CFPB EXAMPLE, the
+noir has a lamp pool with falloff, the noir page no longer repeats the day page (two TVs showed through the tear),
+"A free loan." burns to ash (rules S10) and no red strike line is left.
 
 **Rebuild:** `bash docs/experiments/exp2_real_bust_printed_world/build.sh` (~5 min; `pip install
 opencv-python-headless` first). `reel.py` draws the paper world, `text.cjs` sets the lettering, `cues.json` is the
@@ -27,5 +31,6 @@ sound. `engine/` is not changed: the script patches a copy.
 1. qc.py's layout sweep reads the engine's page, so it cannot see these frames: they were checked by eye on stills.
 2. The licensed match and burning-paper takes are never committed: download them fresh and run `engine/make_burn.py`
    before `build.sh` (runbook R7c), or the reel lights and burns silently.
-3. No critic pass, and nobody has compared it with ep005 beat by beat.
+3. Critic, on version 1 plus the burn: REVISE, now answered above. Left as is: the stamper on the end card shows the
+   card through it for a moment (the engine's own end card).
 4. The scenes are placed by hand for ep019. To make episodes in this look, the paper kit has to move into the engine.
