@@ -3,6 +3,7 @@
 //   node engine/render.js episodes/ep001                 -> build/reel.mp4
 //   node engine/render.js episodes/ep001 --stills 1,6.5   -> build/still_<t>.png
 //   node engine/render.js episodes/ep001 --audio-only     -> rebuild build/mix.wav only
+//   node engine/render.js episodes/ep001 --audit-all      -> layout audit every 0.5 s -> build/audit_full.json
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -165,6 +166,26 @@ async function shot(page, t, file, type = 'jpeg') {
 // Begin-frame capture (13.12.26, from givemotion via social-media-video-agent): Chrome's headless shell draws one frame
 // on request and hands it back, instead of a screenshot of a page that draws on its own. ~2x faster on ep015, and
 // byte-identical to shot() on the hook, the pan and the noir act. CAPTURE=screenshot keeps the old path.
+// Audit sweep (#12, 22.12.26): the beat stills miss anything that enters between samples (ep018's funnel arrived
+// after line 8's still, under IG's buttons). Audit every `step` s of the reel; flags go to build/audit_full.json,
+// and qc.py fails on any.
+async function auditSweep(browser, port, step = .5) {
+  const page = await openPage(browser, port), out = [];
+  for (let t = 0; t < TL.duration; t += step) {
+    await page.evaluate(t => renderAt(t), t);
+    await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : i.decode().catch(() => {}))));
+    const a = await page.evaluate(audit);
+    if (!a.flags.length) continue;
+    // a flag counts only if it is still there 0.25 s later: a prop or tag sliding through the edge is motion, not a
+    // defect (calibrated 22.12.26: ep016's tag crossing at 18.5 s lasts 0.2 s; ep005's odometer drum mid-roll)
+    await page.evaluate(t => renderAt(t), t + .25);
+    const b = new Set((await page.evaluate(audit)).flags), keep = a.flags.filter(f => b.has(f));
+    if (keep.length) out.push({ t: +t.toFixed(2), flags: keep });
+  }
+  await page.close();
+  fs.writeFileSync(path.join(build, 'audit_full.json'), JSON.stringify(out, null, 1));
+  console.log(`audit sweep: ${out.length} moment(s) flagged every ${step}s -> build/audit_full.json` + out.map(o => `\n   ${o.t}s ${o.flags.join('; ')}`).join(''));
+}
 async function bfPage(port) {
   const { FramePage, findChrome } = await import(require('url').pathToFileURL(path.join(ROOT, 'node_modules/givemotion/src/browser.js')).href);
   if (!process.env.PLAYWRIGHT_BROWSERS_PATH && fs.existsSync('/opt/pw-browsers')) process.env.PLAYWRIGHT_BROWSERS_PATH = '/opt/pw-browsers';
@@ -280,6 +301,7 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
   const srv = await serve(), port = srv.address().port;
   const browser = await chromium.launch();
   try {
+    if (flag('--audit-all')) return await auditSweep(browser, port);
     if (stillsArg) {
       const page = await openPage(browser, port);
       // "--stills beats": frame 0, the cold open's middle, and each line's midpoint: the champion-comparison beats
@@ -348,6 +370,7 @@ sfxNames.forEach(n => { const own = path.join(build, 'sfx', n + '.wav');
       }
       if (bf) await bf.close();
     }));
+    if (!until) await auditSweep(browser, port);
     const out = path.join(build, 'reel.mp4');
     // the series grade (engine/make_luts.py): day LUT everywhere, the noir LUT over the noir act, then grain last
     const lut = n => path.join(ROOT, 'assets/lut', n + '.cube').replace(/\\/g, '/');

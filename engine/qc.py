@@ -78,6 +78,11 @@ def main():
         if tp > LIMITS["tp_max"]: fails.append(f"true peak {tp} dBTP")
         for name, v in (("open", s_open), ("noir", s_noir)):
             if v is not None and v < LIMITS["ssim_min"]: fails.append(f"IG re-encode SSIM {v:.3f} ({name})")
+        sweep = Path(p).parent / "audit_full.json"   # render.js's layout sweep every 0.5 s (#12)
+        if sweep.exists():
+            fails += [f"layout {m['t']}s: {f}" for m in json.loads(sweep.read_text()) for f in m["flags"]]
+        else:
+            fails.append("no build/audit_full.json: run node engine/render.js <ep> --audit-all")
         rep = {"file": p, "lufs": lufs, "true_peak": tp, "still_pct": still, "max_hold_s": hold, "max_hold_at": hold_at,
                "ssim_open": round(s_open, 4), "ssim_noir": s_noir and round(s_noir, 4), "fails": fails}
         print(json.dumps(rep))
