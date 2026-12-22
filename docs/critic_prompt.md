@@ -2,7 +2,7 @@
 
 The runbook calls the critic three times: pass 0 (step 2) on the script alone, before any voice, then pass 1 on the 2-s stills before the full render, pass 2 on the final
 reel's 1-fps contact sheet. It must be a fresh session that has NOT seen the builder's reasoning, excuses or attempts.
-In Claude Code, spawn a subagent with this prompt. Anywhere else, open a fresh chat with an image-capable model,
+In Claude Code, spawn the read-only `critic` agent (`.claude/agents/critic.md`: Read only, no edits) with this prompt. Anywhere else, open a fresh chat with an image-capable model,
 attach the files, and paste the prompt.
 
 ## Pass 0: the screen-off test (rules W2)
