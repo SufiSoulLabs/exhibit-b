@@ -31,6 +31,6 @@ sound. `engine/` is not changed: the script patches a copy.
 1. qc.py's layout sweep reads the engine's page, so it cannot see these frames: they were checked by eye on stills.
 2. The licensed match and burning-paper takes are never committed: download them fresh and run `engine/make_burn.py`
    before `build.sh` (runbook R7c), or the reel lights and burns silently.
-3. Critic, on version 1 plus the burn: REVISE, now answered above. Left as is: the stamper on the end card shows the
-   card through it for a moment (the engine's own end card).
+3. The critic went REVISE, REVISE, then SHIP on version 2 (`reel_v2_1fps.jpg`). Left as is: the stamper on the end card
+   shows the card through it for a moment (the engine's own end card). The owner has not judged version 2 yet.
 4. The scenes are placed by hand for ep019. To make episodes in this look, the paper kit has to move into the engine.
