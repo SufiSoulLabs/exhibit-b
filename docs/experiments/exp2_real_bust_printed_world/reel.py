@@ -101,7 +101,10 @@ class E:
             h = float(1-min(p, 1)**1.7); u = (q-s.t)/.20
             if 0 < u < 1: h = .055*float(np.sin(np.pi*u))
             return (round(h*s.amp, 4), 1.)
+        if s.how == 'burn': return (0., round(min(p, .999), 3))
         return (0., round(1-(1-min(p, 1))**3 if s.how != 'pop' else 1., 3))
+def burn_field(p, k):   # >0 = paper still there; the front runs left to right, ragged
+    h, w = p.shape[:2]; return xx[:h, :w]/w+(N2[:h, :w]-.5)*.12+(blur(N7[:h, :w], 5)-.5)*.11-(k*1.16-.08)
 def pm(a): b = a.copy(); b[..., :3] *= b[..., 3:]; return b
 def over(im, p, x, y):
     h, w = p.shape[:2]; x0, y0, x1, y1 = max(0, x), max(0, y), min(im.shape[1], x+w), min(im.shape[0], y+h)
@@ -118,6 +121,9 @@ def put(im, e, st, noir):
         p = p.copy(); w = p.shape[1]; H_ = p.shape[0]
         if e.how == 'wipeR': p[:, int(w*k):] = 0
         elif e.how == 'wipeL': p[:, :int(w*(1-k))] = 0
+        elif e.how == 'burn':
+            q = burn_field(p, k); keep = np.clip(q*260, 0, 1); ch = np.clip(1-q/.085, 0, 1)[..., None]**1.3
+            p[..., :3] = p[..., :3]*(1-ch)+np.array([.055, .035, .025], np.float32)*p[..., 3:]*ch; p *= keep[..., None]
         elif e.how == 'grow': d = int(H_*(1-k)); p = np.vstack([np.zeros_like(p[:d]), p[:H_-d]]); p[H_-int(e.o)-4:] = 0
     if h > 0:
         H_, w = p.shape[:2]; z = 1+.26*h; pad = int(.16*max(w, H_)); m = cv2.getRotationMatrix2D((w/2, H_/2), 5*h, z); m[:, 2] += pad
@@ -209,10 +215,10 @@ SC.append((T1, f1, 1, pair(1)+tvseq(TVW, TVX, TVY, [(0, 'sc12'), (t65, 'sc65')],
 
 g0, g1 = f1, 38.651; tl_ = at(7, 'loan')
 S7 = 400
-strike = torn(700, 15, 'C62828', 1., 'e9b9a8', seed=83, rough=.35)
+B0, B1 = tl_+.10, tl_+1.80; v1 = E(torn(720, 170, text='v1', seed=82, tint='E9DFC6'), 180, 290, at(7, 'free'), -1.5, out=B0); v1b = E(torn(720, 170, text='v1', seed=82, tint='E9DFC6'), 180, 290, B0-1e-3, -1.5, how='burn', dur=B1-B0, out=B1)   # rules S10: the verdict burns, left to right
 SC.append((g0, g1, 1, [E(torn(800, 700, '1c2c52', 1.0, '8d8a80', seed=81, fall=.33, tint='5a74ad'), 140, 560, rot=-1.6), E(torn(420, 420, 'C98F2E', .97, 'e9dcb8', 45, seed=85), 560, 700, rot=3),
-    E(torn(720, 170, text='v1', seed=82, tint='E9DFC6'), 180, 290, at(7, 'free'), -1.5), E(strike, 190, 384, tl_+.16, 2, how='wipeR', dur=.22, sh=.6),
-    E(torn(820, 160, 'C62828', 1., 'f3d9c8', text='v2', seed=84), 130, 462, at(7, 'timer'), 1.2)], [(g0, 1.0, 540, 820), (g1, 1.035, 540, 820)], (340, 636)))
+    v1, v1b,
+    E(torn(820, 160, 'C62828', 1., 'f3d9c8', text='v2', seed=84), 130, 400, at(7, 'timer'), 1.2)], [(g0, 1.0, 540, 820), (g1, 1.035, 540, 820)], (340, 636)))
 
 h0, h1 = g1, 43.3; te, tm, to = at(8, 'early'), at(8, 'minimum'), at(8, 'otherwise')
 SC.append((h0, h1, 0, [E(torn(620, 600, GREEN, 1.02, seed=91, fall=.3), 60, 280, rot=1.8), E(torn(560, 560, GOLD, .84, ang=45, seed=92), 440, 690, rot=-2),
@@ -291,6 +297,20 @@ def tear(D, N, t):
         ew = (eL if sg < 0 else eR)[:, None]; fib = (d < ew) & (r < tp)[:, None]
         c = np.where(fib[..., None], np.array([.985, .97, .93])*(.93+.07*np.clip(d/ew, 0, 1))[..., None], c); col = np.where(m[..., None], c, col); cov = np.maximum(cov, m)
     sh = cv2.resize(blur(cv2.resize(cov, (W//6, H//6)), 6), (W, H)); out = N*(1-.62*sh[..., None]); return np.where(cov[..., None] > 0, col, out).astype(np.float32)
+def flames(im, e, t):   # the burning edge makes its own light, after the lamp
+    st = e.state(t)
+    if st is None: return
+    p, x, y = e.p, int(e.x-e.o), int(e.y-e.o); h, w = p.shape[:2]; q = burn_field(p, st[1]); pad = 150
+    a = cv2.copyMakeBorder((np.exp(-(q/.0085)**2)*p[..., 3]*(.65+.7*N7[:h, :w])).astype(np.float32), pad, pad, pad, pad, cv2.BORDER_CONSTANT)
+    f = .85+.15*np.sin(t*31)+.08*np.sin(t*53); up = np.zeros_like(a)
+    for j in range(7): up += np.roll(blur(a, 3+j*2.2), (-7*j, int(4*np.sin(t*17+j*1.3))), (0, 1))*(1-j/7)*.75
+    near = blur(a, 12); far = cv2.resize(blur(cv2.resize(a, ((w+2*pad)//4, (h+2*pad)//4), interpolation=cv2.INTER_AREA), 14), (w+2*pad, h+2*pad))
+    g = [np.clip(f*(a*c0+up*c1+near*c2+far*c3), 0, 1) for c0, c1, c2, c3 in ((1.5, 1., 1.6, 2.6), (1.15, .52, .75, 1.05), (.55, .12, .15, .25))]
+    x0, y0 = max(0, x-pad), max(0, y-pad); x1, y1 = min(W, x+w+pad), min(H, y+h+pad); G = np.dstack(g)[y0-y+pad:y1-y+pad, x0-x+pad:x1-x+pad]; r = im[y0:y1, x0:x1]; r[:] = 1-(1-r)*(1-G)
+    R = np.random.default_rng(77)   # sparks lift off the edge
+    for s0, s1, s2, s3 in R.random((34, 4)):
+        u = t-(e.t+s0*e.dur)
+        if 0 < u < .8: sx = x+w*(s0*1.02)+(s1-.5)*60+50*u*(s2-.3)+8*np.sin(u*14+s3*6); sy = y+h*(.2+.5*s3)-(150+130*s2)*u; cv2.circle(im, (int(sx), int(sy)), 2 if s1 > .4 else 3, (float(1-.3*u), float(.62*(1-u)), float(.2*(1-u))), -1, cv2.LINE_AA)
 def cam(keys, t):
     for a, b in zip(keys, keys[1:]):
         if t < b[0]: k = smooth((t-a[0])/(b[0]-a[0])); return [a[j]+(b[j]-a[j])*k for j in (1, 2, 3)]
@@ -301,6 +321,7 @@ def render(f):
         d = world(5, t).copy(); captions(d, min(t, 27.2)); im = tear(d, world(6, t), t); k = smooth((t-T0-.12)/.42)
     else: im = world(i, t).copy()
     if s[5]: draw_bust(im, s[5], t, k)
+    if v1b in s[3]: flames(im, v1b, t)
     z, cx, cy = cam(s[4], t)
     im = cv2.warpAffine(im, np.float32([[z, 0, cx*(1-z)], [0, z, cy*(1-z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     if not (i == 5 and t >= T0): captions(im, t)

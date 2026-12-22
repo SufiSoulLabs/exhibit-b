@@ -9,6 +9,8 @@ node "$HERE/text.cjs"
 # the real opening portrait, the end card and the sound mix come from the engine, run in a patched copy (engine/ untouched)
 cp -r "$ROOT/engine" "$X/"; cp -r "$ROOT/docs" "$X/"; cp -r "$ROOT/assets" "$X/"; ln -sfn "$ROOT/node_modules" "$X/node_modules"
 for f in episode.json props.json props vo; do cp -r "$ROOT/episodes/ep019/$f" "$X/episodes/ep019/"; done
+# the licensed match + burn (rules S10; reference.md R7c): made per delivered version by make_burn.py, never committed
+if [ -d "$ROOT/episodes/ep019/build/sfx" ]; then cp -r "$ROOT/episodes/ep019/build/sfx" "$X/episodes/ep019/build/"; else echo "WARNING: no licensed flare/burn: run engine/make_burn.py first"; fi
 python3 - "$X/engine/render.js" <<'P'
 import sys
 s = open(sys.argv[1]).read()
