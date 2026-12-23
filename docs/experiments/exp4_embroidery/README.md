@@ -7,4 +7,6 @@ clock of 12 marks carries the payments, the interest running back, and "interest
   `text.cjs` the woven labels and captions; `sounds.py` makes the needle and thread sounds (ours, no licence);
   `cues.json` places them.
 - Same voice, script and figures as experiment 2. `engine/` is unchanged.
-- Not judged by the owner yet.
+- Critic: REVISE (the hook read "$65 interest if paid in full", the opposite of the fact), then SHIP (`reel_1fps.jpg`).
+  Left as is: a sparse second as the noir opens (0:27.5). -15.7 LUFS, true peak -2.4, lowest frame SSIM 0.926. The layout
+  sweep can't read this renderer. Not judged by the owner yet.
