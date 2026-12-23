@@ -25,9 +25,9 @@ def rows(mask, ang, st, lmax, r, jit):
             for u, v in zip(cuts, cuts[1:]):
                 e = r.normal(0, jit, 3); p = I@np.array([[u+e[0], v+e[1]], [y+e[2], y+e[2]], [1, 1]]); out.append((p[0, 0], p[1, 0], p[0, 1], p[1, 1]))
     return out
-class Sprite:   # rgba (premultiplied), the order each stitch was sewn in (0..1), its shadow, and the needle's path
+class Sprite:   # rgba (premultiplied), the order each stitch was sewn in (0..1), its shadow
     def __init__(s, w, h, S, tk):
-        s.w, s.h = w, h; c = np.zeros((h, w, 3), f32); a = np.zeros((h, w), f32); o = np.ones((h, w), f32)*9; r = np.random.default_rng(len(S)); n = max(1, len(S)); s.path = [(q[2], q[3]) for q, _ in S] or [(0, 0)]
+        s.w, s.h = w, h; c = np.zeros((h, w, 3), f32); a = np.zeros((h, w), f32); o = np.ones((h, w), f32)*9; r = np.random.default_rng(len(S)); n = max(1, len(S))
         for k, (q, col) in enumerate(S):
             p = [(int(q[0]*8), int(q[1]*8)), (int(q[2]*8), int(q[3]*8))]; dx, dy = q[2]-q[0], q[3]-q[1]; l = math.hypot(dx, dy)+1e-6; nx, ny = -dy/l, dx/l
             if ny > 0: nx, ny = -nx, -ny   # the light comes from above
@@ -72,7 +72,7 @@ def label(k):        # a woven garment label: crisp words, folded ends, two rows
     ed = np.minimum(X, w-1-X); b *= (.86+.14*np.clip(ed/9, 0, 1))[..., None]; b = b*(1-t[..., 3:])+t[..., :3]*t[..., 3:]; s = Sprite(w, h, [], 3); a = np.ones((h, w), f32); b = np.ascontiguousarray(b)
     for x in (14, w-15):
         for y in range(5, h-6, 13): cv2.line(b, (x+1, y+1), (x+1, y+8), (.35, .1, .1), 3, cv2.LINE_AA); cv2.line(b, (x, y), (x, y+7), tuple(map(float, hx(RED))), 3, cv2.LINE_AA)
-    s.c, s.a, s.o = b, a, np.zeros((h, w), f32); s.path = [(0, 0)]; return s
+    s.c, s.a, s.o = b, a, np.zeros((h, w), f32); return s
 
 # ---------------------------------------------------------------- the cloth
 @lru_cache(None)
@@ -91,7 +91,7 @@ def put(im, s, x, y, lo=0., hi=1.1, burn=0., pop=1.):
 
 # ---------------------------------------------------------------- items: what is sewn, where, when
 class It:
-    def __init__(s, get, cx, cy, t0=-9, d=.6, out=9e9, od=.5, needle=False, rot=0, kind='sew', n=VAR): s.get, s.cx, s.cy, s.t0, s.d, s.out, s.od, s.needle, s.kind, s.n = get, cx, cy, t0, d, out, od, needle, kind, n
+    def __init__(s, get, cx, cy, t0=-9, d=.6, out=9e9, od=.5, rot=0, kind='sew', n=VAR): s.get, s.cx, s.cy, s.t0, s.d, s.out, s.od, s.kind, s.n = get, cx, cy, t0, d, out, od, kind, n
     def pos(s, sp): return sp.at if hasattr(sp, 'at') else (s.cx-sp.w/2, s.cy-sp.h/2)
     def state(s, t):
         if t < s.t0 or t >= s.out+s.od: return None
@@ -104,9 +104,9 @@ class It:
             if p >= 1: return put(im, sp, x, y)
             k = im[max(0, int(y)-60):int(y)+sp.h+60].copy(); put(im, sp, x, y-46*(1-p)); im[max(0, int(y)-60):int(y)+sp.h+60] = k*(1-p)+im[max(0, int(y)-60):int(y)+sp.h+60]*p; return
         put(im, sp, x, y, st[0], st[1])
-WD = lambda s, z, col, cx, cy, t0=-9, d=.6, out=9e9, od=.5, needle=False, it=False, bold=0: It(lambda v: word(s, z, col, v, it, None, None, bold), cx, cy, t0, d, out, od, needle)
+WD = lambda s, z, col, cx, cy, t0=-9, d=.6, out=9e9, od=.5, it=False, bold=0: It(lambda v: word(s, z, col, v, it, None, None, bold), cx, cy, t0, d, out, od)
 LB = lambda k, cx, cy, t0=-9, out=9e9: It(lambda v: label(k), cx, cy, t0, .2, out, .01, kind='lab', n=1)
-DS = lambda pts, col, t0, d, tk=6, ln=26, gap=13, needle=False: It(lambda v: dashes(tuple(pts), col, v, ln, gap, tk), 0, 0, t0, d, needle=needle)
+DS = lambda pts, col, t0, d, tk=6, ln=26, gap=13: It(lambda v: dashes(tuple(pts), col, v, ln, gap, tk), 0, 0, t0, d)
 box = lambda x0, y0, x1, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
 CX, CY, RR = 606, 560, 262
 clock = lambda k, r=RR, cx=CX, cy=CY: (cx+r*math.sin(k*math.pi/6), cy-r*math.cos(k*math.pi/6))
@@ -117,29 +117,29 @@ def tvs(cx, cy, t0, d, nums):  # the set, then what its tube says: [(t, word, si
     return o+[WD(w, z, c, cx+SCR[0], cy+SCR[1], t, .001, u, .001) for (t, w, z, c), u in zip(nums, e)]
 SLIDE = .44; S = []   # (start, items, noir)
 L1, L2, L3, L4, L5, L6, L7, L8 = (LN[k]['start'] for k in range(1, 9)); OFF, END = 26.72, 43.3; t65a, t65 = at(1, '$65'), at(6, '$65')
-S.append((-1, [LB('stmt', 480, 232), WD('NO', 310, RED, 480, 424, out=4.80, od=.62), WD('INTEREST', 158, CREAM, 480, 656), WD('if paid in full', 82, GOLD, 636, 800, at(1, 'if'), 1.1, out=4.80, od=.62, needle=True), WD('if you fall short', 72, GOLD, 622, 800, at(1, 'short'), .75),
-    WD('$65', 310, RED, 480, 424, 5.12, .86, needle=True), LB('cfpb', 640, 912, t65a+.25)], 0))
+S.append((-1, [LB('stmt', 480, 232), WD('NO', 310, RED, 480, 424, out=4.80, od=.62), WD('INTEREST', 158, CREAM, 480, 656), WD('if paid in full', 82, GOLD, 636, 800, at(1, 'if'), 1.1, out=4.80, od=.62), WD('if you fall short', 72, GOLD, 622, 800, at(1, 'short'), .75),
+    WD('$65', 310, RED, 480, 424, 5.12, .86), LB('cfpb', 640, 912, t65a+.25)], 0))
 S.append((L2, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, at(2, 'new')-.25, .62, [(99, '', 9, RED)])+[LB('t400', 770, 908, at(2, 'card')), LB('t25', 640, 1018, at(2, 'pay'))]
     +[mark(k, CREAM, at(2, 'pay')+.10*(k-1)) for k in range(1, 13)]+[It(lambda v: poly('disc', 84, GREEN, v, -20), 640, 1152, at(2, 'responsible'), .26), It(lambda v: poly('star', 56, GOLD, v, 60), 640, 1152, at(2, 'responsible')+.22, .22)], 0))
-S.append((L3, [LB('noif', 480, 274), WD('paid in full', 142, CREAM, 480, 418, -9), DS(box(62, 318, 896, 512), RED, L3+.05, .5, 7), LB('all', 640, 640, at(3, 'all')), WD('$400', 200, GREEN, 640, 762, at(3, 'all')+.04, .6, needle=True), LB('within', 640, 922, at(3, 'within')), WD('12 months', 104, CREAM, 640, 1024, at(3, '12')-.12, .55), DS([(420, 1108), (862, 1108)], RED, at(3, 'months'), .4, 7)], 0))
+S.append((L3, [LB('noif', 480, 274), WD('paid in full', 142, CREAM, 480, 418, -9), DS(box(62, 318, 896, 512), RED, L3+.05, .5, 7), LB('all', 640, 640, at(3, 'all')), WD('$400', 200, GREEN, 640, 762, at(3, 'all')+.04, .6), LB('within', 640, 922, at(3, 'within')), WD('12 months', 104, CREAM, 640, 1024, at(3, '12')-.12, .55), DS([(420, 1108), (862, 1108)], RED, at(3, 'months'), .4, 7)], 0))
 tb, td = at(4, 'back'), at(4, 'bought'); arc = tuple(clock(12-11*u/40, RR+52) for u in range(41))
 S.append((L4, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, -9, .1, [(-9, '12', 100, CREAM)]+[(tb+(td-tb)*k/11, str(12-k), 100, CREAM) for k in range(1, 12)])+[mark(k, CREAM, -9) for k in range(1, 13)]
-    +[mark(12-k, RED, tb+(td-tb)*k/11, .06) for k in range(12)]+[DS(arc, RED, tb-.1, td-tb+.12, 8, 30, 10, needle=True), LB('left', 640, 980, at(4, 'unpaid')), LB('day1', 640, 1142, td)], 0))
+    +[mark(12-k, RED, tb+(td-tb)*k/11, .06) for k in range(12)]+[DS(arc, RED, tb-.1, td-tb+.12, 8, 30, 10), LB('left', 640, 980, at(4, 'unpaid')), LB('day1', 640, 1142, td)], 0))
 bal = [400-25*k for k in range(12)]; cum = [round(65*sum(bal[:k+1])/sum(bal)) for k in range(12)]; c0, c1 = at(5, 'year'), at(5, 'owed'); ct = [c0+(c1-c0)*k/11 for k in range(12)]
 S.append((L5, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, -9, .1, [(-9, '0', 100, CREAM)]+[(ct[k], str(k+1), 100, CREAM) for k in range(12)])+[mark(k, CREAM, -9) for k in range(1, 13)]+[mark(k+1, RED, ct[k], .08) for k in range(12)]
     +[WD(f'${c}', 150, RED, 640, 984, ct[k], .001, ct[k+1] if k < 11 else 9e9, .01) for k, c in enumerate(cum)]+[LB('rec', 640, 1118, L5+.1, c1), LB('nyc', 640, 1106, c1, at(5, 'patient')), LB('sofar', 640, 1138, at(5, 'patient'))], 0))
-S.append((OFF, [LB('over', 640, 262, at(6, 'a')+.2), WD('$100', 130, CREAM, 640, 366, at(6, '$100')-.12, .5), WD('$65', 300, RED, 604, 600, t65-.62, .74, needle=True), LB('back', 640, 822, t65+.1), DS(box(308, 468, 896, 730), GOLD, at(6, "year's")-.05, .6, 7)]
+S.append((OFF, [LB('over', 640, 262, at(6, 'a')+.2), WD('$100', 130, CREAM, 640, 366, at(6, '$100')-.12, .5), WD('$65', 300, RED, 604, 600, t65-.62, .74), LB('back', 640, 822, t65+.1), DS(box(308, 468, 896, 730), GOLD, at(6, "year's")-.05, .6, 7)]
     +[It(lambda v, k=k: dashes(((452+k*35, 906), (452+k*35, 956)), RED, v, 200, 10, 11), 0, 0, at(6, 'whole')+.075*k, .06) for k in range(12)]+[LB('terms', 640, 1040, L6+.05)], 1))
 B0, B1 = at(7, 'loan')+.10, at(7, 'loan')+1.18; tt = at(7, 'timer'); KX, KY, KR = 650, 930, 150
-S.append((L7, [WD('A free loan.', 146, CREAM, 480, 420, at(7, 'never')-.1, .75, needle=True, it=True, out=B0, od=B1-B0), WD('Interest', 176, RED, 480, 400, B1+.02, .45, it=True), WD('on a timer.', 146, RED, 480, 580, at(7, 'on')-.12, .55, it=True), It(lambda v: poly('disc', KR-32, GOLD, v), KX, KY)]
+S.append((L7, [WD('A free loan.', 146, CREAM, 480, 420, at(7, 'never')-.1, .75, it=True, out=B0, od=B1-B0), WD('Interest', 176, RED, 480, 400, B1+.02, .45, it=True), WD('on a timer.', 146, RED, 480, 580, at(7, 'on')-.12, .55, it=True), It(lambda v: poly('disc', KR-32, GOLD, v), KX, KY)]
     +[mark(k, CREAM, -9, .1, KR-16, KR+14, KX, KY, 9) for k in range(1, 13)]+[mark(k, RED, at(7, 'it')+(tt-at(7, 'it'))*k/12, .06, KR-16, KR+14, KX, KY, 9) for k in range(1, 13)], 1))
 te, tm, to = at(8, 'early'), at(8, 'minimum'), at(8, 'otherwise')
-S.append((L8, [LB('ends', 480, 262), WD('Month 12', 170, CREAM, 480, 410), DS(box(62, 306, 896, 512), RED, at(8, 'end'), .5, 7), LB('bal', 640, 640), WD('$100', 190, CREAM, 640, 762, out=at(8, 'all'), od=.42), WD('$0', 190, GREEN, 640, 762, te-.1, .4, needle=True),
-    LB('min', 652, 960, at(8, 'not')), WD('$65', 170, RED, 640, 1146, to, 1.3, needle=True)], 0))
+S.append((L8, [LB('ends', 480, 262), WD('Month 12', 170, CREAM, 480, 410), DS(box(62, 306, 896, 512), RED, at(8, 'end'), .5, 7), LB('bal', 640, 640), WD('$100', 190, CREAM, 640, 762, out=at(8, 'all'), od=.42), WD('$0', 190, GREEN, 640, 762, te-.1, .4),
+    LB('min', 652, 960, at(8, 'not')), WD('$65', 170, RED, 640, 1146, to, 1.3)], 0))
 S.append((END, [It(lambda v: oval(520, 700, v), 540, 650), WD('EXHIBIT B', 128, RED, 540, 1130, 43.54, .001, bold=1)], 0))
 VERDICT = S[6][1][0]
 
-# ---------------------------------------------------------------- light, him, the needle
+# ---------------------------------------------------------------- light, him
 def cut(w): i = Image.open(ROOT+'assets/props/mascot_bust.png').convert('RGBA'); i = i.crop(i.getchannel('A').point(lambda p: 255*(p > 20)).getbbox()); i = i.resize((w, int(i.height*w/i.width)), Image.LANCZOS).transpose(Image.FLIP_LEFT_RIGHT); return np.asarray(i, f32)/255
 BW = 338; BU = cut(BW); BX, BY = 22, 1262-BU.shape[0]; BE = cut(372); EX, EY = 540-186, 650-BE.shape[0]//2+4
 def tip(b): a = b[..., 3]; h, w = a.shape; y0, y1 = int(h*.30), int(h*.45); ys, xs = np.where(a[y0:y1] > .6); k = xs.argmax(); return int(xs[k])-4, int(ys[k])+y0
@@ -175,25 +175,6 @@ def him(im, t, b, X, Y, tp, L):
     x, y = X+tp[0], Y+tp[1]; e = .75+.18*math.sin(t*9.1)+.07*math.sin(t*23.7)+1.0*math.exp(-((t-27.5)/.25)**2)+2.2*lin(t, 0, .07)*math.exp(-max(0, t-.1)*3)
     x0, y0, x1, y1 = max(0, x-340), max(0, y-340), min(W, x+340), min(H, y+340); d2 = (xx[y0:y1, x0:x1]-x)**2+(yy[y0:y1, x0:x1]-y)**2; q = np.exp(-d2/49)*1.3+np.exp(-d2/900)*.55+np.exp(-d2/13225)*.13
     s = puffs(t, x, y, .75*lin(t, .3, 1.2))[..., None]; im *= 1-s; im += s*np.array([.80, .79, .80], f32)*np.clip(L.mean(2, keepdims=True)+.12, 0, 1); r = im[y0:y1, x0:x1]; r[:] = 1-(1-np.clip(r, 0, 1))*(1-np.clip(q*e, 0, 1)[..., None]*np.array([1, .52, .18], f32))
-@lru_cache(None)
-def needle():      # steel, seen from above right; its point is at (12, 236)
-    m = Image.new('RGBA', (176*4, 250*4)); d = ImageDraw.Draw(m); P = lambda *q: [(x*4, y*4) for x, y in q]
-    d.polygon(P((12, 238), (17, 218), (142, 22), (152, 12), (158, 15), (157, 26), (28, 226)), fill=(176, 184, 196, 255)); d.line(P((20, 222), (148, 20)), fill=(250, 252, 255, 255), width=9); d.line(P((137, 44), (150, 24)), fill=(40, 44, 60, 255), width=12); return np.asarray(m.resize((176, 250), Image.LANCZOS), f32)/255
-def thread(im, p, col, tk=6):
-    x = np.array(p); x0, y0 = (np.clip(x.min(0)-30, 0, None)).astype(int); x1, y1 = np.minimum(x.max(0)+31, (W, H)).astype(int)
-    if x1 <= x0 or y1 <= y0: return
-    m = np.zeros((y1-y0, x1-x0), f32); q = [np.int32((x-(x0, y0))*8)]; cv2.polylines(m, q, False, 1., tk, cv2.LINE_AA, 3); r = im[y0:y1, x0:x1]; r *= 1-.45*np.roll(blur(m, 5), (12, 9), (0, 1))[..., None]; r *= 1-m[..., None]; r += m[..., None]*hx(col)*.88
-    h = np.zeros_like(m); cv2.polylines(h, [np.int32((x-(x0+1, y0+1.5))*8)], False, .35, 1, cv2.LINE_AA, 3); r += h[..., None]
-def sewing(im, t, ox, items, v):
-    for e in items:
-        if not e.needle or not (e.t0 <= t < e.t0+e.d+.16): continue
-        sp = e.get(v%e.n); x, y = e.pos(sp); u = lin(t, e.t0, e.t0+e.d); n = len(sp.path); px, py = sp.path[min(n-1, int(u*n))]; px, py = px+x+ox, py+y; k = int(t*FPS)
-        px0, py0 = sp.path[max(0, min(n-1, int(max(0, u-.04)*n)))]; up = (14 if k%4 < 2 else 44)+260*lin(t, e.t0+e.d, e.t0+e.d+.16)**2; nx, ny = px-12+up*.5, py-236-up*.8; ex, ey = nx+146, ny+30
-        c = {id(VERDICT): CREAM}.get(id(e), RED if e.get(0).c.sum() and e not in GOLDS else GOLD); c = GREEN if e in GREENS else c
-        a = np.array((px0+x+ox, py0+y)); b = np.array((ex, ey)); mid = (a+b)/2+np.array((70+20*math.sin(t*7), 120)); thread(im, [(1-s)**2*a+2*s*(1-s)*mid+s*s*b for s in np.linspace(0, 1, 26)], c)
-        N = needle(); shadow(im, N[..., 3], int(nx)+20, int(ny)+26, 7, .40); over(im, N, int(nx), int(ny))
-GOLDS = [S[0][1][3]]; GREENS = [S[2][1][4], S[7][1][5]]
-
 # ---------------------------------------------------------------- frames
 _c = {}
 def scene(i, t, v):
@@ -221,7 +202,7 @@ def flame(im, q, t):
     for s0, s1, s2, s3 in R.random((34, 4)):
         w = t-(B0+s0*(B1-B0))
         if 0 < w < .8: cv2.circle(im, (int(80+800*s0+50*w*(s2-.3)+8*math.sin(w*14+s3*6)), int(420-150*w-130*s2*w)), 2 if s1 > .4 else 3, (1-.3*w, .62*(1-w), .2*(1-w)), -1, cv2.LINE_AA)
-def hand(im, t, ox):    # the clock's hand is her needle
+def hand(im, t, ox):    # the clock's hand
     if not (L7 <= t < L8+.3): return
     a = math.pi*2*ease(t, L7, at(7, 'it'))*0+math.pi/6*(12*lin(t, at(7, 'it'), tt)); a = round(a/(math.pi/6)*2)/2*math.pi/6; p0 = np.array((KX+ox-34*math.sin(a), KY+34*math.cos(a))); p1 = np.array((KX+ox+122*math.sin(a), KY-122*math.cos(a))); n = np.array((math.cos(a), math.sin(a)))
     m = np.zeros((H, W), f32); q = np.int32(np.array([p0+n*4.5, p0-n*4.5, p1-n*.6, p1+n*.6])*8); cv2.fillPoly(m, [q], 1., cv2.LINE_AA, 3); im *= 1-.5*np.roll(blur(m, 6), (10, 8), (0, 1))[..., None]; im *= 1-m[..., None]; im += m[..., None]*np.array([.80, .83, .88], f32)
@@ -240,7 +221,6 @@ def render(f):
     hard = i in (5, 8); u = 1 if hard or i == 0 else ease(t, a, a+SLIDE); cur = scene(i, t, v)
     if u < 1: d = int(round(W*(1-u))); prev = scene(i-1, a-1e-4 if False else t, v) if True else None; im = np.hstack([prev[:, W-d:], cur[:, :W-d]]) if d else cur.copy(); ox = d
     else: im = cur.copy(); ox = 0
-    sewing(im, t, ox, S[i][1], v)
     q = burnt(im, t) if i == 6 else None
     if i in (6, 7): hand(im, t, ox if i == 6 else ox-W)
     im *= L*BAND; flame(im, q, t)
