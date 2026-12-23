@@ -14,3 +14,7 @@ licensed match and burn go in `$G/licensed` first (`engine/make_burn.py $G/licen
 
 Checks: -15.7 LUFS, true peak -2.6, lowest frame SSIM 0.902 (on the unchanged end card). Checked by eye on stills; no critic
 pass, since it is a test. `reel_1fps.jpg` is the reel at 1 fps. Not judged by the owner yet.
+
+**Another stamp at the end (owner, 23.12.26):** four mock-ups in `end_stamp_options.jpg`: ink seal, torn strip, block print, postage
+stamp. No wooden stamper in any. Stills only, not chosen yet. After a build, copy `endtext.cjs` and `ends.py` into `$G` and run
+them there.
