@@ -35,7 +35,27 @@ def match(im, t):   # the match flares on the first frame and settles; the page 
 
 # ---------------------------------------------------------------- captions
 """),
-    ("BUSTS = {(BX, BY): BUST, (340, 636): bust(S7)}", "BUSTS = {(BX, BY): BUST, (340, 636): bust(S7), OB: bust(500)}"),
+    ("BUSTS = {(BX, BY): BUST, (340, 636): bust(S7)}", "BUSTS = {(BX, BY): BUST, (340, 636): bust(S7), OB: bust(500), EB: bust(450)}"),
+    # the ending: a blank card waits, a block is pressed onto it, the wet red dries (owner chose the block print, 23.12.26)
+    ("def match(im, t):", """EB = (76, 392); HIT = 43.53; CX, CY, CR = 474, 806, -4
+SC.append((h1, 99, 0, [E(torn(700, 760, GREEN, 1.02, seed=121, fall=.33), 100, 330, rot=1.6), E(torn(480, 560, GOLD, .84, ang=45, seed=122), 450, 560, rot=-2), E(torn(450, 530, seed=124, rough=.6), CX, CY, rot=CR)],
+    [(h1, 1.0, 500, 820), (HIT+.3, 1.0, 500, 820), (45.9, 1.02, 500, 820)], EB))
+def block():   # one inked block: solid red, the letters are the bare card
+    a = np.zeros((490+2*M, 410+2*M), np.float32); a[M:M+490, M:M+410] = 1; hh, ww = a.shape
+    a = np.clip((blur(a, 2.2)+(N7[:hh, :ww]-.5)*.34-.42)*7, 0, 1)   # a printed edge, not a cut one
+    for n, y in (('e_blockA', 22), ('e_blockB', 112)): q = png(f'txt/{n}.png')[..., 3]; a[M+y:M+y+q.shape[0], M+5:M+5+q.shape[1]] *= 1-q
+    dry = np.clip(.90+.55*(N2[:hh, :ww]-.5)-.5*(N1[:hh, :ww] > .93), .55, .97); return np.dstack([np.ones((hh, ww, 3), np.float32)*hx('C62828'), a]).astype(np.float32), dry
+BLK, DRY = block(); BE = E(BLK, CX+20, CY+20, rot=CR, sh=0); DE = E(np.dstack([BLK[..., :3], BLK[..., 3]*DRY]).astype(np.float32), CX+20, CY+20, rot=CR, sh=0); FE = E(np.dstack([BLK[..., :3]*0, np.pad(np.ones((490, 410), np.float32), M)]).astype(np.float32), CX+20, CY+20, rot=CR, sh=0)
+def pressed(im, t):
+    u = t-HIT; x, y = int(BE.x-BE.o), int(BE.y-BE.o); hh, ww = BE.p.shape[:2]
+    if u >= 0:
+        w = float(np.exp(-u/.30)); L = LIT[0][y:y+hh, x:x+ww]; al = BE.p[..., 3]*w+DE.p[..., 3]*(1-w); c = hx('C62828')*(1-.30*w)*L; over(im, np.dstack([c*al[..., None], al]).astype(np.float32), x, y)
+        shade(im, FE.p[..., 3], x, y, 0, 0, 5, .22*float(np.exp(-u/.05)), SHD)
+    elif u > -.22:   # the shadow of the block closes in; the block itself is never shown
+        q = 1-(-u/.22); o = 90*(1-q); shade(im, FE.p[..., 3], x, y, o*.6, o, 7+44*(1-q), .10+.50*q**2, SHD)
+def match(im, t):"""),
+    ("    if not (i == 5 and t >= T0): captions(im, t)", "    if not (i == 5 and t >= T0) and t < h1: captions(im, t)"),
+    ("    if s[5]: draw_bust(im, s[5], t, k)", "    if t >= h1: pressed(im, t)\n    if s[5]: draw_bust(im, s[5], t, k)"),
 ])
 patch('text.cjs', [
     ("require('path').resolve(__dirname, '../../..')", repr(str(ROOT))),
@@ -45,9 +65,10 @@ patch('text.cjs', [
 patch('build.sh', [
     ('if [ -d "$ROOT/episodes/ep019/build/sfx" ]; then cp -r "$ROOT/episodes/ep019/build/sfx" ', 'if [ -d "$W/licensed/build/sfx" ]; then cp -r "$W/licensed/build/sfx" '),
     ('HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../../.." && pwd); W=$ROOT/episodes/ep019/build/exp2;', f'HERE={O.resolve()}; ROOT={ROOT}; W=$HERE;'),
-    ("FR=0-131,1299-1376", "FR=1299-1376"), ("part 0 132 open.mp4; part", "part"), ('for q in "132 420"', 'for q in "0 210" "210 420"'),
-    ("-i open.mp4 -i p0.mp4", "-i p0.mp4"), ("-i p3.mp4 -i end.mp4", "-i p3.mp4 -i p4.mp4 -i end.mp4"),
-    ("[1:v]$S[a];[2:v]$S[b];[3:v]$S[c];[4:v]$S[d];[0:v][a][b][c][d][5:v]concat", "[0:v]$S[a];[1:v]$S[b];[2:v]$S[c];[3:v]$S[d];[4:v]$S[e];[a][b][c][d][e][5:v]concat"),
+    ("FR=0-131,1299-1376", "FR=0-0"), ("part 0 132 open.mp4; part 1299 78 end.mp4\n", ""), ('node "$HERE/text.cjs"\n', 'node "$HERE/text.cjs"; node "$HERE/endtext.cjs"\n'), ('"1010 1299"', '"1010 1200" "1200 1377"'), ('for q in "132 420"', 'for q in "0 210" "210 420"'),
+    ("-i open.mp4 -i p0.mp4", "-i p0.mp4"), ("-i p3.mp4 -i end.mp4", "-i p3.mp4 -i p4.mp4 -i p5.mp4"),
+    ("[1:v]$S[a];[2:v]$S[b];[3:v]$S[c];[4:v]$S[d];[0:v][a][b][c][d][5:v]concat", "[0:v]$S[a];[1:v]$S[b];[2:v]$S[c];[3:v]$S[d];[4:v]$S[e];[5:v]$S[f];[a][b][c][d][e][f]concat"),
     ("+faststart ep019_indie.mp4", "+faststart ep019_no_dark.mp4"), ('echo "$W/ep019_indie.mp4"', 'echo "$W/ep019_no_dark.mp4"')])
 c = json.loads((D/'cues.json').read_text())+[{"t": 1.02, "sfx": "paper", "gain": -12}, {"t": 2.42, "sfx": "paper2", "gain": -8}, {"t": 3.51, "sfx": "paper2", "gain": -8}]
+(O/'endtext.cjs').write_text((Path(__file__).parent/'endtext.cjs').read_text())
 (O/'cues.json').write_text(json.dumps(sorted(c, key=lambda q: q['t']), indent=0))
