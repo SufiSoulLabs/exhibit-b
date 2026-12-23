@@ -18,5 +18,7 @@ say it (owner, 23.12.26).
 - Evidence, not decoration: sew things that belong in a case (a coat lining with the terms hidden inside, a name tape, a
   garment label, a mended tear), so the cloth has a reason to be there.
 - A new layout per scene: he sits in one corner for about 43 of 46 s. Change his size, side and distance.
-- More than blue: a different cloth per act (cream linen, green baize, then black for noir).
-- A physical turn into noir, as strong as experiment 2's page tear: a seam rips open.
+- More than blue: a different cloth per act, staying in light (cream linen, green baize, a warm lining).
+- A physical turn, as strong as experiment 2's page tear: a seam rips open. It turns on what is revealed, not on darkness.
+
+Owner, 23.12.26: "I think we reduce noir as a contributing design element." So the next version has no dark act by default.
