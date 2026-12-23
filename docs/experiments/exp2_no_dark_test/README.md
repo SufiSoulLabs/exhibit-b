@@ -13,7 +13,7 @@ influence the vibe but not the aesthetics" on the same script, voice, music and 
 `G=episodes/ep019/build/no_dark; python3 docs/experiments/exp2_no_dark_test/patch.py $G && bash $G/build.sh` (~5 min). The
 licensed match and burn go in `$G/licensed` first (`engine/make_burn.py $G/licensed match.mp3 paper.mp3`), never committed.
 
-Checks: -15.7 LUFS, true peak -2.6, lowest frame SSIM 0.902 (on the unchanged end card). Checked by eye on stills; no critic
+Checks: -15.7 LUFS, true peak -2.6, lowest frame SSIM above 0.90. Checked by eye on stills; no critic
 pass, since it is a test. `reel_1fps.jpg` is the reel at 1 fps. Not judged by the owner yet.
 
 **Another stamp at the end (owner, 23.12.26):** four mock-ups in `end_stamp_options.jpg`: ink seal, torn strip, block print, postage
