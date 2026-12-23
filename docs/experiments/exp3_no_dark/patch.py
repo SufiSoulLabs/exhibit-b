@@ -68,7 +68,7 @@ patch('build.sh', [
     ("FR=0-131,1299-1376", "FR=0-0"), ("part 0 132 open.mp4; part 1299 78 end.mp4\n", ""), ('node "$HERE/text.cjs"\n', 'node "$HERE/text.cjs"; node "$HERE/endtext.cjs"\n'), ('"1010 1299"', '"1010 1200" "1200 1377"'), ('for q in "132 420"', 'for q in "0 210" "210 420"'),
     ("-i open.mp4 -i p0.mp4", "-i p0.mp4"), ("-i p3.mp4 -i end.mp4", "-i p3.mp4 -i p4.mp4 -i p5.mp4"),
     ("[1:v]$S[a];[2:v]$S[b];[3:v]$S[c];[4:v]$S[d];[0:v][a][b][c][d][5:v]concat", "[0:v]$S[a];[1:v]$S[b];[2:v]$S[c];[3:v]$S[d];[4:v]$S[e];[5:v]$S[f];[a][b][c][d][e][f]concat"),
-    ("+faststart ep019_indie.mp4", "+faststart ep019_no_dark.mp4"), ('echo "$W/ep019_indie.mp4"', 'echo "$W/ep019_no_dark.mp4"')])
+    ("+faststart ep019_indie.mp4", "+faststart ep019_exp3.mp4"), ('echo "$W/ep019_indie.mp4"', 'echo "$W/ep019_exp3.mp4"')])
 c = json.loads((D/'cues.json').read_text())+[{"t": 1.02, "sfx": "paper", "gain": -12}, {"t": 2.42, "sfx": "paper2", "gain": -8}, {"t": 3.51, "sfx": "paper2", "gain": -8}]
 (O/'endtext.cjs').write_text((Path(__file__).parent/'endtext.cjs').read_text())
 (O/'cues.json').write_text(json.dumps(sorted(c, key=lambda q: q['t']), indent=0))

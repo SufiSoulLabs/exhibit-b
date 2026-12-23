@@ -1,4 +1,4 @@
-# Experiment 3: six indie styles far from riso (22.12.26)
+# Style samples: six indie styles far from riso (22.12.26)
 
 One moment (the TV and its $65) in six worlds; `six_styles.jpg`, drawn by `stills.py` (run it from a scratch folder).
 Rough stills, not production frames. `anim.py` makes the 5 s moving samples (needs `audio.wav`: ep019 line 6 from 1.56 s
