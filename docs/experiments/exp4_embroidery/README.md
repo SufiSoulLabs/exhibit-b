@@ -11,4 +11,12 @@ say it (owner, 23.12.26).
 - Critic: REVISE (the hook read "$65 interest if paid in full", the opposite of the fact), then SHIP (`reel_1fps.jpg`).
   Left as is: a sparse second as the noir opens (0:27.5). -15.7 LUFS, true peak -2.4, lowest frame SSIM 0.926. The layout
   sweep can't read this renderer. 
-- Owner (23.12.26): "not better than experiment 2. It's not a failure but not good enough." Parked; experiment 2 stays the best.
+- Owner (23.12.26): "not better than experiment 2. It's not a failure but not good enough." Then: "Don't reject embroidery
+  altogether. With more work it can be better." Open, in development; experiment 2 stays the best so far.
+
+## To try next (our reading, not the owner's)
+- Evidence, not decoration: sew things that belong in a case (a coat lining with the terms hidden inside, a name tape, a
+  garment label, a mended tear), so the cloth has a reason to be there.
+- A new layout per scene: he sits in one corner for about 43 of 46 s. Change his size, side and distance.
+- More than blue: a different cloth per act (cream linen, green baize, then black for noir).
+- A physical turn into noir, as strong as experiment 2's page tear: a seam rips open.
