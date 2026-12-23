@@ -18,7 +18,11 @@ say it (owner, 23.12.26).
 - Evidence, not decoration: sew things that belong in a case (a coat lining with the terms hidden inside, a name tape, a
   garment label, a mended tear), so the cloth has a reason to be there.
 - A new layout per scene: he sits in one corner for about 43 of 46 s. Change his size, side and distance.
-- More than blue: a different cloth per act, staying in light (cream linen, green baize, a warm lining).
-- A physical turn, as strong as experiment 2's page tear: a seam rips open. It turns on what is revealed, not on darkness.
+- More than blue: a different cloth per act (cream linen, green baize, a crimson lining, a black one for the dark act).
+- A physical turn, as strong as experiment 2's page tear: a seam rips open.
 
-Owner, 23.12.26: "I think we reduce noir as a contributing design element." So the next version has no dark act by default.
+Owner, later on 23.12.26: "We can do the dark act. The no noir was just a considers for the experiment 2." So the full reel may
+have a dark act.
+
+**Second try, in progress:** `lining/` (11.6 s): the promise is sewn on the outside, the terms are in the lining; the seam rips
+open through "NO INTEREST". A new cloth, layout and side for him in each scene.
