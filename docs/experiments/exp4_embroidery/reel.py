@@ -78,8 +78,8 @@ def label(k):        # a woven garment label: crisp words, folded ends, two rows
 @lru_cache(None)
 def denim():
     r = np.random.default_rng(2); T = r.normal(0, 1, (H, W)).astype(f32); warp = cv2.GaussianBlur(np.hstack([T]*3), (1, 41), 9)[:, W:2*W]; weft = cv2.GaussianBlur(np.hstack([T[::-1]]*3), (31, 1), 7)[:, W:2*W]; tw = np.sin((xx+yy*1.0)*2*np.pi/6)       # period divides 1080, so the cloth runs on from scene to scene
-    k = 1+.085*tw+.13*warp/warp.std()*.5+.10*weft/weft.std()*.5; g = np.hstack([cv2.resize(r.random((9, 5)).astype(f32), (W, H), interpolation=cv2.INTER_CUBIC)]*3); g = blur(g, 60)[:, W:2*W]
-    return np.clip(hx('2A3863')*(k*(.90+.22*g))[..., None]+(.028*(tw > .75)*(warp > 0))[..., None], 0, 1).astype(f32)
+    k = 1+.050*tw+.09*warp/warp.std()*.5+.07*weft/weft.std()*.5; g = np.hstack([cv2.resize(r.random((9, 5)).astype(f32), (W, H), interpolation=cv2.INTER_CUBIC)]*3); g = blur(g, 60)[:, W:2*W]
+    return np.clip(hx('2A3863')*(k*(.90+.22*g))[..., None]+(.014*(tw > .75)*(warp > 0))[..., None], 0, 1).astype(f32)
 def put(im, s, x, y, lo=0., hi=1.1, burn=0., pop=1.):
     """Sew sprite s (top-left x, y) where lo <= order < hi."""
     x, y = int(round(x)), int(round(y)); X0, Y0, X1, Y1 = max(0, x), max(0, y), min(W, x+s.w), min(H, y+s.h)
@@ -117,25 +117,25 @@ def tvs(cx, cy, t0, d, nums):  # the set, then what its tube says: [(t, word, si
     return o+[WD(w, z, c, cx+SCR[0], cy+SCR[1], t, .001, u, .001) for (t, w, z, c), u in zip(nums, e)]
 SLIDE = .44; S = []   # (start, items, noir)
 L1, L2, L3, L4, L5, L6, L7, L8 = (LN[k]['start'] for k in range(1, 9)); OFF, END = 26.72, 43.3; t65a, t65 = at(1, '$65'), at(6, '$65')
-S.append((-1, [LB('stmt', 480, 232), WD('NO', 310, RED, 480, 424, out=4.80, od=.62), WD('INTEREST', 158, CREAM, 480, 656), WD('if paid in full', 82, GOLD, 636, 800, at(1, 'if'), 1.1, needle=True),
+S.append((-1, [LB('stmt', 480, 232), WD('NO', 310, RED, 480, 424, out=4.80, od=.62), WD('INTEREST', 158, CREAM, 480, 656), WD('if paid in full', 82, GOLD, 636, 800, at(1, 'if'), 1.1, out=4.80, od=.62, needle=True), WD('if you fall short', 72, GOLD, 622, 800, at(1, 'short'), .75),
     WD('$65', 310, RED, 480, 424, 5.12, .86, needle=True), LB('cfpb', 640, 912, t65a+.25)], 0))
 S.append((L2, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, at(2, 'new')-.25, .62, [(99, '', 9, RED)])+[LB('t400', 770, 908, at(2, 'card')), LB('t25', 640, 1018, at(2, 'pay'))]
     +[mark(k, CREAM, at(2, 'pay')+.10*(k-1)) for k in range(1, 13)]+[It(lambda v: poly('disc', 84, GREEN, v, -20), 640, 1152, at(2, 'responsible'), .26), It(lambda v: poly('star', 56, GOLD, v, 60), 640, 1152, at(2, 'responsible')+.22, .22)], 0))
-S.append((L3, [LB('noif', 480, 300), WD('paid in full', 142, CREAM, 480, 418, -9), DS(box(82, 338, 884, 502), RED, L3+.05, .5, 7), LB('all', 640, 640, at(3, 'all')), WD('$400', 200, GREEN, 640, 762, at(3, 'all')+.04, .6, needle=True), LB('within', 640, 922, at(3, 'within')), WD('12 months', 104, CREAM, 640, 1024, at(3, '12')-.12, .55), DS([(420, 1108), (862, 1108)], RED, at(3, 'months'), .4, 7)], 0))
+S.append((L3, [LB('noif', 480, 274), WD('paid in full', 142, CREAM, 480, 418, -9), DS(box(62, 318, 896, 512), RED, L3+.05, .5, 7), LB('all', 640, 640, at(3, 'all')), WD('$400', 200, GREEN, 640, 762, at(3, 'all')+.04, .6, needle=True), LB('within', 640, 922, at(3, 'within')), WD('12 months', 104, CREAM, 640, 1024, at(3, '12')-.12, .55), DS([(420, 1108), (862, 1108)], RED, at(3, 'months'), .4, 7)], 0))
 tb, td = at(4, 'back'), at(4, 'bought'); arc = tuple(clock(12-11*u/40, RR+52) for u in range(41))
 S.append((L4, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, -9, .1, [(-9, '12', 100, CREAM)]+[(tb+(td-tb)*k/11, str(12-k), 100, CREAM) for k in range(1, 12)])+[mark(k, CREAM, -9) for k in range(1, 13)]
     +[mark(12-k, RED, tb+(td-tb)*k/11, .06) for k in range(12)]+[DS(arc, RED, tb-.1, td-tb+.12, 8, 30, 10, needle=True), LB('left', 640, 980, at(4, 'unpaid')), LB('day1', 640, 1142, td)], 0))
 bal = [400-25*k for k in range(12)]; cum = [round(65*sum(bal[:k+1])/sum(bal)) for k in range(12)]; c0, c1 = at(5, 'year'), at(5, 'owed'); ct = [c0+(c1-c0)*k/11 for k in range(12)]
 S.append((L5, [It(lambda v: poly('disc', 224, GOLD, v), CX, CY)]+tvs(CX, CY-8, -9, .1, [(-9, '0', 100, CREAM)]+[(ct[k], str(k+1), 100, CREAM) for k in range(12)])+[mark(k, CREAM, -9) for k in range(1, 13)]+[mark(k+1, RED, ct[k], .08) for k in range(12)]
-    +[WD(f'${c}', 150, RED, 640, 984, ct[k], .001, ct[k+1] if k < 11 else 9e9, .01) for k, c in enumerate(cum)]+[LB('rec', 640, 1118, L5+.1, c1), LB('nyc', 640, 1098, c1), LB('sofar', 640, 1194, at(5, 'patient'))], 0))
-S.append((OFF, [LB('cfpb', 640, 262, at(6, "regulator's"), at(6, 'a')+.2), LB('over', 640, 262, at(6, 'a')+.2), WD('$100', 130, CREAM, 640, 366, at(6, '$100')-.12, .5), WD('$65', 300, RED, 604, 600, t65-.62, .74, needle=True), LB('back', 640, 822, t65+.1), DS(box(308, 468, 896, 730), GOLD, at(6, "year's")-.05, .6, 7)]
-    +[It(lambda v, k=k: dashes(((452+k*35, 906), (452+k*35, 956)), RED, v, 200, 10, 11), 0, 0, at(6, 'whole')+.075*k, .06) for k in range(12)]+[LB('terms', 640, 1040, at(6, 'example')-.1)], 1))
+    +[WD(f'${c}', 150, RED, 640, 984, ct[k], .001, ct[k+1] if k < 11 else 9e9, .01) for k, c in enumerate(cum)]+[LB('rec', 640, 1118, L5+.1, c1), LB('nyc', 640, 1106, c1, at(5, 'patient')), LB('sofar', 640, 1138, at(5, 'patient'))], 0))
+S.append((OFF, [LB('over', 640, 262, at(6, 'a')+.2), WD('$100', 130, CREAM, 640, 366, at(6, '$100')-.12, .5), WD('$65', 300, RED, 604, 600, t65-.62, .74, needle=True), LB('back', 640, 822, t65+.1), DS(box(308, 468, 896, 730), GOLD, at(6, "year's")-.05, .6, 7)]
+    +[It(lambda v, k=k: dashes(((452+k*35, 906), (452+k*35, 956)), RED, v, 200, 10, 11), 0, 0, at(6, 'whole')+.075*k, .06) for k in range(12)]+[LB('terms', 640, 1040, L6+.05)], 1))
 B0, B1 = at(7, 'loan')+.10, at(7, 'loan')+1.18; tt = at(7, 'timer'); KX, KY, KR = 650, 930, 150
-S.append((L7, [WD('A free loan.', 146, CREAM, 480, 420, at(7, 'never')-.1, .75, needle=True, it=True, out=B0, od=B1-B0), WD('Interest', 176, RED, 480, 400, at(7, 'interest')+.12, .5, it=True), WD('on a timer.', 146, RED, 480, 580, at(7, 'on')-.12, .55, it=True), It(lambda v: poly('disc', KR-32, GOLD, v), KX, KY)]
+S.append((L7, [WD('A free loan.', 146, CREAM, 480, 420, at(7, 'never')-.1, .75, needle=True, it=True, out=B0, od=B1-B0), WD('Interest', 176, RED, 480, 400, B1+.02, .45, it=True), WD('on a timer.', 146, RED, 480, 580, at(7, 'on')-.12, .55, it=True), It(lambda v: poly('disc', KR-32, GOLD, v), KX, KY)]
     +[mark(k, CREAM, -9, .1, KR-16, KR+14, KX, KY, 9) for k in range(1, 13)]+[mark(k, RED, at(7, 'it')+(tt-at(7, 'it'))*k/12, .06, KR-16, KR+14, KX, KY, 9) for k in range(1, 13)], 1))
 te, tm, to = at(8, 'early'), at(8, 'minimum'), at(8, 'otherwise')
-S.append((L8, [LB('ends', 480, 290), WD('Month 12', 170, CREAM, 480, 410), DS(box(82, 322, 882, 506), RED, at(8, 'end'), .5, 7), LB('bal', 640, 640), WD('$100', 190, CREAM, 640, 762, out=at(8, 'all'), od=.42), WD('$0', 190, GREEN, 640, 762, te-.1, .4, needle=True),
-    LB('min', 640, 924, at(8, 'not')), LB('few', 640, 996, tm), WD('$65', 170, RED, 640, 1130, to, 1.3, needle=True)], 0))
+S.append((L8, [LB('ends', 480, 262), WD('Month 12', 170, CREAM, 480, 410), DS(box(62, 306, 896, 512), RED, at(8, 'end'), .5, 7), LB('bal', 640, 640), WD('$100', 190, CREAM, 640, 762, out=at(8, 'all'), od=.42), WD('$0', 190, GREEN, 640, 762, te-.1, .4, needle=True),
+    LB('min', 652, 960, at(8, 'not')), WD('$65', 170, RED, 640, 1146, to, 1.3, needle=True)], 0))
 S.append((END, [It(lambda v: oval(520, 700, v), 540, 650), WD('EXHIBIT B', 128, RED, 540, 1130, 43.54, .001, bold=1)], 0))
 VERDICT = S[6][1][0]
 
@@ -212,7 +212,7 @@ def scene(i, t, v):
 def burnt(im, t):       # rules S10: the verdict burns to ash, left to right; on cloth it leaves a scorch
     if not (B0 <= t < L8): return
     sp = VERDICT.get(0); x, y = map(int, VERDICT.pos(sp)); u = lin(t, B0, B1); fx = x+(sp.w+120)*u-40; X = xx[y-60:y+sp.h+60, :]; Y = yy[y-60:y+sp.h+60, :]; r = im[y-60:y+sp.h+60, :]; wob = 13*np.sin(Y*.06+2)+8*np.sin(Y*.17+t*9); front = X-(fx+wob)
-    al = np.zeros(X.shape, f32); al[60:60+sp.h, x:x+sp.w] = sp.a; sc = blur(cv2.dilate(al, np.ones((5, 5))), 4)*(front < 0)*(1-.75*ease(t, B1-.2, B1+.4)); r *= 1-.62*sc[..., None]*np.array([.7, .95, 1.1], f32); return sp, al, front, u
+    al = np.zeros(X.shape, f32); al[60:60+sp.h, x:x+sp.w] = sp.a; sc = blur(cv2.dilate(al, np.ones((5, 5))), 4)*(front < 0)*(1-.96*ease(t, B1-.30, B1+.02)); r *= 1-.62*sc[..., None]*np.array([.7, .95, 1.1], f32); return sp, al, front, u
 def flame(im, q, t):
     if not q or q[3] >= 1: return
     sp, al, front, u = q; y = int(VERDICT.pos(sp)[1])-60; a = np.exp(-(front/7)**2)*(blur(al, 5) > .06); f = .85+.15*math.sin(t*31); up = np.zeros_like(a)
@@ -252,7 +252,7 @@ def render(f):
     if z > 1.0005: im = cv2.warpAffine(im, cv2.getRotationMatrix2D((480, 640), 0, z), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     captions(im, t)
     if t > 45.55: im *= 1-lin(t, 45.55, 45.86)
-    im = im+cv2.resize(np.random.default_rng(f).normal(0, .010, (H//2, W//2)).astype(f32), (W, H))[..., None]; return (np.clip(im, 0, 1)*255+.5).astype(np.uint8)
+    im = im+cv2.resize(np.random.default_rng(f).normal(0, .007, (H//2, W//2)).astype(f32), (W, H))[..., None]; return (np.clip(im, 0, 1)*255+.5).astype(np.uint8)
 if __name__ == '__main__':
     cv2.setNumThreads(1)
     if sys.argv[1] == 'still':
