@@ -69,7 +69,7 @@ def words(im, t, dark):
                 p = lin(t, w['t']-.03, w['t']+.12)
                 if p > 0: p = 1-(1-p)**3; x0, x1 = round(w['b'][0]), round(w['b'][2]); over(im, (dcap if dark else cap)(c['i'])[:, x0:x1], x0, 1282+int(18*(1-p)), p)
 def one(t, v):
-    fl = 1.75*lin(t, 0, .1)*math.exp(-max(0, t-.16)*2.6)+.35*math.exp(-max(0, t-.2)*.7)*lin(t, 0, .1); L = LAMP*(.74+.26*ease(t, .1, 1.1))+GL*fl*(.94+.06*math.sin(t*39)); g = gap(t); im = sewn('out', lambda: cloth(LINEN), OUT, t, v, seam)
+    fl = 1.75*lin(t, 0, .1)*math.exp(-max(0, t-.16)*2.6)+.35*math.exp(-max(0, t-.2)*.7)*lin(t, 0, .1); L = LAMP*(.74+.26*ease(t, .1, 1.1))+GL*fl*(.94+.06*math.sin(t*39)); g = gap(t); im = sewn('out', lambda: cloth(LINEN, .45), OUT, t, v, seam)
     im = rip(im, sewn('in', lambda: cloth(SATIN, sat=1), IN, t, v), g, t) if g is not None else im.copy()
     im *= L; him(im, t, B1_, *P1, T1_, L); np.clip(im, 0, 1, im); words(im, t, True); return im
 def two(t, v):

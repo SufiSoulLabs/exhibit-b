@@ -26,3 +26,5 @@ have a dark act.
 
 **Second try, in progress:** `lining/` (11.6 s): the promise is sewn on the outside, the terms are in the lining; the seam rips
 open through "NO INTEREST". A new cloth, layout and side for him in each scene.
+`lining/build.sh` renders it, `lining/lining.jpg` shows before and after the rip. -16.0 LUFS, lowest frame SSIM 0.916. Not judged by
+the owner yet.
