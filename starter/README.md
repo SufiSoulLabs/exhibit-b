@@ -3,7 +3,7 @@
 Voice, captions timed to it, paper / print / cloth, sound, render and checks. No brand in it. Read `docs/handbook.md` first
 for *what* to make; this page is only *how to run it*. Copy this folder into the new project.
 
-**It is for any look, not only paper and cloth.** Those are just the materials already in the box. `scenes.js` is a plain web page: SVG,
+**It is for any look, not only paper and cloth.** Those are examples of how to build a material. `scenes.js` is a plain web page: SVG,
 canvas, photographs, type, film frames, 3D renders all work, as long as the picture depends only on the time `t`. Add your own
 material to `materials.py` or draw it in the scene.
 

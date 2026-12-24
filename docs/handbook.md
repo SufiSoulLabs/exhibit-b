@@ -12,7 +12,8 @@ solved, and experiments *after* that.
 
 > Read `docs/handbook.md` in https://github.com/SufiSoulLabs/exhibit-b and copy its `starter/` folder into this repository. Bring
 > this project up to that quality first, following "Straight to quality". Don't research tools, repositories or methods the
-> handbook already settles. Keep this project's own identity. Then we experiment.
+> handbook already settles. Develop this project's own look (part 5): make your own first six stills before
+> opening Exhibit B's looks, which are worked examples to learn from, not a style to reuse. Then we experiment.
 
 **Straight to quality**
 
@@ -20,7 +21,7 @@ solved, and experiments *after* that.
 |---|---|---|
 | 1. It runs | Copy `starter/`, render its example | The checks say OK |
 | 2. It can speak | Connect the voice, record one line | 2.0–2.4 words a second, and a person likes it |
-| 3. One finished frame | The project's main object, lit, with weight, in its own look | Beside a frame from `docs/reference/` it looks as well made |
+| 3. One finished frame | Find the look first (part 5). Then its main object, lit, with weight | The owner says it is as well made as Exhibit B, and nothing like it |
 | 4. Ten finished seconds | An opening, one turn, one ending, with sound | The checks pass, a fresh critic says ship, the owner likes it on a phone |
 | 5. **This is the floor** | Save that film as the one to beat; write its look down in ten lines | – |
 | 6. Now experiment | Hold the script, voice and timing still; change only the look (part 1, and its ten habits) | The owner's verdict, in their words |
@@ -30,7 +31,7 @@ Don't experiment before step 5: with no floor, nobody can tell a bold idea from 
 **As good as ours, not a copy.** Take the method, the craft and the checks. Its world, colours, type, opening, turn and ending are its
 own: if a choice is there only because ours has it, change it.
 
-1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. The looks · 6. The starter kit · 7. Mistakes
+1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. Developing your own look · 6. The starter kit · 7. Mistakes
 
 ---
 
@@ -45,7 +46,7 @@ own: if a choice is there only because ours has it, change it.
 6. "Not good enough" is not "rejected". Ask what the material is *for* before making it prettier.
 
 **Make the piece**
-1. One rule that explains the whole world. Ours: "he is real; everything he investigates is made."
+1. One rule that explains the whole world, and rules things out (part 5).
 2. A champion to beat: a finished file to compare against at the same beats. Worse anywhere means it does not ship.
 3. Cheap checks first: script alone → stills → first 8 seconds → one full render. Never judge from code: look at frames.
 4. A critic that has not seen your reasoning, starting at "revise" (`docs/critic_prompt.md`). It caught a hook that said
@@ -63,8 +64,8 @@ own: if a choice is there only because ours has it, change it.
 | 5 | **Turn each mistake into one fix for its whole kind,** in code if possible | The layout check now looks every half second, so no late arrival slips past |
 | 6 | **Use a critic who hasn't seen your reasons** | It found the hook that said the opposite of the truth |
 | 7 | **Find the cheapest place to fail:** words, still, 5 seconds, whole film | Most weak ideas died as a still, minutes old |
-| 8 | **Copy how a loved moment works, not how it looks** | The page tear became the seam that rips: same drama, new material |
-| 9 | **Ask what the material is for** before polishing it | Cloth became interesting once the terms were hidden in the lining |
+| 8 | **Copy how a loved moment works, not how it looks** | One dramatic moment was rebuilt in a completely different material and kept its force |
+| 9 | **Ask what the material is for** before polishing it | A pretty material became an idea once it had a job in the story |
 | 10 | **Remove as you add.** A new rule or check retires an old one | The rules stay short enough to be read |
 
 **After every piece, ten minutes:** what did the owner feel, and at which second? What one thing goes in the log? What one check or
@@ -82,23 +83,23 @@ builder's own opinion as a review; rules added "just in case"; calling something
 ## 2. Craft
 
 **Story**
-- One physical piece of evidence per piece; its name is the hook. One headline number, at most three spoken.
-- Play the words to someone who sees no picture: can they say what it is about, what is lost and what to do?
+- One concrete thing at the centre of each piece; its name is the hook. One headline number at most, three spoken.
+- Play the words to someone who sees no picture: can they say what it is about, why it matters and what to remember?
 - Simple voice, detailed screen. The voice says the plain thing; the picture carries the proof.
-- Dry insider. Not a salesman, an alarmist, a coach or a teacher.
+- Give the narrator one character and keep it. Ours is not yours. The usual failures: a salesman, an alarmist, a coach, a teacher.
 - Every number has a source someone actually opened. Two honest numbers: use the smaller. Label examples as examples.
 
 **Picture**
 - The first frame is finished and lit, never a fade from black. One light and one sound land together on it.
 - One idea per scene, about half the frame calm, one lead mover. Something visibly changes at least every 4.5 s.
-- Every shadow agrees on where the light is. Shadows are warm or coloured, never pure black.
+- Decide where the light comes from; every shadow then agrees with it.
 - Weight comes from the shadow: far and soft while lifted, tight and dark on landing.
-- Handmade things move "on twos" (a new pose every second frame). Type that has landed holds still.
-- Each scene grows out of the last one: carry an object across, tear, rip, turn. No crossfades.
-- Use the material's own physics for the turn: paper tears, cloth rips at the seam, ink presses and dries.
-- Show the result, not the tool. Stitches appearing already say "needle"; a wet print already says "stamp".
+- Choose how things move in this world and keep to it (smooth, stepped, heavy, floating). Type that has landed holds still.
+- Each scene grows out of the last one: something carries over or causes the change. A crossfade is usually a missing idea.
+- Use the material's own physics for the big moment: what can only this material do?
+- Show the result, not the tool, when the result already tells it.
 - Change size, side and distance between scenes. One fixed corner for 40 seconds looks static however rich it is.
-- A mascot is shown, not animated, and nothing covers him.
+- If there is a mascot, decide once what it may and may never do.
 
 **The opening (first 3 seconds)**
 - Three things land together on frame 0: a finished, lit picture of the main object, one abrupt event that is both seen and
@@ -108,32 +109,22 @@ builder's own opinion as a review; rules added "just in case"; calling something
 
 **Captions and moving type**
 - 3–4 words at a time, always on the same line of the frame, each word rising a few pixels as it is said, no bounce.
-- One marked word per group, the word that matters. No underlines, no colour-by-colour karaoke.
+- At most one marked word per group, the word that matters.
 - Big moving type is for the opening line or one key phrase: one "lead", one big word, one hit. At most three rows.
 - One display face used only big, one for captions, one plain face for labels. Thin strokes vanish when small.
 
 **Props (generated pictures)**
-- Ask for **one** object, concrete, worn, with one odd detail; then one fixed style sentence, the same for the whole piece.
-  Always add: no text, no floor, no cast shadow, no hands, plain background. Ours is in `starter/kit.py` (`PROP_STYLE`).
+- Ask for **one** concrete object; then one fixed style sentence, written for your look and the same for the whole piece.
+  Always add: no text, no floor, no cast shadow, no hands, plain background.
 - Never ask the generator for something you will draw yourself (a label, a number): you get two.
-- Judge it in the scene, not alone. Re-roll the seed if it is cute, glossy, lettered or from another family than the rest.
+- Judge it in the scene, not alone. Re-roll the seed if it has lettering or belongs to another family than the rest.
   After three seeds, change the plan to suit a good picture.
 - A prop has a job, arrives on its word and does something. If it can only be admired, cut it.
 - The same object in a new state (tipped, shut) is turned or edited from the accepted picture; a new one will not match.
 
-**Making paper, print and cloth** (functions in `starter/materials.py`)
-- *Paper:* a torn edge needs a pale core showing, 5–9 px wide and uneven. Lay sheets 1–3° off straight, overlap them, and let
-  every sheet cast its own shadow.
-- *Print:* one plate per ink, at different angles, 2–6 px out of register. Hold the dark ink back where the bright one prints,
-  or it goes muddy. Dots 9 px apart survive Instagram. Print the parts, never the words that must be read or the light.
-- *Cloth:* quiet weave, big soft folds. The stitches carry the richness: each one a dark edge, a body and a thin highlight.
-  Change stitch direction between areas; that is what reads as thread. Heavy letters sew well, thin ones do not.
-- *The turn:* a tear or rip runs first (about 0.3 s), then opens faster and faster (about 0.4 s). Broken threads or the paper's
-  pale core on both edges. The next scene is already finished underneath.
-
 **Voice (synthetic)**
 - Direct pace before mood. "Brisk and clipped, about 160 words per minute, no dramatic pauses, keep the lines moving" gave 2.5 words
-  a second; "calm, close, falling endings" gave 1.3 and dragged. Aim for 2.0–2.4.
+  a second; "calm, close, falling endings" gave 1.3 and dragged. Aim for 2.0–2.4, then add your narrator's character.
 - Write for the ear: numbers as words, no symbols, no colons, short sentences, one idea each.
 - Too slow: another seed, then fewer words. Do not speed it up by more than 6%. Very short lines come out slowest: join them.
 - Trim the ends, cap pauses at about 0.28 s, level every line (`DSP` in `starter/kit.py`). Then **a person listens**: numbers
@@ -151,7 +142,7 @@ builder's own opinion as a review; rules added "just in case"; calling something
   Instagram's real settings are not public. Fine weave, grain and small dots fail first: make the texture larger or softer.
 - Finish by looking on a real phone, with sound. No check here replaces that.
 
-Longer versions, with sources: `docs/research/reports/` (hooks, motion, document looks), `docs/research/repo-review-2026-12.md`.
+Longer versions, with sources: `docs/research/reports/` (hooks, motion). They were written for Exhibit B: take the evidence, not the look.
 
 ## 3. Tools and models
 
@@ -160,7 +151,7 @@ Longer versions, with sources: `docs/research/reports/` (hooks, motion, document
 | Job | What we use | Licence | Notes |
 |---|---|---|---|
 | Frames, from a web page | Node + Playwright (Chromium), `engine/render.js` | Apache-2.0 | In use. Each frame depends only on the time `t`, so any frame can be redrawn alone |
-| Materials, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for paper and cloth, whole frames or baked pictures; lettering is drawn in the browser |
+| Materials, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for textures and effects, whole frames or baked pictures; lettering is drawn in the browser |
 | Video and sound assembly | ffmpeg | LGPL/GPL | In use; the program's licence does not cover your video |
 | Voice | Qwen3-TTS 1.7B CustomVoice, speaker "Ryan" | Apache-2.0 | In use, on Modal (T4 GPU) |
 | Other voices | Chatterbox | MIT | Installed in the studio, not in a delivered reel |
@@ -169,7 +160,7 @@ Longer versions, with sources: `docs/research/reports/` (hooks, motion, document
 | Rented GPU | Modal, `engine/modal_app.py` | paid service | In use; sleeps when idle. The key stays in the environment, never in a file or chat |
 | Free sounds | `assets/sfx/` | CC0 | In use; sources in `assets/sfx/LICENSES-library.md` |
 | Licensed sounds | Epidemic Sound, through the Higgsfield connector | paid licence | In use. One download per track per delivered version; never committed, reused or fed to AI |
-| Fonts | Fontsource: Bodoni Moda, Libre Caslon Text, IBM Plex Mono, Courier Prime | OFL-1.1 | In use |
+| Fonts | Fontsource (hundreds of open fonts): choose your own | OFL-1.1 | In use |
 | Image to video | Wan2.2 TI2V-5B | Apache-2.0 | Researched, not in a delivered reel |
 | Depth | Depth-Anything-V2 **Small** only | Apache-2.0 | The Large weights are non-commercial |
 
@@ -189,13 +180,13 @@ until it is.
 **Used** = its files or method are in our work. **Ideas** = we read it and took principles. **Tried** = tested, not kept.
 Check the licence again on the day you copy code.
 
-*Making the look*
+*Techniques for a look* (tools, not directions: choose the look first, then see if one helps)
 
 | Repository | Good for | Licence | Us |
 |---|---|---|---|
-| [sevenevesai/riso-windowseat](https://github.com/sevenevesai/riso-windowseat) | Riso in code: one plate per ink, dots that don't swim. The best first read for print looks | MIT; some samples have their own terms | Ideas |
+| [sevenevesai/riso-windowseat](https://github.com/sevenevesai/riso-windowseat) | Riso in code: one plate per ink, dots that don't swim. Clear about method | MIT; some samples have their own terms | Ideas |
 | [polgarp/collage-design](https://github.com/polgarp/collage-design) | Collage from real archive scans, with a licence log | Apache-2.0; each scan has its own terms | Ideas |
-| [paper-design/shaders](https://github.com/paper-design/shaders) | Paper fibre, folds, halftone, grain | Apache-2.0 | Tried: paper good, halftone too harsh |
+| [paper-design/shaders](https://github.com/paper-design/shaders) | Paper fibre, folds, halftone, grain | Apache-2.0 | Tried |
 | [cloveric/claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) | 83 drawing styles in code: linocut, letterpress, ink | MIT | Ideas |
 | [yanliudesign/mono-color-skill](https://github.com/yanliudesign/mono-color-skill) | One- and two-ink page design | MIT for code; not its example images | Ideas |
 | [JanLohse/spectral_film_lut](https://github.com/JanLohse/spectral_film_lut) | Film-stock colour | MIT | Ideas |
@@ -233,35 +224,47 @@ Could not be opened, so unknown: `YIAN6557/eian-riso-broll`.
 **How to search:** the index first, then `gh api search/repositories`. Read the code and the licence file, not the star count or
 the README's promises. Try one still in your own material before adopting anything.
 
-## 5. The looks
+## 5. Developing your own look
 
-| Look | Where it stands (owner) | How it is made | Folder |
-|---|---|---|---|
-| Noir desk, painted props | The house look; champions ep002 v5 and ep005 v17 | Browser engine: one desk, one lamp, painted props | `engine/`, `docs/brand.md` |
-| Real bust, printed world | "The best experiment so far" | One plate per ink; clear the dark ink under bright objects; torn paper; a page tear as the turn | `exp2_real_bust_printed_world/` |
-| The same, without a dark act | "I don't know if it's better than experiment 2" | The page tears onto red; a block print presses the end mark | `exp3_no_dark/` |
-| Embroidery | "Not good enough" yet; "with more work it can be better" | Satin stitches as lit threads over woven cloth; second try: the terms hidden in the lining, a seam rips | `exp4_embroidery/` |
-| Half noir, half two-ink | Parked, no verdict | A filter over the finished film. It tints flame, lamp and text too: ink the parts, not the frame | `exp1_half_indie/` |
-| Sun print | Liked as a sample | Not built yet | `style_samples/` |
-| Polish poster | Maybe | Not built yet | `style_samples/` |
-| Shadow puppets, liquid light, scratched film | Not liked | – | `style_samples/` |
+**Your look has to grow out of your project (owner, 24.12.26).** Ours is here too, as worked examples of how a look develops, but in
+this order: make your own first six stills (steps 1–4), *then* open ours. Seen first, it quietly becomes yours.
 
-Folders are under `docs/experiments/`. Films to watch: `docs/reference/`.
+1. **Start from the subject, not from a style.** What is this world made of? What would its people touch, use, keep, break?
+2. **Look away from reels.** Film, print, theatre, instruments, signs, craft, science. Collect ten pictures and write down what each
+   one *does* to you, not what it looks like.
+3. **Write one rule** that decides what belongs in this world and what does not. If it doesn't rule anything out, it is too weak.
+4. **Make six stills of one moment,** as far apart as you can: different materials, light, colour, distance. Not six versions of one idea.
+   Drop the first idea if it is the one anyone would have.
+5. **Let the owner choose** (like, maybe, no). Ask what they noticed first. Their reasons are the beginning of the taste of this project:
+   write them down in their words.
+6. **Find its turn:** the one big moment only this material can do. That is what people will remember.
+7. **Test it moving,** then on one whole piece. Then write ten lines: the rule, colours, type, light, how things move, the opening,
+   the turn, the ending, what is never allowed, and what is still open.
 
-**What the choices so far have in common:** made by hand, physical, calm, a little dry. One real thing in a made world.
-No mechanism shown when the result already tells it. Drama from one well-prepared moment, not from many effects.
+**Then learn from ours:** [`docs/experiments/README.md`](experiments/README.md) has every look we tried, what the owner said and how it is
+made; the films are in `docs/reference/`. For each one ask three things:
+- *What made it move forward?* One real thing in a made world came from a single question: should the mascot or the prop be real?
+- *What was missing when it failed?* Usually a reason for the material, not polish.
+- *What would the same idea be in our world?* Take the move, change the material. Then make the experiment that answers it.
+
+**Next experiments, when you are stuck:** swap the material and keep the scene · keep the material and swap the light · make the opposite
+of the version they liked · remove the most beautiful part and see what holds · let the ending come first · give the big moment to
+the quietest object. One change each time, five seconds each, then the owner's verdict.
+
+**Signs it isn't yours yet:** it could belong to any account; it looks like the tool that made it; it is a style laid over the picture
+instead of a reason for it; it looks like Exhibit B.
 
 ## 6. The starter kit
 
-**Copy [`starter/`](../starter/README.md).** It makes a checked video on day one: voice, timed captions, paper, print and cloth,
-drops and tears, sound, render, Instagram check. It has no brand in it. For anything more:
+**Copy [`starter/`](../starter/README.md).** It makes a checked video on day one: voice, timed captions, motion
+helpers, sound, render, Instagram check. It has no brand in it. The paper, print and cloth in `materials.py` are examples of how to build a
+material, not a suggestion. For anything more:
 
 | Also useful | For | Know first |
 |---|---|---|
 | `engine/modal_app.py` | Your own voice and prop studio | Needs your own Modal account and key |
 | `docs/critic_prompt.md`, `.claude/agents/critic.md` | An independent critic | Replace the brand and the champion |
 | `docs/rules.yaml` | The shape of a rule list: rule, why, who catches it | Copy the shape, not our rules |
-| `docs/experiments/exp4_embroidery/lining/` | A seam that rips, with folds and broken threads | Written for one episode |
 | `assets/sfx/` and its licence files | CC0 sounds | Keep the licence files with them; `LICENSES.md` says which are ours |
 
 **Leave behind:** the bust, EXHIBIT B marks, noir palette and script shape (they are this show's identity), the music
@@ -277,8 +280,8 @@ actually happened.
 - **Too many numbers:** scripts that looked precise could not be followed by ear.
 - **Year-one price × 20 years:** a sum built on an assumption nobody stated.
 - **A filter over everything** killed the flame, the lamp and the captions.
-- **Texture too fine** for Instagram: the linen scored 0.875 until it was softened, then 0.916.
-- **Decoration mistaken for an idea:** the first embroidery was pretty, but the cloth had no reason to be there.
+- **Texture too fine** for Instagram: one background scored 0.875 until it was softened, then 0.916.
+- **Decoration mistaken for an idea:** one whole film was pretty, but its material had no reason to be there.
 - **A bug visible in the stills, but missed** because nobody looked at each one.
 - **Private or licensed files in a public repository:** deleting them later does not remove them from the history.
 - **Three full renders where one would do:** settle it on stills first.
@@ -288,5 +291,5 @@ actually happened.
 **Exhibit B's own files:** runbook `.claude/skills/exhibit-b-reel/`, brand `docs/brand.md`, rules `docs/rules.yaml`, history
 `docs/log.md`, running it elsewhere `docs/portability.md`.
 
-**Keeping this current:** when a look gets a verdict, a tool is adopted or dropped, or a mistake teaches something that
+**Keeping this current:** when a tool is adopted or dropped, or a mistake teaches something that
 transfers, change the line here in the same commit. Replace lines; do not pile them up.

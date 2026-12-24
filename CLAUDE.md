@@ -9,8 +9,9 @@ Checks (each prints only problems):
 - `python3 engine/qc.py episodes/epNNN/build/reel.mp4`: the delivery gate (loudness, IG re-encode, layout sweep).
 
 Where things live:
-- Handbook: `docs/handbook.md` (what transfers to any project: working method, craft, tools, repos with licences, looks
-  tried, mistakes) and `starter/` (a blank reel kit, no brand in it). Read it before a new look or a new project; keep it current in the same commit.
+- Handbook: `docs/handbook.md` (what transfers to any project: working method, craft, tools, repos with licences,
+  developing a look, mistakes) and `starter/` (a blank reel kit). Our own looks: `docs/experiments/README.md`. Read the
+  handbook before a new look or a new project; keep both current in the same commit.
 - Rules: `docs/rules.yaml` (every rule, why, who catches a breach). Change a rule there first, then the prose; retire,
   never delete. Rules checked only by `owner` are the next to turn into code.
 - Open work: GitHub Issues, labelled `now`, `next`, `later` (`gh api repos/SufiSoulLabs/exhibit-b/issues`). Close an
