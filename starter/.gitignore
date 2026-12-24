@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+build/
+vo/raw/
+*.mp4
+example/assets/
+example/vo/

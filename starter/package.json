@@ -1,0 +1,9 @@
+{
+  "name": "reel-starter",
+  "private": true,
+  "description": "A blank vertical reel: voice, captions, sound, render and checks",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0"
+  }
+}

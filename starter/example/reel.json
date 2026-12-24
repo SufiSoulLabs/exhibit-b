@@ -1,0 +1,12 @@
+{
+  "title": "Blank example: replace everything",
+  "fonts": ["newsreader/700.css", "newsreader/700-italic.css", "ibm-plex-mono/600.css"],
+  "voice": {"speaker": "Ryan", "instruct": "A dry, deadpan narrator, slightly amused. Brisk and clipped, about 160 words per minute, never excited, never salesy. Clean consonants. No dramatic pauses; keep the lines moving."},
+  "captions": {"font": "700 58px Newsreader, serif", "color": "#1B1B1B", "mark": "#C62828", "y": 1240},
+  "lead_in": 0.3, "tail": 1.0,
+  "lines": [
+    {"spoken": "This is a stitched word, on cloth.", "caption": "This is a *stitched* word, on cloth."},
+    {"spoken": "And this is paper, underneath.", "caption": "And this is *paper,* underneath."}
+  ],
+  "sounds": []
+}

@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8">
+<style>
+  *{margin:0;box-sizing:border-box} body{background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+  .scene,.half{position:absolute;inset:0;overflow:hidden} .el{position:absolute;transform-origin:50% 50%}
+  #cap{position:absolute;left:64px;width:824px;text-align:center;line-height:1.25}
+  #cap span{display:inline-block;margin:0 .13em;will-change:transform} #cap .hl{padding:0 .16em}
+</style>
+<div id="stage"></div>
+<script>
+// The kit. A frame is a pure function of the time t: no timers, no CSS animation, no Math.random.
+const stage = document.getElementById('stage'), K = {}, SC = [];
+K.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+K.lin = (t, a, b) => K.clamp((t - a) / (b - a));                          // 0..1 between a and b
+K.out = (t, a, b) => 1 - (1 - K.lin(t, a, b)) ** 3;                       // arrivals: fast, then settle
+K.inout = (t, a, b) => { const u = K.lin(t, a, b); return u * u * (3 - 2 * u); };   // camera
+K.twos = t => Math.floor(t * 15 + 1e-6) / 15;                             // handmade things change every 2nd frame
+K.rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+// when a word is said: K.at(2, 'rain') = start of "rain..." in line 2; third argument for its 2nd, 3rd... use
+K.at = (line, word, n = 0) => { const w = TL.lines[line - 1].words.filter(w => w.text.toLowerCase().replace(/^\W+/, '').startsWith(word.toLowerCase()));
+  if (!w[n]) throw new Error(`K.at: line ${line} never says "${word}"`); return w[n].start; };
+K.line = n => TL.lines[n - 1];
+
+// el(root, {src | text | html, x, y, w, h, rot, css, read}): one thing. x, y = top left. read: true if it must be readable
+K.el = (root, o) => { const e = document.createElement(o.src ? 'img' : 'div'); e.className = 'el'; if (o.src) e.src = 'project/' + o.src;
+  if (o.text != null) e.textContent = o.text; if (o.html) e.innerHTML = o.html; e.style.cssText += `;left:${o.x || 0}px;top:${o.y || 0}px;${o.w ? `width:${o.w}px;` : ''}${o.h ? `height:${o.h}px;` : ''}${o.css || ''}`;
+  if (o.read) e.dataset.read = o.text || o.src || '1'; e.rot = o.rot || 0; e.style.transform = `rotate(${e.rot}deg)`; root.append(e); return e; };
+// weight comes from the shadow: h = height above the table (0 lying, 1 held up)
+K.lift = (e, h, shade = '60,42,24') => { e.style.filter = `drop-shadow(${2 + 3 * h}px ${3 + 5 * h}px ${2 + 5 * h}px rgba(${shade},${(.42 - .2 * h).toFixed(3)})) drop-shadow(${6 + 38 * h}px ${10 + 60 * h}px ${10 + 26 * h}px rgba(${shade},${(.34 - .16 * h).toFixed(3)}))`;
+  e.style.transform = `translateY(${-70 * h}px) rotate(${e.rot + 5 * h}deg) scale(${1 + .26 * h})`; };
+// drop(e, t, t0): paper let go above the table; it touches down at t0, on its word
+K.drop = (e, t, t0, d = .24) => { const q = K.twos(t), p = (q - t0 + d) / d; e.style.visibility = p < 0 ? 'hidden' : 'visible'; if (p < 0) return;
+  let h = 1 - Math.min(p, 1) ** 1.7; const u = (q - t0) / .2; if (u > 0 && u < 1) h = .055 * Math.sin(Math.PI * u); K.lift(e, h); };
+K.show = (e, on) => { e.style.visibility = on ? 'visible' : 'hidden'; };
+K.wipe = (e, p) => { e.style.clipPath = `inset(-60px ${100 - 100 * p}% -60px -60px)`; if (p >= 1) e.style.clipPath = 'none'; if (p <= 0) e.style.clipPath = 'inset(0 100% 0 0)'; };   // drawn left to right
+K.camera = (root, z, cx = 540, cy = 800) => { root.style.transformOrigin = `${cx}px ${cy}px`; root.style.transform = `scale(${z})`; };
+// seq(root, ['a_00.png', ...], o): frames of one thing; call the result with 0..1 (0 = nothing yet)
+K.seq = (root, files, o) => { const es = files.map(f => K.el(root, { ...o, src: f })); es.forEach(e => K.lift(e, 0)); return p => { const k = Math.ceil(p * files.length - 1e-6) - 1; es.forEach((e, i) => K.show(e, i === k)); }; };
+
+// scene(start, end, build, {leave}): build(root) makes the elements once and returns update(t).
+// leave: {how: 'tear' | 'cut', d: .65, edge: 'FFFDF6'}: the page tears down the middle and the next scene is under it.
+K.scene = (start, end, build, o = {}) => { const s = { start, end, d: 0, ...o }; if (o.leave && o.leave.how === 'tear') s.d = o.leave.d || .65;
+  const mk = () => { const r = document.createElement('div'); r.className = 'scene'; stage.append(r); return { r, up: build(r) || (() => {}) }; };
+  s.a = mk(); if (s.d) { s.b = mk(); s.halves = [s.a, s.b].map(p => { const h = document.createElement('div'); h.className = 'half'; stage.append(h);
+      const rim = document.createElement('div'), body = document.createElement('div'); rim.className = body.className = 'half'; rim.style.background = '#' + (o.leave.edge || 'FFFDF6'); body.append(p.r); h.append(rim, body); return { h, rim, body }; });
+    const R = K.rng(SC.length + 7); let v = 0; s.path = []; for (let y = -20; y <= 1960; y += 14) { v = v * .93 + (R() - .5) * 26; s.path.push([540 + v + (R() - .5) * 7, y]); } }
+  SC.push(s); };
+function tear(s, t) { const k = K.lin(K.twos(t), s.end - s.d, s.end), run = K.clamp(k / .45), open = K.clamp((k - .22) / .78) ** 2, yT = -20 + 2000 * run;
+  s.halves.forEach(({ h, rim, body }, i) => { const sg = i ? 1 : -1, on = k > 0; h.style.display = !on && i ? 'none' : ''; if (!on) { h.style.transform = h.style.filter = body.style.clipPath = ''; rim.style.display = 'none'; return; }
+    rim.style.display = ''; const poly = off => { const g = s.path.map(([x, y]) => [y < yT ? x + sg * (3 + off) : x, y]); return `polygon(${[...g, [i ? 1200 : -120, 1960], [i ? 1200 : -120, -20]].map(p => p.map(v => v.toFixed(1)).join('px ') + 'px').join(',')})`; };
+    rim.style.clipPath = poly(0); body.style.clipPath = poly(9); h.style.transformOrigin = i ? '1080px 1920px' : '0 1920px'; h.style.transform = `translateX(${sg * 760 * open}px) rotate(${sg * 9 * open}deg)`; h.style.filter = `drop-shadow(${sg * -4}px 10px ${10 + 24 * open}px rgba(30,18,8,${(.5 * K.clamp(open * 12)).toFixed(3)}))`; }); }
+
+let capEl; function captions(t) { const C = REEL.captions || {}; if (C.off) return; if (!capEl) { capEl = document.createElement('div'); capEl.id = 'cap'; stage.append(capEl); }
+  capEl.style.cssText = `top:${C.y || 1240}px;font:${C.font || "700 58px Newsreader, serif"};color:${C.color || '#1B1B1B'};z-index:50`;
+  const c = TL.lines.flatMap(l => l.chunks).find(c => t >= c.start - .03 && t < c.end); capEl.innerHTML = ''; if (!c) return;
+  for (const w of c.words) { const p = K.out(t, w.start - .03, w.start + .12), s = document.createElement('span'); s.textContent = w.text; s.style.opacity = p; s.style.transform = `translateY(${18 * (1 - p)}px)`;
+    if (w.hl) { s.className = 'hl'; s.style.background = C.mark || '#C62828'; s.style.color = C.markColor || '#FFF8EA'; } capEl.append(s); } capEl.dataset.read = 'caption'; }
+
+window.renderAt = t => { K.now = t; SC.forEach((s, i) => { const on = t >= s.start - 1e-6 && t < s.end - 1e-6, prev = SC[i - 1], under = prev && prev.d && t >= prev.end - prev.d && t < s.start;
+    const box = s.halves ? s.halves.map(h => h.h) : [s.a.r]; box.forEach(b => { b.style.display = on || under ? '' : 'none'; b.style.zIndex = 40 - i; });
+    if (!on && !under) return; const tt = Math.max(t, s.start); s.a.up(tt); if (s.d) { if (t >= s.end - s.d) s.b.up(tt); tear(s, t); } }); captions(t); };
+
+// what is meant to be read (read: true, and the captions): inside the safe box, big enough, not cut or overlapping
+window.audit = () => { const twin = SC.filter(s => s.b).flatMap(s => K.now >= s.end - s.d ? [s.a.r, s.b.r] : [s.b.r])   /* the second half, and a page that is being torn away */
+   , out = [], vis = [...stage.querySelectorAll('[data-read]')].filter(e => { if (twin.some(r => r.contains(e))) return false; for (let p = e; p !== stage; p = p.parentElement) { const s = getComputedStyle(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity < .05) return false; } return true; });
+  const B = vis.map(e => { const r = document.createRange(); r.selectNodeContents(e); const b = e.tagName === 'IMG' || !e.textContent ? e.getBoundingClientRect() : r.getBoundingClientRect(); return { n: e.dataset.read, e, b }; }).filter(q => q.b.width > 1);
+  for (const { n, e, b } of B) { if (b.left < 63 || b.right > 889 || b.top < 269 || b.bottom > 1376) out.push(`"${n}" leaves the safe box (${[b.left, b.top, b.right, b.bottom].map(Math.round)}; allowed 64,270,888,1375)`);
+    if (e.tagName !== 'IMG' && parseFloat(getComputedStyle(e).fontSize) < 19) out.push(`"${n}" is under 19 px`); }
+  B.forEach((a, i) => B.slice(i + 1).forEach(c => { if (Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left) > 4 && Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top) > 4 && !a.e.contains(c.e) && !c.e.contains(a.e)) out.push(`"${a.n}" overlaps "${c.n}"`); }));
+  for (const i of document.images) if (i.complete && !i.naturalWidth) out.push('missing picture ' + i.getAttribute('src')); return [...new Set(out)]; };
+</script>

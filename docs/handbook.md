@@ -8,10 +8,17 @@ terms were not (their sites are blocked from our cloud).
 **To start a new project,** paste this into a new session:
 
 > Read `docs/handbook.md` in https://github.com/SufiSoulLabs/exhibit-b and use it as the floor for a new project: <one
-> line on what it is>. Follow part 1, take tools from part 3, and copy only what part 6 lists. Before building, tell me
-> which parts you are using and which you are leaving out.
+> line on what it is>. Copy its `starter/` folder as the working kit. Follow part 1, take tools from part 3. Before building,
+> tell me which parts you are using and which you are leaving out.
 
-1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. The looks · 6. What to copy · 7. Mistakes
+**Same level, never the same look (owner, 24.12.26).** A new project should be as good as ours and unmistakably itself.
+- *Take the level:* the method, the craft, the checks, the patience. Watch `docs/reference/` to see how finished, lit, weighted
+  and well timed a frame has to be. Put your stills beside ours and ask only "is it as well made?"
+- *Make your own:* the world and its one rule, the narrator, colours, typefaces, the opening ritual, the turn, the last two
+  seconds. Name each one in a line before the first still. If a choice is there because ours has it, change it.
+- *Test both:* a fresh critic scores the craft against ours, then says what it reminds them of. "Exhibit B" is a fail.
+
+1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. The looks · 6. The starter kit · 7. Mistakes
 
 ---
 
@@ -61,6 +68,45 @@ terms were not (their sites are blocked from our cloud).
 - Change size, side and distance between scenes. One fixed corner for 40 seconds looks static however rich it is.
 - A mascot is shown, not animated, and nothing covers him.
 
+**The opening (first 3 seconds)**
+- Three things land together on frame 0: a finished, lit picture of the main object, one abrupt event that is both seen and
+  heard, and a first line that names that object and opens one small question.
+- First words by about 1 s at the latest. If something big happens first, let it finish before the voice.
+- Watch it muted at phone size: is the question clear? Then look at every frame of the first 3 seconds, at 10–15 a second.
+
+**Captions and moving type**
+- 3–4 words at a time, always on the same line of the frame, each word rising a few pixels as it is said, no bounce.
+- One marked word per group, the word that matters. No underlines, no colour-by-colour karaoke.
+- Big moving type is for the opening line or one key phrase: one "lead", one big word, one hit. At most three rows.
+- One display face used only big, one for captions, one plain face for labels. Thin strokes vanish when small.
+
+**Props (generated pictures)**
+- Ask for **one** object, concrete, worn, with one odd detail; then one fixed style sentence, the same for the whole piece.
+  Always add: no text, no floor, no cast shadow, no hands, plain background. Ours is in `starter/kit.py` (`PROP_STYLE`).
+- Never ask the generator for something you will draw yourself (a label, a number): you get two.
+- Judge it in the scene, not alone. Re-roll the seed if it is cute, glossy, lettered or from another family than the rest.
+  After three seeds, change the plan to suit a good picture.
+- A prop has a job, arrives on its word and does something. If it can only be admired, cut it.
+- The same object in a new state (tipped, shut) is turned or edited from the accepted picture; a new one will not match.
+
+**Making paper, print and cloth** (functions in `starter/materials.py`)
+- *Paper:* a torn edge needs a pale core showing, 5–9 px wide and uneven. Lay sheets 1–3° off straight, overlap them, and let
+  every sheet cast its own shadow.
+- *Print:* one plate per ink, at different angles, 2–6 px out of register. Hold the dark ink back where the bright one prints,
+  or it goes muddy. Dots 9 px apart survive Instagram. Print the parts, never the words that must be read or the light.
+- *Cloth:* quiet weave, big soft folds. The stitches carry the richness: each one a dark edge, a body and a thin highlight.
+  Change stitch direction between areas; that is what reads as thread. Heavy letters sew well, thin ones do not.
+- *The turn:* a tear or rip runs first (about 0.3 s), then opens faster and faster (about 0.4 s). Broken threads or the paper's
+  pale core on both edges. The next scene is already finished underneath.
+
+**Voice (synthetic)**
+- Direct pace before mood. "Brisk and clipped, about 160 words per minute, no dramatic pauses, keep the lines moving" gave 2.5 words
+  a second; "calm, close, falling endings" gave 1.3 and dragged. Aim for 2.0–2.4.
+- Write for the ear: numbers as words, no symbols, no colons, short sentences, one idea each.
+- Too slow: another seed, then fewer words. Do not speed it up by more than 6%. Very short lines come out slowest: join them.
+- Trim the ends, cap pauses at about 0.28 s, level every line (`DSP` in `starter/kit.py`). Then **a person listens**: numbers
+  can measure pace, not acting.
+
 **Sound**
 - Recorded sounds beat synthesised ones. One to three chosen hits matter more than a sound on every move.
 - Clear the music just before the biggest hit. Avoid room-tone beds: they sound like static on a phone.
@@ -82,7 +128,7 @@ Longer versions, with sources: `docs/research/reports/` (hooks, motion, document
 | Job | What we use | Licence | Notes |
 |---|---|---|---|
 | Frames, from a web page | Node + Playwright (Chromium), `engine/render.js` | Apache-2.0 | In use. Each frame depends only on the time `t`, so any frame can be redrawn alone |
-| Frames, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for paper and cloth. Easier for material effects; lettering is drawn in the browser |
+| Materials, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for paper and cloth, whole frames or baked pictures; lettering is drawn in the browser |
 | Video and sound assembly | ffmpeg | LGPL/GPL | In use; the program's licence does not cover your video |
 | Voice | Qwen3-TTS 1.7B CustomVoice, speaker "Ryan" | Apache-2.0 | In use, on Modal (T4 GPU) |
 | Other voices | Chatterbox | MIT | Installed in the studio, not in a delivered reel |
@@ -173,17 +219,18 @@ Folders are under `docs/experiments/`. Films to watch: `docs/reference/`.
 **What the choices so far have in common:** made by hand, physical, calm, a little dry. One real thing in a made world.
 No mechanism shown when the result already tells it. Drama from one well-prepared moment, not from many effects.
 
-## 6. What to copy into a new project
+## 6. The starter kit
 
-| Take | For | Know first |
+**Copy [`starter/`](../starter/README.md).** It makes a checked video on day one: voice, timed captions, paper, print and cloth,
+drops and tears, sound, render, Instagram check. It has no brand in it. For anything more:
+
+| Also useful | For | Know first |
 |---|---|---|
-| `engine/contact.py` | A sheet of frames from any video | Works as it is |
-| `engine/qc.py` | Loudness, peaks, Instagram re-encode | Also expects our layout report (`audit_full.json`); without it, it fails: drop that part |
-| `engine/modal_app.py`, `engine/studio.py` | Your own voice and prop studio | Needs your own Modal account and key; the client expects our `episodes/` folders |
+| `engine/modal_app.py` | Your own voice and prop studio | Needs your own Modal account and key |
 | `docs/critic_prompt.md`, `.claude/agents/critic.md` | An independent critic | Replace the brand and the champion |
 | `docs/rules.yaml` | The shape of a rule list: rule, why, who catches it | Copy the shape, not our rules |
-| `docs/experiments/exp2_…`, `exp4_…/lining/` | Paper and cloth in Python | Scenes are placed by hand for one episode; borrow the drawing functions |
-| `assets/sfx/` and its licence files | CC0 sounds | Keep the licence files with them |
+| `docs/experiments/exp4_embroidery/lining/` | A seam that rips, with folds and broken threads | Written for one episode |
+| `assets/sfx/` and its licence files | CC0 sounds | Keep the licence files with them; `LICENSES.md` says which are ours |
 
 **Leave behind:** the bust, EXHIBIT B marks, noir palette and script shape (they are this show's identity), the music
 beds (see part 3), and every licensed sound.
