@@ -23,7 +23,7 @@ solved, and experiments *after* that.
 | 3. One finished frame | The project's main object, lit, with weight, in its own look | Beside a frame from `docs/reference/` it looks as well made |
 | 4. Ten finished seconds | An opening, one turn, one ending, with sound | The checks pass, a fresh critic says ship, the owner likes it on a phone |
 | 5. **This is the floor** | Save that film as the one to beat; write its look down in ten lines | – |
-| 6. Now experiment | Hold the script, voice and timing still; change only the look (part 1) | The owner's verdict, in their words |
+| 6. Now experiment | Hold the script, voice and timing still; change only the look (part 1, and its ten habits) | The owner's verdict, in their words |
 
 Don't experiment before step 5: with no floor, nobody can tell a bold idea from an unfinished one.
 
@@ -52,11 +52,31 @@ own: if a choice is there only because ours has it, change it.
    the opposite of the truth. The builder's own opinion is not a review.
 5. Measure how something they love does it before changing anything to answer "it doesn't feel right".
 
+**Evolve fast: the ten habits that paid most, best first**
+
+| | Habit | What it did for us |
+|---|---|---|
+| 1 | **Show, don't describe.** Put pictures or 5 seconds of film in front of the owner early; ask for like, maybe or no | Six styles were judged in one sitting; a plan in words would have taken days |
+| 2 | **Change one thing, hold the rest still** | One script and one voice across four experiments: every verdict was about the look |
+| 3 | **Keep a floor and a best so far,** as files anyone can play | "Is it better than experiment 2?" can be answered in seconds |
+| 4 | **Save the owner's exact words,** and how far they reach | "Less noir" was meant for one experiment; we had spread it to all of them |
+| 5 | **Turn each mistake into one fix for its whole kind,** in code if possible | The layout check now looks every half second, so no late arrival slips past |
+| 6 | **Use a critic who hasn't seen your reasons** | It found the hook that said the opposite of the truth |
+| 7 | **Find the cheapest place to fail:** words, still, 5 seconds, whole film | Most weak ideas died as a still, minutes old |
+| 8 | **Copy how a loved moment works, not how it looks** | The page tear became the seam that rips: same drama, new material |
+| 9 | **Ask what the material is for** before polishing it | Cloth became interesting once the terms were hidden in the lining |
+| 10 | **Remove as you add.** A new rule or check retires an old one | The rules stay short enough to be read |
+
+**After every piece, ten minutes:** what did the owner feel, and at which second? What one thing goes in the log? What one check or
+line changes so that it never costs time again? What is the one bold thing to try next? Then stop: no more than one change to the
+method per piece.
+
+**Where it slips:** long plans instead of pictures; polishing before the idea is judged; many changes at once; treating the
+builder's own opinion as a review; rules added "just in case"; calling something finished before anyone watched it on a phone.
+
 **Keep the knowledge**
 - Every rule has a reason and someone who catches a breach (`docs/rules.yaml`). Best is code, then a critic, then a person.
-- A rule solves the class of problem, not the one incident. A new check should retire the rules it replaces.
 - Test a new check on past work: it must pass what was liked and fail what was not.
-- A decision covers what it was made for. One experiment's rule is not a house rule until the owner says so.
 - Log the result and the decision, not the story of getting there (`docs/log.md`).
 
 ## 2. Craft
