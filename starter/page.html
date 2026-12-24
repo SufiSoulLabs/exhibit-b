@@ -37,6 +37,12 @@ K.camera = (root, z, cx = 540, cy = 800) => { root.style.transformOrigin = `${cx
 // seq(root, ['a_00.png', ...], o): frames of one thing; call the result with 0..1 (0 = nothing yet)
 K.seq = (root, files, o) => { const es = files.map(f => K.el(root, { ...o, src: f })); es.forEach(e => K.lift(e, 0)); return p => { const k = Math.ceil(p * files.length - 1e-6) - 1; es.forEach((e, i) => K.show(e, i === k)); }; };
 
+// film(root, 'build/film', count): frames made elsewhere (3D, video, Python), one JPEG per reel frame: 0000.jpg, 0001.jpg...
+// Only the frame needed is loaded, and the renderer waits for it. Call the result with t.
+K.film = (root, dir, count, from = 0) => { const e = document.createElement('img'); e.style.cssText = 'position:absolute;inset:0;width:1080px;height:1920px'; root.append(e); let was = -1;
+  return t => { const f = K.clamp(Math.round((t - from) * 30), 0, count - 1); if (f === was) return; was = f; e.src = `project/${dir}/${String(f).padStart(4, '0')}.jpg`; K.wait.push(e.decode().catch(() => { throw new Error('film frame missing: ' + e.getAttribute('src')); })); }; };
+K.wait = [];
+
 // scene(start, end, build, {leave}): build(root) makes the elements once and returns update(t).
 // leave: {how: 'tear' | 'cut', d: .65, edge: 'FFFDF6'}: the page tears down the middle and the next scene is under it.
 K.scene = (start, end, build, o = {}) => { const s = { start, end, d: 0, ...o }; if (o.leave && o.leave.how === 'tear') s.d = o.leave.d || .65;
@@ -52,13 +58,15 @@ function tear(s, t) { const k = K.lin(K.twos(t), s.end - s.d, s.end), run = K.cl
 
 let capEl; function captions(t) { const C = REEL.captions || {}; if (C.off) return; if (!capEl) { capEl = document.createElement('div'); capEl.id = 'cap'; stage.append(capEl); }
   capEl.style.cssText = `top:${C.y || 1240}px;font:${C.font || "700 58px Newsreader, serif"};color:${C.color || '#1B1B1B'};z-index:50`;
-  const c = TL.lines.flatMap(l => l.chunks).find(c => t >= c.start - .03 && t < c.end); capEl.innerHTML = ''; if (!c) return;
+  const li = TL.lines.findIndex(l => l.chunks.some(c => t >= c.start - .03 && t < c.end)); capEl.innerHTML = ''; if (li < 0) return;
+  const L = REEL.lines[li], halo = L.halo || C.halo, c = TL.lines[li].chunks.find(c => t >= c.start - .03 && t < c.end); if (L.color) capEl.style.color = L.color;
   for (const w of c.words) { const p = K.out(t, w.start - .03, w.start + .12), s = document.createElement('span'); s.textContent = w.text; s.style.opacity = p; s.style.transform = `translateY(${18 * (1 - p)}px)`;
+    if (halo && !w.hl) s.style.cssText += `;-webkit-text-stroke:14px ${halo};paint-order:stroke fill;stroke-linejoin:round`;
     if (w.hl) { s.className = 'hl'; s.style.background = C.mark || '#C62828'; s.style.color = C.markColor || '#FFF8EA'; } capEl.append(s); } capEl.dataset.read = 'caption'; }
 
-window.renderAt = t => { K.now = t; SC.forEach((s, i) => { const on = t >= s.start - 1e-6 && t < s.end - 1e-6, prev = SC[i - 1], under = prev && prev.d && t >= prev.end - prev.d && t < s.start;
+window.renderAt = async t => { K.now = t; K.wait = []; SC.forEach((s, i) => { const on = t >= s.start - 1e-6 && t < s.end - 1e-6, prev = SC[i - 1], under = prev && prev.d && t >= prev.end - prev.d && t < s.start;
     const box = s.halves ? s.halves.map(h => h.h) : [s.a.r]; box.forEach(b => { b.style.display = on || under ? '' : 'none'; b.style.zIndex = 40 - i; });
-    if (!on && !under) return; const tt = Math.max(t, s.start); s.a.up(tt); if (s.d) { if (t >= s.end - s.d) s.b.up(tt); tear(s, t); } }); captions(t); };
+    if (!on && !under) return; const tt = Math.max(t, s.start); s.a.up(tt); if (s.d) { if (t >= s.end - s.d) s.b.up(tt); tear(s, t); } }); captions(t); await Promise.all(K.wait); };
 
 // what is meant to be read (read: true, and the captions): inside the safe box, big enough, not cut or overlapping
 window.audit = () => { const twin = SC.filter(s => s.b).flatMap(s => K.now >= s.end - s.d ? [s.a.r, s.b.r] : [s.b.r])   /* the second half, and a page that is being torn away */

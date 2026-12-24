@@ -12,7 +12,7 @@ async function open(browser, port) {
   await page.goto(`http://127.0.0.1:${port}/page.html`); await page.addScriptTag({ content: `const REEL=${JSON.stringify(REEL)},TL=${JSON.stringify(TL)};` });
   for (const f of REEL.fonts || []) await page.addStyleTag({ url: `/node_modules/@fontsource/${f}` }).catch(() => errs.push(`font not found: ${f} (npm install @fontsource/${f.split('/')[0]})`));
   await page.addScriptTag({ path: path.join(P, 'scenes.js') }); if (errs.length) throw new Error(errs.join('\n'));
-  await page.evaluate(async T => { for (let t = 0; t < T; t += .5) renderAt(t); await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, TL.duration);
+  await page.evaluate(async T => { for (let t = 0; t < T; t += .5) await renderAt(t); await Promise.all([...document.fonts].map(f => f.load().catch(() => {}))); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, TL.duration);
   if (errs.length) throw new Error(errs.join('\n')); return page; }
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port, browser = await chromium.launch(), N = Math.round(TL.duration * 30);

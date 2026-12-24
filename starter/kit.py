@@ -45,7 +45,8 @@ def voice(P, R, only, seed):
     out = studio("/tts", {"lines": [R["lines"][i - 1]["spoken"] for i in ids], "speaker": v.get("speaker", "Ryan"), "instruct": v.get("instruct") or VOICE, "seed": seed})
     for i, b in zip(ids, out["wavs"]):
         raw, dst = P / f"vo/raw/{i}.wav", P / f"vo/{i}.wav"; raw.write_bytes(base64.b64decode(b)); ff("-i", raw, "-af", DSP, "-ar", SR, "-ac", 1, dst)
-        n = len(R["lines"][i - 1]["spoken"].split()); print(f"line {i}: {secs(dst):.2f} s, {n / secs(dst):.1f} words/s" + ("  SLOW: see README, Voice" if n / secs(dst) < 1.9 else ""))
+        (P / "vo/takes").mkdir(exist_ok=True); (P / f"vo/takes/{i}_seed{seed}.wav").write_bytes(dst.read_bytes())   # every take is kept: copy one back to vo/<n>.wav to use it
+        w = len(R["lines"][i - 1]["spoken"].split()) / secs(dst); print(f"line {i}: {secs(dst):.2f} s, {w:.1f} words/s" + ("  SLOW: another seed, or join it to the next line" if w < 1.9 else "  FAST: another seed, or fewer words" if w > 3 else ""))
 
 
 def prop(P, R, name, desc, seed):
@@ -126,7 +127,8 @@ def node(P, *a):
 
 def check(P):
     B = P / "build"; v = B / "reel.mp4"; bad = []; i, tp = loud(v); wh = ff("-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", v, tool="ffprobe").strip()
-    if not -17 <= i <= -15: bad.append(f"loudness {i} LUFS (want -16 ±1)")
+    if i < -60: bad.append("silent: no voice, music or sounds yet")
+    elif not -17 <= i <= -15: bad.append(f"loudness {i} LUFS (want -16 ±1)")
     if tp > -1: bad.append(f"true peak {tp} dB (want -1 or lower)")
     if wh != "1080,1920": bad.append(f"size {wh}")
     ff("-i", v, "-an", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "3200k", "-maxrate", "3500k", "-bufsize", "6400k", B / "ig.mp4"); ff("-i", v, "-i", B / "ig.mp4", "-lavfi", f"ssim=stats_file={B / 'ssim.txt'}", "-f", "null", "-")
@@ -156,7 +158,7 @@ def main():
         ff("-f", "concat", "-i", B / "parts.txt", "-i", B / "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", B / "reel.mp4"); print(B / "reel.mp4"); sys.exit(bool(check(P)))
     elif a.cmd == "check": sys.exit(bool(check(P)))
     else:
-        d = B / "f"; d.mkdir(exist_ok=True); [f.unlink() for f in d.glob("*.jpg")]; t1 = a.t1 or secs(B / "reel.mp4"); ff("-ss", a.t0, "-t", t1 - a.t0, "-i", B / "reel.mp4", "-vf", f"fps={a.fps},scale=270:-1", d / "%04d.jpg")
+        d = B / "f"; d.mkdir(exist_ok=True); [f.unlink() for f in d.glob("*.jpg")]; t1 = a.t1 or secs(B / "reel.mp4"); ff("-ss", a.t0, "-t", t1 - a.t0, "-i", B / "reel.mp4", "-vf", f"fps={a.fps},scale=270:-1:out_color_matrix=bt601:out_range=pc", d / "%04d.jpg")
         fs = sorted(d.glob("*.jpg")); sheet(fs, [f"{a.t0 + i / a.fps:.2f} s" for i in range(len(fs))], B / "reel_sheet.png", 10)
 
 

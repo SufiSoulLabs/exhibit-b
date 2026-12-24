@@ -49,7 +49,7 @@ own: if a choice is there only because ours has it, change it.
 1. One rule that explains the whole world, and rules things out (part 5).
 2. A champion to beat: a finished file to compare against at the same beats. Worse anywhere means it does not ship.
 3. Cheap checks first: script alone → stills → first 8 seconds → one full render. Never judge from code: look at frames.
-4. A critic that has not seen your reasoning, starting at "revise" (`docs/critic_prompt.md`). It caught a hook that said
+4. A critic that has not seen your reasoning, starting at "revise" (`starter/critic.md`). It caught a hook that said
    the opposite of the truth. The builder's own opinion is not a review.
 5. Measure how something they love does it before changing anything to answer "it doesn't feel right".
 
@@ -128,7 +128,8 @@ builder's own opinion as a review; rules added "just in case"; calling something
 - Write for the ear: numbers as words, no symbols, no colons, short sentences, one idea each.
 - Too slow: another seed, then fewer words. Do not speed it up by more than 6%. Very short lines come out slowest: join them.
 - Trim the ends, cap pauses at about 0.28 s, level every line (`DSP` in `starter/kit.py`). Then **a person listens**: numbers
-  can measure pace, not acting.
+  can measure pace, not acting. Working alone? Keep two or three takes, say that nobody has heard them, and avoid names the voice may
+  mispronounce.
 
 **Sound**
 - Recorded sounds beat synthesised ones. One to three chosen hits matter more than a sound on every move.
@@ -151,7 +152,8 @@ Longer versions, with sources: `docs/research/reports/` (hooks, motion). They we
 | Job | What we use | Licence | Notes |
 |---|---|---|---|
 | Frames, from a web page | Node + Playwright (Chromium), `engine/render.js` | Apache-2.0 | In use. Each frame depends only on the time `t`, so any frame can be redrawn alone |
-| Materials, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for textures and effects, whole frames or baked pictures; lettering is drawn in the browser |
+| Materials, from Python | NumPy, Pillow, OpenCV (`opencv-python-headless`) | open source | In use for textures and effects, whole frames or baked pictures; lettering is drawn in the browser |
+| 3D | A small renderer in Python (NumPy + Numba), shown with `K.film` | open source | Worked in the map trial, but took most of its time. Decide early whether the idea needs real 3D; draft at half size |
 | Video and sound assembly | ffmpeg | LGPL/GPL | In use; the program's licence does not cover your video |
 | Voice | Qwen3-TTS 1.7B CustomVoice, speaker "Ryan" | Apache-2.0 | In use, on Modal (T4 GPU) |
 | Other voices | Chatterbox | MIT | Installed in the studio, not in a delivered reel |
@@ -167,7 +169,7 @@ Longer versions, with sources: `docs/research/reports/` (hooks, motion). They we
 **Not for commercial work:** MMAudio weights, Depth-Anything-V2 Large. RMBG-2.0 has its own licence and gated access: use BiRefNet.
 
 **Music:** where the two house beds in `assets/music/` came from is not written down. Do not carry them into a new project
-until it is.
+until it is. Free alternatives: 15 CC0 tracks with their sources in `assets/sfx/LICENSES-library.md`; or a simple tune made in code.
 
 **Skills and connectors** (these belong to the account, not this repository; a new session needs them switched on)
 - `exhibit-b-reel`: this show's own runbook, in `.claude/skills/`. A good model for writing one for another show.
@@ -263,7 +265,6 @@ material, not a suggestion. For anything more:
 | Also useful | For | Know first |
 |---|---|---|
 | `engine/modal_app.py` | Your own voice and prop studio | Needs your own Modal account and key |
-| `docs/critic_prompt.md`, `.claude/agents/critic.md` | An independent critic | Replace the brand and the champion |
 | `docs/rules.yaml` | The shape of a rule list: rule, why, who catches it | Copy the shape, not our rules |
 | `assets/sfx/` and its licence files | CC0 sounds | Keep the licence files with them; `LICENSES.md` says which are ours |
 
@@ -284,6 +285,7 @@ actually happened.
 - **Decoration mistaken for an idea:** one whole film was pretty, but its material had no reason to be there.
 - **A bug visible in the stills, but missed** because nobody looked at each one.
 - **Private or licensed files in a public repository:** deleting them later does not remove them from the history.
+- **Reading a condensed web page as the source:** open the real page, and prefer whoever made the fact over an encyclopedia.
 - **Three full renders where one would do:** settle it on stills first.
 
 ---
