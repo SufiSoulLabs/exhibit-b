@@ -5,6 +5,7 @@ dry wit, every number sourced.
 
 Start here:
 
+- `docs/handbook.md`: **building something new? Begin here.** Method, craft, tools, repositories, looks and mistakes.
 - `CLAUDE.md`: the standing rules and the bar. Open work: GitHub Issues (`now`, `next`, `later`).
 - `.claude/skills/exhibit-b-reel/SKILL.md`: the runbook (steps), with `reference.md` beside it (look-up detail).
 - `docs/rules.yaml`: every rule, why it exists and what enforces it (plan_check, the layout audit, qc, the critic or the owner).

@@ -1,0 +1,215 @@
+# The handbook: start anything new from here
+
+What this project has learned, written so that a **different** project (another show, another look, an app, a campaign)
+can begin at our level without repeating the search. It holds what transfers. What belongs only to Exhibit B stays in
+its own files, linked at the end. The licences of the repositories and main models were re-checked on 24.12.26; the archives'
+terms were not (their sites are blocked from our cloud).
+
+**To start a new project,** paste this into a new session:
+
+> Read `docs/handbook.md` in https://github.com/SufiSoulLabs/exhibit-b and use it as the floor for a new project: <one
+> line on what it is>. Follow part 1, take tools from part 3, and copy only what part 6 lists. Before building, tell me
+> which parts you are using and which you are leaving out.
+
+1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. The looks · 6. What to copy · 7. Mistakes
+
+---
+
+## 1. How we work
+
+**Find the look**
+1. Ask what the word means before searching for it ("indie" is an attitude, not one printing style).
+2. Make many small stills of **the same moment**, one per style. The owner keeps, drops or says maybe.
+3. Turn the keepers into 5-second moving tests. A style that wins as a still can lose in motion (scratched film did).
+4. Then one whole piece, with script, voice, music and timings **held constant**, so only the look is being judged.
+5. Name it, store it with the owner's verdict in their own words, and never overwrite the version they liked.
+6. "Not good enough" is not "rejected". Ask what the material is *for* before making it prettier.
+
+**Make the piece**
+1. One rule that explains the whole world. Ours: "he is real; everything he investigates is made."
+2. A champion to beat: a finished file to compare against at the same beats. Worse anywhere means it does not ship.
+3. Cheap checks first: script alone → stills → first 8 seconds → one full render. Never judge from code: look at frames.
+4. A critic that has not seen your reasoning, starting at "revise" (`docs/critic_prompt.md`). It caught a hook that said
+   the opposite of the truth. The builder's own opinion is not a review.
+5. Measure how something they love does it before changing anything to answer "it doesn't feel right".
+
+**Keep the knowledge**
+- Every rule has a reason and someone who catches a breach (`docs/rules.yaml`). Best is code, then a critic, then a person.
+- A rule solves the class of problem, not the one incident. A new check should retire the rules it replaces.
+- Test a new check on past work: it must pass what was liked and fail what was not.
+- A decision covers what it was made for. One experiment's rule is not a house rule until the owner says so.
+- Log the result and the decision, not the story of getting there (`docs/log.md`).
+
+## 2. Craft
+
+**Story**
+- One physical piece of evidence per piece; its name is the hook. One headline number, at most three spoken.
+- Play the words to someone who sees no picture: can they say what it is about, what is lost and what to do?
+- Simple voice, detailed screen. The voice says the plain thing; the picture carries the proof.
+- Dry insider. Not a salesman, an alarmist, a coach or a teacher.
+- Every number has a source someone actually opened. Two honest numbers: use the smaller. Label examples as examples.
+
+**Picture**
+- The first frame is finished and lit, never a fade from black. One light and one sound land together on it.
+- One idea per scene, about half the frame calm, one lead mover. Something visibly changes at least every 4.5 s.
+- Every shadow agrees on where the light is. Shadows are warm or coloured, never pure black.
+- Weight comes from the shadow: far and soft while lifted, tight and dark on landing.
+- Handmade things move "on twos" (a new pose every second frame). Type that has landed holds still.
+- Each scene grows out of the last one: carry an object across, tear, rip, turn. No crossfades.
+- Use the material's own physics for the turn: paper tears, cloth rips at the seam, ink presses and dries.
+- Show the result, not the tool. Stitches appearing already say "needle"; a wet print already says "stamp".
+- Change size, side and distance between scenes. One fixed corner for 40 seconds looks static however rich it is.
+- A mascot is shown, not animated, and nothing covers him.
+
+**Sound**
+- Recorded sounds beat synthesised ones. One to three chosen hits matter more than a sound on every move.
+- Clear the music just before the biggest hit. Avoid room-tone beds: they sound like static on a phone.
+- Anything below about 150 Hz disappears on a phone.
+
+**On the phone (1080×1920, 30 fps)**
+- Keep what matters inside x 64–888, y 270–1375. Nothing meant to be read is under 19 px.
+- −16 ±1 LUFS, true peak at or below −1 dB.
+- Re-encode the way Instagram does (about 3.5 Mbps) and compare: SSIM at least 0.90 on the worst frame. This is a stand-in;
+  Instagram's real settings are not public. Fine weave, grain and small dots fail first: make the texture larger or softer.
+- Finish by looking on a real phone, with sound. No check here replaces that.
+
+Longer versions, with sources: `docs/research/reports/` (hooks, motion, document looks), `docs/research/repo-review-2026-12.md`.
+
+## 3. Tools and models
+
+"In use" means a finished reel has been made with it.
+
+| Job | What we use | Licence | Notes |
+|---|---|---|---|
+| Frames, from a web page | Node + Playwright (Chromium), `engine/render.js` | Apache-2.0 | In use. Each frame depends only on the time `t`, so any frame can be redrawn alone |
+| Frames, from Python | NumPy, Pillow, SciPy, OpenCV (`opencv-python-headless`) | open source | In use for paper and cloth. Easier for material effects; lettering is drawn in the browser |
+| Video and sound assembly | ffmpeg | LGPL/GPL | In use; the program's licence does not cover your video |
+| Voice | Qwen3-TTS 1.7B CustomVoice, speaker "Ryan" | Apache-2.0 | In use, on Modal (T4 GPU) |
+| Other voices | Chatterbox | MIT | Installed in the studio, not in a delivered reel |
+| Prop pictures | Z-Image-Turbo | Apache-2.0 | In use, on Modal (L4 GPU). Ask for one object; keep the seed |
+| Cut-outs | BiRefNet, through rembg | MIT | In use |
+| Rented GPU | Modal, `engine/modal_app.py` | paid service | In use; sleeps when idle. The key stays in the environment, never in a file or chat |
+| Free sounds | `assets/sfx/` | CC0 | In use; sources in `assets/sfx/LICENSES-library.md` |
+| Licensed sounds | Epidemic Sound, through the Higgsfield connector | paid licence | In use. One download per track per delivered version; never committed, reused or fed to AI |
+| Fonts | Fontsource: Bodoni Moda, Libre Caslon Text, IBM Plex Mono, Courier Prime | OFL-1.1 | In use |
+| Image to video | Wan2.2 TI2V-5B | Apache-2.0 | Researched, not in a delivered reel |
+| Depth | Depth-Anything-V2 **Small** only | Apache-2.0 | The Large weights are non-commercial |
+
+**Not for commercial work:** MMAudio weights, Depth-Anything-V2 Large. RMBG-2.0 has its own licence and gated access: use BiRefNet.
+
+**Music:** where the two house beds in `assets/music/` came from is not written down. Do not carry them into a new project
+until it is.
+
+**Skills and connectors** (these belong to the account, not this repository; a new session needs them switched on)
+- `exhibit-b-reel`: this show's own runbook, in `.claude/skills/`. A good model for writing one for another show.
+- `ig-*` (ig-reel, ig-caption, ig-human, ig-carousel, ig-audit and others): Instagram writing and review. The runbook uses ig-human.
+- `skill-creator`: to turn a repeated job into a skill. `deep-research`: for wide questions with many sources.
+- Connectors: Higgsfield (licensed sounds; also images and video), Hugging Face (models and their licences), GitHub.
+
+## 4. Repositories
+
+**Used** = its files or method are in our work. **Ideas** = we read it and took principles. **Tried** = tested, not kept.
+Check the licence again on the day you copy code.
+
+*Making the look*
+
+| Repository | Good for | Licence | Us |
+|---|---|---|---|
+| [sevenevesai/riso-windowseat](https://github.com/sevenevesai/riso-windowseat) | Riso in code: one plate per ink, dots that don't swim. The best first read for print looks | MIT; some samples have their own terms | Ideas |
+| [polgarp/collage-design](https://github.com/polgarp/collage-design) | Collage from real archive scans, with a licence log | Apache-2.0; each scan has its own terms | Ideas |
+| [paper-design/shaders](https://github.com/paper-design/shaders) | Paper fibre, folds, halftone, grain | Apache-2.0 | Tried: paper good, halftone too harsh |
+| [cloveric/claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) | 83 drawing styles in code: linocut, letterpress, ink | MIT | Ideas |
+| [yanliudesign/mono-color-skill](https://github.com/yanliudesign/mono-color-skill) | One- and two-ink page design | MIT for code; not its example images | Ideas |
+| [JanLohse/spectral_film_lut](https://github.com/JanLohse/spectral_film_lut) | Film-stock colour | MIT | Ideas |
+| [mattdesl/glsl-film-grain](https://github.com/mattdesl/glsl-film-grain) | Film grain | MIT | Ideas |
+| [oguzhanT/turngl](https://github.com/oguzhanT/turngl), [HousamKak/book.js](https://github.com/HousamKak/book.js) | A page that really curls | MIT | Ideas |
+
+*Making video with an agent*
+
+| Repository | Good for | Licence | Us |
+|---|---|---|---|
+| [kmilo93sd/agent-video-editor](https://github.com/kmilo93sd/agent-video-editor) | Editing judgement and a checked CC0 sound library | MIT; sounds CC0 | Used: our sounds |
+| [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | Measured motion, sound timing, a list of "AI slop" tells | Apache-2.0 | Ideas, many adopted |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | A full HTML-to-video framework; safe areas, seams | Apache-2.0 | Ideas. Worth considering as the engine of a new project |
+| [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) | The independent critic, a quality bar | MIT | Ideas: our critic |
+| [JohnChow90/video-shotcraft](https://github.com/JohnChow90/video-shotcraft) | Shot recipes, layered camera moves | Apache-2.0 | Ideas |
+| [0xS4N4TG/papercut-explainer](https://github.com/0xS4N4TG/papercut-explainer) | Short vertical cut-paper reels | MIT | Not tested |
+| [Alisa0808/vox-director](https://github.com/Alisa0808/vox-director) | Paper-collage explainers | MIT | Not tested |
+| [vincentsch/explainroo](https://github.com/vincentsch/explainroo) | Local voice and word timing | MIT | Ideas |
+| [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) | Browser motion, moving type | MIT | Ideas |
+| [zhuyansen/awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | **The index.** Start any new video search here | CC0 for the list; each project has its own | Used to search |
+| [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) | Training an image model on your own style | MIT | Not tested |
+
+**Leave alone for commercial work:** [p5.riso](https://github.com/antiboredom/p5.riso) (Anti-Capitalist licence),
+[onetake](https://github.com/feitangyuan/onetake) (non-commercial: read it, copy nothing),
+[DOVER](https://github.com/VQAssessment/DOVER) (non-commercial, and its scores missed what the owner saw). [flim](https://github.com/bean-mhm/flim) (AGPL) and
+[spektrafilm](https://github.com/andreavolpato/spektrafilm) (GPL) bring strict sharing terms: don't copy their code in.
+Could not be opened, so unknown: `YIAN6557/eian-riso-broll`.
+
+**Real material and references**
+- To use, checking each item's rights: [Smithsonian Open Access](https://www.si.edu/openaccess), [The Met](https://www.metmuseum.org/policies/image-resources),
+  [Public Domain Image Archive](https://pdimagearchive.org/reusing-images), [Prelinger films](https://help.archive.org/help/prelinger-archive/).
+- To look at only: [Film Grab](https://film-grab.com/), [Art of the Title](https://www.artofthetitle.com/),
+  [Letterform Archive](https://letterformarchive.org/online-archive/), [People's Graphic Design Archive](https://peoplesgdarchive.org/).
+
+**How to search:** the index first, then `gh api search/repositories`. Read the code and the licence file, not the star count or
+the README's promises. Try one still in your own material before adopting anything.
+
+## 5. The looks
+
+| Look | Where it stands (owner) | How it is made | Folder |
+|---|---|---|---|
+| Noir desk, painted props | The house look; champions ep002 v5 and ep005 v17 | Browser engine: one desk, one lamp, painted props | `engine/`, `docs/brand.md` |
+| Real bust, printed world | "The best experiment so far" | One plate per ink; clear the dark ink under bright objects; torn paper; a page tear as the turn | `exp2_real_bust_printed_world/` |
+| The same, without a dark act | "I don't know if it's better than experiment 2" | The page tears onto red; a block print presses the end mark | `exp3_no_dark/` |
+| Embroidery | "Not good enough" yet; "with more work it can be better" | Satin stitches as lit threads over woven cloth; second try: the terms hidden in the lining, a seam rips | `exp4_embroidery/` |
+| Half noir, half two-ink | Parked, no verdict | A filter over the finished film. It tints flame, lamp and text too: ink the parts, not the frame | `exp1_half_indie/` |
+| Sun print | Liked as a sample | Not built yet | `style_samples/` |
+| Polish poster | Maybe | Not built yet | `style_samples/` |
+| Shadow puppets, liquid light, scratched film | Not liked | – | `style_samples/` |
+
+Folders are under `docs/experiments/`. Films to watch: `docs/reference/`.
+
+**What the choices so far have in common:** made by hand, physical, calm, a little dry. One real thing in a made world.
+No mechanism shown when the result already tells it. Drama from one well-prepared moment, not from many effects.
+
+## 6. What to copy into a new project
+
+| Take | For | Know first |
+|---|---|---|
+| `engine/contact.py` | A sheet of frames from any video | Works as it is |
+| `engine/qc.py` | Loudness, peaks, Instagram re-encode | Also expects our layout report (`audit_full.json`); without it, it fails: drop that part |
+| `engine/modal_app.py`, `engine/studio.py` | Your own voice and prop studio | Needs your own Modal account and key; the client expects our `episodes/` folders |
+| `docs/critic_prompt.md`, `.claude/agents/critic.md` | An independent critic | Replace the brand and the champion |
+| `docs/rules.yaml` | The shape of a rule list: rule, why, who catches it | Copy the shape, not our rules |
+| `docs/experiments/exp2_…`, `exp4_…/lining/` | Paper and cloth in Python | Scenes are placed by hand for one episode; borrow the drawing functions |
+| `assets/sfx/` and its licence files | CC0 sounds | Keep the licence files with them |
+
+**Leave behind:** the bust, EXHIBIT B marks, noir palette and script shape (they are this show's identity), the music
+beds (see part 3), and every licensed sound.
+
+**First day of a new project**
+1. One line for what it is, who it is for, and the feeling. One rule that explains its world.
+2. `CLAUDE.md` with only what every session must know; a `docs/log.md`; a rules file with nothing in it yet.
+3. Six stills of one moment → 5-second tests → one whole piece → that is the first champion.
+4. Only then write the runbook, from what actually happened.
+
+## 7. Mistakes already paid for
+
+- **A combined line read backwards:** "$65 INTEREST if paid in full" said the opposite of the fact. Read every *frame* alone, not only the script.
+- **Too many numbers:** scripts that looked precise could not be followed by ear.
+- **Year-one price × 20 years:** a sum built on an assumption nobody stated.
+- **A filter over everything** killed the flame, the lamp and the captions.
+- **Texture too fine** for Instagram: the linen scored 0.875 until it was softened, then 0.916.
+- **Decoration mistaken for an idea:** the first embroidery was pretty, but the cloth had no reason to be there.
+- **A bug visible in the stills, but missed** because nobody looked at each one.
+- **Private or licensed files in a public repository:** deleting them later does not remove them from the history.
+- **Three full renders where one would do:** settle it on stills first.
+
+---
+
+**Exhibit B's own files:** runbook `.claude/skills/exhibit-b-reel/`, brand `docs/brand.md`, rules `docs/rules.yaml`, history
+`docs/log.md`, running it elsewhere `docs/portability.md`.
+
+**Keeping this current:** when a look gets a verdict, a tool is adopted or dropped, or a mistake teaches something that
+transfers, change the line here in the same commit. Replace lines; do not pile them up.
