@@ -5,18 +5,30 @@ can begin at our level without repeating the search. It holds what transfers. Wh
 its own files, linked at the end. The licences of the repositories and main models were re-checked on 24.12.26; the archives'
 terms were not (their sites are blocked from our cloud).
 
-**To start a new project,** paste this into a new session:
+**What it is for (owner, 24.12.26):** a new repository reaches our quality directly, without struggling over what is already
+solved, and experiments *after* that.
 
-> Read `docs/handbook.md` in https://github.com/SufiSoulLabs/exhibit-b and use it as the floor for a new project: <one
-> line on what it is>. Copy its `starter/` folder as the working kit. Follow part 1, take tools from part 3. Before building,
-> tell me which parts you are using and which you are leaving out.
+**Paste this into a session of the other repository:**
 
-**Same level, never the same look (owner, 24.12.26).** A new project should be as good as ours and unmistakably itself.
-- *Take the level:* the method, the craft, the checks, the patience. Watch `docs/reference/` to see how finished, lit, weighted
-  and well timed a frame has to be. Put your stills beside ours and ask only "is it as well made?"
-- *Make your own:* the world and its one rule, the narrator, colours, typefaces, the opening ritual, the turn, the last two
-  seconds. Name each one in a line before the first still. If a choice is there because ours has it, change it.
-- *Test both:* a fresh critic scores the craft against ours, then says what it reminds them of. "Exhibit B" is a fail.
+> Read `docs/handbook.md` in https://github.com/SufiSoulLabs/exhibit-b and copy its `starter/` folder into this repository. Bring
+> this project up to that quality first, following "Straight to quality". Don't research tools, repositories or methods the
+> handbook already settles. Keep this project's own identity. Then we experiment.
+
+**Straight to quality**
+
+| Step | Do | Go on when |
+|---|---|---|
+| 1. It runs | Copy `starter/`, render its example | The checks say OK |
+| 2. It can speak | Connect the voice, record one line | 2.0–2.4 words a second, and a person likes it |
+| 3. One finished frame | The project's main object, lit, with weight, in its own look | Beside a frame from `docs/reference/` it looks as well made |
+| 4. Ten finished seconds | An opening, one turn, one ending, with sound | The checks pass, a fresh critic says ship, the owner likes it on a phone |
+| 5. **This is the floor** | Save that film as the one to beat; write its look down in ten lines | – |
+| 6. Now experiment | Hold the script, voice and timing still; change only the look (part 1) | The owner's verdict, in their words |
+
+Don't experiment before step 5: with no floor, nobody can tell a bold idea from an unfinished one.
+
+**As good as ours, not a copy.** Take the method, the craft and the checks. Its world, colours, type, opening, turn and ending are its
+own: if a choice is there only because ours has it, change it.
 
 1. How we work · 2. Craft · 3. Tools and models · 4. Repositories · 5. The looks · 6. The starter kit · 7. Mistakes
 
@@ -235,11 +247,9 @@ drops and tears, sound, render, Instagram check. It has no brand in it. For anyt
 **Leave behind:** the bust, EXHIBIT B marks, noir palette and script shape (they are this show's identity), the music
 beds (see part 3), and every licensed sound.
 
-**First day of a new project**
-1. One line for what it is, who it is for, and the feeling. One rule that explains its world.
-2. `CLAUDE.md` with only what every session must know; a `docs/log.md`; a rules file with nothing in it yet.
-3. Six stills of one moment → 5-second tests → one whole piece → that is the first champion.
-4. Only then write the runbook, from what actually happened.
+The other repository also needs three short files of its own: a `CLAUDE.md` with only what every session must know, a log of
+verdicts and decisions, and the ten lines about its look. Write a step-by-step runbook only after the first film, from what
+actually happened.
 
 ## 7. Mistakes already paid for
 
