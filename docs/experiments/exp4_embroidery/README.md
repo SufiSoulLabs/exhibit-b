@@ -28,3 +28,9 @@ have a dark act.
 open through "NO INTEREST". A new cloth, layout and side for him in each scene.
 `lining/build.sh` renders it, `lining/lining.jpg` shows before and after the rip. -16.0 LUFS, lowest frame SSIM 0.916. Not judged by
 the owner yet.
+
+**Third version, the whole reel:** `coat/` (45.9 s). One coat tells it: the promise is on the outside, the price is in the lining, the
+terms are a care label ("do not fall short"), the count is on the back of the embroidery, the timer is a thread burning like a fuse, and the
+fix sews the seam shut until one stitch gives on "Otherwise". The end mark is a woven label. Same voice, script and figures.
+`coat/build.sh` renders it; `coat/coat_1fps.jpg` shows it. -15.7 LUFS, true peak -2.4, lowest frame SSIM 0.918. No independent critic yet.
+Not judged by the owner yet.
