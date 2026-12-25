@@ -31,7 +31,7 @@ def thread(im, P, col, tk=5, sh=.5):     # one loose thread lying on the cloth
     q = np.int32(np.asarray(P)*8); c = hx(col); cv2.polylines(im, [q+np.int32((24, 40))], False, tuple(float(v) for v in im[int(min(H-1, max(0, P[0][1])))][int(min(W-1, max(0, P[0][0])))]*(1-sh)), tk+2, cv2.LINE_AA, 3)
     cv2.polylines(im, [q], False, tuple(map(float, c*.6)), tk+1, cv2.LINE_AA, 3); cv2.polylines(im, [q-np.int32((4, 8))], False, tuple(map(float, c)), max(1, tk-1), cv2.LINE_AA, 3); cv2.polylines(im, [q-np.int32((8, 14))], False, tuple(map(float, np.clip(c*1.1+.12, 0, 1))), 1, cv2.LINE_AA, 3)
 @lru_cache(None)
-def nums(col, x0, dx, y, z=30):       # the months, printed small under the stitches
+def nums(col, x0, dx, y, z=34):       # the months, printed small under the stitches
     i = Image.new('L', (W, H)); d = ImageDraw.Draw(i); f = ImageFont.truetype(FN % "normal", z); [d.text((x0+k*dx, y), str(k+1), font=f, fill=255, anchor='mm') for k in range(12)]; a = np.asarray(i, f32)/255; return a, hx(col)
 def number(im, col, x0, dx, y, u=1): a, c = nums(col, x0, dx, y); m = a[y-30:y+30]*(xx[y-30:y+30] < x0+dx*(12*u-.5)); q = im[y-30:y+30]; q *= 1-m[..., None]; q += m[..., None]*c
 def bars(im, k):      # what the back was doing: one red satin column a month, as tall as the interest so far
@@ -47,18 +47,18 @@ def backcloth():         # every embroidery has a back: mirrored, crossed with j
     for s, dx, dy in ((poly('disc', 256, 'B98A3C', 1, -30, 4, 60), 0, 0), (tv(500, 1), 0, 0)):
         c = s; m = Sprite(c.w, c.h, [], 3); m.c, m.a, m.o = c.c[:, ::-1]*.88+.03, c.a[:, ::-1], c.o[:, ::-1]*0; put(im, m, BX2-c.w/2+dx, BY2-c.h/2+dy)
     r = np.random.default_rng(8); cols = ('8E2F24', 'CF4A2D', 'EC8A45', 'F4DDB0', 'D29A3F', '2A1A1C')
-    for k in range(64):
-        a = r.uniform(0, 6.28); R0 = 225*math.sqrt(r.random()); p = (BX2+R0*math.cos(a), BY2+.86*R0*math.sin(a)); b = r.choice([.35, 1.2, 2.7])+r.normal(0, .28); l = r.uniform(40, 150); q = (p[0]+l*math.cos(b), p[1]+l*math.sin(b)*.7); thread(im, curve(p, q, (r.normal(0, 8), r.uniform(2, 14))), cols[r.integers(len(cols))], int(r.integers(2, 5)), .3)
+    for k in range(46):
+        a = r.uniform(0, 6.28); R0 = 225*math.sqrt(r.uniform(.42, 1)); p = (BX2+R0*math.cos(a), BY2+.86*R0*math.sin(a)); b = r.choice([.35, 1.2, 2.7])+r.normal(0, .28); l = r.uniform(34, 96); q = (p[0]+l*math.cos(b), p[1]+l*math.sin(b)*.7); thread(im, curve(p, q, (r.normal(0, 8), r.uniform(2, 14))), cols[r.integers(len(cols))], int(r.integers(2, 5)), .3)
     for k in range(26):
         a = r.uniform(0, 6.28); p = (BX2+250*math.cos(a), BY2+240*math.sin(a)); l = r.uniform(22, 74); q = (p[0]+l*math.cos(a)+r.normal(0, 12), p[1]+l*math.sin(a)*.6+l*.7); thread(im, curve(p, q, (r.normal(0, 16), 10)), cols[r.integers(len(cols))], 3, .35); cv2.circle(im, (int(p[0]), int(p[1])), 6, tuple(map(float, hx(cols[r.integers(len(cols))])*.8)), -1, cv2.LINE_AA)
     return im
-KX_ = [92+k*44 for k in range(12)]; KY_ = 1066       # the twelve payments, seen from behind
+KX_ = [92+k*45 for k in range(12)]; KY_ = 1066       # the twelve payments, seen from behind
 def loops(im, n, heavy=0, up=True):      # the red thread runs from payment to payment, back to day one
     for k in range(12): cv2.line(im, (KX_[k]+2, KY_-26), (KX_[k]+2, KY_+26), (.16, .2, .18), 11, cv2.LINE_AA); cv2.line(im, (KX_[k], KY_-28), (KX_[k], KY_+24), tuple(map(float, hx('D8CBAA'))), 9, cv2.LINE_AA)
     for k in range(11):
         u = min(1, max(0, n-k)); a, b = 11-k, 10-k
-        if u > 0: P = curve((KX_[a], KY_+20), (KX_[b], KY_-22), (0, 46)); thread(im, P[:max(2, int(len(P)*u))], RED_, 6)
-    if n > 11 and up: P = curve((KX_[0], KY_-22), (150, 840), (-34, 0), 24); thread(im, P[:max(2, int(24*min(1, (n-11)/1.6)))], RED_, 6)
+        if u > 0: P = curve((KX_[a], KY_+20), (KX_[b], KY_-22), (0, 46)); thread(im, P[:max(2, int(len(P)*u))], RED_, 9)
+    if n > 11 and up: P = curve((KX_[0], KY_-22), (150, 840), (-34, 0), 24); thread(im, P[:max(2, int(24*min(1, (n-11)/1.6)))], RED_, 9)
     r = np.random.default_rng(6)
     for k in range(12):
         if k < heavy: [thread(im, curve((KX_[k]+r.normal(0, 4), KY_-30), (KX_[k]+r.normal(0, 5), KY_+30), (r.normal(0, 12), 0)), RED_, 7, .3) for _ in range(4)]
@@ -78,19 +78,19 @@ BWD, BXL, FOOT = 424, 12, 1266; _b, _tp = man(BWD); MOUTH = (BXL+_tp[0], FOOT-_b
 LAMP2 = np.clip(1.12-.55*np.hypot((xx-600)/860, (yy-620)/1100)**1.8, .36, 1.12)[..., None]*np.array([1.05, 1., .92], f32)
 # ---------------------------------------------------------------- the first two scenes, over the lining test's
 WARM = np.array([1.25, .74, .36], f32); ROOM = (.14+.30*glow(560, 620, 420))[..., None]*np.array([1.15, .20, .14], f32); NEAR = glow(MOUTH[0]+40, MOUTH[1]-60, 250)[..., None]*WARM; FAR = glow(MOUTH[0]+150, MOUTH[1]-330, 400)[..., None]*np.array([1.22, 1.02, .66], f32)
-OUT1 = [LB('stmt', 480, 292), WD('NO', 212, 'CF3128', 480, 404), WD('INTEREST', 142, INK, 480, 562), WD('if paid in full', 78, INK, 664, 694, at(1, 'if'), 1.1)]
-IN1 = [LB('short', SX, 300), WD('$65', 296, 'F0C060', SX, 470), LB('terms1', 556, 660)]
+OUT1 = [LB('stmt', 480, 284), WD('NO', 200, 'CF3128', 480, 390), WD('INTEREST', 138, INK, 480, 540), WD('if paid in full', 78, INK, 664, 694, at(1, 'if'), 1.1)]
+IN1 = [LB('short', SX, 300), WD('$65', 276, 'F0C060', SX, 478), LB('terms1', 556, 660)]
 T_LAMP = at(1, 'no')-.25
 def one(t, v):       # a dark red room; his match finds the promise; the lamp comes up as it is read out
-    k = ease(t, T_LAMP, T_LAMP+1.0); f = lin(t, .05, .16)*(1+1.3*math.exp(-max(0, t-.16)*3))*(.95+.05*math.sin(t*39)); L = LAMP*k+(1-.85*k)*(ROOM*lin(t, 0, .25)+NEAR*.34*f+FAR*.52*lin(t, .12, .8)*(.96+.04*math.sin(t*31))); g = N.gap(t); im = sewn('out', lambda: cloth(LINEN, .45), OUT1, t, v, seam)
+    k = ease(t, T_LAMP, T_LAMP+1.0); f = (.55+.45*lin(t, 0, .12))*(1+1.3*math.exp(-max(0, t-.16)*3))*(.95+.05*math.sin(t*39)); L = LAMP*k+(1-.85*k)*(ROOM+NEAR*.34*f+FAR*.52*(.5+.5*lin(t, 0, .6))*(.96+.04*math.sin(t*31))); g = N.gap(t); im = sewn('out', lambda: cloth(LINEN, .45), OUT1, t, v, seam)
     im = rip(im, sewn('in', lambda: cloth(SATIN, sat=1), IN1, t, v), g, t) if g is not None else im.copy()
-    im *= L; im = stand(im, t, BWD, BXL, FOOT, L, tint='C9702E' if t < T_OPEN else 'C4372C', amt=.45); np.clip(im, 0, 1, im); words(im, t, t > T_LAMP+.35); return im
-STX = lambda k: 88+k*44
+    im *= L; im = stand(im, t, BWD, BXL, FOOT, L, tint='C9702E' if t < T_OPEN else 'C4372C', amt=.7); np.clip(im, 0, 1, im); words(im, t, t > T_LAMP+.35); return im
+STX = lambda k: 88+k*45
 SC2B = [It(lambda v: poly('disc', 292, GOLD, v), 392, 500), It(lambda v: tv(590, v), 392, 500, at(2, 'new')-.3, .7), It(lambda v: poly('tube', 145, '18213D', v, 4, 4, 34), 392-106, 550, at(2, 'new')+.05, .35), LB('t400', 740, 322, at(2, 'card')), LB('t25', 290, 962, p0)]+[It(lambda v, k=k: dashes(((STX(k), 1038), (STX(k), 1096)), CREAM, v, 200, 10, 13), 0, 0, p0+.05+.10*k, .08) for k in range(12)]+[It(lambda v: poly('star', 78, GOLD, v, 60), 770, 500, at(2, 'responsible'), .3)]
 def two(t, v):
     im = sewn('two', lambda: cloth(BAIZE, 1.5), SC2B, t, v).copy()
-    if t > p0: number(im, CREAM, STX(0), 44, 1136, lin(t, p0+.05, p0+1.3))
-    im *= LAMP; im = stand(im, t, BWD, 640, FOOT, LAMP, True, '3C7B58'); np.clip(im, 0, 1, im); words(im, t, False); return im
+    if t > p0: number(im, CREAM, STX(0), 45, 1138, lin(t, p0+.05, p0+1.3))
+    im *= LAMP; im = stand(im, t, BWD, 640, FOOT, LAMP, True, '3C7B58', .8); np.clip(im, 0, 1, im); words(im, t, False); return im
 N.one, N.two = one, two
 DARK = (.13+1.10*np.exp(-((xx-600)/430)**2-((yy-620)/470)**2)+.55*np.exp(-((xx-230)/270)**2-((yy-920)/370)**2))[..., None]*np.array([1.06, .98, .88], f32)
 DARK7 = (.12+1.08*np.exp(-((xx-480)/480)**2-((yy-470)/330)**2)+.55*np.exp(-((xx-640)/360)**2-((yy-960)/230)**2)+.50*np.exp(-((xx-230)/270)**2-((yy-920)/370)**2))[..., None]*np.array([1.06, .98, .88], f32)
@@ -98,14 +98,14 @@ lab = lambda im, k, x, y, t, t0, f=label: It(lambda v: f(k), x, y, t0, .2, 9e9, 
 
 # ---------------------------------------------------------------- the scenes
 def three(t, v):     # the terms, on the care label sewn into the lining
-    n = 1+(t >= at(3, 'all'))+(t >= at(3, 'within'))+(t >= at(3, '12')+.25); im = cloth(SATIN, sat=1).copy(); y = 236-30*(1-ease(t, L3-.1, L3+.5)); put(im, care(n), 356, y+20); im *= LAMP2; im = stand(im, t, BWD, BXL, FOOT, LAMP2, tint='B02A28', amt=.6); np.clip(im, 0, 1, im); words(im, t, False); return im
+    n = 1+(t >= at(3, 'all'))+(t >= at(3, 'within'))+(t >= at(3, '12')+.25); im = cloth(SATIN, sat=1).copy(); y = 236-30*(1-ease(t, L3-.1, L3+.5)); put(im, care(n), 356, y+20); im *= LAMP2; im = stand(im, t, BWD, BXL, FOOT, LAMP2, tint='B02A28', amt=.85); np.clip(im, 0, 1, im); words(im, t, False); return im
 SC4 = [It(lambda v: poly('disc', 292, GOLD, v), 392, 500), It(lambda v: tv(590, v), 392, 500), It(lambda v: poly('tube', 145, '18213D', v, 4, 4, 34), 392-106, 550), WD('12', 136, CREAM, 392-106, 550)]+[It(lambda v, k=k: dashes(((STX(k), 1038), (STX(k), 1096)), CREAM, v, 200, 10, 13), 0, 0) for k in range(12)]
 T_TURN = at(4, 'reaches')-.20; tb, td = at(4, 'back'), at(4, 'bought'); bal = [400-25*k for k in range(12)]; cum = [round(65*sum(bal[:k+1])/sum(bal)) for k in range(12)]; c0, c1 = at(5, 'counting'), at(5, 'owed'); T_PAT = at(5, 'patient')-.06; TN = OFF
-def front4(t, v): im = sewn('four', lambda: cloth(BAIZE, 1.5), SC4, t, v).copy(); number(im, CREAM, STX(0), 44, 1136); lab(im, 'left', 740, 322, t, at(4, 'unpaid')); return im
+def front4(t, v): im = sewn('four', lambda: cloth(BAIZE, 1.5), SC4, t, v).copy(); number(im, CREAM, STX(0), 45, 1138); lab(im, 'left', 740, 322, t, at(4, 'unpaid')); return im
 def back4(t, v):
-    n = 12.7*lin(t, tb-.05, td+.25); q = 12*lin(t, c0, c1); k = int(q+1e-6); im = backcloth().copy(); number(im, 'F6ECD2', KX_[0], 44, 1128); up = t < L5
+    n = 12.7*lin(t, tb-.05, td+.25); q = 12*lin(t, c0, c1); k = int(q+1e-6); im = backcloth().copy(); number(im, 'F6ECD2', KX_[0], 45, 1130); up = t < L5
     im = loops(im, n, 0, up); lab(im, 'day1', 250, 800, t, td+.1) if up else None
-    if not up: bars(im, q); put(im, word(f'${cum[max(0, k-1)] if k else 0}', 168, RED_, v%VAR), 88, 736); lab(im, 'rec', 306, 1204, t, L5+.1)
+    if not up: d = .5*ease(t, L5, L5+.5); im *= 1-d*np.exp(-(np.hypot(xx-BX2, yy-BY2)/330)**4)[..., None]; bars(im, q); put(im, word(f'${cum[max(0, k-1)] if k else 0}', 168, RED_, v%VAR), 88, 736); lab(im, 'rec', 306, 1208, t, L5+.1); lab(im, 'sofar', 762, 470, t, at(5, 'interest'))
     return im
 def four(t, v):
     k = ease(t, T_TURN, T_TURN+.62)
@@ -114,29 +114,29 @@ def four(t, v):
     else:            # the cloth is lifted by its right edge and laid over: we see its back
         a, b = front4(t, v), back4(t, v); e = (W+150)*(1-k)-90+36*np.sin(Y1/300+1+k*2)*(1-k); d = xx-e[:, None]; a = a*(1-.62*np.exp(-np.clip(-d, 0, None)/120)*(d < 0))[..., None]; m = np.clip(d+.5, 0, 1)[..., None]
         roll = 1+(d > 0)*(.30*np.exp(-((d-58)/34)**2)-.42*np.exp(-(d/20)**2)-.26*np.exp(-((d-150)/50)**2)); im = a*(1-m)+b*roll[..., None]*m
-    im = im*LAMP; im = stand(im, t, BWD, 640, FOOT, LAMP, True, '5E8F74'); np.clip(im, 0, 1, im); words(im, t, False); return im
+    im = im*LAMP; im = stand(im, t, BWD, 640, FOOT, LAMP, True, '5E8F74', .75); np.clip(im, 0, 1, im); words(im, t, False); return im
 def patient(t, v): im = blur(backcloth(), 9)*.62; L = LAMP2*(.72+.10*math.sin(0)); im = im*L; im = stand(im, t, 640, 200, 1262, LAMP2, tint='3C6B52', amt=.6); np.clip(im, 0, 1, im); words(im, t, False); return im
-SC6 = [LB('over', 660, 712, at(6, 'a')+.2), WD('$65', 400, 'F0C060', 552, 420, at(6, '$65')-.62, .74)]+[It(lambda v, k=k: dashes(((462+k*37, 832), (462+k*37, 900)), RED, v, 200, 10, 14), 0, 0, at(6, 'whole')+.075*k, .06) for k in range(12)]+[LB('terms', 670, 1060, L6+.05)]
+SC6 = [LB('over', 660, 712, at(6, 'a')+.2), WD('$65', 366, 'F0C060', 572, 408, at(6, '$65')-.62, .74)]+[It(lambda v, k=k: dashes(((446+k*40, 832), (446+k*40, 900)), RED, v, 200, 10, 14), 0, 0, at(6, 'whole')+.075*k, .06) for k in range(12)]+[LB('terms', 670, 1060, L6+.05)]
 SHINE = (.26*glow(552, 420, 330)+.40*glow(230, 800, 230))[..., None]*np.array([1.2, .86, .40], f32)
-def six(t, v): k = .55+.45*ease(t, L6, L6+.3); u = ease(t, t65-.5, t65+.2); L = DARK*k+SHINE*u; im = sewn('six', lambda: cloth(NIGHT, sat=1), SC6, t, v).copy(); number(im, CREAM, 462, 37, 938, lin(t, at(6, 'whole'), at(6, 'whole')+.9)) if t > at(6, 'whole') else None; im *= L; im = stand(im, t, BWD, BXL, FOOT, L, tint='D79A3C' if u > .3 else '27345E', amt=.35); np.clip(im, 0, 1, im); words(im, t, False); return im
+def six(t, v): k = .55+.45*ease(t, L6, L6+.3); u = ease(t, t65-.5, t65+.2); L = DARK*k+SHINE*u; im = sewn('six', lambda: cloth(NIGHT, sat=1), SC6, t, v).copy(); number(im, CREAM, 446, 40, 940, lin(t, at(6, 'whole'), at(6, 'whole')+.9)) if t > at(6, 'whole') else None; im *= L; im = stand(im, t, BWD, BXL, FOOT, L, tint='D79A3C' if u > .3 else '27345E', amt=.6); np.clip(im, 0, 1, im); words(im, t, False); return im
 FU = at(7, 'interest')-.05; FT = at(7, 'timer')+.10; _u = np.linspace(0, 1, 260); _e = np.sin(np.pi*_u)**.7
 FP = np.stack([874+(MOUTH[0]+6-874)*_u-74*_e*np.sin(2*np.pi*3*_u), MOUTH[1]+4+(1-_u)*70+_e*(96-96*np.cos(2*np.pi*3*_u))*.95], 1).astype(f32)
-SC7 = [WD('A free loan.', 146, CREAM, 480, 400, at(7, 'never')-.1, .75, it=True, out=B0, od=B1-B0), WD('Interest', 176, RED, 480, 384, B1+.02, .45, it=True), WD('on a timer.', 146, RED, 480, 566, at(7, 'on')-.12, .55, it=True)]
+SC7 = [WD('A free loan.', 146, CREAM, 480, 390, at(7, 'never')-.1, .75, it=True, out=B0, od=B1-B0), WD('Interest', 166, RED, 480, 346, B1+.02, .45, it=True), WD('on a timer.', 140, RED, 480, 512, at(7, 'on')-.12, .55, it=True)]
 GLOW7 = .9*glow(MOUTH[0]+60, MOUTH[1], 190); import reel as RL; RL.VERDICT = SC7[0]
 def seven(t, v):
     im = sewn('seven', lambda: cloth(NIGHT, sat=1), SC7, t, v).copy(); q = RL.burnt(im, t); u = lin(t, FU, FT); n = int(u*(len(FP)-1))
     if n > 1: s = blur(np.float32(cv2.polylines(np.zeros((H, W), np.uint8), [np.int32(FP[:n])], False, 255, 9))/255, 5); im *= 1-.55*s[..., None]
     thread(im, FP[n:] if n < len(FP)-2 else FP[-2:], WAX, 9); im *= DARK7; flame(im, q, t)
     if u > 0: x, y = FP[n]; f = 1+.25*math.sin(t*37); d = (xx-x)**2+(yy-y)**2; gl = (np.exp(-d/60)*1.5+np.exp(-d/700)*.8+np.exp(-d/11000)*.28)*f*(1 if u < 1 else 1+1.2*math.exp(-(t-FT)*5)); im = 1-(1-np.clip(im, 0, 1))*(1-np.clip(gl[..., None]*np.array([1, .62, .22], f32), 0, 1))
-    im = stand(im.astype(f32), t, BWD, BXL, FOOT, DARK7+(GLOW7*u)[..., None]*WARM, tint='27345E', amt=.4); np.clip(im, 0, 1, im); words(im, t, False); return im
+    im = stand(im.astype(f32), t, BWD, BXL, FOOT, DARK7+(GLOW7*u)[..., None]*WARM, tint='27345E', amt=.7); np.clip(im, 0, 1, im); words(im, t, False); return im
 PAY, ERL = at(8, 'pay'), at(8, 'early'); OTH = at(8, 'otherwise'); ZY = list(range(70, 1240, 58))
 def gap8(t):         # open, then drawn shut from the top as it is paid; on "Otherwise" one stitch gives
     c = lin(t, PAY-.1, ERL+.25)*1560-120; g = OPEN*.62*np.clip((Y1-c)/200, 0, 1)
     if t > OTH: k = 1-math.exp(-(t-OTH)*9); g = np.maximum(g, 46*k*np.exp(-((Y1-400)/100)**2))
     return g, c
-SC8 = [WD('$0', 320, '3E8A5C', 580, 620, ERL-.05, .45), LB('min', 652, 862, at(8, 'not'))]
+SC8 = [WD('$0', 300, '3E8A5C', 640, 616, ERL-.05, .45), LB('min', 652, 862, at(8, 'not'))]
 def eight(t, v):
-    g, c = gap8(t); ins = sewn('in8', lambda: cloth(SATIN, sat=1), [WD('$65', 216, 'F0C060', SX, 500)], t, v); im = sewn('o8', lambda: cloth(LINEN, .45), [], t, v, seam); im = rip(im, ins, g, t) if g.max() > 1 else im.copy()
+    g, c = gap8(t); ins = sewn('in8', lambda: cloth(SATIN, sat=1), [WD('$65', 216, 'F0C060', SX, 500, out=at(8, 'all'), od=.01)], t, v); im = sewn('o8', lambda: cloth(LINEN, .45), [], t, v, seam); im = rip(im, ins, g, t) if g.max() > 1 else im.copy()
     for i, y in enumerate(ZY):       # the mending: green cross stitches
         if y > c-60 or (t > OTH and 345 < y < 460) or (t > ERL-.05 and 470 < y < 790): continue
         for a, b in (((SX-44, y-20), (SX+44, y+22)), ((SX+44, y-20), (SX-44, y+22))): thread(im, np.array([a, b], f32), '3E8A5C', 9, .4)
