@@ -32,5 +32,11 @@ the owner yet.
 **Third version, the whole reel:** `coat/` (45.9 s). One coat tells it: the promise is on the outside, the price is in the lining, the
 terms are a care label ("do not fall short"), the count is on the back of the embroidery, the timer is a thread burning like a fuse, and the
 fix sews the seam shut until one stitch gives on "Otherwise". The end mark is a woven label. Same voice, script and figures.
-`coat/build.sh` renders it; `coat/coat_1fps.jpg` shows it. -15.7 LUFS, true peak -2.4, lowest frame SSIM 0.918. No independent critic yet.
+`coat/build.sh` renders it; `coat/coat_1fps.jpg` shows it. -15.7 LUFS, true peak -2.4, lowest frame SSIM 0.925.
+
+**Measured against experiment 2 (25.12.26):** the first cut told the story better but looked poorer (flat opening, small pasted-on bust, a count
+hard to read). So: a match-lit opening, him larger and in each cloth's colour, twelve numbered months with the interest growing in satin bars,
+a curling fuse. A blind critic, on stills only, then chose the coat over experiment 2 (about 80% sure; experiment 2 explained the money better) and
+REVISE points were fixed after that: the back of the TV readable, the count larger with "charged so far $0", lettering clear of his head.
+The critic has not seen the final cut.
 Not judged by the owner yet.
